@@ -5748,8 +5748,8 @@ const PROJECT_MEDIA_MAP = {
     "cap": "4D TWIN · GURIA MICROCLIMATE"
   },
   "07": {
-    "img": "https://images.unsplash.com/photo-1730058518963-55bc7a9eb791?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "12 SOLAR NODES · SLAM ROVER"
+    "img": "https://images.unsplash.com/photo-1775153014252-5166948187a6?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "12 SOLAR NODES · FIELDGRID MESH"
   },
   "10": {
     "img": "https://images.unsplash.com/photo-1640955785023-1854685dae05?fm=jpg&q=80&w=1400&auto=format&fit=crop",
@@ -5808,8 +5808,8 @@ const PROJECT_MEDIA_MAP = {
     "cap": "ALPINE GUIDE · CHALET MARKET"
   },
   "26": {
-    "img": "https://images.unsplash.com/photo-1627186130742-e0c1119a8d79?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "CLOSED-LOOP · PH / EC AI"
+    "img": "https://images.unsplash.com/photo-1622548066678-a25ead9d3849?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "CLOSED-LOOP · PH / EC AUTOPILOT"
   },
   "28": {
     "img": "https://images.unsplash.com/photo-1508444845599-5c89863b1c44?fm=jpg&q=80&w=1400&auto=format&fit=crop",
@@ -5844,7 +5844,7 @@ const PROJECT_MEDIA_MAP = {
     "cap": "SUB-100MS · OFFLINE EDGE"
   },
   "39": {
-    "img": "https://images.unsplash.com/photo-1720333135329-2abafa05f30c?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "img": "https://images.unsplash.com/photo-1774291635000-bb3767455fed?fm=jpg&q=80&w=1400&auto=format&fit=crop",
     "cap": "RTK-GPS · AUTO-STEER PID"
   },
   "40": {
@@ -5852,24 +5852,24 @@ const PROJECT_MEDIA_MAP = {
     "cap": "AIR-GAPPED · LOCAL LLM HOME"
   },
   "41": {
-    "img": "https://images.unsplash.com/photo-1772075529477-326466ae250d?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "4-METHOD · BERRY PASSPORT"
+    "img": "https://images.unsplash.com/photo-1759509295194-e85b92b24e15?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "4-METHOD · STRAWBERRY LIVING LAB"
   },
   "42": {
-    "img": "https://images.unsplash.com/photo-1560239659-35501685e108?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "HYPERSPECTRAL · BRIX VISION"
+    "img": "https://images.unsplash.com/photo-1594002348772-bc0cb57ade8b?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "SPECTRAL QA · RIPENESS VISION"
   },
   "43": {
-    "img": "https://images.unsplash.com/photo-1731244976459-90252c24cc29?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "72H RADAR · STOMATAL STRESS"
+    "img": "https://images.unsplash.com/photo-1775416175335-d9bc2fe6adcd?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "LEAF WETNESS · DISEASE RADAR"
   },
   "44": {
-    "img": "https://images.unsplash.com/photo-1776820626414-f0decfa244c5?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "3AM SCOUT · ROW NAV2 / SLAM"
+    "img": "https://images.unsplash.com/photo-1781371002846-cf105a5c678b?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "GREENHOUSE AISLE · NAV2 SCOUT"
   },
   "45": {
-    "img": "https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "95% WATER RECYCLE · CARBON LOG"
+    "img": "https://images.unsplash.com/photo-1784601758625-9dcefc5a2b71?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "CIRCULAR POD · WATER RECOVERY"
   },
   "46": {
     "img": "https://images.unsplash.com/photo-1744640326166-433469d102f2?fm=jpg&q=80&w=1400&auto=format&fit=crop",
@@ -5946,6 +5946,34 @@ const PROJECT_MEDIA_MAP = {
   "65": {
     "img": "https://images.unsplash.com/photo-1758685734226-e5a8327bf502?fm=jpg&q=80&w=1400&auto=format&fit=crop",
     "cap": "MODULE-LWE · HQC · PROVERIF"
+  },
+  "66": {
+    "img": "https://images.unsplash.com/photo-1784800612141-39dc10d2578e?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "AGRO-EDGE OS · LORAWAN / OTA"
+  },
+  "67": {
+    "img": "https://images.unsplash.com/photo-1767709383373-2e7c2e192e6d?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "HAZELNUT IQ · VISION & DRYING"
+  },
+  "68": {
+    "img": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Bakus_3emeGen_Robot_viticole_modeleS.jpg",
+    "cap": "AGRO-ROVER X · MODULAR ROS2"
+  },
+  "69": {
+    "img": "https://images.unsplash.com/photo-1770351927348-ad884075c417?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "COLD-CHAIN · QR LOT PASSPORT"
+  },
+  "70": {
+    "img": "https://images.unsplash.com/photo-1656407410275-e63e689bcd90?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "PRECISION SPRAY · VARIABLE-RATE"
+  },
+  "71": {
+    "img": "https://images.unsplash.com/photo-1758702114010-dfb422534498?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "ROOTZONE IQ · 20/40/60 CM PROBE"
+  },
+  "72": {
+    "img": "https://images.unsplash.com/photo-1776781425616-ac439341d953?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "CITRUS VISION · PEST SURVEILLANCE"
   }
 };
 
