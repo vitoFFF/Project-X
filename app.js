@@ -454,46 +454,48 @@ const allProjects = [
     "s": "active",
     "flagship": true,
     "n": {
-      "ge": "VINE MIND — ჩხავერის ვენახის ინტელექტი",
+      "ge": "VINE MIND — ჩხავერის ტერუარის ინტელექტი",
       "en": "VINE MIND — Chkhaveri Terroir Intelligence"
     },
     "statusLabel": {
-      "ge": "აქტიური სისტემა",
-      "en": "Active System"
+      "ge": "აქტიური R&D / საველე სისტემა",
+      "en": "Active R&D / Field System"
     },
     "tagline": {
-      "ge": "დაიცავი 20-წლიანი ჩხავერი ნესტისგან — 4D ტყუპი სოკოს რისკს 72 საათით ადრე გაჩვენებს.",
-      "en": "Protect 20-year Chkhaveri heritage—4D spatial telemetry exposes fungal risk 72h early."
+      "ge": "გურიის ვენახი გადაიქცევა ცოცხალ 4D მოდელად — მიკროკლიმატი, დაავადების რისკი და საველე გადაწყვეტილებები ერთ სივრცეში.",
+      "en": "Turn a Gurian vineyard into a living 4D model—microclimate, disease risk, and field decisions in one spatial intelligence layer."
     },
     "highlights": {
       "ge": [
-        "პრემიუმ მარნები",
-        "$4.5k + $450/თვე",
-        "4D ვენახის ტყუპი"
+        "პრემიუმ მარნები / ექსპორტიორები",
+        "$4.5k–$12k პილოტი + SaaS ჰიპოთეზა",
+        "4D Terroir Twin"
       ],
       "en": [
-        "Luxury Estates",
-        "$4.5k + $450/mo",
+        "Premium Wineries / Exporters",
+        "$4.5k–$12k pilot + SaaS hypothesis",
         "4D Terroir Twin"
       ]
     },
     "d": {
-      "ge": "გურიის ნოტიო მიკროკლიმატზე მორგებული ზუსტი მევენახეობის პლატფორმა: ავტონომიური ESP32/LoRa ტელემეტრია, დრონით 3D კარტოგრაფირება და დაავადებების პროგნოზული მოდელები ერთიან 4D ციფრულ ტყუპში.",
-      "en": "Flagship precision-viticulture platform for Guria’s humid microclimate: autonomous ESP32/LoRa telemetry, drone 3D photogrammetry, and probabilistic disease models unified in a 4D digital twin."
+      "ge": "ბახვის 5–6 ჰექტარზე შექმნილი ზუსტი მევენახეობის პლატფორმა: ESP32/SX1262 LoRa ტელემეტრია, მიკროკლიმატური ზონები, დრონის გეოსივრცითი რუკირება და ლოკალურად კალიბრირებული დაავადების რისკის მოდელები ერთიან 4D ციფრულ ტყუპში. საბაზისო მასივი მოიცავს დაახლოებით 10,000 ვაზს: ჩხავერი, ცოლიკოური და ციცქა.",
+      "en": "A precision-viticulture platform for a 5–6 hectare estate in Bakhvi: ESP32/SX1262 LoRa telemetry, microclimate zones, drone-derived geospatial mapping, and locally calibrated disease-risk models inside one 4D digital twin. The baseline estate contains approximately 10,000 vines across Chkhaveri, Tsolikouri, and Tsitska."
     },
     "t": [
-      "ESP32 / SX1262 LoRa",
+      "ESP32-S3 / SX1262 LoRa",
+      "Solar IP67 Sensor Nodes",
+      "Leaf Wetness & Weather",
+      "Drone Orthomosaic / DSM / DTM",
+      "Probabilistic Disease Models",
       "4D Digital Twin",
-      "Drone 3D Mapping",
-      "Disease Prediction",
-      "Chkhaveri Terroir",
-      "Bakhvi · Guria",
-      "Solar / IP67"
+      "PostGIS / Time-Series",
+      "Human-in-the-Loop Agronomy",
+      "Chkhaveri · Bakhvi · Guria"
     ],
     "demo": "Demo/AgTech/06-vine-mind-chkhaveri-vineyard.html",
     "detail": {
-      "ge": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">„სადაც 20-წლიანი გურული ჩხავერის ტრადიცია ხვდება 4D სივრცით ინტელექტს.“</div> <p class=\"vm-quote-sub\">ვენახის ცოცხალი ციფრული მოდელი, რომელიც რეალურ გარემოს ზომავს, ცვლილებებს დროში აღრიცხავს და აგრონომიულ გადაწყვეტილებებს გაზომვადი მონაცემებით ამყარებს.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ლოკაცია</span><span class=\"vm-stat-v\">ბახვი, გურია</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ფართობი</span><span class=\"vm-stat-v\">5–6 ჰა</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">სულ ვაზი</span><span class=\"vm-stat-v\">~10,000 ძირი</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ინტერფეისი</span><span class=\"vm-stat-v\">4D ციფრული ტყუპი</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 ვირუსული ჰუკი &amp; ლუქს პოზიციონირება</div> <ul class=\"vm-list\"> <li><b>ვირუსული ეფექტი:</b> გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკის ზონა 72 საათით ადრე, სანამ ფოთოლს ლაქა გაუჩნდება.</li> <li><b>ფსიქოლოგიური ბერკეტი:</b> მემკვიდრეობის დაცვა &amp; ტერუარის პრესტიჟი — კოლექციური ღვინის ბოთლზე QR-ით მიბმული სეზონის ციფრული პასპორტი ზრდის ექსპორტის ფასს.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 ბიზნეს მოდელი &amp; წებოვნება (Moat)</div> <ul class=\"vm-list\"> <li><b>ვინ იხდის &amp; რამდენს:</b> ექსპორტზე ორიენტირებული მარნები და აგრო-გრანტები ($4,500–$12,000 სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).</li> <li><b>Moat:</b> ველზე დამონტაჟებული LoRa კვანძები, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.</li> </ul> </div> </div> <!-- VINE-MIND-DEAL --><div class=\"vm-two-col\"><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">🎯 ვირუსული ჰუკი &amp; ლუქს პოზიციონირება</div><ul class=\"vm-list\"><li><b>ვირუსული მომენტი:</b> გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკი 72 საათით ადრე, სანამ ფოთოლს ლაქა გაუჩნდება.</li><li><b>ფსიქოლოგიური ბერკეტი:</b> მემკვიდრეობის დაცვა &amp; ტერუარის პრესტიჟი — სეზონის ციფრული პასპორტი ზრდის კოლექციური ღვინის ექსპორტის ფასს.</li></ul></div><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">💰 ბიზნეს მოდელი &amp; წებოვნება (Moat)</div><ul class=\"vm-list\"><li><b>ვინ იხდის &amp; ფასი:</b> პრემიუმ მარნები &amp; აგრო-გრანტები ($4.5k–$12k სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).</li><li><b>Moat:</b> საველე LoRa ქსელი, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.</li></ul></div></div> <div class=\"vm-block\"> <div class=\"vm-section-title\">ვაზის ჯიშური სტრუქტურა &amp; სრული კონტექსტი</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>ჩხავერი</strong><span>~5,000 ძირი</span><em>ძირითადი არსებული მასივი</em></div> <div class=\"vm-var\"><strong>ცოლიკოური</strong><span>~4,000 ძირი</span><em>ახალი ნარგაობა</em></div> <div class=\"vm-var\"><strong>ციცქა</strong><span>~1,000 ძირი</span><em>ახალი ნარგაობა</em></div> </div> <p class=\"vm-body-text\">ენერგოეფექტური სენსორული კვანძები და მეტეოსადგურები უწყვეტად აგროვებს გარემოსა და ნიადაგის პარამეტრებს. <b>LoRa (ESP32 + SX1262)</b> რადიოქსელი აკავშირებს ველის კვანძებს, ხოლო ცენტრალური პლატფორმა ტელემეტრიას აერთიანებს დრონის ორთოფოტოებთან, რელიეფის მოდელებთან (DSM/DTM) და 3D რეკონსტრუქციასთან.</p> <p class=\"vm-note-muted\">გრძელვადიან ხედვაში გათვალისწინებულია ჩხავერის მასივის გაფართოება ~10,000 ძირამდე (არ ცვლის მიმდინარე ~10,000 ჯამურ საბაზისო მოცულობას).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფენიანი ტექნიკური არქიტექტურა</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>საველე სენსორები &amp; მეტეოსადგურები</h5><p>ჰაერის ტემპერატურა და ტენიანობა (RH), ფოთლის სისველე, ნალექი, ქარი, მზის რადიაცია, ნიადაგის ტემპერატურა და ტენიანობა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge კვანძები &amp; LoRa ქსელი</h5><p>ESP32 + SX1262, მზის პანელი + BMS აკუმულატორი, IP67 კორპუსი. დაგეგმილი საწყისი ბადე: <code>2.5 m × 1.5 m</code> (საველე RF ტესტით გადასამოწმებელი).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>დრონით კარტოგრაფირება &amp; 3D</h5><p>გეორეფერენსირებული ორთოფოტო, DSM/DTM რელიეფის მოდელები, 3D წერტილოვანი ღრუბელი/მეში და ბლოკ-რიგების რუკა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>დაავადებების პროგნოზული ფენა</h5><p>ზონირებული ალბათური მოდელები და ახსნადი რისკ-ფაქტორები: <b>ჭრაქი</b> (<i>P. viticola</i>), <b>ნაცარი</b> (<i>E. necator</i>) და <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>ინტერაქტიული 4D ციფრული ტყუპი</h5><p>სივრცე + დრო: რელიეფი, ვაზის რიგები, სენსორების ფენა, მიკროკლიმატის ველები, დროითი სლაიდერი და რისკის სითბური რუკები.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>გადაწყვეტილების მხარდაჭერა</h5><p>საველე შემოწმებების პრიორიტეტიზაცია, ადრეული გაფრთხილებები და პრევენციული ღონისძიებების დაგეგმვა ადამიანის დამტკიცებით.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">გურიის სპეციფიკური გამოწვევები</div> <ul class=\"vm-list\"> <li>მაღალი ტენიანობა და ხშირი შემოდგომის ნალექები</li> <li>ჭრაქის, ნაცრისა და Botrytis-ის მაღალი რისკი</li> <li>მკვრივი ვარჯი და ლოკალური მიკროკლიმატური ჯიბეები</li> <li>რელიეფითა და რიგებით გამოწვეული RF დაფარვის ცვალებადობა</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa ტოპოლოგია &amp; BOM სტრუქტურა</div> <ul class=\"vm-list\"> <li><b>ტოპოლოგია:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN ტესტირების ეტაპზე)</li> <li><b>მდგრადობა:</b> Store-and-forward კავშირის წყვეტისას, მზის ავტონომია და კვანძების დიაგნოსტიკა</li> <li><b>BOM ჯგუფები:</b> სენსორული კვანძები · მზის კვება · მეტეოსადგურები · კარიბჭე/Backhaul · დრონი &amp; სერვერი</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფაზიანი განვითარების გზამკვლევი</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>საველე აზომვა</strong><small>საზღვრები, რელიეფი, რიგები და საბაზისო ორთოფოტო</small></div> <div class=\"vm-step\"><span>02</span><strong>სენსორული პილოტი</strong><small>ESP32/SX1262 კვანძები, მეტეო და LoRa დაფარვის ტესტი</small></div> <div class=\"vm-step\"><span>03</span><strong>ტელემეტრიის ბირთვი</strong><small>დროითი შენახვა, QC და მოწყობილობების მონიტორინგი</small></div> <div class=\"vm-step\"><span>04</span><strong>რისკის მოდელები</strong><small>ლოკალური კალიბრაცია, ზონები და ადრეული გაფრთხილებები</small></div> <div class=\"vm-step\"><span>05</span><strong>4D ციფრული ტყუპი</strong><small>3D მოდელი, დროითი სლაიდერი და სითბური რუკები</small></div> <div class=\"vm-step\"><span>06</span><strong>რობოტიკის ინტეგრაცია</strong><small>დრონისა და სახმელეთო როვერის ავტონომიური აღქმა</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">საიმედოობა ავტონომიურობაზე წინ</span> <span class=\"vm-pr-pill\">ლოკალური კალიბრაცია</span> <span class=\"vm-pr-pill\">ახსნადი რისკ-ფაქტორები</span> <span class=\"vm-pr-pill\">მოდულური მასშტაბირება</span> <span class=\"vm-pr-pill\">ადამიანის საბოლოო კონტროლი</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>საინჟინრო პრინციპი:</b> პროგნოზული მოდელები წარმოადგენს აგრონომიული გადაწყვეტილების მხარდაჭერას და არა ლაბორატორიულ დიაგნოზს ან ავტომატური შეწამვლის ბრძანებას.</span> </div> </div>",
-      "en": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">“Where 20-year heritage Chkhaveri terroir meets 4D spatial intelligence.”</div> <p class=\"vm-quote-sub\">A living digital model of the vineyard that measures field conditions, tracks change across time, and grounds viticultural decisions in explainable data.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Location</span><span class=\"vm-stat-v\">Bakhvi, Guria</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Scale</span><span class=\"vm-stat-v\">5–6 Hectares</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Vine Count</span><span class=\"vm-stat-v\">~10,000 Vines</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Interface</span><span class=\"vm-stat-v\">4D Digital Twin</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 Viral Hook &amp; Luxury Positioning</div> <ul class=\"vm-list\"> <li><b>Viral Moment:</b> Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red days before any leaf spots appear.</li> <li><b>Dark Psych Angle:</b> Heritage Fear &amp; Terroir Prestige—turns rare vintage protection and QR bottle provenance into export price power.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 Business Model &amp; Sticky Moat</div> <ul class=\"vm-list\"> <li><b>Who Pays &amp; Pricing:</b> Export wineries, luxury estates &amp; agri-grants ($4,500–$12,000 hardware kit + $350–$850/mo 4D Twin SaaS).</li> <li><b>Moat:</b> Physical LoRa mesh, custom DSM/DTM topography, and multi-season locally calibrated fungal curves.</li> </ul> </div> </div> <!-- VINE-MIND-DEAL --><div class=\"vm-two-col\"><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">🎯 Viral Hook &amp; Luxury Positioning</div><ul class=\"vm-list\"><li><b>Viral Moment:</b> Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red 72h before any leaf spot appears.</li><li><b>Dark Psych Angle:</b> Heritage Fear &amp; Terroir Prestige—digital vintage provenance turns rare bottles into higher-margin exports.</li></ul></div><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">💰 Business Model &amp; Sticky Moat</div><ul class=\"vm-list\"><li><b>Who Pays &amp; Pricing:</b> Luxury wineries, estates &amp; agri-grants ($4.5k–$12k hardware kit + $350–$850/mo 4D Twin SaaS).</li><li><b>Moat:</b> Physical LoRa mesh, custom DSM/DTM terrain geometry, and multi-season locally calibrated pathogen curves.</li></ul></div></div> <div class=\"vm-block\"> <div class=\"vm-section-title\">Varietal Footprint &amp; System Context</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>Chkhaveri</strong><span>~5,000 vines</span><em>Main established heritage block</em></div> <div class=\"vm-var\"><strong>Tsolikouri</strong><span>~4,000 vines</span><em>Newer planting</em></div> <div class=\"vm-var\"><strong>Tsitska</strong><span>~1,000 vines</span><em>Newer planting</em></div> </div> <p class=\"vm-body-text\">Low-power field nodes and weather stations continuously capture air, canopy, and soil telemetry. An <b>ESP32 + SX1262 LoRa</b> radio network links micro-zones across the terrain, fusing sensor streams with drone orthomosaics, DSM/DTM elevation surfaces, and 3D reconstruction inside a spatio-temporal 4D twin.</p> <p class=\"vm-note-muted\">Long-term expansion considers scaling the Chkhaveri block toward ~10,000 vines (baseline footprint remains ~10,000 vines total across all three varieties).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Layer Technical Architecture</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>Field Sensors &amp; Weather Stations</h5><p>Air temperature, relative humidity, leaf wetness, rainfall, wind speed/direction, solar radiation, and soil temperature/moisture.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge Nodes &amp; LoRa Network</h5><p>ESP32 + SX1262 transceiver, solar + BMS autonomy, IP67 enclosures. Earlier layout parameter: <code>2.5 m × 1.5 m</code> (pending on-site RF validation).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>Drone Mapping &amp; 3D Reconstruction</h5><p>Georeferenced orthomosaic, Digital Surface/Terrain Models (DSM/DTM), 3D point cloud/mesh, and row-level block geometry.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>Predictive Disease Modeling</h5><p>Zonal probabilistic forecasts &amp; explainable drivers for <b>Downy Mildew</b> (<i>P. viticola</i>), <b>Powdery Mildew</b> (<i>E. necator</i>), and <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>Interactive 4D Digital Twin</h5><p>3D terrain &amp; vine rows + time slider: live/historical telemetry timelines, microclimate fields, and spatial disease-risk heatmaps.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>Agronomic Decision Support</h5><p>Prioritized field scouting, early-warning notifications, and preventive intervention planning under human oversight.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">Guria Site-Specific Challenges</div> <ul class=\"vm-list\"> <li>High ambient humidity &amp; frequent autumn rainfall</li> <li>Elevated pressure from downy mildew, powdery mildew &amp; Botrytis</li> <li>Dense canopy creating distinct internal microclimate pockets</li> <li>Terrain &amp; vine-row geometry impacting RF link budgets</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa Topology &amp; 5-Group BOM Scope</div> <ul class=\"vm-list\"> <li><b>Topology:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN selected after site RF survey)</li> <li><b>Resilience:</b> Store-and-forward outage buffering, solar autonomy &amp; per-node health monitoring</li> <li><b>BOM Scope:</b> Sensor Nodes · Solar/Battery Power · Weather Stations · Gateways/Backhaul · Drone &amp; Central Compute</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Phase Development Roadmap</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>Site Survey</strong><small>Boundaries, terrain, row map &amp; baseline orthomosaic</small></div> <div class=\"vm-step\"><span>02</span><strong>Network Pilot</strong><small>ESP32/SX1262 pilot nodes, weather station &amp; RF map</small></div> <div class=\"vm-step\"><span>03</span><strong>Data Platform</strong><small>Time-series ingestion, QC &amp; hardware health dashboards</small></div> <div class=\"vm-step\"><span>04</span><strong>Risk Models</strong><small>Locally calibrated probability zones &amp; early warnings</small></div> <div class=\"vm-step\"><span>05</span><strong>4D Digital Twin</strong><small>3D spatial twin, time slider &amp; risk heatmaps</small></div> <div class=\"vm-step\"><span>06</span><strong>Field Robotics</strong><small>Drone &amp; ground-rover perception feeding twin updates</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">Reliability before autonomy</span> <span class=\"vm-pr-pill\">Local-data calibration</span> <span class=\"vm-pr-pill\">Explainable risk factors</span> <span class=\"vm-pr-pill\">Modular scaling</span> <span class=\"vm-pr-pill\">Human oversight</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>Safety Guardrail:</b> Predictive models provide agronomic decision support—they are not laboratory diagnoses or autonomous spraying commands.</span> </div> </div>"
+      "ge": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">„სადაც 20-წლიანი გურული ჩხავერის ტრადიცია ხვდება 4D სივრცით ინტელექტს.“</div> <p class=\"vm-quote-sub\">ვენახის ცოცხალი ციფრული მოდელი, რომელიც რეალურ გარემოს ზომავს, ცვლილებებს დროში აღრიცხავს და აგრონომიულ გადაწყვეტილებებს გაზომვადი მონაცემებით ამყარებს.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ლოკაცია</span><span class=\"vm-stat-v\">ბახვი, გურია</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ფართობი</span><span class=\"vm-stat-v\">5–6 ჰა</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">სულ ვაზი</span><span class=\"vm-stat-v\">~10,000 ძირი</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ინტერფეისი</span><span class=\"vm-stat-v\">4D ციფრული ტყუპი</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 ვირუსული ჰუკი &amp; ლუქს პოზიციონირება</div> <ul class=\"vm-list\"> <li><b>ვირუსული ეფექტი:</b> გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკის ზონა მომდევნო 72 საათის რისკის ჰორიზონტზე — საველე დაკვირვებებით გადამოწმებით.</li> <li><b>ფსიქოლოგიური ბერკეტი:</b> მემკვიდრეობის დაცვა &amp; ტერუარის პრესტიჟი — კოლექციური ღვინის ბოთლზე QR-ით მიბმული სეზონის ციფრული პასპორტი ამყარებს მიკვლევადობასა და პრემიუმ ბრენდის ნდობას დადასტურებული მონაცემებით.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 ბიზნეს მოდელი &amp; წებოვნება (Moat)</div> <ul class=\"vm-list\"> <li><b>ვინ იხდის &amp; რამდენს:</b> ექსპორტზე ორიენტირებული მარნები და აგრო-გრანტები ($4,500–$12,000 სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).</li> <li><b>Moat:</b> ველზე დამონტაჟებული LoRa კვანძები, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.</li> </ul> </div> </div> <!-- VINE-MIND-DEAL --><div class=\"vm-two-col\"><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">🎯 ვირუსული ჰუკი &amp; ლუქს პოზიციონირება</div><ul class=\"vm-list\"><li><b>ვირუსული მომენტი:</b> გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკი მომდევნო 72 საათის რისკის ჰორიზონტზე — საველე დაკვირვებებით გადამოწმებით.</li><li><b>ფსიქოლოგიური ბერკეტი:</b> მემკვიდრეობის დაცვა &amp; ტერუარის პრესტიჟი — სეზონის ციფრული პასპორტი ზრდის კოლექციური ღვინის ექსპორტის ფასს.</li></ul></div><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">💰 ბიზნეს მოდელი &amp; წებოვნება (Moat)</div><ul class=\"vm-list\"><li><b>ვინ იხდის &amp; ფასი:</b> პრემიუმ მარნები &amp; აგრო-გრანტები ($4.5k–$12k სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).</li><li><b>Moat:</b> საველე LoRa ქსელი, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.</li></ul></div></div> <div class=\"vm-block\"> <div class=\"vm-section-title\">ვაზის ჯიშური სტრუქტურა &amp; სრული კონტექსტი</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>ჩხავერი</strong><span>~5,000 ძირი</span><em>ძირითადი არსებული მასივი</em></div> <div class=\"vm-var\"><strong>ცოლიკოური</strong><span>~4,000 ძირი</span><em>ახალი ნარგაობა</em></div> <div class=\"vm-var\"><strong>ციცქა</strong><span>~1,000 ძირი</span><em>ახალი ნარგაობა</em></div> </div> <p class=\"vm-body-text\">ენერგოეფექტური სენსორული კვანძები და მეტეოსადგურები უწყვეტად აგროვებს გარემოსა და ნიადაგის პარამეტრებს. <b>LoRa (ESP32 + SX1262)</b> რადიოქსელი აკავშირებს ველის კვანძებს, ხოლო ცენტრალური პლატფორმა ტელემეტრიას აერთიანებს დრონის ორთოფოტოებთან, რელიეფის მოდელებთან (DSM/DTM) და 3D რეკონსტრუქციასთან.</p> <p class=\"vm-note-muted\">გრძელვადიან ხედვაში გათვალისწინებულია ჩხავერის მასივის გაფართოება ~10,000 ძირამდე (არ ცვლის მიმდინარე ~10,000 ჯამურ საბაზისო მოცულობას).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფენიანი ტექნიკური არქიტექტურა</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>საველე სენსორები &amp; მეტეოსადგურები</h5><p>ჰაერის ტემპერატურა და ტენიანობა (RH), ფოთლის სისველე, ნალექი, ქარი, მზის რადიაცია, ნიადაგის ტემპერატურა და ტენიანობა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge კვანძები &amp; LoRa ქსელი</h5><p>ESP32 + SX1262, მზის პანელი + BMS აკუმულატორი, IP67 კორპუსი. დაგეგმილი საწყისი ბადე: <code>2.5 m × 1.5 m</code> (საველე RF ტესტით გადასამოწმებელი).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>დრონით კარტოგრაფირება &amp; 3D</h5><p>გეორეფერენსირებული ორთოფოტო, DSM/DTM რელიეფის მოდელები, 3D წერტილოვანი ღრუბელი/მეში და ბლოკ-რიგების რუკა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>დაავადებების პროგნოზული ფენა</h5><p>ზონირებული ალბათური მოდელები და ახსნადი რისკ-ფაქტორები: <b>ჭრაქი</b> (<i>P. viticola</i>), <b>ნაცარი</b> (<i>E. necator</i>) და <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>ინტერაქტიული 4D ციფრული ტყუპი</h5><p>სივრცე + დრო: რელიეფი, ვაზის რიგები, სენსორების ფენა, მიკროკლიმატის ველები, დროითი სლაიდერი და რისკის სითბური რუკები.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>გადაწყვეტილების მხარდაჭერა</h5><p>საველე შემოწმებების პრიორიტეტიზაცია, ადრეული გაფრთხილებები და პრევენციული ღონისძიებების დაგეგმვა ადამიანის დამტკიცებით.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">გურიის სპეციფიკური გამოწვევები</div> <ul class=\"vm-list\"> <li>მაღალი ტენიანობა და ხშირი შემოდგომის ნალექები</li> <li>ჭრაქის, ნაცრისა და Botrytis-ის მაღალი რისკი</li> <li>მკვრივი ვარჯი და ლოკალური მიკროკლიმატური ჯიბეები</li> <li>რელიეფითა და რიგებით გამოწვეული RF დაფარვის ცვალებადობა</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa ტოპოლოგია &amp; BOM სტრუქტურა</div> <ul class=\"vm-list\"> <li><b>ტოპოლოგია:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN ტესტირების ეტაპზე)</li> <li><b>მდგრადობა:</b> Store-and-forward კავშირის წყვეტისას, მზის ავტონომია და კვანძების დიაგნოსტიკა</li> <li><b>BOM ჯგუფები:</b> სენსორული კვანძები · მზის კვება · მეტეოსადგურები · კარიბჭე/Backhaul · დრონი &amp; სერვერი</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფაზიანი განვითარების გზამკვლევი</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>საველე აზომვა</strong><small>საზღვრები, რელიეფი, რიგები და საბაზისო ორთოფოტო</small></div> <div class=\"vm-step\"><span>02</span><strong>სენსორული პილოტი</strong><small>ESP32/SX1262 კვანძები, მეტეო და LoRa დაფარვის ტესტი</small></div> <div class=\"vm-step\"><span>03</span><strong>ტელემეტრიის ბირთვი</strong><small>დროითი შენახვა, QC და მოწყობილობების მონიტორინგი</small></div> <div class=\"vm-step\"><span>04</span><strong>რისკის მოდელები</strong><small>ლოკალური კალიბრაცია, ზონები და ადრეული გაფრთხილებები</small></div> <div class=\"vm-step\"><span>05</span><strong>4D ციფრული ტყუპი</strong><small>3D მოდელი, დროითი სლაიდერი და სითბური რუკები</small></div> <div class=\"vm-step\"><span>06</span><strong>რობოტიკის ინტეგრაცია</strong><small>დრონისა და სახმელეთო როვერის ავტონომიური აღქმა</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">საიმედოობა ავტონომიურობაზე წინ</span> <span class=\"vm-pr-pill\">ლოკალური კალიბრაცია</span> <span class=\"vm-pr-pill\">ახსნადი რისკ-ფაქტორები</span> <span class=\"vm-pr-pill\">მოდულური მასშტაბირება</span> <span class=\"vm-pr-pill\">ადამიანის საბოლოო კონტროლი</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>საინჟინრო პრინციპი:</b> პროგნოზული მოდელები წარმოადგენს აგრონომიული გადაწყვეტილების მხარდაჭერას და არა ლაბორატორიულ დიაგნოზს ან ავტომატური შეწამვლის ბრძანებას.</span> </div> </div>",
+      "en": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">“Where 20-year heritage Chkhaveri terroir meets 4D spatial intelligence.”</div> <p class=\"vm-quote-sub\">A living digital model of the vineyard that measures field conditions, tracks change across time, and grounds viticultural decisions in explainable data.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Location</span><span class=\"vm-stat-v\">Bakhvi, Guria</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Scale</span><span class=\"vm-stat-v\">5–6 Hectares</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Vine Count</span><span class=\"vm-stat-v\">~10,000 Vines</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Interface</span><span class=\"vm-stat-v\">4D Digital Twin</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 Viral Hook &amp; Luxury Positioning</div> <ul class=\"vm-list\"> <li><b>Viral Moment:</b> Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red across a forecast horizon validated against field observations.</li> <li><b>Dark Psych Angle:</b> Heritage Fear &amp; Terroir Prestige—supports traceability and premium brand trust when backed by verified records.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 Business Model &amp; Sticky Moat</div> <ul class=\"vm-list\"> <li><b>Who Pays &amp; Pricing:</b> Export wineries, luxury estates &amp; agri-grants ($4,500–$12,000 hardware kit + $350–$850/mo 4D Twin SaaS).</li> <li><b>Moat:</b> Physical LoRa mesh, custom DSM/DTM topography, and multi-season locally calibrated fungal curves.</li> </ul> </div> </div> <!-- VINE-MIND-DEAL --><div class=\"vm-two-col\"><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">🎯 Viral Hook &amp; Luxury Positioning</div><ul class=\"vm-list\"><li><b>Viral Moment:</b> Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red across a 72-hour risk horizon, validated against field observations.</li><li><b>Dark Psych Angle:</b> Heritage Fear &amp; Terroir Prestige—digital vintage provenance turns rare bottles into higher-margin exports.</li></ul></div><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">💰 Business Model &amp; Sticky Moat</div><ul class=\"vm-list\"><li><b>Who Pays &amp; Pricing:</b> Luxury wineries, estates &amp; agri-grants ($4.5k–$12k hardware kit + $350–$850/mo 4D Twin SaaS).</li><li><b>Moat:</b> Physical LoRa mesh, custom DSM/DTM terrain geometry, and multi-season locally calibrated pathogen curves.</li></ul></div></div> <div class=\"vm-block\"> <div class=\"vm-section-title\">Varietal Footprint &amp; System Context</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>Chkhaveri</strong><span>~5,000 vines</span><em>Main established heritage block</em></div> <div class=\"vm-var\"><strong>Tsolikouri</strong><span>~4,000 vines</span><em>Newer planting</em></div> <div class=\"vm-var\"><strong>Tsitska</strong><span>~1,000 vines</span><em>Newer planting</em></div> </div> <p class=\"vm-body-text\">Low-power field nodes and weather stations continuously capture air, canopy, and soil telemetry. An <b>ESP32 + SX1262 LoRa</b> radio network links micro-zones across the terrain, fusing sensor streams with drone orthomosaics, DSM/DTM elevation surfaces, and 3D reconstruction inside a spatio-temporal 4D twin.</p> <p class=\"vm-note-muted\">Long-term expansion considers scaling the Chkhaveri block toward ~10,000 vines (baseline footprint remains ~10,000 vines total across all three varieties).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Layer Technical Architecture</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>Field Sensors &amp; Weather Stations</h5><p>Air temperature, relative humidity, leaf wetness, rainfall, wind speed/direction, solar radiation, and soil temperature/moisture.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge Nodes &amp; LoRa Network</h5><p>ESP32 + SX1262 transceiver, solar + BMS autonomy, IP67 enclosures. Earlier layout parameter: <code>2.5 m × 1.5 m</code> (pending on-site RF validation).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>Drone Mapping &amp; 3D Reconstruction</h5><p>Georeferenced orthomosaic, Digital Surface/Terrain Models (DSM/DTM), 3D point cloud/mesh, and row-level block geometry.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>Predictive Disease Modeling</h5><p>Zonal probabilistic forecasts &amp; explainable drivers for <b>Downy Mildew</b> (<i>P. viticola</i>), <b>Powdery Mildew</b> (<i>E. necator</i>), and <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>Interactive 4D Digital Twin</h5><p>3D terrain &amp; vine rows + time slider: live/historical telemetry timelines, microclimate fields, and spatial disease-risk heatmaps.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>Agronomic Decision Support</h5><p>Prioritized field scouting, early-warning notifications, and preventive intervention planning under human oversight.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">Guria Site-Specific Challenges</div> <ul class=\"vm-list\"> <li>High ambient humidity &amp; frequent autumn rainfall</li> <li>Elevated pressure from downy mildew, powdery mildew &amp; Botrytis</li> <li>Dense canopy creating distinct internal microclimate pockets</li> <li>Terrain &amp; vine-row geometry impacting RF link budgets</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa Topology &amp; 5-Group BOM Scope</div> <ul class=\"vm-list\"> <li><b>Topology:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN selected after site RF survey)</li> <li><b>Resilience:</b> Store-and-forward outage buffering, solar autonomy &amp; per-node health monitoring</li> <li><b>BOM Scope:</b> Sensor Nodes · Solar/Battery Power · Weather Stations · Gateways/Backhaul · Drone &amp; Central Compute</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Phase Development Roadmap</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>Site Survey</strong><small>Boundaries, terrain, row map &amp; baseline orthomosaic</small></div> <div class=\"vm-step\"><span>02</span><strong>Network Pilot</strong><small>ESP32/SX1262 pilot nodes, weather station &amp; RF map</small></div> <div class=\"vm-step\"><span>03</span><strong>Data Platform</strong><small>Time-series ingestion, QC &amp; hardware health dashboards</small></div> <div class=\"vm-step\"><span>04</span><strong>Risk Models</strong><small>Locally calibrated probability zones &amp; early warnings</small></div> <div class=\"vm-step\"><span>05</span><strong>4D Digital Twin</strong><small>3D spatial twin, time slider &amp; risk heatmaps</small></div> <div class=\"vm-step\"><span>06</span><strong>Field Robotics</strong><small>Drone &amp; ground-rover perception feeding twin updates</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">Reliability before autonomy</span> <span class=\"vm-pr-pill\">Local-data calibration</span> <span class=\"vm-pr-pill\">Explainable risk factors</span> <span class=\"vm-pr-pill\">Modular scaling</span> <span class=\"vm-pr-pill\">Human oversight</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>Safety Guardrail:</b> Predictive models provide agronomic decision support—they are not laboratory diagnoses or autonomous spraying commands.</span> </div> </div>"
     },
     "demoLive": true
   },
@@ -503,77 +505,84 @@ const allProjects = [
     "s": "prototype",
     "flagship": false,
     "n": {
-      "ge": "ზუსტი ვენახის სისტემების კომპლექსი — საველე ავტონომია",
-      "en": "Precision Vineyard Systems Suite — Estate Telemetry & Rover"
+      "ge": "VINE MIND FieldGrid — ვენახის საველე ავტონომია",
+      "en": "VINE MIND FieldGrid — Estate Telemetry & Rover Suite"
     },
     "statusLabel": {
       "ge": "ინტეგრირებული პროტოტიპი",
       "en": "Integrated Prototype"
     },
     "tagline": {
-      "ge": "ბრმა მორწყვა მარჟის 30%-ს წვავს — 12 მზის კვანძი და როვერი ფერმას სრულად აკონტროლებს.",
-      "en": "Blind irrigation burns 30% margin—12 solar nodes and a rover deliver total field control."
+      "ge": "12 მზის კვანძი, ნიადაგის გაზომვები და მობილური სკაუტი ერთ ქსელში — ვენახის თითოეული ზონა გაზომვად ოპერაციულ ერთეულად იქცევა.",
+      "en": "Twelve solar nodes, root-zone sensing, and a mobile scout in one network—turn every vineyard zone into a measurable operating unit."
     },
     "highlights": {
       "ge": [
-        "აგრო-ჰოლდინგები",
-        "$6k–$18k + $400/თვე",
-        "LoRa ქსელი & SLAM"
+        "ვენახები / აგრო-მამულები",
+        "საპილოტე პაკეტი: BOM-ის მიხედვით",
+        "LoRa FieldGrid + Rover"
       ],
       "en": [
-        "Agri Estates",
-        "$6k–$18k + $400/mo",
-        "LoRa Mesh & SLAM"
+        "Vineyards / Estate Operators",
+        "Pilot package: BOM-based",
+        "LoRa FieldGrid + Rover"
       ]
     },
     "d": {
-      "ge": "გაერთიანებული საველე პლატფორმა: მოდულური NPK სენსორები, 12-კვანძიანი მიკროკლიმატის ქსელი და სახმელეთო როვერი ერთ ეკოსისტემაში.",
-      "en": "Unified field ecosystem integrating modular soil NPK kits, a 12-node solar LoRa microclimate grid, and an autonomous inspection rover."
+      "ge": "მოდულური საველე ინფრასტრუქტურა, რომელიც აერთიანებს 12-კვანძიან მზის LoRa ქსელს, მიკროკლიმატის სენსორებს, ფესვთა ზონის ტენიანობის/EC მონიტორინგს და როვერის ინსპექციის ფენას. NPK მონაცემები მიიღება კალიბრირებული მეთოდებითა და პერიოდული ლაბორატორიული გადამოწმებით.",
+      "en": "Modular field infrastructure combining a 12-node solar LoRa grid, microclimate sensing, root-zone moisture/EC monitoring, and a rover inspection layer. NPK values are handled through calibrated methods and periodic laboratory verification rather than assumed accuracy from low-cost probes."
     },
     "t": [
-      "ESP32-S3 / LoRa",
+      "ESP32-S3",
+      "SX1262 LoRa",
       "12 Solar Nodes",
-      "Soil NPK / Moisture",
-      "Nav2 / SLAM",
-      "RTK GPS"
+      "Leaf Wetness",
+      "Root-Zone Moisture / EC",
+      "Gateway + MQTT",
+      "RTK / Nav2 Interface",
+      "Store-and-Forward"
     ],
     "demo": "Demo/AgTech/07-precision-vineyard-systems-suite.html",
     "dossier": {
       "buyer": {
-        "ge": "აგრო-ჰოლდინგები",
-        "en": "Agri Estates"
+        "ge": "ვენახები, აგრო-მამულები და აგრონომიული სერვისები",
+        "en": "Vineyards, agricultural estates, and agronomy service providers"
       },
       "ticket": {
-        "ge": "$6k–$18k + $400/თვე",
-        "en": "$6k–$18k + $400/mo"
+        "ge": "საპილოტე ფასი განისაზღვრება კვანძების რაოდენობითა და საველე BOM-ით",
+        "en": "Pilot pricing is scoped by node count and site-specific bill of materials"
       },
       "moat": {
-        "ge": "LoRa ქსელი & SLAM",
-        "en": "LoRa Mesh & SLAM"
+        "ge": "დაგროვილი მიკროზონური ტელემეტრია, მოწყობილობის ჯანმრთელობის ისტორია და ნაკვეთის RF რუკა",
+        "en": "Accumulated micro-zone telemetry, device-health history, and site-specific RF maps"
       },
       "hook": {
-        "ge": "12 მზის სენსორი პირდაპირ ელაპარაკება ავტონომიურ როვერს — სად ვაზს სწყურია, როვერი იქ მიდის.",
-        "en": "12 solar microclimate nodes feeding a row-navigating rover directly—live canopy and soil telemetry in your pocket."
+        "ge": "ერთი რუკა გაჩვენებს სად იცვლება ნიადაგი, მიკროკლიმატი და საველე მდგომარეობა — რიგების დონემდე.",
+        "en": "One live field map shows where soil, microclimate, and crop conditions diverge—down to the row level."
       },
       "psych": {
-        "ge": "ქაოსის დამარცხება — მეპატრონე ტელეფონიდან მართავს მთელ ფერმას სეზონური ვარაუდების გარეშე.",
-        "en": "Anti-Guesswork Control—swaps costly intuition for measured row-by-row telemetry certainty."
+        "ge": "ვარაუდის ნაცვლად ოპერატორს ეძლევა გაზომვადი სურათი და გამჭვირვალე გაურკვევლობა.",
+        "en": "Replace guesswork with measured field context and explicit uncertainty."
       },
       "luxury": {
-        "ge": "ერთიანი Turnkey Sovereign Agro-Hardware ეკოსისტემა კომერციული მამულებისთვის.",
-        "en": "Turnkey Sovereign Agro-Hardware ecosystem designed for commercial estates."
+        "ge": "მოდულური, სერვისირებადი საველე ინფრასტრუქტურა კომერციული მამულებისთვის.",
+        "en": "A modular, serviceable field-infrastructure suite for commercial estates."
       },
       "mech": {
-        "ge": "12 LoRa კვანძი + RTK GPS / Nav2 როვერი ერთიან ტელემეტრიულ დაფაზე.",
-        "en": "Distributed ESP32-S3 LoRa mesh paired with RTK/SLAM autonomous row inspection."
+        "ge": "ESP32-S3 კვანძები, SX1262 LoRa, მზის კვება, IP67 კორპუსები, გეითვეი, MQTT და მონაცემთა ხარისხის კონტროლი.",
+        "en": "ESP32-S3 nodes, SX1262 LoRa, solar power, IP67 enclosures, gateway, MQTT, and telemetry quality control."
       },
       "edge": {
-        "ge": "ფიზიკური საველე ინფრასტრუქტურა და მეურნეობის ზუსტი 3D რიგების რუკა.",
-        "en": "Physical field sensor grid coupled with farm-locked SLAM row geometry."
+        "ge": "კვანძების ჯანმრთელობის მონიტორინგი, Store-and-Forward და ერთიანი მოწყობილობის პროფილი ამცირებს ოპერაციულ ქაოსს.",
+        "en": "Node-health monitoring, store-and-forward buffering, and a unified device profile reduce deployment and maintenance friction."
       },
       "guard": {
-        "ge": "ინტეგრირებული პროტოტიპი — საველე RF დაფარვა და როვერის ნავიგაცია საჭიროებს ლოკალურ კალიბრაციას.",
-        "en": "Integrated prototype; field RF coverage and row autonomy undergo site-by-site calibration."
+        "ge": "სენსორების ზუსტი განლაგება, RF დაფარვა და ნიადაგის მაჩვენებლები მოწმდება ადგილზე; NPK-ის გადაწყვეტილებები ლაბორატორიულ კალიბრაციას საჭიროებს.",
+        "en": "Sensor placement, RF coverage, and soil readings are validated on site; nutrient decisions require laboratory calibration."
+      },
+      "extra": {
+        "ge": "12-კვანძიანი განლაგება არის საწყისი კონფიგურაცია და არა უნივერსალური წესი. ქსელის ტოპოლოგია შეირჩევა RF survey-ის, რელიეფისა და მცენარეული საფარის მიხედვით.",
+        "en": "The 12-node layout is a pilot configuration, not a universal rule. Network topology is selected after an RF survey of terrain and canopy conditions."
       }
     },
     "demoLive": true
@@ -1804,77 +1813,84 @@ const allProjects = [
     "s": "rnd",
     "flagship": false,
     "n": {
-      "ge": "ჰიდროპონიკის ავტონომიური pH/EC კონტროლერი",
-      "en": "Closed-Loop Hydroponic Nutrient Autopilot"
+      "ge": "HYDRO AUTOPILOT — ჰიდროპონიკის დახურული მართვის სისტემა",
+      "en": "HYDRO AUTOPILOT — Closed-Loop Nutrient Intelligence"
     },
     "statusLabel": {
-      "ge": "ექსპერიმენტული აგება",
-      "en": "Experimentation"
+      "ge": "R&D / კონტროლერის პროტოტიპი",
+      "en": "R&D / Controller Prototype"
     },
     "tagline": {
-      "ge": "ღამით pH-ის გადახრა $50k-იან მოსავალს კლავს — პერისტალტიკური AI წამებში ასწორებს წყალს.",
-      "en": "One overnight pH drift ruins $50k crops—closed-loop AI balances water chemistry in seconds."
+      "ge": "საკვები ხსნარი აღარ იმართება ინტუიციით — კონტროლერი ზომავს, ასწორებს და ყველა დოზირებას აუდიტირებად ისტორიად ინახავს.",
+      "en": "Stop managing nutrient solution by intuition—the controller measures, corrects, and records every dosing event in an auditable history."
     },
     "highlights": {
       "ge": [
-        "ვერტიკალური ფერმები",
-        "$850–$2.4k + $79/თვე",
-        "pH/EC რეცეპტები"
+        "ჰიდროპონიკა / სათბურები",
+        "საპილოტე კონტროლერი + სერვისი",
+        "pH / EC Closed Loop"
       ],
       "en": [
-        "Indoor Farms",
-        "$850–$2.4k + $79/mo",
-        "Cloud Crop Recipes"
+        "Hydroponics / Greenhouses",
+        "Pilot controller + service",
+        "pH / EC Closed Loop"
       ]
     },
     "d": {
-      "ge": "დახურული ციკლის აგრო-კონტროლერი საკვები ხსნარის (pH & EC), ტემპერატურისა და განათების ავტომატური რეგულირებისთვის.",
-      "en": "Closed-loop controlled-environment controller automating pH/EC sensing, peristaltic nutrient dosing, and lighting cycles."
+      "ge": "მოდულური კონტროლერი pH-ის, EC-ის, წყლის ტემპერატურისა და ავზის დონის მონიტორინგისთვის; კალიბრაციის შემოწმების შემდეგ მართავს პერისტალტიკურ ტუმბოებს, შერევასა და განათების გრაფიკებს. აქვს დოზირების ლიმიტები, ავარიული გათიშვა და ხელით მართვის რეჟიმი.",
+      "en": "A modular controller for pH, EC, water temperature, and reservoir-level monitoring. After probe calibration, it operates peristaltic pumps, mixing cycles, and lighting schedules with dosing limits, emergency shutdown, and manual override."
     },
     "t": [
-      "Hydroponics",
+      "ESP32-S3",
       "pH / EC Probes",
-      "Peristaltic Dosing",
-      "Closed-Loop",
-      "ESP32"
+      "Peristaltic Pumps",
+      "Flow / Level Sensing",
+      "Calibration Workflow",
+      "Dose Limits",
+      "Fail-Safe Relay",
+      "Closed-Loop Control"
     ],
     "demo": "Demo/AgTech/26-hydroponic-ai-farming-controller.html",
     "dossier": {
       "buyer": {
-        "ge": "ვერტიკალური ფერმები",
-        "en": "Indoor Farms"
+        "ge": "ჰიდროპონიკის ფერმები, სათბურები და სასწავლო ლაბორატორიები",
+        "en": "Hydroponic farms, greenhouse operators, and teaching laboratories"
       },
       "ticket": {
-        "ge": "$850–$2.4k + $79/თვე",
-        "en": "$850–$2.4k + $79/mo"
+        "ge": "საპილოტე მოწყობილობა: $850–$2.4k; ფასი კონფიგურაციით დასადასტურებელია",
+        "en": "Pilot unit: $850–$2.4k; final price depends on validated configuration"
       },
       "moat": {
-        "ge": "pH/EC რეცეპტები",
-        "en": "Cloud Crop Recipes"
+        "ge": "კალიბრაციის ჟურნალი, კულტურის რეცეპტები და კონკრეტული სისტემის დოზირების ისტორია",
+        "en": "Calibration history, crop recipes, and system-specific dosing records"
       },
       "hook": {
-        "ge": "უყურე როგორ სინჯავს AI წყლის ქიმიას ყოველ წამს და ზუსტად მილილიტრებით აწვეთებს საკვებს.",
-        "en": "Watch closed-loop AI taste greenhouse water every second and micro-dose nutrients down to 0.01 pH."
+        "ge": "ნახე pH/EC-ის ცვლილება, მიიღე კონტროლირებადი კორექცია და იცოდე ზუსტად რა რაოდენობა დაემატა ავზს.",
+        "en": "See pH/EC drift, apply bounded correction, and know exactly what volume entered the reservoir."
       },
       "psych": {
-        "ge": "ღამის მშვიდი ძილი — გამორიცხავს ოპერატორის შეცდომას და ძვირადღირებულ მოსავლის გაფუჭებას.",
-        "en": "Sleep-Easy Automation—eliminates manual mixing errors and catastrophic overnight crop swings."
+        "ge": "სანდოობა იქმნება განმეორებადი გაზომვით, კალიბრაციითა და ყველა მოქმედების ლოგით.",
+        "en": "Trust comes from repeatable measurement, calibration, and a complete action log."
       },
       "luxury": {
-        "ge": "შვეიცარიული სიზუსტის წყლის ქიმიის ავტოპილოტი კომერციული სათბურებისთვის.",
-        "en": "Precision water-chemistry autopilot built for commercial greenhouses and vertical farms."
+        "ge": "საინჟინრო დონის nutrient-control appliance მცირე და საშუალო კომერციული სათბურებისთვის.",
+        "en": "An engineering-grade nutrient-control appliance for small and mid-sized commercial growers."
       },
       "mech": {
-        "ge": "ზონდების კალიბრაცია, პერისტალტიკური ტუმბოები და წყლის ტემპერატურის მუდმივი კონტროლი.",
-        "en": "Probe drift compensation, peristaltic micro-dosing pumps, and thermal reservoir regulation."
+        "ge": "pH/EC სენსორები, ტემპერატურა, დონის სენსორი, პერისტალტიკური ტუმბოები, დოზირების იმპულსები და მიკროკონტროლერის watchdog.",
+        "en": "pH/EC probes, temperature and level sensing, peristaltic pumps, bounded dosing pulses, and a microcontroller watchdog."
       },
       "edge": {
-        "ge": "კონკრეტულ ჯიშებზე მორგებული კვების რეცეპტები და ზონდების ცვეთის ტელემეტრია.",
-        "en": "Cultivar-tuned nutrient schedules and historical probe calibration profiles."
+        "ge": "კალიბრაციის შეხსენებები, ნიმუშის დუბლირებული შემოწმება და მაქსიმალური დოზირების ლიმიტები იცავს სისტემას სენსორის drift-ისგან.",
+        "en": "Calibration reminders, plausibility checks, and hard dosing limits protect against probe drift and runaway correction."
       },
       "guard": {
-        "ge": "ექსპერიმენტული აგება — pH/EC ზონდები საჭიროებს გეგმურ ორწერტილოვან კალიბრაციას.",
-        "en": "Experimental build; pH/EC probes require scheduled calibration checks and redundancy guards."
+        "ge": "ავტომატური დოზირება ირთვება მხოლოდ ვალიდური სენსორისა და კალიბრაციის სტატუსისას; ქიმიური რეცეპტები მოწმდება სპეციალისტის მიერ.",
+        "en": "Automatic dosing is enabled only with valid sensor and calibration status; nutrient recipes require specialist review."
+      },
+      "extra": {
+        "ge": "მართვის ციკლი: Measure → Validate → Calculate → Dose in bounded pulses → Mix → Re-measure. სენსორის გაუმართაობისას სისტემა გადადის უსაფრთხო Hold რეჟიმში.",
+        "en": "Control loop: Measure → Validate → Calculate → Dose in bounded pulses → Mix → Re-measure. Sensor faults force a safe Hold state."
       }
     },
     "demoLive": true
@@ -3834,77 +3850,84 @@ const allProjects = [
     "s": "rnd",
     "flagship": false,
     "n": {
-      "ge": "ავტონომიური მეურნეობა — RTK ავტო-სტირინგის რეტროფიტი",
-      "en": "Autonomous Farming — Sovereign RTK Auto-Steer Retrofit"
+      "ge": "FIELDSTEER RTK — ტრაქტორის ავტო-სტირინგის რეტროფიტი",
+      "en": "FIELDSTEER RTK — Sovereign Auto-Steer Retrofit"
     },
     "statusLabel": {
-      "ge": "R&D მიმართულება",
-      "en": "R&D Direction"
+      "ge": "R&D / მექატრონიკის მიმართულება",
+      "en": "R&D / Mechatronics Track"
     },
     "tagline": {
-      "ge": "გიგანტი ბრენდები ტრაქტორის ავტოპილოტში $80k-ს ითხოვენ — ჩვენი RTK რეტროფიტი იმავე სიზუსტეს 5x იაფად იძლევა.",
-      "en": "Big-Ag locks farmers into $80k ecosystems—centimeter RTK plus vision row tracking retrofits ordinary tractors at 1/5th cost."
+      "ge": "არსებულ ტრაქტორს დაამატე სანტიმეტრული პოზიციონირება და კონტროლირებადი რიგების მიყოლა — ძვირადღირებული სრული პლატფორმის ჩანაცვლების გარეშე.",
+      "en": "Add centimeter-class positioning and controlled row guidance to an existing tractor—without replacing the entire machine."
     },
     "highlights": {
       "ge": [
-        "ფერმები / დილერები",
-        "$3.5k–$6.5k + $149",
-        "ნაკვეთის RTK/PID"
+        "ფერმები / ტრაქტორის დილერები",
+        "რეტროფიტის პილოტი: კონფიგურაციით",
+        "RTK + Steering Control"
       ],
       "en": [
-        "Mid-Size Farms",
-        "$3.5k–$6.5k + $149",
-        "RTK & Field Paths"
+        "Farms / Tractor Dealers",
+        "Retrofit pilot: scope-based",
+        "RTK + Steering Control"
       ]
     },
     "d": {
-      "ge": "ავტონომიური ტრაქტორებისა და მინი-როვერების ავტო-სტირინგი: RTK GPS, ვიზუალური რიგების მიყოლა და PID კონტროლი.",
-      "en": "Affordable auto-steering retrofit combining centimeter RTK GPS, visual row following, and ROS2 PID steering control."
+      "ge": "რეტროფიტის არქიტექტურა, რომელიც აერთიანებს RTK GNSS-ს, IMU-ს, საჭის კუთხის უკუკავშირს, ბორბლის ენკოდერსა და ვიზუალურ რიგების მიყოლას. კონტროლის ბირთვი იყენებს PID-სა და ROS2 ინტეგრაციის ფენას, ხოლო ოპერატორს ყოველთვის რჩება მექანიკური კონტროლი და ავარიული გამორთვა.",
+      "en": "A retrofit architecture combining RTK GNSS, IMU, steering-angle feedback, wheel encoders, and visual row following. The control core uses PID with a ROS2 integration layer while preserving operator control and a physical emergency stop."
     },
     "t": [
-      "Auto-Steer",
-      "RTK GPS",
-      "Computer Vision",
+      "RTK GNSS",
+      "IMU / Wheel Encoder",
+      "Steering Angle Sensor",
+      "PID Control",
       "ROS2",
-      "Agri Robotics"
+      "CAN / Actuator Interface",
+      "Visual Row Following",
+      "Physical E-Stop"
     ],
     "demo": "Demo/AgTech/39-autonomous-farming-auto-steering.html",
     "dossier": {
       "buyer": {
-        "ge": "ფერმები / დილერები",
-        "en": "Mid-Size Farms"
+        "ge": "საშუალო ზომის ფერმები, ტექნიკის დილერები და აგრომომსახურების კომპანიები",
+        "en": "Mid-sized farms, machinery dealers, and agricultural service providers"
       },
       "ticket": {
-        "ge": "$3.5k–$6.5k + $149",
-        "en": "$3.5k–$6.5k + $149"
+        "ge": "ინჟინერიული პილოტი: ტრაქტორის მოდელისა და აქტუატორის მიხედვით",
+        "en": "Engineering pilot: priced by tractor model and actuator scope"
       },
       "moat": {
-        "ge": "ნაკვეთის RTK/PID",
-        "en": "RTK & Field Paths"
+        "ge": "ტრაქტორის მოდელზე მორგებული კალიბრაცია, უსაფრთხოების პროფილები და სამუშაო ტრაექტორიების ისტორია",
+        "en": "Tractor-specific calibration, safety profiles, and work-path history"
       },
       "hook": {
-        "ge": "ჩვეულებრივი ვენახის ტრაქტორი ხელების გარეშე, სანტიმეტრის სიზუსტით მიჰყვება რიგს.",
-        "en": "Retrofitting an ordinary vineyard tractor to steer centimeter-accurate rows hands-free via RTK + vision."
+        "ge": "ერთი სატესტო ზოლი აჩვენებს რეალურ გადახრას, კორექციას და ოპერატორის მიერ დადასტურებულ გავლას.",
+        "en": "One test row demonstrates measured deviation, steering correction, and operator-verified pass quality."
       },
       "psych": {
-        "ge": "ანტი-მონოპოლია და მუშახელის დეფიციტი — თავისუფლება მძღოლის შეცდომებისა და $80k-იანი ბორკილებისგან.",
-        "en": "Anti-Monopoly Autonomy—frees mid-size farms from $80k OEM lock-ins and driver shortages."
+        "ge": "მომხმარებელი ინარჩუნებს უკვე შეძენილ ტექნიკას და ეტაპობრივად ამატებს ზუსტ მართვას.",
+        "en": "The operator keeps existing machinery and upgrades precision in controlled stages."
       },
       "luxury": {
-        "ge": "ხელმისაწვდომი სუვერენული აგრო-ავტონომია ნებისმიერი ტექნიკისთვის.",
-        "en": "Sovereign Precision Auto-Steer retrofit engineered for small and medium farms."
+        "ge": "ღია, სერვისირებადი ზუსტი მართვის რეტროფიტი გამჭვირვალე დიაგნოსტიკით.",
+        "en": "Open, serviceable precision-guidance retrofit with transparent diagnostics."
       },
       "mech": {
-        "ge": "RTK GPS კორექცია + კამერით რიგების დეტექცია + საჭის ელექტრო-ამძრავი PID-ზე.",
-        "en": "RTK GPS positioning fused with visual row extraction and closed-loop steering actuation."
+        "ge": "RTK ბაზა/როვერი, IMU, ბორბლის ენკოდერი, საჭის აქტუატორი, საჭის კუთხის უკუკავშირი, PID კონტროლერი, CAN ინტერფეისი და fail-safe state machine.",
+        "en": "RTK base/rover, IMU, wheel encoder, steering actuator, steering-angle feedback, PID controller, CAN interface, and fail-safe state machine."
       },
       "edge": {
-        "ge": "მეურნეობის ჩაწერილი ნაკვეთის საზღვრები და ტრაქტორის ჰიდრავლიკური პროფილი.",
-        "en": "Saved farm boundary libraries and tractor-specific steering calibration profiles."
+        "ge": "მოდულური აქტუატორის ადაპტერი და ტრაქტორის პროფილები ამცირებს კონკრეტულ მწარმოებელზე დამოკიდებულებას.",
+        "en": "A modular actuator adapter and tractor profiles reduce dependence on a single machinery vendor."
       },
       "guard": {
-        "ge": "R&D მიმართულება — აღჭურვილია ფიზიკური E-Stop ღილაკითა და მძღოლის მყისიერი გადაფარვით.",
-        "en": "R&D direction featuring physical E-Stop cutoffs and instant manual steering override."
+        "ge": "საველე ავტონომია დაინერგება მხოლოდ დახურულ სატესტო ზონაში; ოპერატორის კონტროლი, სიჩქარის ზღვარი და დამოუკიდებელი E-stop სავალდებულოა.",
+        "en": "Autonomy is introduced only in a controlled test area; operator control, speed limits, and an independent E-stop are mandatory."
+      },
+      "extra": {
+        "ge": "საწყისი ეტაპი: დამხმარე საჭის მართვა → სწორი ხაზის მიყოლა → ზედამხედველობით რიგის მიყოლა → დადასტურებული საველე ოპერაცია. საზოგადოებრივ გზაზე ავტონომია პროექტის ფარგლებს გარეთაა.",
+        "en": "Roadmap: assisted steering → guided straight lines → supervised row following → validated field operation. Public-road autonomy is out of scope."
       }
     },
     "demoLive": true
@@ -3915,77 +3938,84 @@ const allProjects = [
     "s": "rnd",
     "flagship": false,
     "n": {
-      "ge": "მარწყვის 4-მეთოდიანი ცოცხალი ლაბი — სამეცნიერო სტანდარტი",
-      "en": "Strawberry Multi-Method Living Lab — Crop Benchmark"
+      "ge": "STRAWBERRY LIVING LAB — ოთხი მეთოდის ცოცხალი შედარება",
+      "en": "STRAWBERRY LIVING LAB — Four-Method Crop Benchmark"
     },
     "statusLabel": {
-      "ge": "სამეცნიერო R&D",
-      "en": "Scientific R&D"
+      "ge": "სამეცნიერო R&D / საცდელი პლატფორმა",
+      "en": "Scientific R&D / Experimental Platform"
     },
     "tagline": {
-      "ge": "ყველა კამათობს ნიადაგი სჯობს თუ ჰიდროპონიკა — ცოცხალი ლაბი ოთხივე მეთოდს ერთ კლიმატში ადარებს ბუჩქის პასპორტით.",
-      "en": "Stop arguing soil vs. hydro vs. aeroponics—compare all four side-by-side under one microclimate with plant-level passports."
+      "ge": "ნიადაგი, ჰიდროპონიკა, აეროპონიკა და აკვაპონიკა ერთ კლიმატში — თითოეული მცენარის მონაცემები ერთ შედარებად ექსპერიმენტად.",
+      "en": "Soil, hydroponics, aeroponics, and aquaponics under one climate—plant-level data turned into a comparable experiment."
     },
     "highlights": {
       "ge": [
-        "Horizon / ბრენდები",
-        "$15k–$60k ტესტი",
-        "ღია კვლევის ბაზა"
+        "აგრო-R&D / უნივერსიტეტები",
+        "კვლევითი პილოტი / გრანტი",
+        "Plant Passport Dataset"
       ],
       "en": [
-        "Grants / Agri Giants",
-        "$15k–$60k Trials",
-        "Benchmark Dataset"
+        "Agri R&D / Universities",
+        "Research pilot / grant",
+        "Plant Passport Dataset"
       ]
     },
     "d": {
-      "ge": "ნიადაგი, ჰიდროპონიკა, აეროპონიკა და აკვაპონიკა ერთ პლატფორმაზე: თითოეული მცენარის ციფრული ID და სენსორული აუდიტი.",
-      "en": "Soil, hydroponics, aeroponics, and aquaponics on one bench—every plant holds a digital ID tracking root O2, EC, pH, and flavor."
+      "ge": "ოთხი კულტივაციის მეთოდის კონტროლირებადი საცდელი სტენდი. მცენარის ციფრული ID აკავშირებს ზრდის სურათებს, ფესვთა ზონის ჟანგბადს, EC/pH-ს, წყლისა და ენერგიის მოხმარებას, მოსავლიანობასა და რეფრაქტომეტრით გაზომილ Brix-ს.",
+      "en": "A controlled bench for comparing four cultivation methods. Each plant ID links growth imagery, root-zone oxygen, EC/pH, water and energy consumption, yield, and refractometer-measured Brix."
     },
     "t": [
-      "Strawberry",
-      "Multi-Method",
-      "Digital Twin",
+      "Soil / Hydro / Aero / Aqua",
       "ESP32 / LoRa",
-      "Open Data"
+      "Root-Zone O₂",
+      "pH / EC",
+      "Water & Energy Metering",
+      "Plant ID",
+      "Brix Refractometer",
+      "Experimental Design"
     ],
     "demo": "Demo/AgTech/41-strawberry-multi-method-living-lab.html",
     "dossier": {
       "buyer": {
-        "ge": "Horizon / ბრენდები",
-        "en": "Grants / Agri Giants"
+        "ge": "უნივერსიტეტები, აგროტექნოლოგიური კომპანიები და კვლევითი გრანტები",
+        "en": "Universities, agritech companies, and research grant programs"
       },
       "ticket": {
-        "ge": "$15k–$60k ტესტი",
-        "en": "$15k–$60k Trials"
+        "ge": "კვლევითი პილოტი: $15k–$60k კონფიგურაციისა და ხანგრძლივობის მიხედვით",
+        "en": "Research pilot: $15k–$60k depending on configuration and trial duration"
       },
       "moat": {
-        "ge": "ღია კვლევის ბაზა",
-        "en": "Benchmark Dataset"
+        "ge": "სხვადასხვა მეთოდის ერთ გარემოში შეგროვებული, სტანდარტიზებული მცენარის დონის მონაცემები",
+        "en": "Standardized plant-level data collected across methods in a shared environment"
       },
       "hook": {
-        "ge": "4 მოყვანის მეთოდი გვერდიგვერდ, 1 საერთო კლიმატი და თითოეული მარწყვის ბუჩქის ციფრული პასპორტი.",
-        "en": "Four growing methods side-by-side, one shared microclimate, and every single plant tracked digitally."
+        "ge": "ერთ ეკრანზე შეადარე არა მოსაზრებები, არამედ წყლის, ენერგიის, ზრდისა და ხარისხის რეალური მრუდები.",
+        "en": "Compare real curves for water, energy, growth, and quality—not opinions—on one experimental dashboard."
       },
       "psych": {
-        "ge": "სამეცნიერო ავტორიტეტი — გრანტები და აგრო-კორპორაციები იხდიან კონტროლირებად A/B მტკიცებულებაში.",
-        "en": "Scientific Authority—grants and global nutrient brands sponsor controlled yield & Brix proof."
+        "ge": "კვლევითი უპირატესობა მოდის განმეორებად ექსპერიმენტსა და მონაცემთა გამჭვირვალობაზე.",
+        "en": "Research credibility comes from repeatable trials and transparent measurement."
       },
       "luxury": {
-        "ge": "საერთაშორისო რეფერენს-ლაბორატორია მაღალი ღირებულების კულტურების კვლევაში.",
-        "en": "International Benchmark Living Lab for high-value berry cultivation research."
+        "ge": "კულტურის მეცნიერებისა და ახალი თაობის წარმოების სისტემებისთვის benchmark-კლასის ცოცხალი ლაბორატორია.",
+        "en": "Benchmark-grade living laboratory for crop science and next-generation growing systems."
       },
       "mech": {
-        "ge": "ფესვის ჟანგბადი, EC, pH, ფოთლის ტენიანობა და ზრდის/გემოს პარალელური მეტრიკები.",
-        "en": "Continuous root-zone O2, EC/pH, leaf wetness, and synchronized Brix flavor logging."
+        "ge": "დაყოფილი საცდელი ზონები, გარემოს ერთიანი კონტროლი, ცალკე წყლის წრეები, ფესვთა სენსორები, კამერები და პარტიის აღრიცხვა.",
+        "en": "Replicated trial zones, shared environmental control, isolated water loops, root sensors, cameras, and batch tracking."
       },
       "edge": {
-        "ge": "მრავალციკლიანი შედარებითი ბაზა და სტანდარტიზებული კვლევითი პროტოკოლი.",
-        "en": "Multi-cycle open-data benchmarks establishing international citation authority."
+        "ge": "იდენტური გენეტიკური მასალა, წინასწარ განსაზღვრული პროტოკოლი და ნედლი მონაცემების შენახვა ზრდის კვლევის განმეორებადობას.",
+        "en": "Matched plant material, pre-registered protocols, and raw-data retention improve reproducibility."
       },
       "guard": {
-        "ge": "სამეცნიერო R&D — ითვალისწინებს განმეორებად ბიოლოგიურ ექსპერიმენტულ დიზაინს.",
-        "en": "Scientific R&D built on randomized controlled experimental design across growing media."
+        "ge": "მეთოდების შედარება მოითხოვს განმეორებებს, კონტროლირებულ ცვლადებსა და სტატისტიკურ ანალიზს; ერთ მოსავალზე უნივერსალური დასკვნა არ კეთდება.",
+        "en": "Method comparisons require replicates, controlled variables, and statistical analysis; one harvest cannot support universal claims."
+      },
+      "extra": {
+        "ge": "პირველი ექსპერიმენტული პროტოკოლი წინასწარ განსაზღვრავს ჯიშს, ნერგის ასაკს, სინათლეს, კვების რეჟიმს, ნიმუშის ზომას და მოსავლის ხარისხის საზომებს.",
+        "en": "The first experimental protocol predefines cultivar, plant age, light, nutrient regime, sample size, and harvest-quality metrics."
       }
     },
     "demoLive": true
@@ -3996,77 +4026,84 @@ const allProjects = [
     "s": "prototype",
     "flagship": false,
     "n": {
-      "ge": "სპექტრული მწიფობა & სელექტიური რობო-მოსავალი",
-      "en": "Spectral Ripeness & Precision Robotic Harvest"
+      "ge": "RIPENESS IQ — ნაყოფის სპექტრული ხარისხი & სელექტიური აღება",
+      "en": "RIPENESS IQ — Spectral Quality & Selective Harvest"
     },
     "statusLabel": {
-      "ge": "პროტოტიპი",
-      "en": "Prototype"
+      "ge": "პროტოტიპი / Computer Vision",
+      "en": "Prototype / Computer Vision"
     },
     "tagline": {
-      "ge": "დაუკრეფავი ან დაბეჟილი მარწყვი ფასს 40%-ით აგდებს — ჰიპერსპექტრული AI მხოლოდ პიკური სიტკბოს ნაყოფს კრეფს.",
-      "en": "Picking unripe or bruised berries slashes luxury retail margin 40%—spectral AI reads sugar stage and harvests only gold."
+      "ge": "ყუთში მხოლოდ ფერი არ ხვდება — სისტემა აფასებს სიმწიფის კლასს, ხილულ დეფექტებსა და პარტიის ერთგვაროვნებას.",
+      "en": "Do not sort by color alone—classify ripeness, visible defects, and batch uniformity before fruit enters the premium pack."
     },
     "highlights": {
       "ge": [
-        "ექსპორტ-სათბურები",
-        "$8k–$25k HaaS + კგ",
-        "Brix სპექტრი"
+        "მოცვი / მარწყვი / ექსპორტი",
+        "საპილოტე ხაზი: კამერების მიხედვით",
+        "Vision + Spectral QA"
       ],
       "en": [
-        "Export Berries",
-        "$8k–$25k HaaS + kg",
-        "Brix Spectral Curve"
+        "Blueberry / Strawberry / Export",
+        "Pilot line: camera-dependent",
+        "Vision + Spectral QA"
       ]
     },
     "d": {
-      "ge": "ჰიპერსპექტრული კამერები + Edge AI განსაზღვრავს ნაყოფის შაქრის პროქსის და რობოტი იღებს მხოლოდ მწიფე კენკრას.",
-      "en": "Spectral cameras + Edge AI classify exact berry ripeness and sugar proxy so a micro-robot harvests only peak fruit."
+      "ge": "RGB, multispectral ან NIR ხედვისა და Edge AI-ის სისტემა ნაყოფს ანიჭებს სიმწიფის/ხარისხის კლასს, ამოიცნობს ხილულ დაზიანებებს და ქმნის პარტიის ერთგვაროვნების ანგარიშს. Brix-ის შეფასება გამოიყენება მხოლოდ რეფრაქტომეტრთან დაკალიბრებული პროქსის სახით.",
+      "en": "An RGB, multispectral, or NIR vision system with Edge AI assigns ripeness and quality classes, detects visible defects, and reports batch uniformity. Any Brix estimate is treated only as a proxy calibrated against refractometer samples."
     },
     "t": [
-      "Hyperspectral",
-      "YOLOv8/v11",
+      "RGB / Multispectral / NIR",
       "Edge AI",
-      "Selective Harvest",
-      "Strawberry"
+      "YOLO / Segmentation",
+      "Ripeness Classification",
+      "Defect Detection",
+      "Refractometer Calibration",
+      "Conveyor / PLC",
+      "Selective Harvest Interface"
     ],
     "demo": "Demo/AgTech/42-spectral-ripeness-selective-harvest.html",
     "dossier": {
       "buyer": {
-        "ge": "ექსპორტ-სათბურები",
-        "en": "Export Berries"
+        "ge": "მოცვისა და მარწყვის ექსპორტიორები, შემფუთავი ხაზები და სათბურები",
+        "en": "Berry exporters, packing lines, and greenhouse operators"
       },
       "ticket": {
-        "ge": "$8k–$25k HaaS + კგ",
-        "en": "$8k–$25k HaaS + kg"
+        "ge": "საპილოტე მოდული: $8k–$25k; ოპტიკა და ხაზის წარმადობა განსაზღვრავს ფასს",
+        "en": "Pilot module: $8k–$25k; optics and line throughput determine final pricing"
       },
       "moat": {
-        "ge": "Brix სპექტრი",
-        "en": "Brix Spectral Curve"
+        "ge": "კულტურისა და ჯიშის მიხედვით შეგროვებული ეტიკეტირებული გამოსახულებები და ლაბორატორიულად დაკალიბრებული ხარისხის მოდელები",
+        "en": "Crop- and cultivar-specific labeled imagery with lab-calibrated quality models"
       },
       "hook": {
-        "ge": "AI ხედავს კენკრის შაქრის სპექტრს თვალზე ზუსტად და რობოტს მხოლოდ იდეალურ ნაყოფს აკრეფინებს.",
-        "en": "Edge AI reads sugar spectrum inside each berry—commanding the robotic arm to pick strictly peak gold."
+        "ge": "ერთი კამერის ნაკადი გარდაიქმნება გასაგებ კლასებად: გასაყიდი, გადასამოწმებელი, გადარჩევადი.",
+        "en": "One camera stream becomes actionable grades: premium, review, and reject/rework."
       },
       "psych": {
-        "ge": "პრემიუმ მარჟის დაჭერა — ნულოვანი დაბეჟილი ნაყოფი და 100%-იანი საექსპორტო სტანდარტი.",
-        "en": "Premium Margin Capture—uniform peak-sweetness packs unlock top-tier export retail pricing."
+        "ge": "პრემიუმ ხარისხის ფასი გამართლებულია გამჭვირვალე ხარისხის სტანდარტით და პარტიის თანმიმდევრულობით.",
+        "en": "Premium positioning is supported by transparent grading and consistent batches."
       },
       "luxury": {
-        "ge": "ელიტარული კენკრის (მარწყვი, მოცვი) ხარისხისა და კრეფის ავტომატიზაცია.",
-        "en": "Robotic Selective Harvest Engine tailored for luxury strawberry and blueberry farms."
+        "ge": "პრემიუმ ახალი პროდუქტის მიწოდების ჯაჭვისთვის ჩაშენებული ხარისხის ინტელექტი.",
+        "en": "Inline quality intelligence for premium fresh-produce supply chains."
       },
       "mech": {
-        "ge": "სპექტრული ანალიზი + კომპიუტერული ხედვა ინდივიდუალური ნაყოფის კლასიფიკაციისთვის.",
-        "en": "Multispectral signature classification fused with visual fruit-stem localization."
+        "ge": "კამერა/განათება, კონვეიერის ტრიგერი, ობიექტის სეგმენტაცია, პარტიის ID, კლასიფიკატორი და PLC-სთან ინტეგრაცია.",
+        "en": "Camera and controlled lighting, conveyor trigger, object segmentation, lot ID, classifier, and PLC integration."
       },
       "edge": {
-        "ge": "კონკრეტული ფერმის ჯიშებზე გაწვრთნილი სპექტრული სიტკბოს (Brix) მრუდები.",
-        "en": "Farm-calibrated spectral cultivar libraries tying optical reflection to Brix sweetness."
+        "ge": "ლოკალური კულტურის მონაცემები, განათების სტანდარტიზაცია და რეფრაქტომეტრით შემოწმებული ეტიკეტები ქმნის კონკურენტულ მონაცემთა ფენას.",
+        "en": "Local crop data, standardized lighting, and refractometer-checked labels create a defensible dataset."
       },
       "guard": {
-        "ge": "პროტოტიპი — სპექტრული კალიბრაცია მოწმდება საწყის სეზონზე ლაბორატორიულ რეფრაქტომეტრთან.",
-        "en": "Prototype stage; spectral models calibrate against refractometer readings per cultivar."
+        "ge": "კამერა ვერ ადგენს საკვებ უსაფრთხოებას ან აფლატოქსინს; ასეთი შემოწმებები საჭიროებს შესაბამის ლაბორატორიულ ტესტებს.",
+        "en": "Vision does not establish food safety or detect aflatoxin reliably; those checks require appropriate laboratory testing."
+      },
+      "extra": {
+        "ge": "პირველი MVP უნდა იყოს დახარისხების მაგიდაზე: ფიქსირებული განათება, ერთი კულტურა, 3–5 კლასი და ოპერატორის მიერ მონიშნული ground-truth ნიმუშები.",
+        "en": "The first MVP belongs on a grading bench: fixed lighting, one crop, 3–5 classes, and operator-labeled ground-truth samples."
       }
     },
     "demoLive": true
@@ -4077,77 +4114,84 @@ const allProjects = [
     "s": "rnd",
     "flagship": false,
     "n": {
-      "ge": "მცენარის ფიზიოლოგია & Botrytis-ის 72სთ ადრეული პროგნოზი",
-      "en": "Plant Physiology & 72h Early Botrytis Radar"
+      "ge": "PHYTO RADAR — მცენარის დონის დაავადების ადრეული რისკი",
+      "en": "PHYTO RADAR — Plant-Level Disease Risk Intelligence"
     },
     "statusLabel": {
-      "ge": "R&D მიმართულება",
-      "en": "R&D Direction"
+      "ge": "R&D / პროგნოზული მოდელი",
+      "en": "R&D / Predictive Model"
     },
     "tagline": {
-      "ge": "როცა ობი თვალით ჩანს, მოსავალი უკვე მკვდარია — ფოთლის ფიზიოლოგია დაავადებას 3–4 დღით ადრე გიჩვენებს.",
-      "en": "By the time gray mold is visible, the harvest is dead—micro-stomatal sensing catches Botrytis 72–96h early."
+      "ge": "სიმპტომის ფოტოზე ადრე შეაფასე გარემო, ფოთლის სისველე და მცენარის სტრესი — ახსნადი რისკით და არა ყალბი დიაგნოზით.",
+      "en": "Assess weather, leaf wetness, and plant stress before symptoms are obvious—with explainable risk, not a fake diagnosis."
     },
     "highlights": {
       "ge": [
-        "სათბურები / ორგანიკა",
-        "$2.5k + $250/თვე",
-        "ზონალური რისკი"
+        "ვენახები / კენკრა / სათბურები",
+        "მოდელის პილოტი + მონიტორინგი",
+        "Explainable Disease Risk"
       ],
       "en": [
-        "Protected Berries",
-        "$2.5k + $250/mo",
-        "Zonal Spray Logs"
+        "Vineyards / Berries / Greenhouses",
+        "Model pilot + monitoring",
+        "Explainable Disease Risk"
       ]
     },
     "d": {
-      "ge": "ფოთლის ტენიანობა, ტემპერატურა, სტომატალური პროქსი და ხედვა პროგნოზირებს Botrytis-სა და ნაცარს სიმპტომებამდე დღეებით ადრე.",
-      "en": "Fuses leaf wetness, temperature, stomatal stress proxies, and optical vision to forecast Botrytis and mildew days early."
+      "ge": "სენსორული ტელემეტრიის, ფოთლის სისველის, ტემპერატურის, RH-ის, ნალექისა და ვიზუალური დაკვირვებების გაერთიანება. მოდელი აფასებს ჭრაქის, ნაცრისა და Botrytis-ის რისკს ზონებისა და დროითი ჰორიზონტების მიხედვით და აჩვენებს შეფასების განმაპირობებელ ფაქტორებს.",
+      "en": "A disease-risk engine fusing leaf wetness, temperature, RH, rainfall, sensor telemetry, and visual scouting. It estimates downy mildew, powdery mildew, and Botrytis risk by zone and forecast horizon while exposing the drivers behind each score."
     },
     "t": [
       "Leaf Wetness",
-      "Microclimate",
+      "Microclimate Telemetry",
+      "Weather Forecast",
       "Computer Vision",
-      "Early Warning",
-      "Botrytis"
+      "Bayesian Risk",
+      "Explainable ML",
+      "Mildew / Botrytis",
+      "Field Validation"
     ],
     "demo": "Demo/AgTech/43-plant-level-physiology-early-disease.html",
     "dossier": {
       "buyer": {
-        "ge": "სათბურები / ორგანიკა",
-        "en": "Protected Berries"
+        "ge": "ვენახები, კენკრის მწარმოებლები, აგრონომები და სადაზღვევო პარტნიორები",
+        "en": "Vineyards, berry growers, agronomists, and insurance partners"
       },
       "ticket": {
-        "ge": "$2.5k + $250/თვე",
-        "en": "$2.5k + $250/mo"
+        "ge": "საპილოტე მოდელი: $2.5k–$8k ინტეგრაცია; კალიბრაციის ფასი ცალკეა",
+        "en": "Pilot model: $2.5k–$8k integration; calibration scope priced separately"
       },
       "moat": {
-        "ge": "ზონალური რისკი",
-        "en": "Zonal Spray Logs"
+        "ge": "მრავალსეზონური ადგილობრივი მონაცემები, საველე დადასტურებული ლეიბლები და კულტურის სპეციფიკური რისკის მრუდები",
+        "en": "Multi-season local data, field-confirmed labels, and crop-specific risk curves"
       },
       "hook": {
-        "ge": "მცენარის ჩუმი სტრესი წითლად ინთება რუკაზე 4 დღით ადრე, სანამ ფოთოლზე ლაქა გამოჩნდება.",
-        "en": "Catching Botrytis 4 days before a single lesion—watch invisible plant stress light up row-by-row."
+        "ge": "სისტემა აჩვენებს არა მხოლოდ რისკის ფერს, არამედ მის მიზეზებს — ტენიანობას, ფოთლის სისველეს, ტემპერატურასა და პროგნოზს.",
+        "en": "The system shows not just a risk color, but its drivers—humidity, leaf wetness, temperature, and forecast conditions."
       },
       "psych": {
-        "ge": "უხილავი საფრთხის აცილება — ფერმერი წამლავს მხოლოდ ერთ ზონას მთელი სათბურის გაჟღენთვის ნაცვლად.",
-        "en": "Invisible Threat Aversion—slashes prophylactic spraying and safeguards organic certifications."
+        "ge": "აგრონომს ეძლევა პრიორიტეტული შემოწმების სია და არა გაუმჭვირვალე AI ბრძანება.",
+        "en": "Agronomists receive prioritized scouting tasks, not opaque AI commands."
       },
       "luxury": {
-        "ge": "პრევენციული ორგანული დაცვის ტელემეტრია მაღალი ღირებულების კულტურებისთვის.",
-        "en": "Precision Preventive Plant Physiology built for protected berry cultivation."
+        "ge": "პრემიუმ მწარმოებლებისა და მონაცემებზე დაფუძნებული აგრონომიის გუნდებისთვის ახსნადი მცენარეთა ჯანმრთელობის ინტელექტი.",
+        "en": "Explainable plant-health intelligence for premium growers and data-driven agronomy teams."
       },
       "mech": {
-        "ge": "ზონალური რისკის რუკები მიკროკლიმატის სენსორებისა და ვიზუალური ინსპექციის სინთეზით.",
-        "en": "Microclimate sensing merged with CV anomaly checks producing localized pathogen heatmaps."
+        "ge": "დროითი სენსორული მონაცემები, მეტეოპროგნოზი, რისკის მოდელი, ზონალური სითბური რუკა, შეტყობინება და საველე დაკვირვების უკუკავშირი.",
+        "en": "Time-series telemetry, weather forecasts, risk model, zonal heatmap, alerts, and field-scouting feedback."
       },
       "edge": {
-        "ge": "სათბურის მიკროკლიმატური ჯიბეების ისტორია და შემცირებული წამლობის აუდიტი.",
-        "en": "Greenhouse micro-pocket baselines and certified reduced-chemical intervention logs."
+        "ge": "ლოკალური კალიბრაცია და ცრუ განგაშების კონტროლი ქმნის უპირატესობას ზოგად ამინდის აპებთან შედარებით.",
+        "en": "Local calibration and false-alert control differentiate it from generic weather applications."
       },
       "guard": {
-        "ge": "R&D მიმართულება — გაფრთხილებები ეხმარება აგრონომს და არ ანაცვლებს ლაბორატორიულ ტესტს.",
-        "en": "R&D direction; provides zonal decision-support alerts prior to physical scouting."
+        "ge": "72-საათიანი ან სხვა პროგნოზული ჰორიზონტი მიზნობრივი ჰიპოთეზაა და არა გარანტია; მოდელი ფასდება sensitivity-ით, precision-ით, ცრუ განგაშებითა და საველე დადასტურებით.",
+        "en": "A 72-hour or other forecast horizon is a target hypothesis, not a guarantee; evaluate sensitivity, precision, false alerts, and field confirmation."
+      },
+      "extra": {
+        "ge": "რეკომენდებული შეფასება: დროითი train/test გაყოფა, სეზონის მიხედვით backtest, calibration curve, Brier score და დამოუკიდებელი აგრონომის scouting log.",
+        "en": "Recommended evaluation: temporal train/test splits, season-based backtesting, calibration curves, Brier score, and independent agronomist scouting logs."
       }
     },
     "demoLive": true
@@ -4158,77 +4202,84 @@ const allProjects = [
     "s": "concept",
     "flagship": false,
     "n": {
-      "ge": "ავტონომიური მიკროროვერი — ღამის სათბურის სკაუტი",
-      "en": "Autonomous Micro-Rover — 3 AM Greenhouse Scout"
+      "ge": "ROW SCOUT — ავტონომიური მიკროროვერი სათბურისთვის",
+      "en": "ROW SCOUT — Autonomous Micro-Rover for Protected Crops"
     },
     "statusLabel": {
-      "ge": "კონცეფცია",
-      "en": "Concept"
+      "ge": "კონცეფცია / მექატრონიკის R&D",
+      "en": "Concept / Mechatronics R&D"
     },
     "tagline": {
-      "ge": "ადამიანები ფოთლის ქვეშ მავნებლების 70%-ს ვერ ხედავენ — 12-კგ როვერი ყოველ ღამე ასკანირებს ყველა რიგს.",
-      "en": "Human scouts miss 70% of under-leaf pests—a featherweight rover patrols every greenhouse aisle at 3 AM."
+      "ge": "სათბურის ვიწრო რიგებში მოძრავი პატარა სკაუტი ღამით აგროვებს მაკრო-ხედვას, მიკროკლიმატსა და მცენარის ცვლილებებს.",
+      "en": "A compact scout navigates narrow greenhouse aisles overnight, capturing close-up imagery, microclimate, and plant changes."
     },
     "highlights": {
       "ge": [
-        "კომერც. სათბურები",
-        "$1.2k–$1.8k/თვე",
-        "სათბურის SLAM"
+        "კომერციული სათბურები",
+        "საპილოტე რობოტი + მომსახურება",
+        "Nightly Crop Patrol"
       ],
       "en": [
-        "Greenhouses",
-        "$1.2k–$1.8k/mo",
-        "Row SLAM & Twin"
+        "Commercial Greenhouses",
+        "Pilot robot + service",
+        "Nightly Crop Patrol"
       ]
     },
     "d": {
-      "ge": "მსუბუქი ROS2/SLAM როვერი მუდმივად მოძრაობს დაბალი კულტურების რიგებში, იღებს მაკრო-ფოტოებს და ავსებს ციფრულ ტყუპს.",
-      "en": "Lightweight Nav2/SLAM rover autonomously patrolling narrow low-height crop rows to capture close-up data for the digital twin."
+      "ge": "დაბალი პროფილის ელექტრო როვერი, რომელიც მოძრაობს წინასწარ რუკირებულ რიგებში, იღებს ფოთლისა და ნაყოფის ახლო კადრებს და ატარებს დამატებით სენსორებს. პირველ ვერსიაში გამოიყენება დისტანციური ზედამხედველობა და შეზღუდული ავტონომია; სრული ავტონომია ეტაპობრივად მოწმდება.",
+      "en": "A low-profile electric rover navigating mapped greenhouse aisles, capturing close-up leaf and fruit imagery, and carrying modular sensors. The first version uses remote supervision and constrained autonomy; broader autonomy is validated incrementally."
     },
     "t": [
-      "Micro-Rover",
-      "Nav2 / SLAM",
+      "ROS2 / Nav2",
+      "2D LiDAR",
+      "Depth Camera",
+      "Wheel Encoders",
+      "SLAM",
       "Edge Vision",
-      "Digital Twin",
-      "ROS2"
+      "Modular Sensor Mast",
+      "Docking / Charging"
     ],
     "demo": "Demo/AgTech/44-autonomous-micro-rover-protected-crops.html",
     "dossier": {
       "buyer": {
-        "ge": "კომერც. სათბურები",
-        "en": "Greenhouses"
+        "ge": "კომერციული სათბურები, სანერგეები და მაღალი ღირებულების კულტურების მწარმოებლები",
+        "en": "Commercial greenhouses, nurseries, and high-value protected-crop growers"
       },
       "ticket": {
-        "ge": "$1.2k–$1.8k/თვე",
-        "en": "$1.2k–$1.8k/mo"
+        "ge": "პილოტი: ფასდება შასის, სენსორებისა და სათბურის რუკის მიხედვით",
+        "en": "Pilot: scoped by chassis, sensor payload, and greenhouse layout"
       },
       "moat": {
-        "ge": "სათბურის SLAM",
-        "en": "Row SLAM & Twin"
+        "ge": "სათბურის რუკა, მცენარის დროითი სურათები და განმეორებადი ინსპექციის ტრაექტორიები",
+        "en": "Greenhouse maps, longitudinal plant imagery, and repeatable inspection routes"
       },
       "hook": {
-        "ge": "ჩუმი მიკროროვერი ღამის 3-ზე დაცურავს მარწყვის რიგებში — დილით აგრონომს ყოველი ფოთლის რუკა ხვდება.",
-        "en": "A silent featherweight rover patrolling narrow strawberry aisles at 3 AM—delivering dawn health maps."
+        "ge": "ყოველ დილით მიიღე გუშინდელთან შედარებული რიგების ანგარიში — რომელი მცენარე შეიცვალა და სად ღირს მისვლა.",
+        "en": "Start each morning with a row-by-row comparison against yesterday—what changed and where a person should inspect."
       },
       "psych": {
-        "ge": "24/7 ღამის ცვლა — RaaS ლიზინგი შრომის ხელფასზე იაფია და არასდროს აცდენს სამუშაოს.",
-        "en": "24/7 Night-Shift Certainty—RaaS leasing undercuts manual scouting labor with zero turnover."
+        "ge": "რობოტი ადამიანს ათავისუფლებს რუტინული სკაუტინგისგან, მაგრამ გადაწყვეტილებას სპეციალისტს უტოვებს.",
+        "en": "The robot reduces repetitive scouting while keeping decisions with the grower or agronomist."
       },
       "luxury": {
-        "ge": "ავტონომიური დაცული გრუნტის სადაზვერვო ფლოტი.",
-        "en": "Autonomous Greenhouse Intelligence Fleet built for low-canopy high-margin crops."
+        "ge": "პრემიუმ დაცული კულტურების მეურნეობებისთვის შექმნილი უხმაურო, ზუსტი ინსპექციის რობოტიკა.",
+        "en": "Quiet, precision inspection robotics designed for premium protected-crop operations."
       },
       "mech": {
-        "ge": "კამერები, მიკრო-განათება და სენსორები Nav2/SLAM ნავიგაციით ვიწრო რიგებში.",
-        "en": "Controlled lighting rigs, close-range cameras, and SLAM pathing between narrow rows."
+        "ge": "დიფერენციალური ამძრავი, ენკოდერები, LiDAR/Depth კამერა, Nav2, dock/charge და შეცვლადი სენსორული ანძა.",
+        "en": "Differential drive, encoders, LiDAR/depth camera, Nav2, docking/charging, and a swappable sensor mast."
       },
       "edge": {
-        "ge": "სათბურის ზუსტი SLAM რუკა და უწყვეტი ფოტო-ისტორია ციფრულ ტყუპში.",
-        "en": "Facility SLAM trajectories paired with automated daily digital-twin synchronization."
+        "ge": "მცირე შასი და მოდულური დატვირთვა ამცირებს სათბურის ინფრასტრუქტურის შეცვლის საჭიროებას.",
+        "en": "A compact chassis and modular payload avoid major changes to existing greenhouse infrastructure."
       },
       "guard": {
-        "ge": "კონცეფცია — შემუშავებულია მსუბუქი შასით ნიადაგისა და რიგების დატკეპნის გარეშე.",
-        "en": "Concept stage; ultra-light chassis designed to prevent aisle soil compaction or plant damage."
+        "ge": "მოძრაობა შეზღუდულია რუკირებულ ზონაში; გამოიყენება დაბალი სიჩქარე, bumper/obstacle stop, remote kill და ადამიანური ზედამხედველობა.",
+        "en": "Operation is geofenced to mapped aisles with low speed, bumper/obstacle stop, remote kill, and human supervision."
+      },
+      "extra": {
+        "ge": "საწყისი ფუნქცია არის მონაცემთა შეგროვება და განმეორებადი ტრაექტორია — არა შეწამვლა ან მცენარეზე ფიზიკური ჩარევა.",
+        "en": "The initial mission is repeatable data collection—not spraying or physical crop intervention."
       }
     },
     "demoLive": true
@@ -4239,77 +4290,84 @@ const allProjects = [
     "s": "rnd",
     "flagship": false,
     "n": {
-      "ge": "დახურული ციკლის რეგენერაციული მარწყვის სისტემა",
-      "en": "Closed-Loop Regenerative Pod — ESG Luxury AgTech"
+      "ge": "CIRCULAR GROW POD — რეგენერაციული დახურული ციკლის მეურნეობა",
+      "en": "CIRCULAR GROW POD — Closed-Loop Regenerative Production"
     },
     "statusLabel": {
-      "ge": "DeepTech R&D",
-      "en": "DeepTech R&D"
+      "ge": "Advanced R&D / სისტემური პილოტი",
+      "en": "Advanced R&D / Systems Pilot"
     },
     "tagline": {
-      "ge": "წყლის დეფიციტი აქციე შენს მაღალმარჟიან ESG ტროფეად — 95% წყლის რეციკლირება და ნახშირბადის აუდიტი.",
-      "en": "Turn water scarcity into an ESG luxury trophy—95% water recycling, verified carbon ledgers, and AI-tuned taste."
+      "ge": "გაზომე თითოეული ლიტრი, გრამი და კილოვატსაათი — წყლის აღდგენა, ნუტრიენტების მართვა და მოსავლის ხარისხი ერთ ოპერაციულ ციკლში.",
+      "en": "Measure every liter, gram, and kilowatt-hour—water recovery, nutrient management, and crop quality in one operating loop."
     },
     "highlights": {
       "ge": [
-        "ESG / ლუქს-კურორტი",
-        "$25k–$90k + $600",
-        "ნახშირბადის ლოგი"
+        "ESG / სათბურები / კურორტები",
+        "საპილოტე სისტემა: BOM-ით",
+        "Water & Nutrient Recovery"
       ],
       "en": [
-        "ESG / Eco-Resorts",
-        "$25k–$90k + $600",
-        "Carbon & Taste AI"
+        "ESG / Greenhouses / Resorts",
+        "Pilot system: BOM-based",
+        "Water & Nutrient Recovery"
       ]
     },
     "d": {
-      "ge": "წყლის სრული რეციკლირება, ნუტრიენტების აღდგენა, ნახშირბადის აღრიცხვა და AI ოპტიმიზაცია მოსავალზე, გემოსა და კვალზე.",
-      "en": "Zero-runoff regenerative system uniting water/nutrient recovery, carbon ledgers, and multi-objective AI balancing yield and flavor."
+      "ge": "დახურული ან ნახევრად დახურული წარმოების მოდული, რომელიც აკონტროლებს წყლის დაბრუნებას, ფილტრაციას, საკვები ხსნარის ხელახალ გამოყენებას, ენერგიის მოხმარებასა და მოსავლის ხარისხს. გარემოსდაცვითი მაჩვენებლები ითვლება გაზომილი მონაცემებით და არა დაუდასტურებელი ნახშირბადის დაპირებებით.",
+      "en": "A closed- or semi-closed production module tracking water recovery, filtration, nutrient reuse, energy consumption, and crop quality. Environmental metrics are calculated from measured data rather than unsupported carbon claims."
     },
     "t": [
-      "Regenerative",
-      "Closed-Loop",
-      "Carbon Ledger",
-      "Water Recycling",
-      "Multi-Objective AI"
+      "Water Recovery",
+      "Filtration",
+      "EC / pH",
+      "Flow Metering",
+      "Energy Metering",
+      "Nutrient Balance",
+      "Yield / Quality",
+      "LCA-Ready Data"
     ],
     "demo": "Demo/AgTech/45-closed-loop-regenerative-strawberry-system.html",
     "dossier": {
       "buyer": {
-        "ge": "ESG / ლუქს-კურორტი",
-        "en": "ESG / Eco-Resorts"
+        "ge": "სათბურები, ეკო-კურორტები, სასწავლო მეურნეობები და ESG პროგრამები",
+        "en": "Greenhouses, eco-resorts, teaching farms, and ESG programs"
       },
       "ticket": {
-        "ge": "$25k–$90k + $600",
-        "en": "$25k–$90k + $600"
+        "ge": "საპილოტე მოდული: $25k–$90k; დამოკიდებულია წყლის წრეზე და წარმადობაზე",
+        "en": "Pilot module: $25k–$90k depending on water loop and throughput"
       },
       "moat": {
-        "ge": "ნახშირბადის ლოგი",
-        "en": "Carbon & Taste AI"
+        "ge": "წყლისა და ნუტრიენტების მასობრივი ბალანსი, ენერგიის ისტორია და კულტურის ხარისხის მონაცემები",
+        "en": "Water/nutrient mass balance, energy history, and crop-quality data"
       },
       "hook": {
-        "ge": "95%-ით დაზოგილი წყალი და AI, რომელიც ერთდროულად ზრდის მარწყვის სიტკბოსა და ნახშირბადის კრედიტებს.",
-        "en": "95% water recycled while multi-objective AI balances peak sweetness against verified carbon footprint live."
+        "ge": "დაფაზე ნახე რამდენი წყალი დაბრუნდა სისტემაში, რამდენი დაიხარჯა და რა ხარისხის მოსავალი მიიღო.",
+        "en": "See how much water was recovered, how much was consumed, and what crop quality the system produced."
       },
       "psych": {
-        "ge": "ESG პრესტიჟი & მდგრადობა — კლიმატ-ფონდები და ლუქს-სასტუმროები იხდიან პრემიუმს სუფთა ტექნოლოგიაში.",
-        "en": "ESG Prestige—climate grants and 5-star eco-resorts pay premiums for verifiable zero-waste food."
+        "ge": "ეკოლოგიური პოზიციონირება ემყარება გაზომვად რესურსეფექტიანობას და არა მარკეტინგულ სლოგანს.",
+        "en": "Environmental positioning is grounded in measured resource efficiency rather than marketing slogans."
       },
       "luxury": {
-        "ge": "ნულოვანი ნარჩენების ელიტარული აგრო-ბიორეაქტორი კლიმატ-სმარტ პროგრამებისთვის.",
-        "en": "Zero-Waste Autonomous Regenerative Pod built for climate-smart food security."
+        "ge": "პრემიუმ და რესურსებზე ორიენტირებული მწარმოებლებისთვის გაზომვადი წრიული წარმოების მოდული.",
+        "en": "A measurable circular-production pod for premium, resource-conscious growers."
       },
       "mech": {
-        "ge": "ჰიდრო/აეროპონიკის ციკლი, ბიოფილტრაცია და მრავალმიზნიანი ოპტიმიზაციის AI.",
-        "en": "Closed hydroponic/aeroponic circulation, biofiltration, and multi-objective AI control."
+        "ge": "რეზერვუარები, ნაკადის მრიცხველები, ფილტრაცია, EC/pH კონტროლი, ტუმბოები, ენერგომეტრი და წყლის/ნუტრიენტების ბალანსი.",
+        "en": "Reservoirs, flow meters, filtration, EC/pH control, pumps, energy metering, and water/nutrient balance."
       },
       "edge": {
-        "ge": "სერტიფიცირებული წყლის/ნახშირბადის რეესტრი და გემო-მოსავლიანობის AI წონები.",
-        "en": "Auditable carbon/water ledgers and calibrated flavor-yield trade-off models."
+        "ge": "მონაცემთა სრული მასობრივი ბალანსი ქმნის გამჭვირვალე ანგარიშს წყლისა და ენერგიის ინტენსივობაზე.",
+        "en": "A full mass balance produces transparent reporting on water and energy intensity."
       },
       "guard": {
-        "ge": "DeepTech R&D — იდეალურია კლიმატ-სმარტ საგრანტო პროგრამებისა და ESG ინიციატივებისთვის.",
-        "en": "DeepTech R&D; structured for EU climate-smart grants and resort zero-mile installations."
+        "ge": "წყლის რეცირკულაცია მოითხოვს მიკრობიოლოგიურ და ქიმიურ კონტროლს; ნახშირბადის ან ESG განცხადებები საჭიროებს დამოუკიდებელ მეთოდოლოგიასა და ვერიფიკაციას.",
+        "en": "Water recirculation requires microbiological and chemical controls; carbon or ESG claims require independent methodology and verification."
+      },
+      "extra": {
+        "ge": "სავალდებულო KPI: L/kg პროდუქტი, kWh/kg, წყლის დაბრუნების წილი, ნუტრიენტის დანაკარგი, მოსავლიანობა და პროდუქტის ხარისხი.",
+        "en": "Core KPIs: L/kg product, kWh/kg, water-recovery ratio, nutrient loss, yield, and product quality."
       }
     },
     "demoLive": true
@@ -4561,6 +4619,623 @@ const allProjects = [
       "guard": {
         "ge": "სრული CI/CD ჰიგიენა: cargo-audit, NIST Known Answer Tests (KAT) და ნეგატიური ტესტები დაზიანებულ ciphertext/AAD-ზე.",
         "en": "Full CI/CD hygiene enforcing cargo-audit, NIST Known Answer Tests (KAT), and negative tampered-AAD regression suites."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "66",
+    "cat": "agtech",
+    "s": "concept",
+    "flagship": false,
+    "n": {
+      "ge": "AGRO-EDGE OS — სოფლის მეურნეობის ფიზიკური ინტელექტის პლატფორმა",
+      "en": "AGRO-EDGE OS — Physical Intelligence Infrastructure"
+    },
+    "statusLabel": {
+      "ge": "პლატფორმის კონცეფცია",
+      "en": "Platform Concept"
+    },
+    "tagline": {
+      "ge": "ერთი ტექნოლოგიური ბირთვი აკავშირებს სენსორებს, რობოტებს, დრონებსა და AI-ს — სხვადასხვა კულტურისთვის ინფრასტრუქტურის თავიდან შექმნის გარეშე.",
+      "en": "One shared intelligence layer connects sensors, robots, drones, and AI—so each new crop product does not rebuild the infrastructure."
+    },
+    "highlights": {
+      "ge": [
+        "აგრო-ჰოლდინგები, ტექნიკის მწარმოებლები და სისტემური ინტეგრატორები",
+        "საპილოტე ინტეგრაცია: $2k–$12k; SaaS ფასი მოწყობილობებისა და ობიექტების მიხედვით",
+        "ერთიანი მოწყობილობის იდენტობა, ტელემეტრიის სქემა, OTA და მრავალპროდუქტიანი მონაცემთა ინფრასტრუქტურა"
+      ],
+      "en": [
+        "Agricultural estates, equipment makers, and system integrators",
+        "Pilot integration: $2k–$12k; SaaS priced by device and site count",
+        "Unified device identity, telemetry schema, OTA, and cross-product data infrastructure"
+      ]
+    },
+    "d": {
+      "ge": "ერთი სენსორული კვანძი შეიძლება ემსახურებოდეს ვენახს, სათბურს, საწყობსა და რობოტს — ერთი მართვის ფენით.",
+      "en": "One sensor node can serve a vineyard, greenhouse, warehouse, or robot through a shared control plane."
+    },
+    "t": [
+      "Device Registry",
+      "LoRaWAN / MQTT",
+      "ESP32 / STM32",
+      "OTA Firmware",
+      "Time-Series",
+      "PostGIS",
+      "Edge AI",
+      "RBAC / Audit",
+      "Offline-First"
+    ],
+    "demo": "Demo/AgTech/66-agro-edge-os.html",
+    "dossier": {
+      "buyer": {
+        "ge": "აგრო-ჰოლდინგები, OEM-ები, ინტეგრატორები და მრავალობიექტიანი ფერმები",
+        "en": "Agricultural groups, OEMs, integrators, and multi-site farm operators"
+      },
+      "ticket": {
+        "ge": "საპილოტე ინტეგრაცია: $2k–$12k; გამოწერა განისაზღვრება მოწყობილობებისა და ობიექტების რაოდენობით",
+        "en": "Pilot integration: $2k–$12k; subscription scales by device and site count"
+      },
+      "moat": {
+        "ge": "ერთიანი მოწყობილობის პროტოკოლი, firmware lifecycle, მონაცემთა ისტორია და ინტეგრაციის SDK",
+        "en": "Unified device protocol, firmware lifecycle, telemetry history, and integration SDK"
+      },
+      "hook": {
+        "ge": "დაამატე ახალი სენსორი ან რობოტი — პლატფორმა უკვე იცნობს მოწყობილობას, მის მდგომარეობასა და მონაცემის ისტორიას.",
+        "en": "Add a sensor or robot—the platform already knows its identity, health, and telemetry history."
+      },
+      "psych": {
+        "ge": "მყიდველი ყიდულობს ინფრასტრუქტურას, რომელიც ახალ მოწყობილობებთან ერთად იზრდება და არა იზოლირებულ dashboard-ს.",
+        "en": "The buyer invests in infrastructure that expands with every device, not another isolated dashboard."
+      },
+      "luxury": {
+        "ge": "დაკავშირებული სოფლის მეურნეობისა და საველე რობოტიკის დამოუკიდებელი, მოდულური ოპერაციული ფენა.",
+        "en": "A sovereign, modular operating layer for connected agriculture and field robotics."
+      },
+      "mech": {
+        "ge": "მოწყობილობების რეესტრი, კრიპტოგრაფიულად ავტორიზებული რეგისტრაცია, MQTT/LoRa ადაპტერები, დროითი მონაცემთა საცავი, გეოსივრცითი ფენა, წესები, შეტყობინებები, OTA და როლებზე დაფუძნებული წვდომა.",
+        "en": "Device registry, signed provisioning, MQTT/LoRa adapters, time-series storage, geospatial layer, rules, alerts, OTA, and role-based access."
+      },
+      "edge": {
+        "ge": "მონაცემთა ერთიანი კონტრაქტები და მოწყობილობის ჯანმრთელობის ისტორია ამცირებს vendor lock-in-სა და ინტეგრაციის განმეორებით ხარჯს.",
+        "en": "Shared data contracts and device-health history reduce vendor lock-in and repeated integration work."
+      },
+      "guard": {
+        "ge": "კრიტიკულ აქტუატორებს სჭირდებათ local fail-safe; ღრუბლოვანი კავშირი არ უნდა იყოს ერთადერთი უსაფრთხოების მექანიზმი.",
+        "en": "Critical actuators require local fail-safe behavior; cloud connectivity must never be the only safety mechanism."
+      },
+      "extra": {
+        "ge": "Core services: Identity → Telemetry → State → Rules → Command → Acknowledgement → Audit. ქსელის დაკარგვისას მოწყობილობა აგრძელებს უსაფრთხო ლოკალურ რეჟიმს.",
+        "en": "Core services: Identity → Telemetry → State → Rules → Command → Acknowledgement → Audit. During outages, devices retain safe local behavior."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "67",
+    "cat": "agtech",
+    "s": "concept",
+    "flagship": false,
+    "n": {
+      "ge": "HAZELNUT IQ — თხილის ხარისხისა და გაშრობის ინტელექტი",
+      "en": "HAZELNUT IQ — AI Quality & Drying Intelligence"
+    },
+    "statusLabel": {
+      "ge": "კონცეფცია / სამრეწველო MVP",
+      "en": "Concept / Industrial MVP"
+    },
+    "tagline": {
+      "ge": "თხილის თითოეული პარტია იღებს ციფრულ ხარისხის პროფილს — დახარისხება, ტენიანობა, გაშრობის ციკლი და მიკვლევადობა ერთ საწარმოო ხაზზე.",
+      "en": "Give every hazelnut lot a digital quality profile—sorting, moisture, drying cycles, and traceability on one production line."
+    },
+    "highlights": {
+      "ge": [
+        "თხილის გადამამუშავებლები, ექსპორტიორები და კოოპერატივები",
+        "საპილოტე ხაზი: $6k–$25k; შემდგომი მომსახურება წარმადობის მიხედვით",
+        "ლოკალური ჯიშებისა და დეფექტების ეტიკეტირებული მონაცემები, კალიბრირებული ტენიანობა და პარტიის ისტორია"
+      ],
+      "en": [
+        "Hazelnut processors, exporters, and cooperatives",
+        "Pilot line: $6k–$25k; service scales with throughput",
+        "Labeled local-variety and defect data, calibrated moisture readings, and lot history"
+      ]
+    },
+    "d": {
+      "ge": "ერთი პარტიის ID აერთიანებს კამერის კლასიფიკაციას, ტენიანობის გაზომვასა და გაშრობის პროფილს — შესყიდვიდან ექსპორტამდე.",
+      "en": "One lot ID links visual grading, moisture measurement, and drying profile—from intake to export."
+    },
+    "t": [
+      "Computer Vision",
+      "RGB / NIR",
+      "Moisture Calibration",
+      "Smart Drying",
+      "PLC / Conveyor",
+      "Batch Traceability",
+      "Edge AI",
+      "Quality Analytics"
+    ],
+    "demo": "Demo/AgTech/67-hazelnut-iq.html",
+    "dossier": {
+      "buyer": {
+        "ge": "თხილის გადამამუშავებელი საწარმოები, ექსპორტიორები და კოოპერატივები",
+        "en": "Hazelnut processors, exporters, and cooperatives"
+      },
+      "ticket": {
+        "ge": "საპილოტე ხაზი: $6k–$25k; ფასი დამოკიდებულია სიჩქარეზე, ოპტიკასა და ინტეგრაციაზე",
+        "en": "Pilot line: $6k–$25k; price depends on line speed, optics, and integration"
+      },
+      "moat": {
+        "ge": "საწარმოს ნიმუშებზე გაწვრთნილი მოდელი და გაშრობის ციკლის ისტორია ქმნის ლოკალურ ხარისხის სტანდარტს.",
+        "en": "A model trained on processor samples and drying history creates a local quality standard."
+      },
+      "hook": {
+        "ge": "ყოველ პარტიაზე დაინახე რა შევიდა, რა ხარისხით გამოვიდა და როგორ იმართა გაშრობის ციკლი.",
+        "en": "For every lot, see what entered, what quality exited, and how the drying cycle performed."
+      },
+      "psych": {
+        "ge": "ექსპორტიორი იღებს მტკიცებულებაზე დაფუძნებულ ხარისხის ანგარიშს და არა მხოლოდ ვიზუალურ შეფასებას.",
+        "en": "Exporters gain evidence-backed quality reporting rather than informal visual grading."
+      },
+      "luxury": {
+        "ge": "პრემიუმ ქართული თხილის გადამუშავებისთვის მიკვლევადი ხარისხის კონტროლის ფენა.",
+        "en": "A traceable quality-control layer for premium Georgian hazelnut processing."
+      },
+      "mech": {
+        "ge": "კონტროლირებადი კამერის განათება, სეგმენტაცია, ზომა/ფერი/ხილული დეფექტები, ტენიანობის მეტრი, ტემპერატურა, ჰაერის ნაკადი და PLC.",
+        "en": "Controlled camera lighting, segmentation, size/color/visible defects, moisture meter, temperature, airflow, and PLC integration."
+      },
+      "edge": {
+        "ge": "ლოკალური გამოსახულებები, კალიბრირებული ტენიანობა და საწარმოს საკუთარი გაშრობის ისტორია ქმნის მონაცემთა უპირატესობას.",
+        "en": "Local imagery, calibrated moisture, and processor-specific drying history create a defensible data advantage."
+      },
+      "guard": {
+        "ge": "Computer Vision ვერ ადასტურებს აფლატოქსინის არარსებობას ან საკვებ უსაფრთხოებას; საჭირო ტესტები ტარდება ლაბორატორიაში.",
+        "en": "Computer vision cannot certify absence of aflatoxin or food safety; required tests remain laboratory-based."
+      },
+      "extra": {
+        "ge": "MVP: ერთი კონვეიერი, კონტროლირებადი განათება, 3–5 ვიზუალური კლასი, ტენიანობის კალიბრირებული საზომი და QR პარტიის ჟურნალი. შემდეგ დაემატოს NIR და საშრობი კონტროლი.",
+        "en": "MVP: one conveyor, controlled lighting, 3–5 visual classes, calibrated moisture measurement, and QR lot log. Add NIR and drying control later."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "68",
+    "cat": "agtech",
+    "s": "concept",
+    "flagship": false,
+    "n": {
+      "ge": "AGRO-ROVER X — მოდულური ავტონომიური საველე რობოტი",
+      "en": "AGRO-ROVER X — Modular Autonomous Field Robotics Platform"
+    },
+    "statusLabel": {
+      "ge": "კონცეფცია / რობოტიკის პლატფორმა",
+      "en": "Concept / Robotics Platform"
+    },
+    "tagline": {
+      "ge": "ერთი ელექტრო შასი — მრავალი სამუშაო: ინსპექცია, რუკირება და კულტურის მიხედვით შეცვლადი ხელსაწყოები.",
+      "en": "One electric chassis, many missions: inspection, mapping, and crop-specific interchangeable tools."
+    },
+    "highlights": {
+      "ge": [
+        "ვენახები, ბაღები, სანერგეები და აგრო-ტექნიკის პარტნიორები",
+        "პილოტი ფასდება შასის, payload-ისა და რელიეფის მიხედვით",
+        "მოდულური შასი, ROS2 სტეკი, რიგების რუკები და ნავიგაციის ოპერაციული მონაცემები"
+      ],
+      "en": [
+        "Vineyards, orchards, nurseries, and agricultural-equipment partners",
+        "Pilot priced by chassis, payload, and terrain requirements",
+        "Modular chassis, ROS2 stack, crop-row maps, and navigation data"
+      ]
+    },
+    "d": {
+      "ge": "დაიწყე დისტანციური მართვით; დაამატე რიგის მიყოლა; ბოლოს ჩართე კონკრეტული დავალების ავტონომია — ეტაპობრივად და გაზომვადად.",
+      "en": "Start teleoperated, add row following, then enable task-specific autonomy—incrementally and measurably."
+    },
+    "t": [
+      "ROS2 / Nav2",
+      "RTK GNSS",
+      "LiDAR / Depth",
+      "BLDC Drive",
+      "CAN Bus",
+      "Modular Payload",
+      "Remote Assist",
+      "Safety Controller"
+    ],
+    "demo": "Demo/AgTech/68-agro-rover-x.html",
+    "dossier": {
+      "buyer": {
+        "ge": "ვენახები, ბაღები, სანერგეები და აგროტექნიკის ინტეგრატორები",
+        "en": "Vineyards, orchards, nurseries, and agricultural-equipment integrators"
+      },
+      "ticket": {
+        "ge": "პირველი პილოტი განისაზღვრება სამუშაო დავალებით, შასითა და უსაფრთხოების მოთხოვნებით",
+        "en": "Initial pilot is scoped by mission, chassis, and safety requirements"
+      },
+      "moat": {
+        "ge": "მოდულური მექანიკა, კულტურის რიგების რუკები, ნავიგაციის ლოგები და ოპერაციული მონაცემები",
+        "en": "Modular mechanics, crop-row maps, navigation logs, and operational data"
+      },
+      "hook": {
+        "ge": "ერთი რობოტი იცვლის ინსტრუმენტს და მისიას — ინსპექციიდან რუკირებამდე, შემდეგ კი ზუსტ საველე მოქმედებამდე.",
+        "en": "One robot swaps tools and missions—from inspection to mapping, then to precise field operations."
+      },
+      "psych": {
+        "ge": "ინვესტორი ხედავს განმეორებად შასისა და payload ეკოსისტემას და არა ერთჯერად რობოტის პროტოტიპს.",
+        "en": "Investors see a repeatable chassis-and-payload ecosystem rather than a one-off robot prototype."
+      },
+      "luxury": {
+        "ge": "რეალური რელიეფისთვის დაპროექტებული, სერვისირებადი და მოდულური საველე რობოტიკის პლატფორმა.",
+        "en": "A serviceable, modular field-robotics platform engineered for real terrain."
+      },
+      "mech": {
+        "ge": "ელექტრო შასი, ამძრავები, encoder/IMU fusion, RTK, LiDAR/Depth, Nav2, BMS, tool power/data connector და safety controller.",
+        "en": "Electric chassis, drive units, encoder/IMU fusion, RTK, LiDAR/Depth, Nav2, BMS, tool power/data connector, and safety controller."
+      },
+      "edge": {
+        "ge": "საერთო შასი და სტანდარტული payload ინტერფეისი საშუალებას იძლევა კულტურის დანიშნულების მოდული შეიცვალოს.",
+        "en": "A shared chassis and standard payload interface allow crop-specific modules to be swapped."
+      },
+      "guard": {
+        "ge": "ავტონომია იწყება დაბალი სიჩქარის დახურულ ზონაში; აუცილებელია ფიზიკური E-stop, remote kill, obstacle stop და ოპერატორის ზედამხედველობა.",
+        "en": "Autonomy starts in low-speed controlled areas with physical E-stop, remote kill, obstacle stop, and operator supervision."
+      },
+      "extra": {
+        "ge": "გზამკვლევი: დისტანციური მართვა → დამხმარე რიგის მიყოლა → გეოზონირებული ინსპექცია → დადასტურებული ხელსაწყოს ოპერაცია. შეწამვლისა და მოსავლის მოდულები ცალკე უსაფრთხოების საინჟინრო ეტაპებია.",
+        "en": "Roadmap: teleoperation → assisted row following → geofenced inspection → validated tool operation. Spray and harvest modules are separate safety-engineering stages."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "69",
+    "cat": "agtech",
+    "s": "concept",
+    "flagship": false,
+    "n": {
+      "ge": "BERRYGUARD — მოსავლის ცივი ჯაჭვის ინტელექტი",
+      "en": "BERRYGUARD — Cold-Chain & Fresh Produce Intelligence"
+    },
+    "statusLabel": {
+      "ge": "კონცეფცია / IoT პილოტი",
+      "en": "Concept / IoT Pilot"
+    },
+    "tagline": {
+      "ge": "მოცვისა და მალფუჭებადი პროდუქტის ისტორია იწყება მოსავლის აღებიდან — ტემპერატურა, ტენიანობა, გადახრები და პარტიის გზა ერთ უწყვეტ ჩანაწერში.",
+      "en": "A berry’s history starts at harvest—temperature, humidity, excursions, and lot movement in one continuous record."
+    },
+    "highlights": {
+      "ge": [
+        "მოცვის ექსპორტიორები, საწყობები, მაცივრები და ლოგისტიკური ოპერატორები",
+        "საიტის პილოტი: $1.5k–$6k + მონიტორინგის გამოწერა",
+        "პარტიისა და ტრანსპორტის პირობების დროითი ისტორია, კალიბრირებული სენსორები და გადახრის მონაცემები"
+      ],
+      "en": [
+        "Berry exporters, cold stores, and logistics operators",
+        "Site pilot: $1.5k–$6k + monitoring subscription",
+        "Longitudinal lot and transport-condition history, calibrated sensors, and excursion data"
+      ]
+    },
+    "d": {
+      "ge": "ერთი QR აჩვენებს პარტიის პირობების ისტორიას — მოსავლის აღებიდან საწყობამდე და ტრანსპორტირებამდე.",
+      "en": "One QR reveals the lot’s condition history—from harvest through storage and transport."
+    },
+    "t": [
+      "Cold Chain IoT",
+      "Temperature / RH",
+      "BLE / LoRa / LTE",
+      "GPS Trace",
+      "QR Lot Passport",
+      "Excursion Alerts",
+      "Offline Logger",
+      "Warehouse Dashboard"
+    ],
+    "demo": "Demo/AgTech/69-berryguard.html",
+    "dossier": {
+      "buyer": {
+        "ge": "მოცვის ექსპორტიორები, ცივი საწყობები, გადამზიდავები და შეფუთვის ცენტრები",
+        "en": "Berry exporters, cold stores, carriers, and packing centers"
+      },
+      "ticket": {
+        "ge": "საიტის პილოტი: $1.5k–$6k; თვიური მომსახურება მოწყობილობების რაოდენობით",
+        "en": "Site pilot: $1.5k–$6k; monthly service scales by logger count"
+      },
+      "moat": {
+        "ge": "პარტიის სრული ტრანსპორტირების ისტორია, სენსორების კალიბრაცია და გადახრის სტატისტიკა",
+        "en": "End-to-end lot history, sensor calibration, and excursion analytics"
+      },
+      "hook": {
+        "ge": "ერთი QR აჩვენებს პარტიის პირობების ისტორიას — მოსავლის აღებიდან საწყობამდე და ტრანსპორტირებამდე.",
+        "en": "One QR reveals the lot’s condition history—from harvest through storage and transport."
+      },
+      "psych": {
+        "ge": "ექსპორტიორი იღებს მტკიცებულებას პარტნიორებთან დავის, ხარისხის აუდიტისა და პროცესის გაუმჯობესებისთვის.",
+        "en": "Exporters gain evidence for partner disputes, quality audits, and process improvement."
+      },
+      "luxury": {
+        "ge": "მაღალი ღირებულების ახალი პროდუქტის მიკვლევადი ცივი ჯაჭვის უზრუნველყოფის ფენა.",
+        "en": "A traceable cold-chain assurance layer for high-value fresh produce."
+      },
+      "mech": {
+        "ge": "მრავალწერტილიანი ტემპერატურა/RH, კარის მდგომარეობა, GPS, offline logger, LTE gateway, QR lot ID და excursion rules.",
+        "en": "Multi-point temperature/RH, door state, GPS, offline logger, LTE gateway, QR lot ID, and excursion rules."
+      },
+      "edge": {
+        "ge": "მონაცემები პარტიას მიჰყვება სხვადასხვა საწყობსა და გადამზიდავში; ერთი ფერმის dashboard-ით არ შემოიფარგლება.",
+        "en": "The record follows a lot across warehouses and carriers rather than stopping at one farm dashboard."
+      },
+      "guard": {
+        "ge": "სენსორი აფიქსირებს შენახვის პირობებს და არა პროდუქტის მიკრობიოლოგიურ უსაფრთხოებას ან გარანტირებულ shelf-life-ს.",
+        "en": "Sensors record storage conditions; they do not certify microbiological safety or guarantee shelf life."
+      },
+      "extra": {
+        "ge": "Offline logging: ქსელის გათიშვისას მონაცემები ინახება ლოკალურად და კავშირის დაბრუნებისას სინქრონდება.",
+        "en": "Offline logging stores data locally during connectivity loss and synchronizes when service returns."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "70",
+    "cat": "agtech",
+    "s": "concept",
+    "flagship": false,
+    "n": {
+      "ge": "PRECISION SPRAY AI — მცენარეზე მორგებული შეწამვლის რეტროფიტი",
+      "en": "PRECISION SPRAY AI — Vision-Guided Sprayer Retrofit"
+    },
+    "statusLabel": {
+      "ge": "კონცეფცია / მექატრონიკის MVP",
+      "en": "Concept / Mechatronics MVP"
+    },
+    "tagline": {
+      "ge": "კამერა ხედავს ვარჯის მოცულობას, კონტროლერი მართავს სექციურ სარქველებს — ყოველი საქშენი მუშაობს მხოლოდ დადასტურებული მოთხოვნისას.",
+      "en": "Vision measures canopy presence and geometry; the controller actuates section valves so each nozzle operates only when required."
+    },
+    "highlights": {
+      "ge": [
+        "ვენახები, ხეხილის ბაღები და შემასხურებელი ტექნიკის დილერები",
+        "რეტროფიტის პილოტი: $2.5k–$9k; დამოკიდებულია საქშენებისა და კონტროლის არხებზე",
+        "კულტურის ვარჯის ლოკალური მონაცემები, სარქველების მართვის რუკა და გაზომილი გამოყენების ისტორია"
+      ],
+      "en": [
+        "Vineyards, orchards, and sprayer-equipment dealers",
+        "Retrofit pilot: $2.5k–$9k depending on nozzle and control channels",
+        "Local canopy data, valve-control maps, and measured application history"
+      ]
+    },
+    "d": {
+      "ge": "ტრაქტორი მოძრაობს, კამერა ხედავს ვაზის რიგს და სარქველები ზონების მიხედვით რეაგირებს — ოპერატორის კონტროლის ქვეშ.",
+      "en": "The tractor moves, the camera sees the vine row, and valves respond by zone—under operator control."
+    },
+    "t": [
+      "Computer Vision",
+      "Canopy Segmentation",
+      "Solenoid Valves",
+      "Flow / Pressure",
+      "Variable-Rate Control",
+      "CAN / PWM",
+      "Sprayer Retrofit",
+      "Application Audit"
+    ],
+    "demo": "Demo/AgTech/70-precision-spray-ai.html",
+    "dossier": {
+      "buyer": {
+        "ge": "ვენახები, ხეხილის ბაღები და სასოფლო-სამეურნეო ტექნიკის დილერები",
+        "en": "Vineyards, orchards, and agricultural-equipment dealers"
+      },
+      "ticket": {
+        "ge": "რეტროფიტის პილოტი: $2.5k–$9k; ფასი განისაზღვრება საქშენებისა და არხების მიხედვით",
+        "en": "Retrofit pilot: $2.5k–$9k; final scope depends on nozzle and channel count"
+      },
+      "moat": {
+        "ge": "ადგილობრივი ვარჯის ხედვის მონაცემები, საქშენის რეაგირების კალიბრაცია და რეალური დაფარვის რუკები",
+        "en": "Local canopy-vision data, nozzle-response calibration, and measured coverage maps"
+      },
+      "hook": {
+        "ge": "ნახე მცენარის მონაკვეთი, აქტიური სარქველები და ნაკადის რეალური მაჩვენებელი ერთ live ხედში.",
+        "en": "See the canopy segment, active valves, and measured flow in one live operational view."
+      },
+      "psych": {
+        "ge": "კლიენტი იღებს გამჭვირვალე გამოყენების ანგარიშს და შეუძლია შედეგი შეადაროს არსებულ მეთოდს.",
+        "en": "The buyer gets a transparent application report and can benchmark against the current method."
+      },
+      "luxury": {
+        "ge": "სერვისირებად რეტროფიტად შექმნილი ზუსტი გამოყენების ტექნოლოგია და არა დახურული ტრაქტორის ეკოსისტემა.",
+        "en": "Precision application technology engineered as a serviceable retrofit, not a closed tractor ecosystem."
+      },
+      "mech": {
+        "ge": "ვარჯის კამერა, სიჩქარის ენკოდერი, ნაკადისა და წნევის სენსორები, სოლენოიდების მანიფოლდი, სექციური ECU, ლოგირება, ხელით მართვის რეჟიმი და ავარიული გაჩერების წრე.",
+        "en": "Canopy camera, speed encoder, flow/pressure sensing, solenoid manifold, section-control ECU, logging, manual mode, and emergency stop circuit."
+      },
+      "edge": {
+        "ge": "არსებულ შემასხურებელზე მოდულური ინსტალაცია ამცირებს ახალი ტექნიკის შეძენის ბარიერს.",
+        "en": "A modular installation on existing sprayers lowers the barrier compared with replacing machinery."
+      },
+      "guard": {
+        "ge": "სისტემა არ ირჩევს პრეპარატს და არ ადგენს დოზას დამოუკიდებლად; გამოყენება მიჰყვება ეტიკეტს, აგრონომის მითითებასა და კანონიერ მოთხოვნებს.",
+        "en": "The system does not select chemicals or prescribe rates autonomously; operation follows product labels, agronomist instructions, and applicable rules."
+      },
+      "extra": {
+        "ge": "შედარებითი ტესტი: წყლის მგრძნობიარე ქაღალდი/კოლექტორები, ნაკადის კალიბრაცია, ქარის პირობები და L/ha აღრიცხვა. პირველი ვერსია მუშაობს ზედამხედველობით.",
+        "en": "Benchmark with water-sensitive cards/collectors, flow calibration, wind conditions, and L/ha logging. The first version operates under supervision."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "71",
+    "cat": "agtech",
+    "s": "concept",
+    "flagship": false,
+    "n": {
+      "ge": "ROOTZONE IQ — ნიადაგისა და ფესვთა ზონის ინტელექტი",
+      "en": "ROOTZONE IQ — Soil & Root-Zone Intelligence Network"
+    },
+    "statusLabel": {
+      "ge": "კონცეფცია / საველე სენსორული ქსელი",
+      "en": "Concept / Field Sensor Network"
+    },
+    "tagline": {
+      "ge": "ნიადაგი იზომება ფესვის სიღრმეზე და არა მხოლოდ ზედაპირზე — ტენიანობა, ტემპერატურა, EC და წყლის მოძრაობა ირიგაციის გადაწყვეტილებას ამყარებს.",
+      "en": "Measure soil where roots live, not only at the surface—moisture, temperature, EC, and water movement inform irrigation decisions."
+    },
+    "highlights": {
+      "ge": [
+        "ვენახები, მოცვის მეურნეობები, ბაღები და ირიგაციის ინტეგრატორები",
+        "სენსორული ნაკრები: $500–$2.5k; ფასი ზონდებისა და არხების მიხედვით",
+        "ფესვთა ზონის სიღრმის პროფილები, ნაკვეთის კალიბრაცია და მრავალსეზონური წყლის ბალანსი"
+      ],
+      "en": [
+        "Vineyards, blueberry farms, orchards, and irrigation integrators",
+        "Sensor kit: $500–$2.5k depending on probes and channels",
+        "Root-zone depth profiles, site calibration, and multi-season water-balance history"
+      ]
+    },
+    "d": {
+      "ge": "ორი ნაკვეთი შეიძლება ერთნაირად გამოიყურებოდეს, მაგრამ ფესვის სიღრმეზე სრულიად განსხვავებული წყლის რეჟიმი ჰქონდეს.",
+      "en": "Two blocks can look identical above ground while having very different water conditions at root depth."
+    },
+    "t": [
+      "Soil Moisture Profiles",
+      "EC / Temperature",
+      "Tensiometer",
+      "LoRa / Solar",
+      "Flow Metering",
+      "Irrigation Logic",
+      "Lab Calibration",
+      "Root-Zone Maps"
+    ],
+    "demo": "Demo/AgTech/71-rootzone-iq.html",
+    "dossier": {
+      "buyer": {
+        "ge": "ვენახები, მოცვის მეურნეობები, ბაღები და ირიგაციის ინტეგრატორები",
+        "en": "Vineyards, blueberry farms, orchards, and irrigation integrators"
+      },
+      "ticket": {
+        "ge": "სენსორული პაკეტი: $500–$2.5k; საბოლოო BOM განისაზღვრება სიღრმეებითა და ზონდებით",
+        "en": "Sensor package: $500–$2.5k; final BOM depends on depths and probe types"
+      },
+      "moat": {
+        "ge": "ნაკვეთის სპეციფიკური სიღრმის პროფილები, ლაბორატორიული კალიბრაცია და წყლის რეალური მოხმარება",
+        "en": "Site-specific depth profiles, laboratory calibration, and measured water use"
+      },
+      "hook": {
+        "ge": "გაიგე როდის არის ფესვთა ზონა რეალურად მშრალი — ზედაპირის ფერისა და კალენდრის ვარაუდის გარეშე.",
+        "en": "Know when the root zone is actually dry—without relying on surface appearance or calendar guesses."
+      },
+      "psych": {
+        "ge": "ირიგაციის გადაწყვეტილება ეყრდნობა ნიადაგის მდგომარეობასა და ნაკადის გაზომვას.",
+        "en": "Irrigation decisions become traceable to soil conditions and measured flow."
+      },
+      "luxury": {
+        "ge": "მაღალი ღირებულების მრავალწლოვანი კულტურებისა და წყლისადმი მგრძნობიარე მამულების ზუსტი ნიადაგის ინტელექტი.",
+        "en": "Precision soil intelligence for high-value perennial crops and water-sensitive estates."
+      },
+      "mech": {
+        "ge": "მრავალსიღრმიანი ზონდები, EC/ტემპერატურა, ტენზიომეტრი, LoRa კვანძი, მზის კვება, flow meter და valve-controller interface.",
+        "en": "Multi-depth probes, EC/temperature, tensiometer, LoRa node, solar power, flow meter, and valve-controller interface."
+      },
+      "edge": {
+        "ge": "სენსორული მონაცემი უკავშირდება რეალურ ირიგაციის მოცულობასა და ფესვის სიღრმეს; ეს უკეთეს მოდელს ქმნის, ვიდრე ერთი ზედაპირული ზონდი.",
+        "en": "Telemetry is linked to actual irrigation volume and root depth, creating a stronger model than a single surface probe."
+      },
+      "guard": {
+        "ge": "იაფი NPK ზონდები არ გამოიყენება ლაბორატორიული ანალიზის შემცვლელად; ნუტრიენტების მართვა საჭიროებს ნიადაგის/ფოთლის ლაბორატორიულ ტესტებს.",
+        "en": "Low-cost NPK probes are not treated as laboratory substitutes; nutrient management requires soil/leaf laboratory testing."
+      },
+      "extra": {
+        "ge": "საწყისი გაზომვები: 20/40/60 სმ ტენიანობა (ნაკვეთის მიხედვით), ნიადაგის ტემპერატურა, EC და ირიგაციის შემომავალი მოცულობა.",
+        "en": "Initial measurements: 20/40/60 cm moisture profiles as appropriate, soil temperature, EC, and incoming irrigation volume."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "72",
+    "cat": "agtech",
+    "s": "concept",
+    "flagship": false,
+    "n": {
+      "ge": "CITRUS VISION — მავნებლების AI მონიტორინგის ქსელი",
+      "en": "CITRUS VISION — AI Pest Surveillance Network"
+    },
+    "statusLabel": {
+      "ge": "კონცეფცია / Edge Vision R&D",
+      "en": "Concept / Edge Vision R&D"
+    },
+    "tagline": {
+      "ge": "კამერიანი ხაფანგები ითვლის სამიზნე მავნებლებს, ამოწმებს პოპულაციის დინამიკას და აგრონომს აჩვენებს სად არის საველე დათვალიერება პრიორიტეტული.",
+      "en": "Smart camera traps count target pests, track population trends, and show agronomists where field scouting should be prioritized."
+    },
+    "highlights": {
+      "ge": [
+        "ციტრუსის ბაღები, სანერგეები და მცენარეთა დაცვის სერვისები",
+        "საპილოტე კვანძი: $180–$450; პლატფორმის ფასი ნაკვეთის მიხედვით",
+        "ადგილობრივი მავნებლების ეტიკეტირებული გამოსახულებები, ხაფანგის ისტორია და დადასტურებული სეზონური დინამიკა"
+      ],
+      "en": [
+        "Citrus orchards, nurseries, and crop-protection services",
+        "Pilot node: $180–$450; platform pricing by site",
+        "Locally labeled pest imagery, trap history, and confirmed seasonal population trends"
+      ]
+    },
+    "d": {
+      "ge": "ხაფანგის თითოეული ახალი კადრი შედარდება წინა კვირებთან — პოპულაციის მატება შეუმჩნეველი აღარ რჩება.",
+      "en": "Every new trap image is compared with prior weeks, making population increases harder to miss."
+    },
+    "t": [
+      "Smart Traps",
+      "Macro Computer Vision",
+      "Edge AI",
+      "LoRa / LTE",
+      "Pest Counting",
+      "Seasonal Trends",
+      "Human Verification",
+      "Citrus / Subtropical"
+    ],
+    "demo": "Demo/AgTech/72-citrus-vision.html",
+    "dossier": {
+      "buyer": {
+        "ge": "ციტრუსის ბაღები, სანერგეები, კოოპერატივები და მცენარეთა დაცვის სერვისები",
+        "en": "Citrus orchards, nurseries, cooperatives, and crop-protection services"
+      },
+      "ticket": {
+        "ge": "საპილოტე კვანძი: $180–$450; პლატფორმა ფასდება მონიტორინგის ზონებით",
+        "en": "Pilot node: $180–$450; platform scales by monitored zones"
+      },
+      "moat": {
+        "ge": "გურიის/სუბტროპიკული ზონის მავნებლების ლოკალური ეტიკეტირებული მონაცემები და სეზონური სერია",
+        "en": "Locally labeled subtropical pest data and seasonal time series"
+      },
+      "hook": {
+        "ge": "ერთი ხაფანგის კვირეული სურათები გადაიქცევა პოპულაციის გრაფიკად და პრიორიტეტულ საველე დავალებად.",
+        "en": "Weekly images from one trap become a population trend and a prioritized scouting task."
+      },
+      "psych": {
+        "ge": "ფერმერი იღებს დროულ სიგნალს და შეუძლია გადაამოწმოს მიზეზი, ნიმუში და მოდელის სანდოობა.",
+        "en": "Growers receive an early signal with access to the evidence, sample, and model confidence."
+      },
+      "luxury": {
+        "ge": "სუბტროპიკული სოფლის მეურნეობისთვის განაწილებული, დაბალი მოვლის მავნებლების ობსერვატორია.",
+        "en": "A distributed, low-maintenance pest observatory for subtropical agriculture."
+      },
+      "mech": {
+        "ge": "მაკრო ოპტიკა, თანაბარი განათება, ხაფანგის ავტომატური კადრი, edge inference, LoRa/LTE backhaul და agronomist review.",
+        "en": "Macro optics, standardized lighting, scheduled trap imaging, edge inference, LoRa/LTE backhaul, and agronomist review."
+      },
+      "edge": {
+        "ge": "მავნებლის სახეობისა და ადგილობრივი სეზონისთვის გაწვრთნილი მონაცემები ამცირებს უნივერსალური image classifier-ის შეცდომებს.",
+        "en": "Pest- and season-specific local datasets reduce errors from generic image classifiers."
+      },
+      "guard": {
+        "ge": "AI-ის სახეობრივი კლასიფიკაცია არის სკაუტინგის დამხმარე სიგნალი; ჩარევა საჭიროებს ექსპერტის დადასტურებას.",
+        "en": "Species classification is a scouting aid; consequential interventions require expert confirmation."
+      },
+      "extra": {
+        "ge": "MVP: ერთი ან ორი სამიზნე სახეობა, სტანდარტიზებული ხაფანგი, ფიქსირებული განათება, დღიური ფოტო და ექსპერტის მიერ მონიშნული dataset.",
+        "en": "MVP: one or two target species, standardized trap, fixed lighting, daily image capture, and expert-labeled dataset."
       }
     },
     "demoLive": false

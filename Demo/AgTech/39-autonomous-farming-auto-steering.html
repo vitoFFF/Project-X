@@ -1,125 +1,750 @@
 <!DOCTYPE html>
-<html lang="ka">
+<html lang="ka" data-theme="dark" data-style-theme="emerald-noir">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>#39 — Autonomous Farming & Auto-Steering | π × ARCHITECT</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="architect-accent" content="#10b981">
+<title>#39 — Autonomous Farming — Sovereign RTK Auto-Steer Retrofit | π × ARCHITECT</title>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;500;600&family=Noto+Serif+Georgian:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var lightPresets = { botanical: 1, champagne: 1, glacier: 1 };
+    var darkPresets = { "emerald-noir": 1, obsidian: 1, "arctic-noir": 1 };
+    var theme = "dark";
+    var preset = "";
+    try {
+      theme = localStorage.getItem("pi_theme") || "dark";
+      preset = localStorage.getItem("pi_theme_preset") || "";
+    } catch (_) {}
+    if (!lightPresets[preset] && !darkPresets[preset]) {
+      preset = theme === "light" ? "botanical" : "emerald-noir";
+    }
+    var polarity = lightPresets[preset] ? "light" : "dark";
+    root.setAttribute("data-theme", polarity);
+    root.setAttribute("data-style-theme", preset);
+
+    var meta = document.querySelector('meta[name="architect-accent"]');
+    var raw = meta ? (meta.getAttribute("content") || "").trim() : "";
+    root.style.setProperty("--accent", /^#[0-9a-fA-F]{6}$/.test(raw) ? raw : "#34d399");
+  })();
+</script>
+
 <style>
+  /* ==========================================================================
+     DEFAULT BEST THEME (DARK): EMERALD SOVEREIGN NOIR
+     ========================================================================== */
   :root {
-    --accent: #d4a024;
-    --accent: #10b981;
-    --gold: #d4a024; --gold-b: #f3c65f;
-    --bg: #07080c;
-    --glass: linear-gradient(160deg, rgba(24,26,34,.72), rgba(10,11,16,.78));
-    --line: rgba(212,160,36,.28);
-    --text: #ece9e0; --muted: #8d919c;
-    --serif: "Cormorant Garamond", "Noto Serif Georgian", Georgia, serif;
-    --sans: "Inter", "Noto Sans Georgian", "Segoe UI", system-ui, sans-serif;
-    --mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+    --accent: #34d399;
+    --gold: #ebd07e;
+    --gold-b: #f3da8b;
+    --gold-m: #c69534;
+    --bg: #070b09;
+    --bg-elevated: rgba(13, 20, 17, 0.86);
+    --bg-nav: rgba(7, 11, 9, 0.86);
+    --glass: linear-gradient(158deg, rgba(18, 28, 23, 0.90), rgba(9, 14, 12, 0.96));
+    --panel-solid: #0f1613;
+    --line: rgba(52, 211, 153, 0.14);
+    --line-strong: rgba(235, 208, 126, 0.26);
+    --line-gold: rgba(232, 192, 92, 0.44);
+    --text: #f6f1e6;
+    --text-soft: #b8c6be;
+    --muted: #7f9288;
+    --pill-bg: rgba(255, 255, 255, 0.045);
+    --btn-active-bg: linear-gradient(135deg, #ebd07e 0%, #c69534 100%);
+    --btn-active-text: #120e05;
+    --btn-active-shadow: 0 6px 18px -4px rgba(226, 184, 87, 0.34);
+    --brand-bg: linear-gradient(145deg, #272013 0%, #141916 100%);
+    --brand-border: rgba(226, 184, 87, 0.46);
+    --brand-text: #ebd07e;
+    --hero-title-grad: linear-gradient(125deg, #f6f1e6 25%, #f3da8b 68%, var(--accent) 100%);
+    --guard-bg: rgba(226, 184, 87, 0.12);
+    --stage-bg: #060b09;
+    --tele-bg: rgba(7, 14, 11, 0.92);
+    --shadow: 0 24px 56px -18px rgba(0, 0, 0, 0.84), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    --radius-panel: 20px;
+    --serif: "Noto Serif Georgian", "Cinzel", Georgia, serif;
+    --sans: "Noto Sans Georgian", "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+    --mono: "JetBrains Mono", "Noto Sans Georgian", ui-monospace, monospace;
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
   }
-  * { box-sizing: border-box; }
-  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--text); font-family: var(--sans); overflow: hidden; -webkit-font-smoothing: antialiased; }
-  #stage { position: fixed; inset: 0; }
-  canvas { display: block; outline: none; }
 
-  /* cinematic overlays */
-  .vignette { position: fixed; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,.62) 100%); z-index: 1; }
-  .grain { position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: .07; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
-  .frame { position: fixed; inset: 10px; pointer-events: none; z-index: 2; }
-  .frame i { position: absolute; width: 22px; height: 22px; border: 1px solid var(--gold); opacity: .55; }
-  .frame i:nth-child(1) { top: 0; left: 0; border-right: 0; border-bottom: 0; }
-  .frame i:nth-child(2) { top: 0; right: 0; border-left: 0; border-bottom: 0; }
-  .frame i:nth-child(3) { bottom: 0; left: 0; border-right: 0; border-top: 0; }
-  .frame i:nth-child(4) { bottom: 0; right: 0; border-left: 0; border-top: 0; }
-
-  .panel { position: fixed; z-index: 3; background: var(--glass); border: 1px solid rgba(255,255,255,.07);
-    border-radius: 14px; backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
-    box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); padding: 16px 18px; }
-  .panel::before { content: ""; position: absolute; left: 18px; right: 18px; top: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .7; }
-
-  #head { top: 28px; left: 28px; width: min(430px, calc(100vw - 56px)); }
-  #badge { font: 500 10.5px/1 var(--mono); letter-spacing: .22em; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-  #badge::before { content: ""; width: 22px; height: 1px; background: var(--gold); }
-  #title { font: 700 27px/1.15 var(--serif); margin: 0 0 6px; letter-spacing: .01em; background: linear-gradient(100deg, #fff 20%, var(--gold-b)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  #subtitle { font-size: 13px; line-height: 1.5; color: var(--muted); margin: 0 0 12px; }
-  #status { display: inline-flex; align-items: center; gap: 8px; font: 500 10.5px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; padding: 6px 11px; border-radius: 99px; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, transparent); }
-  #status::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 10px var(--accent); animation: pulse 1.8s ease-in-out infinite; }
-  @keyframes pulse { 50% { opacity: .35; transform: scale(.7); } }
-  #tags { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 6px; }
-  #tags span { font: 400 10px/1 var(--mono); letter-spacing: .04em; padding: 5px 8px; border: 1px solid rgba(255,255,255,.1); border-radius: 6px; color: var(--muted); }
-
-  #brand { position: fixed; z-index: 3; top: 24px; left: 50%; transform: translateX(-50%); font: 600 12px/1 var(--mono); letter-spacing: .5em; color: var(--gold); opacity: .8; pointer-events: none; text-shadow: 0 0 18px rgba(212,160,36,.5); }
-
-  #kpis { top: 28px; right: 28px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 330px; max-width: calc(100vw - 56px); }
-  .kpi { padding: 10px 12px; border-radius: 10px; background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.05); }
-  .kpi small { display: block; font: 400 9.5px/1.3 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; min-height: 12px; }
-  .kpi b { font: 600 19px/1 var(--mono); color: var(--accent); text-shadow: 0 0 16px color-mix(in srgb, var(--accent) 55%, transparent); }
-
-  #controls { bottom: 28px; left: 28px; width: 340px; max-width: calc(100vw - 56px); }
-  .ctitle { font: 500 9.5px/1 var(--mono); letter-spacing: .24em; color: var(--gold); margin-bottom: 14px; text-transform: uppercase; }
-  .row { margin-bottom: 14px; } .row:last-child { margin-bottom: 0; }
-  .row label { display: flex; justify-content: space-between; align-items: baseline; font-size: 12px; margin-bottom: 8px; color: var(--text); }
-  .row label span:last-child { font: 500 12px var(--mono); color: var(--accent); }
-  input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 3px; border-radius: 3px; outline: none; cursor: pointer;
-    background: linear-gradient(90deg, var(--accent) var(--p, 50%), rgba(255,255,255,.12) var(--p, 50%)); }
-  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; border-radius: 50%; background: radial-gradient(circle, #fff 20%, var(--gold-b) 70%); border: 1px solid var(--gold); box-shadow: 0 0 14px rgba(243,198,95,.7); }
-  input[type=range]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--gold-b); border: 1px solid var(--gold); box-shadow: 0 0 14px rgba(243,198,95,.7); }
-
-  #buttons { bottom: 28px; right: 28px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; max-width: calc(100vw - 56px); padding: 12px; }
-  button { font: 500 11px/1 var(--sans); letter-spacing: .04em; color: var(--text); background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 8px; padding: 9px 13px; cursor: pointer; transition: all .2s; }
-  button:hover { border-color: var(--gold); color: var(--gold-b); box-shadow: 0 0 18px rgba(212,160,36,.25); transform: translateY(-1px); }
-  button.on { border-color: var(--accent); color: var(--accent); }
-
-  #inspect { top: 50%; right: 28px; transform: translateY(-50%) translateX(12px); width: 290px; opacity: 0; pointer-events: none; transition: all .35s cubic-bezier(.2,.8,.2,1); border-left: 2px solid var(--gold); }
-  #inspect.show { opacity: 1; transform: translateY(-50%); pointer-events: auto; }
-  #inspect h4 { margin: 0 0 8px; font: 700 19px/1.2 var(--serif); color: var(--gold-b); }
-  #inspect p { margin: 0; font-size: 12.5px; line-height: 1.65; color: #cfccc3; }
-  #hint { position: fixed; z-index: 3; bottom: 34px; left: 50%; transform: translateX(-50%); font: 400 10.5px var(--mono); letter-spacing: .14em; color: var(--muted); pointer-events: none; text-align: center; text-transform: uppercase; }
-
-  #veil { position: fixed; inset: 0; z-index: 9; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; transition: opacity 1.1s ease .2s, visibility 0s 1.4s; }
-  #veil.out { opacity: 0; visibility: hidden; }
-  #veil .pi { font: 600 56px var(--serif); color: var(--gold-b); text-shadow: 0 0 40px rgba(212,160,36,.6); animation: pulse2 1.6s ease-in-out infinite; }
-  #veil .bar { width: 160px; height: 1px; background: rgba(255,255,255,.1); overflow: hidden; }
-  #veil .bar::after { content: ""; display: block; width: 40%; height: 100%; background: var(--gold); animation: slide 1.1s linear infinite; }
-  @keyframes slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
-  @keyframes pulse2 { 50% { opacity: .55; } }
-
-  #err { position: fixed; z-index: 10; left: 28px; right: 28px; bottom: 100px; display: none; background: rgba(58,13,18,.92); border: 1px solid #a33; color: #fcc; padding: 12px 14px; border-radius: 10px; font: 12px var(--mono); white-space: pre-wrap; }
-
-  @media (max-width: 860px) {
-    #brand, #hint { display: none; }
-    #title { font-size: 22px; }
-    #kpis { top: auto; bottom: 250px; right: 14px; left: 14px; width: auto; max-width: none; }
-    #head { top: 14px; left: 14px; } #controls { bottom: 14px; left: 14px; right: 14px; width: auto; }
-    #buttons { display: none; } #inspect { top: auto; bottom: 340px; right: 14px; transform: none; }
-    .frame { display: none; }
+  /* DARK 2: OBSIDIAN SOVEREIGN */
+  :root[data-style-theme="obsidian"] {
+    --gold: #d4a024;
+    --gold-b: #f3c65f;
+    --gold-m: #c48f17;
+    --bg: #05080f;
+    --bg-elevated: rgba(13, 19, 32, 0.82);
+    --bg-nav: rgba(5, 8, 15, 0.84);
+    --glass: linear-gradient(155deg, rgba(17, 24, 40, 0.86), rgba(8, 12, 22, 0.94));
+    --panel-solid: #0d1220;
+    --line: rgba(255, 255, 255, 0.088);
+    --line-strong: rgba(255, 255, 255, 0.16);
+    --line-gold: rgba(212, 160, 36, 0.36);
+    --text: #f8fafc;
+    --text-soft: #cbd5e1;
+    --muted: #94a3b8;
+    --btn-active-bg: linear-gradient(135deg, #f3c65f 0%, #c48f17 100%);
+    --btn-active-text: #090d16;
+    --btn-active-shadow: 0 8px 22px -6px rgba(212, 160, 36, 0.35);
+    --brand-bg: linear-gradient(135deg, rgba(212, 160, 36, 0.16), color-mix(in srgb, var(--accent) 16%, transparent));
+    --brand-border: rgba(212, 160, 36, 0.36);
+    --brand-text: #f3c65f;
+    --hero-title-grad: linear-gradient(125deg, #f8fafc 25%, #f3c65f 70%, var(--accent) 100%);
+    --guard-bg: rgba(212, 160, 36, 0.12);
+    --stage-bg: #060912;
+    --tele-bg: rgba(6, 10, 19, 0.88);
   }
+
+  /* DARK 3: ARCTIC MIDNIGHT GLASS */
+  :root[data-style-theme="arctic-noir"] {
+    --gold: #38bdf8;
+    --gold-b: #7dd3fc;
+    --gold-m: #0d9488;
+    --bg: #050b14;
+    --bg-elevated: rgba(11, 21, 36, 0.78);
+    --bg-nav: rgba(5, 11, 20, 0.80);
+    --glass: linear-gradient(158deg, rgba(14, 28, 48, 0.80), rgba(7, 14, 26, 0.90));
+    --panel-solid: #0a1626;
+    --line: rgba(56, 189, 248, 0.15);
+    --line-strong: rgba(56, 189, 248, 0.28);
+    --line-gold: rgba(45, 212, 191, 0.46);
+    --text: #eef6ff;
+    --text-soft: #bcd0e3;
+    --muted: #7893ad;
+    --pill-bg: rgba(56, 189, 248, 0.055);
+    --btn-active-bg: linear-gradient(135deg, #38bdf8 0%, #0d9488 100%);
+    --btn-active-text: #04131c;
+    --btn-active-shadow: 0 6px 20px rgba(56, 189, 248, 0.30);
+    --brand-bg: linear-gradient(145deg, #0d2236 0%, #071422 100%);
+    --brand-border: rgba(56, 189, 248, 0.42);
+    --brand-text: #38bdf8;
+    --hero-title-grad: linear-gradient(125deg, #eef6ff 25%, #7dd3fc 66%, #2dd4bf 100%);
+    --guard-bg: rgba(56, 189, 248, 0.11);
+    --stage-bg: #040912;
+    --tele-bg: rgba(5, 13, 24, 0.92);
+  }
+
+  /* ==========================================================================
+     LIGHT 1 (BEST LIGHT DEFAULT): ROYAL BOTANICAL EMERALD
+     ========================================================================== */
+  :root[data-theme="light"],
+  :root[data-style-theme="botanical"] {
+    --gold: #966a17;
+    --gold-b: #d8b25d;
+    --gold-m: #b58932;
+    --bg: #eaefe9;
+    --bg-elevated: rgba(250, 252, 249, 0.92);
+    --bg-nav: rgba(234, 239, 233, 0.88);
+    --glass: linear-gradient(160deg, #fcfdfb 0%, #f4f8f4 100%);
+    --panel-solid: #fcfdfb;
+    --line: #cddbd0;
+    --line-strong: #b4c8b8;
+    --line-gold: #b58932;
+    --text: #0e281e;
+    --text-soft: #3f574c;
+    --muted: #657b70;
+    --pill-bg: #f1f6f1;
+    --btn-active-bg: linear-gradient(135deg, #d8b25d 0%, #b58932 100%);
+    --btn-active-text: #0f241c;
+    --btn-active-shadow: 0 4px 12px rgba(181, 137, 50, 0.30);
+    --brand-bg: linear-gradient(145deg, #174e3b 0%, #0d3125 100%);
+    --brand-border: #b68d3a;
+    --brand-text: #edd28d;
+    --hero-title-grad: linear-gradient(125deg, #0e281e 30%, #113d2e 65%, #966a17 100%);
+    --guard-bg: #f7f2e3;
+    --stage-bg: #dbe5db;
+    --tele-bg: rgba(12, 34, 25, 0.94);
+    --shadow: 0 14px 36px -14px rgba(14, 48, 36, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  }
+
+  /* LIGHT 2: CHAMPAGNE HAUTE COUTURE */
+  :root[data-style-theme="champagne"] {
+    --gold: #9c5b27;
+    --gold-b: #c98b55;
+    --gold-m: #9b5e2e;
+    --bg: #f8efe4;
+    --bg-elevated: rgba(255, 251, 245, 0.92);
+    --bg-nav: rgba(248, 239, 228, 0.88);
+    --glass: linear-gradient(160deg, #fffcf8 0%, #faf1e6 100%);
+    --panel-solid: #fffcf8;
+    --line: #e7d4bf;
+    --line-strong: #d9bfa3;
+    --line-gold: #be7b42;
+    --text: #2c1d13;
+    --text-soft: #624a3a;
+    --muted: #8b715f;
+    --pill-bg: #f6ebde;
+    --btn-active-bg: linear-gradient(135deg, #c98b55 0%, #9b5e2e 100%);
+    --btn-active-text: #fffcf7;
+    --btn-active-shadow: 0 4px 14px rgba(155, 94, 46, 0.28);
+    --brand-bg: linear-gradient(145deg, #f3dec8 0%, #e1bd98 100%);
+    --brand-border: #cfa073;
+    --brand-text: #6a3b18;
+    --hero-title-grad: linear-gradient(125deg, #2c1d13 30%, #7a411a 68%, #b87339 100%);
+    --guard-bg: #fbeee0;
+    --stage-bg: #eee0cf;
+    --tele-bg: rgba(34, 21, 14, 0.93);
+    --shadow: 0 16px 38px -14px rgba(96, 56, 26, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+
+  /* LIGHT 3: ARCTIC FROSTED GLASS */
+  :root[data-style-theme="glacier"] {
+    --gold: #0369a1;
+    --gold-b: #0ea5e9;
+    --gold-m: #0d9488;
+    --bg: #edf3f8;
+    --bg-elevated: rgba(255, 255, 255, 0.78);
+    --bg-nav: rgba(237, 243, 248, 0.76);
+    --glass: linear-gradient(155deg, rgba(255, 255, 255, 0.84), rgba(240, 248, 255, 0.74));
+    --panel-solid: rgba(255, 255, 255, 0.96);
+    --line: rgba(191, 219, 238, 0.90);
+    --line-strong: rgba(147, 197, 253, 0.88);
+    --line-gold: #0ea5e9;
+    --text: #0f2236;
+    --text-soft: #435b72;
+    --muted: #6b8197;
+    --pill-bg: rgba(240, 247, 253, 0.86);
+    --btn-active-bg: linear-gradient(135deg, #0ea5e9 0%, #0d9488 100%);
+    --btn-active-text: #ffffff;
+    --btn-active-shadow: 0 4px 14px rgba(14, 165, 233, 0.28);
+    --brand-bg: linear-gradient(145deg, #e0f2fe 0%, #bae6fd 100%);
+    --brand-border: #7dd3fc;
+    --brand-text: #0369a1;
+    --hero-title-grad: linear-gradient(125deg, #0f2236 30%, #0369a1 68%, #0d9488 100%);
+    --guard-bg: rgba(224, 242, 254, 0.76);
+    --stage-bg: #d7e6f2;
+    --tele-bg: rgba(10, 25, 41, 0.92);
+    --shadow: 0 18px 42px -16px rgba(14, 58, 94, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 82px; overflow-x: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+    transition: background-color 0.35s var(--ease), color 0.3s ease;
+  }
+  a, button, input { font: inherit; color: inherit; }
+  a { text-decoration: none; }
+  button { background: none; border: none; cursor: pointer; }
+
+  .ambient-glow {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background:
+      radial-gradient(ellipse 68% 54% at 15% 10%, color-mix(in srgb, var(--gold-b) 13%, transparent), transparent 65%),
+      radial-gradient(ellipse 60% 52% at 86% 24%, color-mix(in srgb, var(--accent) 13%, transparent), transparent 68%);
+    transition: background 0.4s ease;
+  }
+
+  :root[data-style-theme="botanical"] .ambient-glow {
+    background:
+      radial-gradient(circle at 18% 12%, rgba(17, 61, 46, 0.11) 0%, transparent 54%),
+      radial-gradient(circle at 86% 14%, rgba(182, 141, 58, 0.13) 0%, transparent 50%);
+  }
+
+  :root[data-style-theme="champagne"] .ambient-glow {
+    background:
+      radial-gradient(circle at 15% 15%, rgba(201, 139, 86, 0.20) 0%, transparent 55%),
+      radial-gradient(circle at 86% 24%, rgba(158, 98, 51, 0.10) 0%, transparent 50%);
+  }
+
+  :root[data-style-theme="glacier"] .ambient-glow {
+    background:
+      radial-gradient(circle at 16% 15%, rgba(14, 165, 233, 0.16) 0%, transparent 52%),
+      radial-gradient(circle at 84% 24%, rgba(20, 184, 166, 0.14) 0%, transparent 52%);
+  }
+
+  .wrap { width: min(1360px, calc(100% - 44px)); margin-inline: auto; position: relative; z-index: 2; }
+  @media (max-width: 720px) { .wrap { width: calc(100% - 28px); } }
+
+  /* Polymorphic Archetype Skins */
+  body[data-archetype="tactical-cv"] { --radius-panel: 10px; }
+  body[data-archetype="cad-horology"] { --radius-panel: 14px; }
+  body[data-archetype="spatial-atlas"] { --radius-panel: 22px; }
+  body[data-archetype="product-stage"] { --radius-panel: 26px; }
+
+  .panel {
+    position: relative;
+    background: var(--glass);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-panel);
+    backdrop-filter: blur(18px) saturate(145%);
+    -webkit-backdrop-filter: blur(18px) saturate(145%);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+  }
+  .panel::before {
+    content: "";
+    position: absolute;
+    left: 20px; right: 20px; top: 0; height: 1.5px;
+    background: linear-gradient(90deg, transparent, var(--accent), var(--gold-b), transparent);
+    opacity: 0.45;
+    pointer-events: none;
+  }
+  :root[data-style-theme="glacier"] .panel,
+  :root[data-style-theme="arctic-noir"] .panel {
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+  }
+
+  /* Sticky Top Navigation */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--bg-nav);
+    backdrop-filter: blur(22px) saturate(165%);
+    -webkit-backdrop-filter: blur(22px) saturate(165%);
+    border-bottom: 1px solid var(--line);
+    transition: background-color 0.35s ease, border-color 0.35s ease;
+  }
+  .topbar-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+    font-family: "Cinzel", serif; font-weight: 800; font-size: 19px; color: var(--brand-text);
+    background: var(--brand-bg);
+    border: 1px solid var(--brand-border); flex-shrink: 0;
+  }
+  .brand-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+  .brand-txt strong { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: 0.08em; white-space: nowrap; color: var(--text); }
+  .brand-txt span { font-family: var(--mono); font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 3px; padding: 4px; border-radius: 999px;
+    background: var(--bg-elevated); border: 1px solid var(--line);
+  }
+  .nav-links a {
+    padding: 6px 13px; border-radius: 999px; font-size: 12px; font-weight: 600; color: var(--text-soft);
+    white-space: nowrap; transition: all 0.2s var(--ease);
+  }
+  .nav-links a:hover { color: var(--text); background: var(--pill-bg); }
+  @media (max-width: 1060px) { .nav-links { display: none; } }
+
+  /* Royal Botanical Emerald floating dark-emerald nav & header buttons */
+  :root[data-style-theme="botanical"] .nav-links {
+    background: rgba(14, 51, 39, 0.94);
+    border: 1px solid rgba(206, 173, 102, 0.28);
+    box-shadow: 0 10px 28px rgba(12, 42, 31, 0.16);
+  }
+  :root[data-style-theme="botanical"] .nav-links a { color: #bfd2c9; }
+  :root[data-style-theme="botanical"] .nav-links a:hover { color: #ffffff; background: rgba(255, 255, 255, 0.09); }
+  :root[data-style-theme="botanical"] .actions .pill-btn:not(.gold) {
+    background: rgba(14, 51, 39, 0.94);
+    border-color: rgba(206, 173, 102, 0.28);
+    color: #f4efe0;
+  }
+  :root[data-style-theme="botanical"] .actions .pill-btn:not(.gold):hover {
+    border-color: #d8b25d;
+    color: #ffffff;
+  }
+
+  .actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+  .pill-btn {
+    height: 34px; padding: 0 11px; border-radius: 999px; border: 1px solid var(--line);
+    background: var(--bg-elevated); font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    color: var(--text-soft); display: inline-flex; align-items: center; gap: 5px;
+    transition: all 0.2s var(--ease); white-space: nowrap;
+  }
+  .pill-btn:hover { border-color: var(--line-gold); color: var(--text); transform: translateY(-1px); }
+  .pill-btn.on { border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+  .pill-btn.gold { background: var(--btn-active-bg); color: var(--btn-active-text); border-color: transparent; box-shadow: var(--btn-active-shadow); }
+  @media (max-width: 600px) { .hide-xs { display: none; } }
+
+  /* Header 6-Theme Dropdown */
+  .theme-dd { position: relative; }
+  .theme-menu {
+    position: absolute; top: calc(100% + 9px); right: 0; width: min(310px, calc(100vw - 24px));
+    padding: 13px; border-radius: 16px; background: var(--panel-solid); border: 1px solid var(--line-gold);
+    box-shadow: var(--shadow); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+    opacity: 0; visibility: hidden; transform: translateY(-6px) scale(0.98); transform-origin: top right;
+    transition: opacity 0.2s var(--ease), transform 0.2s var(--ease), visibility 0.2s; z-index: 120;
+  }
+  .theme-dd.open .theme-menu { opacity: 1; visibility: visible; transform: translateY(0) scale(1); }
+  .tm-lbl {
+    font-family: var(--mono); font-size: 9.5px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: flex; justify-content: space-between;
+  }
+  .tm-list { display: flex; flex-direction: column; gap: 4px; }
+  .tm-item {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px; width: 100%;
+    padding: 7px 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--pill-bg);
+    font-size: 11.5px; font-weight: 600; color: var(--text); text-align: left; transition: all 0.18s;
+  }
+  .tm-item:hover { border-color: var(--line-gold); transform: translateX(2px); }
+  .tm-item.active { border-color: var(--line-gold); background: color-mix(in srgb, var(--gold-b) 16%, transparent); }
+  .tm-dots { display: flex; gap: 3px; flex-shrink: 0; }
+  .tm-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; border: 1px solid rgba(128,128,128,0.3); }
+  .tm-div { height: 1px; background: var(--line); margin: 9px 0; }
+  @media (max-width: 520px) {
+    .theme-menu { position: fixed; top: 70px; left: 12px; right: 12px; width: auto; }
+  }
+
+  /* Hero + 3D Digital Twin Stage */
+  .hero { padding: 30px 0 54px; }
+  .hero-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 22px; }
+  .badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 11px; }
+  .badge-code {
+    padding: 5px 12px; border-radius: 999px; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    background: color-mix(in srgb, var(--gold-b) 15%, transparent); color: var(--gold); border: 1px solid var(--line-gold);
+  }
+  :root[data-style-theme="botanical"] .badge-code {
+    background: #113d2e; border-color: #b68d3a; color: #ecd18a;
+  }
+  .status-chip {
+    display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+    font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent);
+    border: 1px solid color-mix(in srgb, var(--accent) 36%, transparent);
+  }
+  :root[data-theme="light"] .status-chip {
+    color: color-mix(in srgb, var(--accent) 70%, #0b1120);
+  }
+  .status-chip i { width: 6px; height: 6px; border-radius: 50%; background: currentColor; box-shadow: 0 0 8px currentColor; }
+
+  h1.hero-title {
+    font-family: var(--serif); font-size: clamp(26px, 3.8vw, 44px); font-weight: 700; line-height: 1.2;
+    letter-spacing: -0.02em; margin-bottom: 10px;
+    background: var(--hero-title-grad);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero-tagline { font-size: clamp(14.5px, 1.7vw, 17px); color: var(--text-soft); max-width: 780px; margin-bottom: 12px; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .hero-tags span {
+    font-family: var(--mono); font-size: 10.5px; padding: 3.5px 9px; border-radius: 7px;
+    background: var(--pill-bg); border: 1px solid var(--line); color: var(--text-soft);
+  }
+
+  .hero-metrics { display: grid; grid-template-columns: repeat(2, minmax(135px, 1fr)); gap: 9px; min-width: 285px; }
+  @media (max-width: 820px) { .hero-metrics { width: 100%; } }
+  .hmetric { padding: 11px 13px; border-radius: 13px; background: var(--bg-elevated); border: 1px solid var(--line); }
+  .hmetric small { display: block; font-family: var(--mono); font-size: 9.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+  .hmetric strong { display: block; font-family: var(--serif); font-size: 17px; color: var(--gold); margin-top: 2px; }
+
+  /* Interactive 3D Workspace Card */
+  .twin-shell { border-radius: 26px; border: 1px solid var(--line-gold); }
+  .twin-shell::before { display: none; }
+  .twin-grid { display: grid; grid-template-columns: minmax(0, 1fr) 365px; min-height: 575px; }
+  @media (max-width: 1080px) { .twin-grid { grid-template-columns: 1fr; } }
+
+  .twin-viewport { position: relative; min-height: 575px; background: var(--stage-bg); }
+  @media (max-width: 720px) { .twin-viewport { min-height: 400px; } }
+  #stage-canvas-host { position: absolute; inset: 0; }
+  #stage-canvas-host canvas { display: block; width: 100% !important; height: 100% !important; outline: none; }
+
+  .twin-hud-top {
+    position: absolute; top: 14px; left: 14px; right: 14px; z-index: 4;
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; flex-wrap: wrap; pointer-events: none;
+  }
+  .twin-bar {
+    pointer-events: auto; display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+    border-radius: 13px; background: var(--bg-elevated); border: 1px solid var(--line); backdrop-filter: blur(12px);
+  }
+  .cam-btn {
+    padding: 6px 11px; border-radius: 9px; font-family: var(--mono); font-size: 10.5px; font-weight: 700;
+    color: var(--text-soft); transition: all 0.2s;
+  }
+  .cam-btn:hover { background: var(--pill-bg); color: var(--text); }
+  .cam-btn.on { background: var(--btn-active-bg); color: var(--btn-active-text); box-shadow: var(--btn-active-shadow); }
+
+  #compass-pill {
+    pointer-events: auto; padding: 7px 12px; border-radius: 11px; background: var(--bg-elevated);
+    border: 1px solid var(--line); font-family: var(--mono); font-size: 10px; font-weight: 700; color: var(--gold);
+    font-variant-numeric: tabular-nums; backdrop-filter: blur(12px);
+  }
+
+  .inspect-toast {
+    position: absolute; left: 14px; bottom: 14px; width: min(390px, calc(100% - 28px));
+    padding: 12px 15px; border-radius: 15px; background: var(--bg-elevated);
+    border: 1px solid var(--line-gold); border-left: 4px solid var(--accent);
+    backdrop-filter: blur(16px); z-index: 4; transition: opacity 0.25s;
+  }
+  .ins-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; margin-bottom: 3px; }
+  .ins-k { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; text-transform: uppercase; }
+  .ins-t { font-family: var(--serif); font-size: 15px; font-weight: 700; margin-bottom: 3px; color: var(--text); }
+  .ins-d { font-size: 12px; color: var(--text-soft); line-height: 1.5; }
+  .ins-close { display: none; font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 2px 6px; border-radius: 6px; background: var(--pill-bg); }
+  .inspect-toast.selected .ins-close { display: inline-block; }
+
+  /* Right Sidebar (Controls, KPIs & Signal Canvas) */
+  .twin-sidebar {
+    padding: 18px; border-left: 1px solid var(--line);
+    background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+    display: flex; flex-direction: column; gap: 13px;
+  }
+  @media (max-width: 1080px) { .twin-sidebar { border-left: 0; border-top: 1px solid var(--line); } }
+
+  .sb-head {
+    font-family: var(--mono); font-size: 10px; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; color: var(--gold); display: flex; justify-content: space-between; align-items: center;
+  }
+  .ctrl-box { padding: 12px; border-radius: 13px; background: var(--pill-bg); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 11px; }
+  .ctrl-row label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; margin-bottom: 5px; }
+  .ctrl-row label span:last-child { font-family: var(--mono); color: var(--gold); font-size: 11px; font-variant-numeric: tabular-nums; }
+  .ctrl-seg { display: flex; gap: 4px; background: var(--bg-elevated); padding: 3px; border-radius: 999px; border: 1px solid var(--line); }
+  .ctrl-seg button { flex: 1; height: 24px; border-radius: 999px; font-family: var(--mono); font-size: 10px; font-weight: 600; color: var(--text-soft); padding: 0 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: all 0.18s; }
+  .ctrl-seg button.on { background: var(--btn-active-bg); color: var(--btn-active-text); font-weight: 700; }
+  .ctrl-btn { width: 100%; height: 28px; border-radius: 999px; border: 1px solid var(--line-gold); background: color-mix(in srgb, var(--gold-b) 12%, transparent); font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--text); transition: all 0.18s; }
+  .ctrl-btn.on { background: var(--btn-active-bg); color: var(--btn-active-text); border-color: transparent; }
+
+  input[type=range] {
+    -webkit-appearance: none; appearance: none; width: 100%; height: 4.5px; border-radius: 99px; cursor: pointer;
+    background: linear-gradient(90deg, var(--gold-b) var(--p, 50%), var(--line-strong) var(--p, 50%));
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+    background: var(--gold-b); border: 2px solid var(--panel-solid); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+  .kpi { padding: 9px 10px 7px; border-radius: 11px; background: var(--pill-bg); border: 1px solid var(--line); }
+  .kpi small { display: block; font-family: var(--mono); font-size: 9px; text-transform: uppercase; color: var(--muted); min-height: 22px; line-height: 1.25; }
+  .kpi b { display: block; font-family: var(--mono); font-size: 15px; font-variant-numeric: tabular-nums; color: var(--gold); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .kpi-spark { display: block; width: 100%; height: 16px; margin-top: 3px; opacity: 0.85; }
+  .kpi-spark path { fill: none; stroke: var(--gold-b); stroke-width: 1.6; stroke-linecap: round; }
+
+  #telemetry-card { display: none; padding: 10px; border-radius: 12px; background: var(--pill-bg); border: 1px solid var(--line); }
+  #telemetry-card.show { display: block; }
+  #tele-canvas { display: none; width: 100%; height: 80px; border-radius: 8px; background: var(--tele-bg); border: 1px solid var(--line); }
+  #tele-ticker { display: none; flex-direction: column; gap: 4px; font-family: var(--mono); font-size: 10px; color: var(--text-soft); margin-top: 6px; }
+  .tele-line { padding: 3px 7px; border-radius: 5px; background: var(--bg-elevated); border-left: 2px solid var(--gold-b); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* Luxury Editorial Sections */
+  .sec { padding: 58px 0; border-top: 1px solid var(--line); }
+  @media (max-width: 720px) { .sec { padding: 40px 0; } }
+  .kicker {
+    display: inline-flex; padding: 5px 12px; border-radius: 999px;
+    background: color-mix(in srgb, var(--gold-b) 15%, transparent);
+    border: 1px solid var(--line-gold); color: var(--gold); font-family: var(--mono); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.06em; margin-bottom: 11px;
+  }
+  :root[data-style-theme="botanical"] .kicker {
+    background: #113d2e; border-color: #b68d3a; color: #ecd18a;
+  }
+  .sec-title { font-family: var(--serif); font-size: clamp(23px, 3.2vw, 34px); font-weight: 700; line-height: 1.24; margin-bottom: 10px; color: var(--text); }
+  .sec-desc { color: var(--muted); max-width: 780px; margin-bottom: 24px; font-size: 15px; }
+
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  @media (max-width: 1000px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+  .ecard { padding: 23px; display: flex; flex-direction: column; gap: 8px; }
+  .ecard-num { font-family: "Cinzel", serif; font-size: 26px; font-weight: 800; color: var(--gold); line-height: 1.1; }
+  .ecard-code { font-family: var(--mono); font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.07em; }
+  .ecard-title { font-family: var(--serif); font-size: 17.5px; font-weight: 700; color: var(--text); }
+  .ecard-desc { font-size: 13.4px; color: var(--text-soft); line-height: 1.62; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+  .chip { font-family: var(--mono); font-size: 10.5px; padding: 3.5px 9px; border-radius: 7px; background: var(--pill-bg); border: 1px solid var(--line); color: var(--text-soft); }
+
+  .guardrail {
+    margin-top: 18px; padding: 16px 20px; border-radius: 16px;
+    background: var(--guard-bg); border: 1px solid var(--line-gold); border-left: 4px solid var(--gold-m);
+    font-size: 13.5px; line-height: 1.6; color: var(--text);
+  }
+
+  .tab-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg-elevated);
+    font-family: var(--mono); font-size: 11.5px; font-weight: 700; color: var(--text-soft); transition: all 0.2s;
+  }
+  .tab-btn.active { background: var(--btn-active-bg); color: var(--btn-active-text); border-color: transparent; box-shadow: var(--btn-active-shadow); }
+  .tab-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 680px) { .tab-list { grid-template-columns: 1fr; } }
+  .tab-list li {
+    padding: 12px 14px; border-radius: 12px; background: var(--pill-bg); border: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px; color: var(--text); display: flex; align-items: center; gap: 9px;
+  }
+  .tab-list li::before { content: "◆"; color: var(--gold); font-size: 10px; }
+
+  .principle-pill {
+    padding: 15px 17px; border-radius: 15px; background: var(--pill-bg); border: 1px solid var(--line);
+    font-size: 13.3px; line-height: 1.56; color: var(--text-soft);
+  }
+  .dossier-rich { font-size: 14.5px; line-height: 1.75; color: var(--text-soft); }
+
+  #err {
+    position: fixed; z-index: 90; left: 20px; right: 20px; bottom: 20px; display: none;
+    padding: 12px 16px; border-radius: 12px; background: rgba(68, 14, 22, 0.94); border: 1px solid #e11d48;
+    color: #ffe4e6; font-family: var(--mono); font-size: 12px;
+  }
+
+  footer { padding: 30px 0; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 11.5px; color: var(--muted); }
+  .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+
+  /* === PERF_SHELL_CSS_START === */
+  .sec { content-visibility: auto; contain-intrinsic-size: auto 340px; }
+  @media (max-width: 640px) {
+    .twin-viewport { display: flex; flex-direction: column; min-height: 0; }
+    #stage-canvas-host { position: relative; width: 100%; height: 360px; flex-shrink: 0; }
+    .inspect-toast {
+      position: static;
+      width: 100%;
+      border-radius: 0;
+      border-left: 0;
+      border-right: 0;
+      border-bottom: 0;
+      border-top: 2px solid var(--accent);
+    }
+    #compass-pill { display: none; }
+  }
+  /* === PERF_SHELL_CSS_END === */
+
+  /* === PWA_SHELL_SAFE_START === */
+  .topbar { padding-top: env(safe-area-inset-top, 0px); }
+  footer { padding-bottom: calc(30px + env(safe-area-inset-bottom, 0px)); }
+  @media (display-mode: standalone) {
+    html, body { overscroll-behavior-y: contain; }
+  }
+  /* === PWA_SHELL_SAFE_END === */
 </style>
 </head>
 <body>
-<div id="stage"></div>
-<div class="vignette"></div><div class="grain"></div>
-<div class="frame"><i></i><i></i><i></i><i></i></div>
-<div id="brand">π × ARCHITECT</div>
+<div class="ambient-glow" aria-hidden="true"></div>
 
-<div id="head" class="panel">
-  <div id="badge">#39 // AGTECH</div>
-  <h1 id="title"></h1>
-  <p id="subtitle"></p>
-  <span id="status"></span>
-  <div id="tags"></div>
-</div>
-<div id="kpis" class="panel"></div>
-<div id="controls" class="panel"></div>
-<div id="buttons" class="panel"></div>
-<div id="inspect" class="panel"><h4 id="ins-title"></h4><p id="ins-desc"></p></div>
-<div id="hint"></div>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a id="brand-back" href="../../index.html#/projects" class="brand">
+      <div class="brand-mark">π</div>
+      <div class="brand-txt">
+        <strong id="nav-brand-code">#39 // AGTECH</strong>
+        <span id="nav-brand-sub">π × ARCHITECT // DeepTech Showcase</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Section Navigation">
+      <a href="#twin" id="nav-twin">3D Twin</a>
+      <a href="#vision" id="nav-vision">Vision</a>
+      <a href="#challenges" id="nav-challenges">Domain</a>
+      <a href="#architecture" id="nav-arch">Architecture</a>
+      <a href="#modules" id="nav-modules">Stack</a>
+      <a href="#roadmap" id="nav-road">Roadmap</a>
+    </nav>
+
+    <div class="actions">
+      <button type="button" id="btn-mode" class="pill-btn hide-xs" title="Render Mode (M)">PBR</button>
+      <button type="button" id="btn-shot" class="pill-btn hide-xs" title="Snapshot PNG">PNG</button>
+      <button type="button" id="btn-audio" class="pill-btn hide-xs" title="Audio (S)">SFX</button>
+      <div class="theme-dd" id="theme-dd">
+        <button type="button" id="btn-theme" class="pill-btn" title="Theme &amp; Palette (T)" aria-expanded="false" aria-haspopup="true">☾</button>
+        <div class="theme-menu" id="theme-menu" role="menu">
+          <div class="tm-lbl"><span>LIGHT</span><span>3</span></div>
+          <div class="tm-list">
+            <button type="button" class="tm-item" data-preset="botanical"><span>Royal Botanical Emerald</span><span class="tm-dots"><i style="background:#eaefe9"></i><i style="background:#113d2e"></i><i style="background:#d8b25d"></i></span></button>
+            <button type="button" class="tm-item" data-preset="champagne"><span>Champagne Haute Couture</span><span class="tm-dots"><i style="background:#f8efe4"></i><i style="background:#c98b55"></i><i style="background:#2c1d13"></i></span></button>
+            <button type="button" class="tm-item" data-preset="glacier"><span>Arctic Frosted Glass</span><span class="tm-dots"><i style="background:#edf3f8"></i><i style="background:#0ea5e9"></i><i style="background:#0d9488"></i></span></button>
+          </div>
+          <div class="tm-div"></div>
+          <div class="tm-lbl"><span>DARK</span><span>3</span></div>
+          <div class="tm-list">
+            <button type="button" class="tm-item" data-preset="emerald-noir"><span>Emerald Sovereign Noir</span><span class="tm-dots"><i style="background:#070b09"></i><i style="background:#ebd07e"></i><i style="background:#34d399"></i></span></button>
+            <button type="button" class="tm-item" data-preset="obsidian"><span>Obsidian Sovereign</span><span class="tm-dots"><i style="background:#05080f"></i><i style="background:#d4a024"></i><i style="background:#38bdf8"></i></span></button>
+            <button type="button" class="tm-item" data-preset="arctic-noir"><span>Arctic Midnight Glass</span><span class="tm-dots"><i style="background:#050b14"></i><i style="background:#38bdf8"></i><i style="background:#2dd4bf"></i></span></button>
+          </div>
+        </div>
+      </div>
+      <button type="button" id="btn-lang" class="pill-btn" title="Language (L)">KA</button>
+      <a id="btn-back-link" href="../../index.html#/projects" class="pill-btn gold">← Portfolio</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- HERO + INTERACTIVE 3D DIGITAL TWIN WORKSPACE -->
+  <section class="hero" id="twin">
+    <div class="wrap">
+      <div class="hero-head">
+        <div>
+          <div class="badge-row">
+            <span id="badge" class="badge-code">#39 // AGTECH</span>
+            <span class="status-chip"><i></i><span id="status">ACTIVE</span></span>
+          </div>
+          <h1 class="hero-title" id="title"></h1>
+          <p class="hero-tagline" id="subtitle"></p>
+          <div class="hero-tags" id="tags"></div>
+        </div>
+
+        <div class="hero-metrics" id="hero-metrics"></div>
+      </div>
+
+      <div class="panel twin-shell">
+        <div class="twin-grid">
+          <div class="twin-viewport" id="stage-wrap">
+            <div id="stage-canvas-host"></div>
+
+            <div class="twin-hud-top">
+              <div class="twin-bar" id="cam-pills"></div>
+              <div class="twin-bar">
+                <button type="button" class="cam-btn" id="btn-zoom-in">+</button>
+                <button type="button" class="cam-btn" id="btn-zoom-out">−</button>
+                <button type="button" class="cam-btn" id="btn-tour" title="Tour (G)">Tour</button>
+                <button type="button" class="cam-btn" id="btn-pause" title="Pause (Space)">❚❚</button>
+                <button type="button" class="cam-btn" id="btn-reset" title="Reset (R)">⟲</button>
+              </div>
+              <div id="compass-pill">AZM 042°</div>
+            </div>
+
+            <div class="inspect-toast" id="inspect">
+              <div class="ins-head">
+                <span class="ins-k" id="ins-kicker">3D TWIN INSPECTOR</span>
+                <button type="button" id="ins-close" class="ins-close">✕</button>
+              </div>
+              <div class="ins-t" id="ins-title"></div>
+              <div class="ins-d" id="ins-desc"></div>
+            </div>
+          </div>
+
+          <aside class="twin-sidebar">
+            <div class="sb-head">
+              <span id="sb-ctrl-lbl">INTERACTIVE PARAMETERS</span>
+              <span style="color:var(--accent);">● LIVE 3D</span>
+            </div>
+            <div class="ctrl-box" id="controls"></div>
+
+            <div class="sb-head"><span id="sb-kpi-lbl">LIVE TELEMETRY &amp; METRICS</span></div>
+            <div class="kpi-grid" id="kpis"></div>
+
+            <div id="telemetry-card">
+              <div class="sb-head" style="margin-bottom:6px;"><span id="tele-title">SIGNAL MONITOR</span><span>SYNC</span></div>
+              <canvas id="tele-canvas" width="320" height="80"></canvas>
+              <div id="tele-ticker"></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC EDITORIAL WEBSITE SECTIONS -->
+  <div id="editorial-root"></div>
+</main>
+
+<footer>
+  <div class="wrap foot-inner">
+    <div id="foot-txt">π × ARCHITECT // DeepTech Interactive Venture Showcase</div>
+    <a id="foot-back" href="../../index.html#/projects" class="pill-btn">← Portfolio</a>
+  </div>
+</footer>
+
 <div id="err"></div>
-<div id="veil"><div class="pi">π</div><div class="bar"></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
@@ -131,489 +756,1194 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
 
-<script type="application/json" id="payload">{"i18n": {"ge": {"title": "Clean Georgian title (მხედრული)", "subtitle": "Short Georgian subtitle", "status": "Georgian status", "inspectHint": "დააკლიკეთ 3D ობიექტს ინსპექტირებისთვის", "kpis": ["KPI 1 KA", "KPI 2 KA", "KPI 3 KA", "KPI 4 KA"], "sliders": ["Slider 1 KA", "Slider 2 KA", "Slider 3 KA"], "cameras": ["ხედი 1", "ხედი 2", "ხედი 3"]}, "en": {"title": "English title", "subtitle": "Short English subtitle", "status": "English status", "inspectHint": "Click any 3D element to inspect", "kpis": ["KPI 1 EN", "KPI 2 EN", "KPI 3 EN", "KPI 4 EN"], "sliders": ["Slider 1 EN", "Slider 2 EN", "Slider 3 EN"], "cameras": ["Overview", "Inspect", "Top Radar"]}}, "sliders": [{"key": "param1", "min": 0, "max": 100, "step": 1, "val": 60, "unit": "%"}, {"key": "param2", "min": 0.2, "max": 3, "step": 0.1, "val": 1, "unit": "x"}, {"key": "param3", "min": 10, "max": 40, "step": 0.5, "val": 24, "unit": "°C"}], "cameraPresets": [{"pos": [14, 10, 16], "target": [0, 1.5, 0]}, {"pos": [5, 4.5, 7], "target": [0, 1.8, 0]}, {"pos": [0.1, 24, 0.1], "target": [0, 0, 0]}], "tags": ["Auto-Steer", "RTK GPS", "Computer Vision", "ROS2", "Agri Robotics", "Path Planning"]}</script>
+<script type="application/json" id="payload">{"archetype": "spatial-atlas", "stageFloor": "minimal", "tickerLines": ["R&D DIRECTION", "RTK + ROW GUIDANCE", "SIMULATED TELEMETRY"], "controls": [{"type": "slider", "key": "param1", "min": 0, "max": 100, "step": 1, "val": 60, "unit": "%"}, {"type": "segmented", "key": "param2", "options": ["RTK", "Fused", "Vision"], "val": 1}, {"type": "toggle", "key": "param3", "val": 1}], "i18n": {"ge": {"title": "ავტონომიური მეურნეობა — RTK ავტო-სტირინგის რეტროფიტი", "subtitle": "ხელმისაწვდომი საჭის რეტროფიტი: RTK GPS, რიგის ვიზუალური მიყოლა და ROS2 PID კონტროლი.", "status": "კვლევისა და განვითარების მიმართულება · სიმულაცია", "inspectHint": "დააჭირეთ ტრაქტორს, საბაზო სადგურს ან ნათესის რიგებს დეტალებისთვის.", "kpis": ["სიმულირებული გადახრა", "მოძრაობის სიჩქარე", "მართვის წყარო", "ავტო-სტირინგი"], "controls": ["მართვის სიზუსტე", "ნავიგაციის რეჟიმი", "ავტო-სტირინგი"], "sliders": ["მართვის სიზუსტე", "ნავიგაციის რეჟიმი", "ავტო-სტირინგი"], "cameras": ["ხედი 1", "ხედი 2", "ხედი 3"]}, "en": {"title": "Autonomous Farming — Sovereign RTK Auto-Steer Retrofit", "subtitle": "An affordable steering retrofit combining RTK GPS, visual row following and ROS2 PID control.", "status": "R&D direction · simulation", "inspectHint": "Select the tractor, base station or crop rows to inspect the concept.", "kpis": ["Simulated cross-track error", "Travel speed", "Guidance source", "Auto-steer"], "controls": ["Control precision", "Guidance mode", "Auto-steer"], "sliders": ["Control precision", "Guidance mode", "Auto-steer"], "cameras": ["Overview", "Inspect", "Top View"]}}, "sliders": [{"key": "param1", "min": 0, "max": 100, "step": 1, "val": 60, "unit": "%"}, {"key": "param2", "min": 0, "max": 2, "step": 1, "val": 1, "unit": ""}, {"key": "param3", "min": 0, "max": 1, "step": 1, "val": 1, "unit": ""}], "cameraPresets": [{"pos": [9, 5.5, 10], "target": [0, 0.8, 0]}, {"pos": [4.5, 3, 4.8], "target": [0, 0.8, 0]}, {"pos": [0, 15.5, 0.3], "target": [0, 0, 0]}], "tags": ["Auto-Steer", "RTK GPS", "Computer Vision", "ROS2", "Agri Robotics"], "website": {"ge": {"heroMetrics": [{"label": "სტატუსი", "value": "R&D მიმართულება"}, {"label": "პოზიციონირება", "value": "სანტიმეტრული RTK"}, {"label": "მართვა", "value": "ROS2 + PID"}], "visionTitle": "ავტონომიური მეურნეობა — RTK ავტო-სტირინგის რეტროფიტი", "executiveSummary": "ხელმისაწვდომი ავტო-სტირინგის რეტროფიტი ტრაქტორებისა და მინი-როვერებისთვის აერთიანებს RTK GPS-ს, რიგების ვიზუალურ მიყოლას და ROS2-ზე დაფუძნებულ PID მართვას.", "pillars": [{"metric": "RTK", "title": "ზუსტი პოზიციონირება", "desc": "RTK კორექციები სანტიმეტრული სიზუსტის მიღწევას ისახავს მიზნად."}, {"metric": "ხედვა", "title": "რიგების მიყოლა", "desc": "კომპიუტერული ხედვა კულტურების რიგებს ამოიცნობს და საჭის მართვას ეხმარება."}, {"metric": "ROS2", "title": "რეტროფიტის მართვა", "desc": "ROS2 და PID კონტროლერი სანავიგაციო შეცდომას საჭის ბრძანებად გარდაქმნის."}], "vision": {"title": "არსებული ტექნიკის გაძლიერება", "desc": "ახალი მანქანის შეძენის ნაცვლად, ფერმერს შეუძლია ავტო-სტირინგი თავსებად ტექნიკას დაამატოს."}, "positioning": {"title": "სუვერენული მართვის მიმართულება", "desc": "მოდულური რეტროფიტის მიზანია ფერმის ტექნიკის მართვაზე ადგილობრივი კონტროლის გაძლიერება."}, "challengesTitle": "საველე გამოწვევები", "challengesSubtitle": "სისტემა საჭიროებს შემოწმებას პოზიციონირების, ხედვისა და უსაფრთხოების ცვალებად პირობებში.", "challenges": [{"code": "01 // RTK", "title": "კორექციის საიმედოობა", "desc": "RTK სიზუსტე დამოკიდებულია კორექციის ხელმისაწვდომობასა და სიგნალის ხარისხზე."}, {"code": "02 // ხედვა", "title": "რიგების ცვალებადობა", "desc": "განათებამ, მტვერმა და არასრულმა რიგებმა შეიძლება ვიზუალური ამოცნობა გაართულოს."}, {"code": "03 // მართვა", "title": "ტექნიკის თავსებადობა", "desc": "საჭის მექანიზმი და PID პარამეტრები თითოეული პლატფორმისთვის უნდა შემოწმდეს."}], "guardrail": "საველე გამოცდები უნდა მოიცავდეს ოპერატორის მიერ მართვის დაუყოვნებლივ გადაბარებას და უსაფრთხო გაჩერებას სიგნალის ან სენსორის დაკარგვისას.", "architectureTitle": "რეტროფიტის არქიტექტურა", "architecture": [{"code": "LAYER 01", "title": "პოზიციონირება და აღქმა", "desc": "RTK GPS და ვიზუალური სენსორი მიწოდებენ პოზიციისა და რიგის ინფორმაციას.", "tags": ["RTK GPS", "კომპიუტერული ხედვა"]}, {"code": "LAYER 02", "title": "ნავიგაცია და მართვა", "desc": "ROS2 აერთიანებს სენსორების მონაცემებს, ხოლო PID კონტროლერი საჭის ბრძანებას წარმოქმნის.", "tags": ["ROS2", "PID"]}, {"code": "LAYER 03", "title": "საჭის რეტროფიტი", "desc": "საჭის ამძრავი ბრძანებებს გადასცემს თავსებად ტრაქტორს ან მინი-როვერს.", "tags": ["ავტო-სტირინგი", "აგრორობოტიკა"]}], "tabsTitle": "კვლევის ფოკუსი", "tabs": [{"label": "პოზიციონირება", "items": ["RTK კორექციების მიღება", "პოზიციის ხარისხის მონიტორინგი", "სიგნალის დაკარგვის დამუშავება"]}, {"label": "აღქმა", "items": ["რიგების ვიზუალური ამოცნობა", "გვერდითი გადახრის შეფასება", "ცვალებად პირობებში ტესტირება"]}, {"label": "მართვა", "items": ["PID პარამეტრების მორგება", "საჭის ამძრავის ინტეგრაცია", "ოპერატორის მიერ მართვის გადაბარება"]}], "roadmapTitle": "კვლევიდან საველე გამოცდამდე", "roadmap": [{"phase": "PHASE 01", "title": "სისტემის პროტოტიპი", "desc": "RTK, ვიზუალური აღქმა და ROS2 მართვა ერთ საცდელ პლატფორმაზე გაერთიანდება."}, {"phase": "PHASE 02", "title": "კონტროლირებადი ტესტირება", "desc": "შემოწმდება რიგის მიყოლა, საჭის რეაქცია და უსაფრთხო გადაბარება."}, {"phase": "PHASE 03", "title": "საველე ვალიდაცია", "desc": "რეტროფიტი სხვადასხვა რიგსა და სამუშაო პირობებში შეფასდება."}], "principles": ["01 // ოპერატორის კონტროლი", "02 // მოდულური რეტროფიტი", "03 // საველე ვალიდაცია"]}, "en": {"heroMetrics": [{"label": "Status", "value": "R&D Direction"}, {"label": "Positioning", "value": "Centimeter RTK"}, {"label": "Control", "value": "ROS2 + PID"}], "visionTitle": "Autonomous Farming — Sovereign RTK Auto-Steer Retrofit", "executiveSummary": "An affordable auto-steering retrofit for tractors and mini-rovers combines RTK GPS, visual row following, and ROS2-based PID steering control.", "pillars": [{"metric": "RTK", "title": "Precise positioning", "desc": "RTK corrections aim to enable centimeter-level positioning."}, {"metric": "VISION", "title": "Row following", "desc": "Computer vision detects crop rows to assist steering."}, {"metric": "ROS2", "title": "Retrofit control", "desc": "ROS2 and a PID controller translate navigation error into steering commands."}], "vision": {"title": "Upgrade existing machinery", "desc": "Rather than buying a new vehicle, farmers could add auto-steering to compatible equipment."}, "positioning": {"title": "A sovereign control direction", "desc": "The modular retrofit aims to strengthen local control over farm machinery."}, "challengesTitle": "Field challenges", "challengesSubtitle": "The system needs validation across changing positioning, vision, and safety conditions.", "challenges": [{"code": "01 // RTK", "title": "Correction reliability", "desc": "RTK accuracy depends on correction availability and signal quality."}, {"code": "02 // VISION", "title": "Variable crop rows", "desc": "Lighting, dust, and incomplete rows can make visual detection difficult."}, {"code": "03 // CONTROL", "title": "Machinery compatibility", "desc": "The steering mechanism and PID settings must be verified for each platform."}], "guardrail": "Field trials should include immediate operator takeover and a safe stop on signal or sensor loss.", "architectureTitle": "Retrofit architecture", "architecture": [{"code": "LAYER 01", "title": "Positioning and perception", "desc": "RTK GPS and a visual sensor provide position and crop-row information.", "tags": ["RTK GPS", "Computer Vision"]}, {"code": "LAYER 02", "title": "Navigation and control", "desc": "ROS2 integrates sensor data while a PID controller produces steering commands.", "tags": ["ROS2", "PID"]}, {"code": "LAYER 03", "title": "Steering retrofit", "desc": "A steering actuator applies commands to a compatible tractor or mini-rover.", "tags": ["Auto-Steer", "Agri Robotics"]}], "tabsTitle": "Research focus", "tabs": [{"label": "Positioning", "items": ["RTK correction reception", "Position quality monitoring", "Signal-loss handling"]}, {"label": "Perception", "items": ["Visual row detection", "Lateral error estimation", "Testing in variable conditions"]}, {"label": "Control", "items": ["PID tuning", "Steering actuator integration", "Operator takeover"]}], "roadmapTitle": "From research to field trials", "roadmap": [{"phase": "PHASE 01", "title": "System prototype", "desc": "Integrate RTK, visual perception, and ROS2 control on a test platform."}, {"phase": "PHASE 02", "title": "Controlled testing", "desc": "Evaluate row following, steering response, and safe operator takeover."}, {"phase": "PHASE 03", "title": "Field validation", "desc": "Assess the retrofit across different crop rows and operating conditions."}], "principles": ["01 // Operator control", "02 // Modular retrofit", "03 // Field validation"]}}, "dossier": {"id": "39", "cat": "agtech", "status": {"ge": "R&D მიმართულება", "en": "R&D Direction"}, "category": {"icon": "🌱", "ge": "AgTech", "en": "AgTech"}, "title": {"ge": "ავტონომიური მეურნეობა — RTK ავტო-სტირინგის რეტროფიტი", "en": "Autonomous Farming — Sovereign RTK Auto-Steer Retrofit"}, "summary": {"ge": "ავტონომიური ტრაქტორებისა და მინი-როვერების ავტო-სტირინგი: RTK GPS, ვიზუალური რიგების მიყოლა და PID კონტროლი.", "en": "Affordable auto-steering retrofit combining centimeter RTK GPS, visual row following, and ROS2 PID steering control."}, "detailHtml": {"ge": "", "en": ""}}}</script>
 
 <script>
-// Three.js r147 scene module for dark anodized bases + emissive gold/accent beacons + particles
 function buildWorld(ctx) {
-  const { THREE, world, accent, gold, goldBright, state, makeInspectable } = ctx;
-
-  // Root group
-  const root = new THREE.Group();
-  root.name = "agtech_hub_group";
-
-  // Metallic material: dark anodized
-  const metalMat = new THREE.MeshStandardMaterial({
-    color: 0x121417,
-    metalness: 0.72,
-    roughness: 0.28
-  });
-
-  // Beacon materials (accent and gold)
-  const beaconAccentMat = new THREE.MeshStandardMaterial({
-    color: accent.getHex ? accent.getHex() : accent,
-    emissive: accent.getHex ? accent.clone().multiplyScalar(0.6) : new THREE.Color(accent),
-    emissiveIntensity: 1.0,
-    metalness: 0.2,
-    roughness: 0.15
-  });
-
-  const beaconGoldMat = new THREE.MeshStandardMaterial({
-    color: gold.getHex ? gold.getHex() : gold,
-    emissive: goldBright.getHex ? goldBright.clone().multiplyScalar(1.2) : new THREE.Color(goldBright),
-    emissiveIntensity: 1.2,
-    metalness: 0.3,
-    roughness: 0.12
-  });
-
-  // Create three anodized pedestals with beacons
-  const pedestals = new THREE.Group();
-  for (let i = 0; i < 3; i++) {
-    const pod = new THREE.Group();
-
-    const base = new THREE.Mesh(
-      new THREE.CylinderGeometry(1.1, 1.3, 0.6, 36),
-      metalMat
-    );
-    base.position.y = 0.3;
-    base.castShadow = true;
-    base.receiveShadow = true;
-    pod.add(base);
-
-    const topCap = new THREE.Mesh(
-      new THREE.CircleGeometry(0.9, 32),
-      metalMat
-    );
-    topCap.rotation.x = -Math.PI / 2;
-    topCap.position.y = 0.61;
-    pod.add(topCap);
-
-    // Beacon column
-    const column = new THREE.Mesh(
-      new THREE.CylinderGeometry(0.12, 0.12, 1.2, 16),
-      i === 0 ? beaconAccentMat : beaconGoldMat
-    );
-    column.position.y = 1.2;
-    column.castShadow = false;
-    pod.add(column);
-
-    // Small glowing tip
-    const tipMat = new THREE.MeshStandardMaterial({
-      color: i === 0 ? accent.getHex ? accent.getHex() : accent : gold.getHex ? gold.getHex() : gold,
-      emissive: i === 0 ? (accent.getHex ? accent.clone().multiplyScalar(1.5) : new THREE.Color(accent)) : (goldBright.getHex ? goldBright.clone().multiplyScalar(1.8) : new THREE.Color(goldBright)),
-      emissiveIntensity: 2.0,
-      metalness: 0.1,
-      roughness: 0.05
-    });
-    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.14, 12, 10), tipMat);
-    tip.position.y = 1.8;
-    pod.add(tip);
-
-    // Soft point light for beacon glow
-    const lightColor = i === 0 ? (accent.getHex ? accent.getHex() : accent) : (goldBright.getHex ? goldBright.getHex() : goldBright);
-    const pLight = new THREE.PointLight(lightColor, 0.8, 6, 2);
-    pLight.position.set(0, 1.8, 0);
-    pod.add(pLight);
-
-    // Position pedestals in a triangle
-    const angle = (i / 3) * Math.PI * 2;
-    pod.position.set(Math.cos(angle) * 3.0, 0, Math.sin(angle) * 3.0);
-    pod.rotation.y = -angle;
-    pedestals.add(pod);
+  var T = ctx.THREE, world = ctx.world;
+  ctx.setFloor("minimal");
+  var green = 0x10b981, brass = 0xc8a86a;
+  var soil = new T.MeshStandardMaterial({ color: 0x302a21, roughness: 1 });
+  var ridgeMat = new T.MeshStandardMaterial({ color: 0x493b2b, roughness: 1 });
+  var leaf = new T.MeshStandardMaterial({ color: 0x276f48, roughness: 0.85 });
+  var leafLight = new T.MeshStandardMaterial({ color: 0x4b9b5e, roughness: 0.8 });
+  var dark = new T.MeshStandardMaterial({ color: 0x182326, metalness: 0.65, roughness: 0.38 });
+  var metal = new T.MeshStandardMaterial({ color: 0x9caeaa, metalness: 0.8, roughness: 0.3 });
+  var rubber = new T.MeshStandardMaterial({ color: 0x131a19, roughness: 0.93 });
+  var shell = new T.MeshStandardMaterial({ color: 0x147c5a, metalness: 0.55, roughness: 0.35 });
+  var glow = new T.MeshBasicMaterial({ color: green });
+  var goldMat = new T.MeshStandardMaterial({ color: brass, metalness: 0.75, roughness: 0.35 });
+  function box(parent, w, h, d, mat, x, y, z) {
+    var m = new T.Mesh(new T.BoxGeometry(w, h, d), mat);
+    m.position.set(x, y, z); parent.add(m); return m;
   }
-  root.add(pedestals);
-
-  // Glowing particle cloud inside the hub
-  const particleCount = 240;
-  const positions = new Float32Array(particleCount * 3);
-  const speeds = new Float32Array(particleCount);
-  for (let i = 0; i < particleCount; i++) {
-    const ix = i * 3;
-    positions[ix] = (Math.random() - 0.5) * 4.0;
-    positions[ix + 1] = Math.random() * 2.0 + 0.1;
-    positions[ix + 2] = (Math.random() - 0.5) * 4.0;
-    speeds[i] = 0.2 + Math.random() * 0.8;
+  function cylinder(parent, rt, rb, h, mat, x, y, z, seg) {
+    var m = new T.Mesh(new T.CylinderGeometry(rt, rb, h, seg || 16), mat);
+    m.position.set(x, y, z); parent.add(m); return m;
   }
-  const particleGeo = new THREE.BufferGeometry();
-  particleGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  particleGeo.setAttribute('aSpeed', new THREE.BufferAttribute(speeds, 1));
-
-  const particleMat = new THREE.PointsMaterial({
-    size: 6,
-    sizeAttenuation: true,
-    color: goldBright.getHex ? goldBright.getHex() : goldBright,
-    transparent: true,
-    opacity: 0.85,
-    depthWrite: false,
-    blending: THREE.AdditiveBlending
-  });
-
-  const particles = new THREE.Points(particleGeo, particleMat);
-  particles.position.y = 0.2;
-  root.add(particles);
-
-  // Attach to world
-  world.add(root);
-
-  // Store references for animation
-  state.ag_root = root;
-  state.ag_pedestals = pedestals;
-  state.ag_particles = particles;
-  state.ag_particleSpeeds = speeds;
-  state.ag_particleCount = particleCount;
-  state.ag_beaconLights = pedestals.children.map(g => g.children.find(c => c.type === "PointLight"));
-
-  // Make inspectable with Georgian and English metadata
-  makeInspectable(root, {
-    geTitle: "ავტონომიური მეურნეობა & ავტო-სტირინგი",
-    enTitle: "Autonomous Farming & Auto-Steering",
-    geDesc: "RTK GPS + ვიზუალური რიგების დეტექცია + PID კონტროლი. მიზანი — ხელმისაწვდომი ავტონომია მცირე და საშუალო ფერმებისთვის.",
-    enDesc: "RTK GPS + visual row detection + PID control. Aimed at affordable autonomy for small and medium farms."
-  });
+  function line(points, color, opacity) {
+    var geo = new T.BufferGeometry().setFromPoints(points);
+    return new T.Line(geo, new T.LineBasicMaterial({ color: color, transparent: true, opacity: opacity }));
+  }
+  function inspect(obj, gt, et, gd, ed) {
+    ctx.makeInspectable(obj, { geTitle: gt, enTitle: et, geDesc: gd, enDesc: ed });
+  }
+  var field = new T.Group(); world.add(field);
+  box(field, 11.8, 0.18, 15, soil, 0, -0.12, 0);
+  box(field, 12, 0.12, 15.2, dark, 0, -0.27, 0);
+  var crops = new T.Group(); field.add(crops);
+  var plantGeo = new T.ConeGeometry(0.12, 0.42, 5);
+  var plantGeo2 = new T.ConeGeometry(0.09, 0.27, 5);
+  for (var row = -5; row <= 5; row++) {
+    if (row === 0) continue;
+    var rx = row * 0.95;
+    box(crops, 0.42, 0.12, 14.2, ridgeMat, rx, 0.015, 0);
+    for (var j = 0; j < 28; j++) {
+      var z = -6.8 + j * 0.5;
+      var plant = new T.Mesh(plantGeo, (j + row) % 3 === 0 ? leafLight : leaf);
+      plant.position.set(rx, 0.25, z); plant.rotation.z = 0.12 * Math.sin(j * 1.7 + row);
+      crops.add(plant);
+      var tip = new T.Mesh(plantGeo2, leafLight);
+      tip.position.set(rx + 0.06, 0.35, z); tip.rotation.z = -0.38; crops.add(tip);
+    }
+  }
+  inspect(crops, "ნათესის რიგები", "Crop rows", "ვიზუალური რიგის მიყოლის საცდელი გარემო.", "A test environment for visual row following.");
+  var route = new T.Group(); world.add(route);
+  for (var k = 0; k < 28; k++) {
+    box(route, 0.035, 0.012, 0.28, glow, 0, 0.09, -6.75 + k * 0.5);
+  }
+  route.add(line([new T.Vector3(-0.43, 0.085, -7), new T.Vector3(-0.43, 0.085, 7)], 0x679e7a, 0.5));
+  route.add(line([new T.Vector3(0.43, 0.085, -7), new T.Vector3(0.43, 0.085, 7)], 0x679e7a, 0.5));
+  var base = new T.Group(); base.position.set(-5.35, 0, -5.8); world.add(base);
+  box(base, 0.85, 0.16, 0.85, dark, 0, 0.08, 0);
+  cylinder(base, 0.045, 0.07, 2.35, metal, 0, 1.27, 0);
+  box(base, 0.36, 0.42, 0.2, dark, 0, 0.83, 0);
+  box(base, 0.25, 0.13, 0.025, glow, 0, 0.88, 0.115);
+  cylinder(base, 0.14, 0.18, 0.08, goldMat, 0, 2.48, 0);
+  var panel = box(base, 0.62, 0.035, 0.4, dark, 0.31, 1.75, 0);
+  panel.rotation.z = -0.35;
+  inspect(base, "RTK საბაზო სადგური", "RTK base station", "კორექციების მიწოდების კონცეპტუალური საბაზო სადგური.", "Conceptual base station supplying positioning corrections.");
+  var tractor = new T.Group(); world.add(tractor);
+  box(tractor, 0.72, 0.25, 1.35, dark, 0, 0.48, 0);
+  box(tractor, 0.68, 0.33, 0.66, shell, 0, 0.76, 0.37);
+  box(tractor, 0.55, 0.12, 0.49, metal, 0, 0.97, -0.31);
+  box(tractor, 0.52, 0.45, 0.5, dark, 0, 0.76, -0.32);
+  box(tractor, 0.5, 0.18, 0.025, new T.MeshStandardMaterial({ color: 0x7ab9a6, metalness: 0.2, roughness: 0.25 }), 0, 0.86, -0.055);
+  box(tractor, 0.5, 0.055, 0.045, glow, 0, 0.74, 0.72);
+  var wheels = [], frontSteer = [];
+  for (var side = -1; side <= 1; side += 2) {
+    for (var axle = 0; axle < 2; axle++) {
+      var pivot = new T.Group();
+      pivot.position.set(side * 0.45, 0.34, axle === 0 ? -0.45 : 0.46);
+      tractor.add(pivot);
+      var wheel = cylinder(pivot, axle === 0 ? 0.32 : 0.25, axle === 0 ? 0.32 : 0.25, 0.2, rubber, 0, 0, 0, 24);
+      wheel.rotation.z = Math.PI / 2;
+      var hub = cylinder(pivot, 0.11, 0.11, 0.215, goldMat, 0, 0, 0, 16);
+      hub.rotation.z = Math.PI / 2;
+      wheels.push(wheel);
+      if (axle === 1) frontSteer.push(pivot);
+    }
+  }
+  cylinder(tractor, 0.025, 0.025, 0.48, metal, 0, 1.23, -0.32);
+  cylinder(tractor, 0.13, 0.13, 0.065, goldMat, 0, 1.49, -0.32);
+  box(tractor, 0.17, 0.1, 0.08, dark, 0, 0.91, 0.72);
+  var lens = new T.Mesh(new T.SphereGeometry(0.032, 12, 8), glow);
+  lens.position.set(0, 0.91, 0.77); tractor.add(lens);
+  inspect(tractor, "ავტო-სტირინგის რეტროფიტი", "Auto-steer retrofit", "RTK მიმღები, რიგის სენსორი და ROS2 PID მართვის კონცეფცია.", "RTK receiver, row sensor and ROS2 PID steering concept.");
+  var vision = new T.Group(); tractor.add(vision);
+  var coneGeo = new T.BufferGeometry();
+  coneGeo.setAttribute("position", new T.Float32BufferAttribute([0, 0.88, 0.77, -0.8, 0.06, 3.1, 0.8, 0.06, 3.1], 3));
+  coneGeo.computeVertexNormals();
+  vision.add(new T.Mesh(coneGeo, new T.MeshBasicMaterial({ color: green, transparent: true, opacity: 0.12, side: T.DoubleSide, depthWrite: false })));
+  vision.add(line([new T.Vector3(0, 0.88, 0.77), new T.Vector3(-0.8, 0.06, 3.1), new T.Vector3(0.8, 0.06, 3.1), new T.Vector3(0, 0.88, 0.77)], green, 0.55));
+  var linkGeo = new T.BufferGeometry().setFromPoints([new T.Vector3(), new T.Vector3()]);
+  var link = new T.Line(linkGeo, new T.LineBasicMaterial({ color: brass, transparent: true, opacity: 0.55 }));
+  world.add(link);
+  ctx.farm = { tractor: tractor, vision: vision, link: link, frontSteer: frontSteer, time: 0 };
 }
-
 function updateWorld(ctx, dt) {
-  const { state, setKpi } = ctx;
-  if (!state || !state.ag_root) return;
-
-  // Read interactive parameters
-  const p1 = state.param1 !== undefined ? state.param1 : 60; // intensity %
-  const p2 = state.param2 !== undefined ? state.param2 : 1.0; // speed multiplier
-  const p3 = state.param3 !== undefined ? state.param3 : 24; // temperature
-
-  // Rotate pedestals slowly; speed influenced by param2
-  const rotSpeed = 0.12 * p2;
-  state.ag_pedestals.rotation.y += rotSpeed * dt * 0.001;
-
-  // Beacon glow pulse from param1 and elapsed time
-  const pulse = 0.6 + 0.4 * Math.sin((state.elapsed || 0) * 0.0025 * (1 + p2));
-  const intensity = 0.4 + (p1 / 100) * 1.6 * pulse;
-
-  if (state.ag_beaconLights) {
-    for (let i = 0; i < state.ag_beaconLights.length; i++) {
-      const l = state.ag_beaconLights[i];
-      if (l) l.intensity = intensity * (i === 0 ? 1.0 : 0.9);
-    }
-  }
-
-  // Update emissive intensity on beacon materials (soft)
-  state.ag_pedestals.children.forEach((pod, i) => {
-    pod.traverse(obj => {
-      if (obj.isMesh && obj.material && obj.material.emissive) {
-        obj.material.emissiveIntensity = 0.6 + (p1 / 100) * 1.8 * (i === 0 ? 1.0 : 0.9);
-      }
-    });
-  });
-
-  // Animate particles upward and wrap; speed influenced by param2 and param3 (temperature)
-  const positions = state.ag_particles.geometry.attributes.position.array;
-  const speeds = state.ag_particleSpeeds;
-  const count = state.ag_particleCount;
-  const tempFactor = 0.02 * (p3 / 24); // higher temp -> slightly faster drift
-  for (let i = 0; i < count; i++) {
-    const ix = i * 3;
-    positions[ix + 1] += (speeds[i] * 0.6 * p2 + tempFactor) * dt * 0.001;
-    // gentle horizontal flow
-    positions[ix] += Math.sin((state.elapsed || 0) * 0.001 + i) * 0.0002 * p2 * dt;
-    positions[ix + 2] += Math.cos((state.elapsed || 0) * 0.001 + i * 1.1) * 0.00015 * p2 * dt;
-
-    // wrap when above threshold
-    if (positions[ix + 1] > 3.2) {
-      positions[ix + 1] = 0.1 + Math.random() * 0.6;
-      positions[ix] = (Math.random() - 0.5) * 4.0;
-      positions[ix + 2] = (Math.random() - 0.5) * 4.0;
-    }
-  }
-  state.ag_particles.geometry.attributes.position.needsUpdate = true;
-
-  // Update KPIs (string values)
-  if (typeof setKpi === "function") {
-    setKpi(0, `${Math.round(p1)} %`);
-    setKpi(1, `${p2.toFixed(2)} x`);
-    setKpi(2, `${p3.toFixed(1)} °C`);
-    setKpi(3, `${Math.floor((state.elapsed || 0) / 1000)} s`);
-  }
+  var f = ctx.farm;
+  if (!f) return;
+  var s = ctx.state, enabled = Number(s.param3) >= 0.5;
+  var precision = Math.max(0, Math.min(100, Number(s.param1) || 0)) / 100;
+  var mode = Math.max(0, Math.min(2, Math.round(Number(s.param2) || 0)));
+  if (!s.paused) f.time += Math.min(Math.max(dt || 0, 0), 0.1);
+  var t = f.time, drift = enabled ? 0.04 + (1 - precision) * 0.17 : 0.38;
+  var x = drift * Math.sin(t * 0.8);
+  var z = 6 * Math.sin(t * 0.12);
+  var direction = Math.cos(t * 0.12) >= 0 ? 1 : -1;
+  f.tractor.position.set(x, 0, z);
+  f.tractor.rotation.y = (direction > 0 ? 0 : Math.PI) + direction * drift * 0.11 * Math.cos(t * 0.8);
+  for (var i = 0; i < f.frontSteer.length; i++) f.frontSteer[i].rotation.y = enabled ? -x * 0.45 : 0;
+  f.vision.visible = mode !== 0 && enabled;
+  f.link.visible = mode !== 2 && enabled;
+  var p = f.link.geometry.attributes.position;
+  p.setXYZ(0, -5.35, 2.48, -5.8);
+  p.setXYZ(1, x, 1.49, z);
+  p.needsUpdate = true;
+  f.link.geometry.computeBoundingSphere();
+  ctx.setKpi(0, (Math.abs(x) * 100).toFixed(1) + " cm · sim");
+  ctx.setKpi(1, (s.paused ? 0 : Math.abs(0.72 * Math.cos(t * 0.12)) * 3.6).toFixed(1) + " km/h · sim");
+  ctx.setKpi(2, ["RTK", "RTK + vision", "Vision"][mode]);
+  ctx.setKpi(3, enabled ? "ON" : "OFF");
 }
 </script>
 
 <script>
 (function () {
   "use strict";
-  const $ = (id) => document.getElementById(id);
-  const errBox = $("err");
+  var $ = function (id) { return document.getElementById(id); };
+  var errBox = $("err");
   function showError(msg) { errBox.style.display = "block"; errBox.textContent = "⚠ " + msg; console.error(msg); }
-  if (typeof THREE === "undefined") { showError("Three.js failed to load (check internet connection)."); return; }
+  if (typeof THREE === "undefined") { showError("Three.js r147 failed to load."); return; }
 
-  /* ---------- payload (falls back to built-in preview when opened directly) ---------- */
-  let PAYLOAD = null, PREVIEW = false;
+  var backHref = /\/demo\//i.test(location.pathname) ? "../../index.html#/projects" : "./index.html#/projects";
+  $("brand-back").href = backHref;
+  $("btn-back-link").href = backHref;
+  $("foot-back").href = backHref;
+
+  var PAYLOAD = null, PREVIEW = false;
   try { PAYLOAD = JSON.parse($("payload").textContent); } catch (_) { PREVIEW = true; }
+
   if (PREVIEW) {
     PAYLOAD = {
+      archetype: "cad-horology",
       i18n: {
-        ge: { title: "პრემიუმ დემო სცენა", subtitle: "შაბლონის წინასწარი ხედი — რეალური სცენა გენერირდება n8n-ით.", status: "წინასწარი ხედი", inspectHint: "დააჭირეთ ობიექტს დეტალებისთვის", kpis: ["სიმძლავრე", "ტემპერატურა", "ეფექტურობა", "სტატუსი"], sliders: ["ბრუნვა", "ბზინვარება", "სიმაღლე"], cameras: ["მიმოხილვა", "დეტალი", "ზემოდან"] },
-        en: { title: "Premium Demo Scene", subtitle: "Template preview — the real scene is generated by n8n.", status: "Template Preview", inspectHint: "Click an object for details", kpis: ["Power", "Temperature", "Efficiency", "Status"], sliders: ["Rotation", "Glow", "Height"], cameras: ["Overview", "Inspect", "Top Radar"] }
+        ge: { title: "[ Venture Luxury Site ]", subtitle: "Full scrollable DeepTech website + interactive 3D digital twin.", status: "TEMPLATE", inspectHint: "დააკლიკეთ 3D ობიექტებს დეტალებისთვის.", kpis: ["KPI 01", "KPI 02", "KPI 03", "KPI 04"], sliders: ["Param 1", "Param 2", "Param 3"], cameras: ["3D View", "Inspect", "Top"] },
+        en: { title: "[ Venture Luxury Site ]", subtitle: "Full scrollable DeepTech website + interactive 3D digital twin.", status: "TEMPLATE", inspectHint: "Click any 3D component to inspect details.", kpis: ["KPI 01", "KPI 02", "KPI 03", "KPI 04"], sliders: ["Param 1", "Param 2", "Param 3"], cameras: ["3D View", "Inspect", "Top"] }
       },
-      sliders: [{ key: "param1", min: 0, max: 100, step: 1, val: 60, unit: "%" }, { key: "param2", min: 0, max: 100, step: 1, val: 70, unit: "%" }, { key: "param3", min: 0, max: 100, step: 1, val: 50, unit: "%" }],
-      cameraPresets: [{ pos: [9, 5.5, 10], target: [0, 1.2, 0] }, { pos: [3.5, 2.6, 4.5], target: [0, 1.4, 0] }, { pos: [0, 17, 0.1], target: [0, 0, 0] }],
-      tags: ["Three.js r147", "Preview", "Template"]
+      sliders: [{ key: "param1", min: 0, max: 100, step: 1, val: 50, unit: "%" }, { key: "param2", min: 0, max: 100, step: 1, val: 50, unit: "%" }, { key: "param3", min: 0, max: 100, step: 1, val: 50, unit: "%" }],
+      cameraPresets: [{ pos: [9, 5.5, 10], target: [0, 0.8, 0] }],
+      tags: ["Polymorphic HUD", "3D Twin", "Luxury Editorial"]
     };
-    document.title = "π × ARCHITECT | Template Preview";
-    if ($("badge").textContent.indexOf("__VENTURE" + "_BADGE__") !== -1) $("badge").textContent = "#00 // TEMPLATE PREVIEW";
   }
 
-  let buildFn = typeof buildWorld === "function" ? buildWorld : null;
-  let updateFn = typeof updateWorld === "function" ? updateWorld : null;
-  if (!buildFn || !updateFn) {
-    if (!PREVIEW) { showError("Scene module is missing buildWorld() / updateWorld()."); }
-    buildFn = demoBuild; updateFn = demoUpdate;
+  function inferArchetype() {
+    if (PAYLOAD.archetype && String(PAYLOAD.archetype).trim()) return String(PAYLOAD.archetype).trim();
+    var b = ($("badge").textContent || "").toUpperCase();
+    if (b.indexOf("VISION") !== -1) return "tactical-cv";
+    if (b.indexOf("AGTECH") !== -1) return "spatial-atlas";
+    if (b.indexOf("ROBOTICS") !== -1 || b.indexOf("HARDWARE") !== -1) return "cad-horology";
+    if (b.indexOf("AI") !== -1) return "swarm-nexus";
+    if (b.indexOf("SCIENCE") !== -1 || b.indexOf("MATH") !== -1) return "science-monograph";
+    if (b.indexOf("NEURO") !== -1) return "neuro-oscilloscope";
+    return "product-stage";
   }
+  var archetype = inferArchetype();
+  document.body.dataset.archetype = archetype;
 
-  const cssAccent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
-  const accentHex = parseInt(cssAccent.replace("#", ""), 16) || 0xd4a024;
-  let lang = localStorage.getItem("architect_lang") || ((navigator.language || "").slice(0, 2) === "ka" ? "ge" : "en");
-  if (!PAYLOAD.i18n[lang]) lang = "en";
-
-  /* ---------- renderer ---------- */
-  const stage = $("stage");
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  renderer.setSize(innerWidth, innerHeight);
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
-  stage.appendChild(renderer.domElement);
-
-  const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x07080c);
-  scene.fog = new THREE.FogExp2(0x07080c, 0.026);
-
-  const camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 0.1, 200);
-  const controls = new THREE.OrbitControls(camera, renderer.domElement);
-  controls.enableDamping = true; controls.dampingFactor = 0.07;
-  controls.minDistance = 2; controls.maxDistance = 32; controls.maxPolarAngle = Math.PI * 0.49;
-  controls.autoRotate = true; controls.autoRotateSpeed = 0.45;
-
-  /* procedural studio environment -> rich metal reflections */
-  (function makeEnv() {
-    try {
-      const env = new THREE.Scene();
-      env.background = new THREE.Color(0x05060a);
-      const panel = (w, h, pos, rgb, look) => {
-        const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(rgb[0], rgb[1], rgb[2]), side: THREE.DoubleSide }));
-        m.position.set(...pos); m.lookAt(...(look || [0, 0, 0])); env.add(m);
-      };
-      const a = new THREE.Color(accentHex);
-      panel(14, 5, [0, 9, 2], [5, 4.2, 2.6]);                 /* warm softbox */
-      panel(7, 9, [-10, 3, -2], [1.4, 1.2, 0.7]);              /* gold strip */
-      panel(7, 9, [10, 3, 4], [a.r * 4, a.g * 4, a.b * 4]);    /* accent strip */
-      panel(16, 3, [0, 1.5, -11], [0.9, 0.95, 1.2]);           /* cool back */
-      const pm = new THREE.PMREMGenerator(renderer);
-      scene.environment = pm.fromScene(env, 0.03).texture;
-      pm.dispose();
-    } catch (e) { console.warn("env map skipped", e); }
-  })();
-
-  scene.add(new THREE.AmbientLight(0x3a4152, 0.55));
-  const key = new THREE.DirectionalLight(0xfff0d0, 1.1); key.position.set(7, 11, 6); scene.add(key);
-  const goldL = new THREE.PointLight(0xd4a024, 1.6, 40); goldL.position.set(-7, 5, -4); scene.add(goldL);
-  const accL = new THREE.PointLight(accentHex, 1.8, 40); accL.position.set(7, 4, 6); scene.add(accL);
-
-  /* ---------- luxury radar floor ---------- */
-  const floor = new THREE.Group(); scene.add(floor);
-  for (let r = 2; r <= 14; r += 2) {
-    const ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.015, r, 128),
-      new THREE.MeshBasicMaterial({ color: r % 4 === 0 ? 0xd4a024 : accentHex, transparent: true, opacity: r % 4 === 0 ? 0.32 : 0.14, side: THREE.DoubleSide, depthWrite: false }));
-    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.005; floor.add(ring);
-  }
-  for (let i = 0; i < 24; i++) {
-    const a = (i / 24) * Math.PI * 2;
-    const g = new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(Math.cos(a) * 1.2, 0.006, Math.sin(a) * 1.2), new THREE.Vector3(Math.cos(a) * 14, 0.006, Math.sin(a) * 14)]);
-    floor.add(new THREE.Line(g, new THREE.LineBasicMaterial({ color: 0xd4a024, transparent: true, opacity: i % 6 === 0 ? 0.22 : 0.06 })));
-  }
-  const disc = new THREE.Mesh(new THREE.CircleGeometry(14.5, 96), new THREE.MeshStandardMaterial({ color: 0x0a0c12, metalness: 0.85, roughness: 0.38 }));
-  disc.rotation.x = -Math.PI / 2; disc.position.y = -0.02; floor.add(disc);
-
-  const sweep = new THREE.Mesh(new THREE.CircleGeometry(14, 64, 0, Math.PI / 5),
-    new THREE.ShaderMaterial({
-      transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
-      uniforms: { c: { value: new THREE.Color(accentHex) } },
-      vertexShader: "varying vec2 v; void main(){ v=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
-      fragmentShader: "uniform vec3 c; varying vec2 v; void main(){ float a=(1.-v.x)*0.0; gl_FragColor=vec4(c, 0.16); }"
-    }));
-  sweep.rotation.x = -Math.PI / 2; sweep.position.y = 0.01; floor.add(sweep);
-
-  /* floating gold dust */
-  const dustN = 380, dp = new Float32Array(dustN * 3), dsp = new Float32Array(dustN);
-  for (let i = 0; i < dustN; i++) { const r = 2 + Math.random() * 13, a = Math.random() * 6.283; dp[i * 3] = Math.cos(a) * r; dp[i * 3 + 1] = Math.random() * 9; dp[i * 3 + 2] = Math.sin(a) * r; dsp[i] = 0.15 + Math.random() * 0.4; }
-  const dustG = new THREE.BufferGeometry(); dustG.setAttribute("position", new THREE.BufferAttribute(dp, 3));
-  const dust = new THREE.Points(dustG, new THREE.PointsMaterial({ color: 0xf3c65f, size: 0.045, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false }));
-  scene.add(dust);
-
-  const world = new THREE.Group(); scene.add(world);
-
-  /* ---------- state / ctx ---------- */
-  const state = { param1: 0, param2: 0, param3: 0, elapsed: 0, paused: false };
-  const sliders = PAYLOAD.sliders || [];
-  sliders.forEach((s, i) => { state["param" + (i + 1)] = Number(s.val); });
-  const inspectables = [], kpiEls = [];
-  const ctx = {
-    THREE, world, state, scene, camera, renderer,
-    accent: accentHex, gold: 0xd4a024, goldBright: 0xf3c65f,
-    makeInspectable(mesh, info) { mesh.userData.inspect = info || {}; inspectables.push(mesh); return mesh; },
-    setKpi(i, text) { if (kpiEls[i]) kpiEls[i].textContent = text; }
+  var SCENE_THEMES = {
+    "emerald-noir": { polarity: "dark",  label: "Emerald Noir", bg: 0x060b09, disc: 0x0a1410, gold: 0xebd07e, reticle: 0xebd07e, glyph: "◆" },
+    "obsidian":     { polarity: "dark",  label: "Obsidian",     bg: 0x060912, disc: 0x080b12, gold: 0xd4a024, reticle: 0xf3c65f, glyph: "☀" },
+    "arctic-noir":  { polarity: "dark",  label: "Arctic Noir",  bg: 0x040912, disc: 0x091628, gold: 0x38bdf8, reticle: 0x2dd4bf, glyph: "☾" },
+    "botanical":    { polarity: "light", label: "Botanical",    bg: 0xdbe5db, disc: 0x16382b, gold: 0xb58932, reticle: 0xb58932, glyph: "✦" },
+    "champagne":    { polarity: "light", label: "Champagne",    bg: 0xeee0cf, disc: 0x3a2618, gold: 0xc98b55, reticle: 0x9b5e2e, glyph: "✧" },
+    "glacier":      { polarity: "light", label: "Arctic Glass", bg: 0xd7e6f2, disc: 0x1e354d, gold: 0x0ea5e9, reticle: 0x0d9488, glyph: "❄" }
   };
-  try { buildFn(ctx); } catch (e) { showError("buildWorld error: " + e.message); }
 
-  /* ---------- post-processing: bloom + grade ---------- */
-  let composer = null;
+  var cssAccent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim();
+  var accentHex = parseInt(cssAccent.replace("#", ""), 16) || 0x34d399;
+  var currentPreset = document.documentElement.getAttribute("data-style-theme") || "emerald-noir";
+  if (!SCENE_THEMES[currentPreset]) currentPreset = "emerald-noir";
+  var currentTheme = SCENE_THEMES[currentPreset].polarity;
+
+  var lang = "ge";
   try {
-    if (THREE.EffectComposer && THREE.UnrealBloomPass) {
+    lang = localStorage.getItem("pi_lang") || localStorage.getItem("architect_lang") || "ge";
+  } catch (_) {}
+  if (!PAYLOAD.i18n || !PAYLOAD.i18n[lang]) lang = PAYLOAD.i18n && PAYLOAD.i18n.en ? "en" : "ge";
+
+  /* ---------- Audio & Sprite Helpers ---------- */
+  var audioCtx = null, audioOn = false, lastTick = 0;
+  function playTone(freq, dur, type, gainVal) {
+    if (!audioOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+      osc.type = type || "sine"; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      g.gain.setValueAtTime(gainVal || 0.025, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + (dur || 0.12));
+      osc.connect(g); g.connect(audioCtx.destination); osc.start(); osc.stop(audioCtx.currentTime + (dur || 0.12));
+    } catch (_) {}
+  }
+  function playTick() { var now = performance.now(); if (now - lastTick > 50) { lastTick = now; playTone(860, 0.035, "triangle", 0.015); } }
+  function playInspectChime() { playTone(523.25, 0.22, "sine", 0.028); setTimeout(function () { playTone(659.25, 0.24, "sine", 0.022); }, 55); }
+
+  function toCssColor(col, fallback) {
+    if (typeof col === "number") return "#" + ("000000" + col.toString(16)).slice(-6);
+    return (typeof col === "string" && col.trim()) ? col : (fallback || "#f8fafc");
+  }
+  function makeGlowSpriteTex() {
+    var c = document.createElement("canvas"); c.width = 64; c.height = 64;
+    var g = c.getContext("2d"), grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    grd.addColorStop(0, "rgba(255,255,255,1)"); grd.addColorStop(0.28, "rgba(255,255,255,0.6)"); grd.addColorStop(1, "rgba(255,255,255,0)");
+    g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+    return new THREE.CanvasTexture(c);
+  }
+  var softGlowTex = makeGlowSpriteTex();
+
+  /* ---------- WebGL Renderer Inside Contained Viewport ---------- */
+  var host = $("stage-canvas-host");
+  var renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: "high-performance" });
+  var isMobStage = window.innerWidth <= 768;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isMobStage ? 1.5 : 1.75));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure = 1.08;
+  renderer.shadowMap.enabled = !PREVIEW;
+  renderer.shadowMap.type = isMobStage ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+  host.appendChild(renderer.domElement);
+
+  var initCfg = SCENE_THEMES[currentPreset];
+  var scene = new THREE.Scene();
+  scene.background = new THREE.Color(initCfg.bg);
+  scene.fog = new THREE.FogExp2(initCfg.bg, currentTheme === "light" ? 0.007 : 0.021);
+
+  var camera = new THREE.PerspectiveCamera(44, 1.4, 0.1, 220);
+  var controls = new THREE.OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.dampingFactor = 0.065;
+  controls.enableZoom = false; // Never hijack mousewheel page scrolling! Zoom via +/- buttons
+  controls.minDistance = 2.5; controls.maxDistance = 36; controls.maxPolarAngle = Math.PI * 0.49;
+  controls.autoRotate = !PREVIEW; controls.autoRotateSpeed = 0.36;
+  renderer.domElement.style.touchAction = "pan-y";
+
+  var envTexture = null;
+  function buildStudioEnv(hex) {
+    try {
+      var env = new THREE.Scene();
+      env.background = new THREE.Color(currentTheme === "light" ? 0x1e293b : 0x05070d);
+      var addPanel = function (w, h, pos, rgb) {
+        var m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(rgb[0], rgb[1], rgb[2]), side: THREE.DoubleSide }));
+        m.position.set(pos[0], pos[1], pos[2]); m.lookAt(0, 0, 0); env.add(m);
+      };
+      var a = new THREE.Color(hex);
+      var k = currentTheme === "light" ? 0.65 : 1.0;
+      addPanel(14, 5, [0, 9.5, 2], [3.6 * k, 3.2 * k, 2.3 * k]);
+      addPanel(7, 9, [-10, 3.5, -2], [1.4 * k, 1.1 * k, 0.65 * k]);
+      addPanel(7, 9, [10, 3.5, 4], [a.r * 2.8 * k, a.g * 2.8 * k, a.b * 2.8 * k]);
+      var pm = new THREE.PMREMGenerator(renderer);
+      if (envTexture) envTexture.dispose();
+      envTexture = pm.fromScene(env, 0.04).texture;
+      scene.environment = envTexture; pm.dispose();
+    } catch (_) {}
+  }
+  buildStudioEnv(accentHex);
+
+  var hemiL = new THREE.HemisphereLight(0xdbeafe, 0x0b101d, 0.65);
+  scene.add(hemiL);
+  var keyL = new THREE.DirectionalLight(0xfff2dc, 1.9);
+  keyL.position.set(7.5, 12.5, 6.5); keyL.castShadow = !PREVIEW;
+  keyL.shadow.mapSize.set(isMobStage ? 512 : 1024, isMobStage ? 512 : 1024);
+  keyL.shadow.camera.near = 1.5; keyL.shadow.camera.far = 34;
+  keyL.shadow.camera.left = -8.5; keyL.shadow.camera.right = 8.5; keyL.shadow.camera.top = 8.5; keyL.shadow.camera.bottom = -8.5;
+  scene.add(keyL);
+  var rimL = new THREE.DirectionalLight(accentHex, 0.95); rimL.position.set(-8, 5, -7); scene.add(rimL);
+  var goldL = new THREE.PointLight(initCfg.gold, 1.0, 36); goldL.position.set(-6, 4.5, 5); scene.add(goldL);
+
+  /* ---------- Floor Modes ---------- */
+  var floor = new THREE.Group(); scene.add(floor);
+  var radarGrp = new THREE.Group(); floor.add(radarGrp);
+  var radarRingsGold = [];
+  for (var r = 2; r <= 14; r += 2) {
+    var ringMat = new THREE.MeshBasicMaterial({ color: r % 4 === 0 ? initCfg.gold : accentHex, transparent: true, opacity: r % 4 === 0 ? 0.28 : 0.13, side: THREE.DoubleSide, depthWrite: false });
+    var ring = new THREE.Mesh(new THREE.RingGeometry(r - 0.015, r, 128), ringMat);
+    ring.rotation.x = -Math.PI / 2; ring.position.y = 0.005; radarGrp.add(ring);
+    if (r % 4 === 0) radarRingsGold.push(ringMat);
+  }
+  var discMat = new THREE.MeshStandardMaterial({ color: initCfg.disc, metalness: 0.78, roughness: 0.42 });
+  var disc = new THREE.Mesh(new THREE.CircleGeometry(14.6, 96), discMat);
+  disc.rotation.x = -Math.PI / 2; disc.position.y = -0.02; disc.receiveShadow = true; radarGrp.add(disc);
+  var sweepMat = new THREE.ShaderMaterial({
+    transparent: true, depthWrite: false, side: THREE.DoubleSide, blending: THREE.AdditiveBlending,
+    uniforms: { c: { value: new THREE.Color(accentHex) }, maxR: { value: 14.0 }, opacityScale: { value: 0.20 } },
+    vertexShader: "varying vec2 vPos; void main(){ vPos = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform vec3 c; uniform float maxR; uniform float opacityScale; varying vec2 vPos; void main(){ float r = length(vPos) / maxR; float a = atan(vPos.y, vPos.x); if(a < 0.0) a += 6.2831853; float s = smoothstep(0.0, 0.785398, a); float rd = smoothstep(0.08, 0.22, r) * (1.0 - smoothstep(0.82, 1.0, r)); gl_FragColor = vec4(c, s * rd * opacityScale); }"
+  });
+  var sweep = new THREE.Mesh(new THREE.CircleGeometry(14, 64, 0, Math.PI / 4), sweepMat);
+  sweep.rotation.x = -Math.PI / 2; sweep.position.y = 0.01; radarGrp.add(sweep);
+
+  var gridGrp = new THREE.Group();
+  var gridHelper = new THREE.GridHelper(22, 22, initCfg.gold, 0x334155);
+  gridHelper.material.transparent = true; gridHelper.material.opacity = 0.24;
+  var gridPlane = new THREE.Mesh(new THREE.PlaneGeometry(22, 22), new THREE.ShadowMaterial({ opacity: 0.35 }));
+  gridPlane.rotation.x = -Math.PI / 2; gridPlane.position.y = -0.005; gridPlane.receiveShadow = true;
+  gridGrp.add(gridHelper, gridPlane); floor.add(gridGrp);
+
+  var minimalGrp = new THREE.Group();
+  var minDiscMat = new THREE.MeshStandardMaterial({ color: initCfg.disc, metalness: 0.65, roughness: 0.55, transparent: true, opacity: 0.92 });
+  var minDisc = new THREE.Mesh(new THREE.CircleGeometry(7.2, 96), minDiscMat);
+  minDisc.rotation.x = -Math.PI / 2; minDisc.position.y = -0.025; minDisc.receiveShadow = true;
+  var minRingMat = new THREE.MeshBasicMaterial({ color: initCfg.gold, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false });
+  var minRing = new THREE.Mesh(new THREE.RingGeometry(5.15, 5.19, 128), minRingMat);
+  minRing.rotation.x = -Math.PI / 2;
+  minimalGrp.add(minDisc, minRing); floor.add(minimalGrp);
+
+  var dustN = 120, dp = new Float32Array(dustN * 3), dsp = new Float32Array(dustN);
+  for (var di = 0; di < dustN; di++) {
+    var dr = 2 + Math.random() * 11, da = Math.random() * 6.283;
+    dp[di * 3] = Math.cos(da) * dr; dp[di * 3 + 1] = 0.2 + Math.random() * 7.5; dp[di * 3 + 2] = Math.sin(da) * dr;
+    dsp[di] = 0.10 + Math.random() * 0.26;
+  }
+  var dustG = new THREE.BufferGeometry(), dustAttr = new THREE.BufferAttribute(dp, 3); dustAttr.setUsage(THREE.DynamicDrawUsage);
+  dustG.setAttribute("position", dustAttr);
+  var dustMat = new THREE.PointsMaterial({ color: initCfg.reticle, map: softGlowTex, size: 0.14, transparent: true, opacity: 0.48, blending: THREE.AdditiveBlending, depthWrite: false });
+  var dust = new THREE.Points(dustG, dustMat); dust.visible = !PREVIEW; scene.add(dust);
+
+  var floorMode = PAYLOAD.stageFloor || (PREVIEW ? "grid" : "radar");
+  function setFloor(mode) {
+    floorMode = mode || "radar";
+    radarGrp.visible = (floorMode === "radar");
+    gridGrp.visible = (floorMode === "grid");
+    minimalGrp.visible = (floorMode === "minimal");
+    sweep.visible = (!PREVIEW && floorMode === "radar");
+    dust.visible = (!PREVIEW && floorMode !== "none");
+  }
+  setFloor(floorMode);
+
+  var reticleMat = new THREE.MeshBasicMaterial({ color: initCfg.reticle, transparent: true, opacity: 0.85, side: THREE.DoubleSide, depthWrite: false });
+  var reticle = new THREE.Mesh(new THREE.RingGeometry(0.62, 0.70, 64), reticleMat);
+  reticle.rotation.x = -Math.PI / 2; reticle.visible = false; scene.add(reticle);
+  var selectedObj = null;
+  var world = new THREE.Group(); scene.add(world);
+
+  /* ---------- ctx.kit Toolkit ---------- */
+  var explodeRegistry = [];
+  function toVec3(v) { return v && v.isVector3 ? v.clone() : new THREE.Vector3(v[0], v[1], v[2]); }
+  function makeKit() {
+    var kit = {
+      clamp01: function (v) { return Math.max(0, Math.min(1, v)); },
+      lerp: function (a, b, t) { return a + (b - a) * t; },
+      smoothstep: function (e0, e1, x) { var t = kit.clamp01((x - e0) / (e1 - e0)); return t * t * (3 - 2 * t); },
+      mat: {
+        metal: function (hex, m, r) { return new THREE.MeshStandardMaterial({ color: hex !== undefined ? hex : 0x161c28, metalness: m !== undefined ? m : 0.80, roughness: r !== undefined ? r : 0.25 }); },
+        obsidian: function () { return kit.mat.metal(0x0c101b, 0.65, 0.35); },
+        gold: function () { return kit.mat.metal(0xd4a024, 0.88, 0.20); },
+        glass: function (hex, op) { return new THREE.MeshStandardMaterial({ color: hex !== undefined ? hex : 0x94a3b8, metalness: 0.12, roughness: 0.08, transparent: true, opacity: op !== undefined ? op : 0.26 }); },
+        glow: function (hex, intensity) { var col = hex !== undefined ? hex : ctx.accent; return new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: intensity !== undefined ? intensity : 2.0, metalness: 0.15, roughness: 0.25, toneMapped: false }); },
+        wire: function (hex, op) { return new THREE.MeshBasicMaterial({ color: hex !== undefined ? hex : ctx.accent, wireframe: true, transparent: true, opacity: op !== undefined ? op : 0.30 }); }
+      },
+      explodeRegister: function (obj, offsetVec) { explodeRegistry.push({ obj: obj, base: obj.position.clone(), offset: toVec3(offsetVec) }); return obj; },
+      setExplode: function (factor) { var f = kit.clamp01(factor); for (var i = 0; i < explodeRegistry.length; i++) { var e = explodeRegistry[i]; e.obj.position.copy(e.base).addScaledVector(e.offset, f); } },
+      screenCanvas: function (w, h, drawFn) {
+        var cvs = document.createElement("canvas"); cvs.width = w || 512; cvs.height = h || 320;
+        var c2 = cvs.getContext("2d"), tex = new THREE.CanvasTexture(cvs); tex.anisotropy = 4;
+        var mat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false });
+        var redraw = function () { if (drawFn) drawFn(c2, cvs.width, cvs.height); tex.needsUpdate = true; };
+        redraw(); return { canvas: cvs, ctx2d: c2, texture: tex, material: mat, update: redraw };
+      },
+      pedestal: function (radius, height) {
+        var r = radius || 2.8, h = height || 0.42, grp = new THREE.Group();
+        var lower = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.94, r, h * 0.55, 64), kit.mat.metal(0x131823, 0.8, 0.28)); lower.position.y = h * 0.275;
+        var upper = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.82, r * 0.88, h * 0.45, 64), kit.mat.obsidian()); upper.position.y = h * 0.775;
+        var trim = new THREE.Mesh(new THREE.TorusGeometry(r * 0.83, 0.028, 12, 128), kit.mat.glow(0xd4a024, 1.8)); trim.rotation.x = Math.PI / 2; trim.position.y = h;
+        grp.add(lower, upper, trim); return { group: grp, topY: h };
+      },
+      beacon: function (x, y, z, color, inspectInfo) {
+        var col = color !== undefined ? color : ctx.accent, grp = new THREE.Group(); grp.position.set(x, y, z);
+        var pad = new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.26, 0.07, 24), kit.mat.metal(0x141a26, 0.82, 0.28)); pad.position.y = 0.035;
+        var stalk = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.04, 0.68, 16), kit.mat.metal(0x1e2636, 0.75, 0.3)); stalk.position.y = 0.41;
+        var orb = new THREE.Mesh(new THREE.OctahedronGeometry(0.11, 1), kit.mat.glow(col, 2.2)); orb.position.y = 0.84;
+        var aura = new THREE.Sprite(new THREE.SpriteMaterial({ map: softGlowTex, color: col, transparent: true, opacity: 0.72, blending: THREE.AdditiveBlending, depthWrite: false }));
+        aura.position.y = 0.84; aura.scale.set(0.72, 0.72, 1);
+        var halo = new THREE.Mesh(new THREE.RingGeometry(0.26, 0.30, 32), new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.42, side: THREE.DoubleSide }));
+        halo.rotation.x = -Math.PI / 2; halo.position.y = 0.018;
+        grp.add(pad, stalk, orb, aura, halo);
+        if (inspectInfo) ctx.makeInspectable(grp, inspectInfo);
+        return { group: grp, orb: orb, halo: halo };
+      },
+      conduit: function (p1, p2, arcHeight, color, radius) {
+        var v1 = toVec3(p1), v2 = toVec3(p2), mid = v1.clone().add(v2).multiplyScalar(0.5);
+        mid.y += (arcHeight !== undefined ? arcHeight : 1.1);
+        var curve = new THREE.QuadraticBezierCurve3(v1, mid, v2);
+        var mesh = new THREE.Mesh(new THREE.TubeGeometry(curve, 32, radius || 0.014, 8, false), new THREE.MeshBasicMaterial({ color: color !== undefined ? color : ctx.accent, transparent: true, opacity: 0.42 }));
+        return { mesh: mesh, curve: curve };
+      },
+      flow: function (curve, count, color, size) {
+        var n = count || 4, col = color !== undefined ? color : ctx.goldBright, grp = new THREE.Group(), sz = size || 0.045;
+        var geo = new THREE.SphereGeometry(sz, 10, 10), mat = kit.mat.glow(col, 2.4);
+        var haloMat = new THREE.SpriteMaterial({ map: softGlowTex, color: col, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false });
+        var beads = [];
+        for (var i = 0; i < n; i++) {
+          var node = new THREE.Group(); node.add(new THREE.Mesh(geo, mat));
+          var sp = new THREE.Sprite(haloMat); sp.scale.set(sz * 5, sz * 5, 1); node.add(sp);
+          grp.add(node); beads.push({ mesh: node, t: i / n });
+        }
+        return { group: grp, update: function (dt, speed) { var sp = speed !== undefined ? speed : 0.35; for (var j = 0; j < beads.length; j++) { beads[j].t = (beads[j].t + dt * sp) % 1; curve.getPointAt(beads[j].t, beads[j].mesh.position); } } };
+      },
+      bbox: function (w, h, d, color) {
+        var col = color !== undefined ? color : ctx.accent, grp = new THREE.Group(), boxGeo = new THREE.BoxGeometry(w, h, d);
+        grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(boxGeo), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.88 })));
+        grp.add(new THREE.Mesh(boxGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.06, depthWrite: false })));
+        return grp;
+      },
+      frustum: function (fovDeg, range, color) {
+        var col = color !== undefined ? color : ctx.accent, len = range || 3.2, endR = Math.tan(THREE.MathUtils.degToRad((fovDeg || 42) * 0.5)) * len, grp = new THREE.Group();
+        var body = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.20, 0.34), kit.mat.metal(0x161d2b)); body.position.z = -0.17;
+        var lens = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.09, 0.08, 24), kit.mat.glow(col, 1.9)); lens.rotation.x = Math.PI / 2;
+        var coneGeo = new THREE.CylinderGeometry(0.02, endR, len, 4, 1, true); coneGeo.rotateY(Math.PI / 4); coneGeo.translate(0, -len * 0.5, 0); coneGeo.rotateX(-Math.PI / 2);
+        grp.add(body, lens); grp.add(new THREE.Mesh(coneGeo, new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.06, side: THREE.DoubleSide, depthWrite: false })));
+        grp.add(new THREE.LineSegments(new THREE.EdgesGeometry(coneGeo), new THREE.LineBasicMaterial({ color: col, transparent: true, opacity: 0.48 })));
+        return grp;
+      },
+      terrain: function (size, segs, heightFn, color) {
+        var sz = size || 8, sg = Math.min(segs || 28, 36), fn = heightFn || function (x, y) { return Math.sin(x * 0.6) * Math.cos(y * 0.6) * 0.45; };
+        var geo = new THREE.PlaneGeometry(sz, sz, sg, sg); geo.rotateX(-Math.PI / 2);
+        var pos = geo.attributes.position;
+        for (var i = 0; i < pos.count; i++) pos.setY(i, fn(pos.getX(i), pos.getZ(i)));
+        geo.computeVertexNormals();
+        var grp = new THREE.Group();
+        var solid = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: 0x101723, metalness: 0.42, roughness: 0.58 }));
+        solid.receiveShadow = true; grp.add(solid);
+        var linePts = [], stride = sg + 1;
+        for (var r = 0; r <= sg; r += 2) {
+          for (var c = 0; c <= sg; c++) {
+            var idx = r * stride + c;
+            if (c < sg) linePts.push(pos.getX(idx), pos.getY(idx) + 0.01, pos.getZ(idx), pos.getX(idx + 1), pos.getY(idx + 1) + 0.01, pos.getZ(idx + 1));
+          }
+        }
+        var gridGeo = new THREE.BufferGeometry(); gridGeo.setAttribute("position", new THREE.Float32BufferAttribute(linePts, 3));
+        grp.add(new THREE.LineSegments(gridGeo, new THREE.LineBasicMaterial({ color: color !== undefined ? color : ctx.accent, transparent: true, opacity: 0.24 })));
+        return grp;
+      },
+      orbitRing: function (radius, tube, color) { return new THREE.Mesh(new THREE.TorusGeometry(radius, tube || 0.02, 12, 128), kit.mat.glow(color !== undefined ? color : 0xd4a024, 1.8)); },
+      label: function (text, pos, opts) {
+        var o = opts || {}, cvs = document.createElement("canvas"); cvs.width = 640; cvs.height = 144;
+        var c2 = cvs.getContext("2d"), bgCol = toCssColor(o.bg, "rgba(7, 11, 21, 0.88)"), borderCol = toCssColor(o.border, "#d4a024"), textCol = toCssColor(o.color, "#f8fafc");
+        c2.fillStyle = bgCol; c2.strokeStyle = borderCol; c2.lineWidth = 3;
+        c2.beginPath(); if (c2.roundRect) c2.roundRect(16, 22, 608, 100, 50); else c2.rect(16, 22, 608, 100); c2.fill(); c2.stroke();
+        c2.fillStyle = textCol; c2.font = "600 30px 'Noto Sans Georgian', sans-serif"; c2.textAlign = "center"; c2.textBaseline = "middle";
+        c2.fillText(String(text || "").trim(), 320, 74, 530);
+        var tex = new THREE.CanvasTexture(cvs), spr = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: o.depthTest !== false }));
+        spr.position.set(pos[0], pos[1], pos[2]); var sc = o.scale || 2.1; spr.scale.set(sc, sc * 0.225, 1); spr.renderOrder = 8;
+        return spr;
+      }
+    };
+    return kit;
+  }
+
+  /* ---------- Controls & Sparklines ---------- */
+  var rawControls = (PAYLOAD.controls && PAYLOAD.controls.length)
+    ? PAYLOAD.controls
+    : (PAYLOAD.sliders || []).map(function (s, idx) {
+        return { type: "slider", key: s.key || ("param" + (idx + 1)), min: s.min, max: s.max, step: s.step || 1, val: s.val, unit: s.unit || "" };
+      });
+  var state = { param1: 0, param2: 0, param3: 0, elapsed: 0, paused: false };
+  rawControls.forEach(function (c, idx) {
+    var initVal = Number(c.val !== undefined ? c.val : 0);
+    state["param" + (idx + 1)] = initVal;
+    if (c.key) state[c.key] = initVal;
+  });
+
+  var inspectables = [], kpiEls = [], kpiLast = [], kpiPaths = [], kpiHistory = [], lastSparkSample = 0;
+  function updateSparkline(idx, text, explicitNum) {
+    var pathEl = kpiPaths[idx]; if (!pathEl) return;
+    var num = explicitNum !== undefined ? Number(explicitNum) : parseFloat(String(text).replace(/,/g, "").replace(/[^\d.-]+/g, " ").trim().split(/\s+/)[0]);
+    if (!Number.isFinite(num)) { pathEl.setAttribute("d", ""); return; }
+    var arr = kpiHistory[idx] || (kpiHistory[idx] = []);
+    arr.push(num); if (arr.length > 26) arr.shift();
+    if (arr.length < 2) return;
+    var minV = Math.min.apply(null, arr), maxV = Math.max.apply(null, arr), span = (maxV - minV) || 1;
+    pathEl.setAttribute("d", arr.map(function (v, i) { return (i === 0 ? "M" : "L") + ((i / (arr.length - 1)) * 100).toFixed(1) + " " + (14 - ((v - minV) / span) * 11).toFixed(1); }).join(" "));
+  }
+
+  var ctx = {
+    THREE: THREE, world: world, state: state, scene: scene, camera: camera, renderer: renderer, floor: floor, setFloor: setFloor,
+    accent: accentHex, gold: initCfg.gold, goldBright: 0xf3c65f,
+    makeInspectable: function (mesh, info) { mesh.userData.inspect = info || {}; inspectables.push(mesh); return mesh; },
+    setKpi: function (idx, text, numericOpt) {
+      var val = String(text);
+      if (kpiEls[idx] && kpiLast[idx] !== val) { kpiLast[idx] = val; kpiEls[idx].textContent = val; }
+      if (performance.now() - lastSparkSample > 180 || numericOpt !== undefined) updateSparkline(idx, val, numericOpt);
+    }
+  };
+  ctx.kit = makeKit();
+
+  var hasInjected = (typeof buildWorld === "function" && typeof updateWorld === "function");
+  var hasOverlayFn = (typeof drawOverlay === "function");
+  if (!PREVIEW && !hasInjected) showError("Scene module is missing buildWorld() / updateWorld().");
+  if (hasInjected && !PREVIEW) {
+    try {
+      buildWorld(ctx);
+      world.traverse(function (obj) {
+        if (obj.isMesh) {
+          var mat = obj.material;
+          var isTrans = Array.isArray(mat) ? mat.some(function (m) { return m && m.transparent; }) : (mat && mat.transparent);
+          if (!isTrans) obj.castShadow = true;
+          obj.receiveShadow = true;
+        }
+      });
+    } catch (e) { showError("buildWorld error: " + e.message); }
+  }
+
+  /* ---------- Render Modes & Sizing ---------- */
+  var renderModeIdx = 0, renderModeLabels = ["PBR", "CAD", "WIRE"];
+  var blueprintMat = new THREE.MeshBasicMaterial({ color: accentHex, wireframe: true, transparent: true, opacity: 0.42 });
+  var cadSolidMat = new THREE.MeshStandardMaterial({ color: 0x0b1a2e, emissive: accentHex, emissiveIntensity: 0.22, roughness: 0.5, metalness: 0.2, transparent: true, opacity: 0.85 });
+  function cycleRenderMode() {
+    renderModeIdx = (renderModeIdx + 1) % 3;
+    $("btn-mode").textContent = renderModeLabels[renderModeIdx];
+    $("btn-mode").classList.toggle("on", renderModeIdx !== 0);
+    playTick();
+    world.traverse(function (obj) {
+      if (!obj.isMesh) return;
+      if (!obj.userData.__origMat) obj.userData.__origMat = obj.material;
+      obj.material = renderModeIdx === 0 ? obj.userData.__origMat : (renderModeIdx === 1 ? cadSolidMat : blueprintMat);
+    });
+  }
+
+  var composer = null, bloomPass = null, exposurePass = null, bloomEnabled = false;
+  try {
+    if (!PREVIEW && THREE.EffectComposer && THREE.UnrealBloomPass && THREE.RenderPass && THREE.ShaderPass) {
       composer = new THREE.EffectComposer(renderer);
       composer.addPass(new THREE.RenderPass(scene, camera));
-      const bloom = new THREE.UnrealBloomPass(new THREE.Vector2(innerWidth, innerHeight), 0.7, 0.65, 0.78);
-      composer.addPass(bloom);
-      const grade = new THREE.ShaderPass({
-        uniforms: { tDiffuse: { value: null } },
-        vertexShader: "varying vec2 vUv; void main(){ vUv=uv; gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.); }",
-        fragmentShader: "uniform sampler2D tDiffuse; varying vec2 vUv;" +
-          "vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.,1.); }" +
-          "void main(){ vec3 c=texture2D(tDiffuse,vUv).rgb*1.05; c=aces(c);" +
-          "float l=dot(c,vec3(.299,.587,.114)); c=mix(vec3(l),c,1.08);" +
-          "c=mix(c*vec3(1.0,.985,.95), c*vec3(.97,.99,1.04), smoothstep(.2,.8,l));" +
-          "gl_FragColor=vec4(c,1.); }"
+      bloomPass = new THREE.UnrealBloomPass(new THREE.Vector2(512, 512), 0.38, 0.5, 0.88);
+      bloomPass.enabled = currentTheme !== "light";
+      composer.addPass(bloomPass);
+      exposurePass = new THREE.ShaderPass({
+        uniforms: { tDiffuse: { value: null }, exposure: { value: currentTheme === "light" ? 0.90 : 1.04 } },
+        vertexShader: "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+        fragmentShader: "uniform sampler2D tDiffuse; uniform float exposure; varying vec2 vUv; vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.0,1.0); } void main(){ vec3 c = texture2D(tDiffuse, vUv).rgb * exposure; gl_FragColor = vec4(aces(c), 1.0); }"
       });
-      composer.addPass(grade);
+      composer.addPass(exposurePass);
       renderer.toneMapping = THREE.NoToneMapping;
+      bloomEnabled = true;
     }
-  } catch (e) { composer = null; console.warn("post-processing skipped", e); }
+  } catch (_) { composer = null; bloomEnabled = false; }
 
-  /* ---------- camera presets ---------- */
-  const presets = (PAYLOAD.cameraPresets && PAYLOAD.cameraPresets.length >= 1) ? PAYLOAD.cameraPresets
-    : [{ pos: [9, 5.5, 10], target: [0, 1.2, 0] }];
-  let camAnim = null;
-  function goPreset(i) {
-    const p = presets[i]; if (!p) return;
-    controls.autoRotate = false;
-    camAnim = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: new THREE.Vector3(...p.pos), toT: new THREE.Vector3(...p.target) };
+  var lastStageW = 0, lastStageH = 0, lastStageDpr = 0;
+  function resizeStage() {
+    var hostEl = $("stage-canvas-host") || $("stage-wrap");
+    var r = hostEl.getBoundingClientRect();
+    if (r.width <= 0 || r.height <= 0) return;
+    var nextDpr = Math.min(window.devicePixelRatio || 1, r.width <= 768 ? 1.5 : 1.75);
+    var rw = Math.round(r.width), rh = Math.round(r.height);
+    if (rw === lastStageW && rh === lastStageH && nextDpr === lastStageDpr) return;
+    lastStageW = rw; lastStageH = rh; lastStageDpr = nextDpr;
+    camera.aspect = r.width / r.height;
+    camera.updateProjectionMatrix();
+    renderer.setPixelRatio(nextDpr);
+    renderer.setSize(r.width, r.height, false);
+    if (composer && bloomEnabled) {
+      var compDpr = r.width <= 768 ? 1.35 : Math.min(window.devicePixelRatio || 1, 1.5);
+      if (composer.setPixelRatio) composer.setPixelRatio(compDpr);
+      composer.setSize(r.width, r.height);
+    }
   }
-  camera.position.set(...presets[0].pos); controls.target.set(...presets[0].target); controls.update();
-  let idleTimer = null;
-  controls.addEventListener("start", () => { controls.autoRotate = false; clearTimeout(idleTimer); });
-  controls.addEventListener("end", () => { clearTimeout(idleTimer); idleTimer = setTimeout(() => (controls.autoRotate = true), 6000); });
+  window.addEventListener("resize", resizeStage, { passive: true });
+  if ("ResizeObserver" in window) new ResizeObserver(resizeStage).observe($("stage-canvas-host") || $("stage-wrap"));
+  resizeStage();
 
-  /* ---------- UI ---------- */
-  const L10 = { ge: { pause: "პაუზა", play: "გაგრძელება", lang: "EN", params: "პარამეტრები" }, en: { pause: "Pause", play: "Resume", lang: "KA", params: "Parameters" } };
-  function paintSlider(inp) { inp.style.setProperty("--p", ((inp.value - inp.min) / (inp.max - inp.min)) * 100 + "%"); }
+  /* ---------- Camera Presets & Tour ---------- */
+  var presets = (PAYLOAD.cameraPresets && PAYLOAD.cameraPresets.length >= 1) ? PAYLOAD.cameraPresets : [{ pos: [9, 5.5, 10], target: [0, 1.2, 0] }];
+  var camAnim = null, activePresetIdx = 0, tourActive = false, tourIdx = 0, tourTimer = 0;
+
+  function goPreset(idx) {
+    stopTour();
+    var p = presets[idx]; if (!p || !p.pos || !p.target) return;
+    activePresetIdx = idx;
+    $("cam-pills").querySelectorAll(".cam-btn").forEach(function (b, bi) { b.classList.toggle("on", bi === idx); });
+    camAnim = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: new THREE.Vector3(p.pos[0], p.pos[1], p.pos[2]), toT: new THREE.Vector3(p.target[0], p.target[1], p.target[2]) };
+    playTick();
+  }
+  function focusInspectableForTour(obj) {
+    if (!obj) return;
+    showInspectCard(obj);
+    var b = new THREE.Box3().setFromObject(obj); if (b.isEmpty()) return;
+    var ctr = b.getCenter(new THREE.Vector3()), sz = b.getSize(new THREE.Vector3()), dist = Math.max(3.4, Math.max(sz.x, sz.y, sz.z) * 2.8), angle = tourIdx * 1.15 + 0.6;
+    camAnim = { t: 0, fromP: camera.position.clone(), fromT: controls.target.clone(), toP: new THREE.Vector3(ctr.x + Math.cos(angle) * dist, Math.max(2.0, ctr.y + dist * 0.55), ctr.z + Math.sin(angle) * dist), toT: ctr };
+  }
+  function stopTour() { if (tourActive) { tourActive = false; $("btn-tour").classList.remove("on"); } }
+  function toggleTour() {
+    if (!inspectables.length) return;
+    tourActive = !tourActive; $("btn-tour").classList.toggle("on", tourActive);
+    if (tourActive) { controls.autoRotate = false; tourIdx = 0; tourTimer = 0; focusInspectableForTour(inspectables[0]); }
+  }
+
+  camera.position.set(presets[0].pos[0], presets[0].pos[1], presets[0].pos[2]);
+  controls.target.set(presets[0].target[0], presets[0].target[1], presets[0].target[2]);
+  controls.update();
+
+  var idleTimer = null;
+  controls.addEventListener("start", function () { controls.autoRotate = false; stopTour(); clearTimeout(idleTimer); });
+  controls.addEventListener("end", function () { clearTimeout(idleTimer); if (!PREVIEW) idleTimer = setTimeout(function () { if (!tourActive) controls.autoRotate = true; }, 5500); });
+
+  $("btn-zoom-in").onclick = function () {
+    var dir = camera.position.clone().sub(controls.target);
+    if (dir.length() > 3.2) { dir.multiplyScalar(0.82); camera.position.copy(controls.target).add(dir); }
+  };
+  $("btn-zoom-out").onclick = function () {
+    var dir = camera.position.clone().sub(controls.target);
+    if (dir.length() < 32) { dir.multiplyScalar(1.20); camera.position.copy(controls.target).add(dir); }
+  };
+
+  /* ---------- Theme & Editorial Website Renderer ---------- */
+  function deepenColor(col, maxL) {
+    if (!col || !col.isColor) return;
+    var hsl = {};
+    col.getHSL(hsl);
+    if (hsl.s < 0.08 && hsl.l > 0.72) {
+      col.setHSL(hsl.h, hsl.s, 0.28);
+    } else if (hsl.l > maxL) {
+      col.setHSL(hsl.h, Math.min(1, hsl.s * 1.18), maxL);
+    }
+  }
+
+  function adaptSceneForTheme(isLight) {
+    var cfg = SCENE_THEMES[currentPreset] || SCENE_THEMES["emerald-noir"];
+    sweepMat.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+    sweepMat.uniforms.opacityScale.value = isLight ? 0.30 : 0.20;
+    dustMat.blending = isLight ? THREE.NormalBlending : THREE.AdditiveBlending;
+    dustMat.color.setHex(cfg.reticle);
+    dustMat.opacity = isLight ? 0.45 : 0.48;
+    reticleMat.color.setHex(cfg.reticle);
+    minRingMat.color.setHex(cfg.gold);
+    for (var ri = 0; ri < radarRingsGold.length; ri++) radarRingsGold[ri].color.setHex(cfg.gold);
+    if (gridHelper.material) gridHelper.material.opacity = isLight ? 0.42 : 0.24;
+
+    var visited = new Set();
+    var handleMat = function (mat, isLineOrWire) {
+      if (!mat || visited.has(mat) || mat.isShaderMaterial) return;
+      visited.add(mat);
+
+      if (!mat.userData.__darkCache) {
+        mat.userData.__darkCache = {
+          color: mat.color ? mat.color.clone() : null,
+          emissive: mat.emissive ? mat.emissive.clone() : null,
+          emissiveIntensity: mat.emissiveIntensity,
+          opacity: mat.opacity,
+          blending: mat.blending,
+          toneMapped: mat.toneMapped
+        };
+      }
+      var c = mat.userData.__darkCache;
+
+      if (!isLight) {
+        if (c.color && mat.color) mat.color.copy(c.color);
+        if (c.emissive && mat.emissive) mat.emissive.copy(c.emissive);
+        if (c.emissiveIntensity !== undefined) mat.emissiveIntensity = c.emissiveIntensity;
+        mat.opacity = c.opacity;
+        mat.blending = c.blending;
+        mat.toneMapped = c.toneMapped;
+        mat.needsUpdate = true;
+        return;
+      }
+
+      if (mat.map && c.blending !== THREE.AdditiveBlending) return;
+
+      if (c.blending === THREE.AdditiveBlending) {
+        mat.blending = THREE.NormalBlending;
+        mat.opacity = Math.min(0.85, c.opacity * 0.95);
+      }
+
+      if (isLineOrWire || mat.wireframe || mat.isLineBasicMaterial || mat.isPointsMaterial || mat.isSpriteMaterial || mat.isMeshBasicMaterial) {
+        if (c.color && mat.color) {
+          mat.color.copy(c.color);
+          deepenColor(mat.color, 0.36);
+        }
+        if (mat.transparent && c.opacity < 0.78) {
+          mat.opacity = Math.min(0.90, c.opacity * 1.65);
+        }
+      } else if (mat.isMeshStandardMaterial || mat.isMeshPhysicalMaterial) {
+        var hasEmissive = c.emissive && (c.emissive.r + c.emissive.g + c.emissive.b) > 0.02;
+        if (hasEmissive && c.emissiveIntensity > 0.3) {
+          mat.toneMapped = true;
+          mat.emissiveIntensity = Math.min(c.emissiveIntensity, 0.75);
+          mat.emissive.copy(c.emissive);
+          deepenColor(mat.emissive, 0.40);
+          if (c.color && mat.color) {
+            mat.color.copy(c.color);
+            deepenColor(mat.color, 0.42);
+          }
+        } else if (c.color && mat.color) {
+          mat.color.copy(c.color);
+          var hsl = {};
+          mat.color.getHSL(hsl);
+          if (hsl.l > 0.68) mat.color.setHSL(hsl.h, hsl.s, 0.52);
+        }
+      }
+      mat.needsUpdate = true;
+    };
+
+    world.traverse(function (obj) {
+      if (!obj.material) return;
+      var isLW = Boolean(obj.isLine || obj.isLineSegments || obj.isPoints);
+      var mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+      mats.forEach(function (m) { handleMat(m, isLW); });
+      if (obj.userData && obj.userData.__origMat) {
+        var om = obj.userData.__origMat;
+        (Array.isArray(om) ? om : [om]).forEach(function (m) { handleMat(m, isLW); });
+      }
+    });
+  }
+
+  function syncThemeMenuUI() {
+    var cfg = SCENE_THEMES[currentPreset] || SCENE_THEMES["emerald-noir"];
+    var btn = $("btn-theme");
+    if (btn) btn.textContent = cfg.glyph || (currentTheme === "light" ? "☾" : "☀");
+    document.querySelectorAll("#theme-menu .tm-item").forEach(function (elBtn) {
+      elBtn.classList.toggle("active", elBtn.getAttribute("data-preset") === currentPreset);
+    });
+  }
+
+  function applySceneTheme(themeOrPreset) {
+    var presetId = themeOrPreset;
+    if (presetId === "light") presetId = "botanical";
+    else if (presetId === "dark") presetId = "emerald-noir";
+    if (!SCENE_THEMES[presetId]) presetId = "emerald-noir";
+
+    currentPreset = presetId;
+    var cfg = SCENE_THEMES[presetId];
+    currentTheme = cfg.polarity;
+    var isLight = currentTheme === "light";
+
+    document.documentElement.setAttribute("data-theme", currentTheme);
+    document.documentElement.setAttribute("data-style-theme", currentPreset);
+    try {
+      localStorage.setItem("pi_theme", currentTheme);
+      localStorage.setItem("pi_theme_preset", currentPreset);
+    } catch (_) {}
+
+    scene.background.setHex(cfg.bg);
+    scene.fog.color.setHex(cfg.bg);
+    scene.fog.density = isLight ? 0.007 : 0.021;
+
+    discMat.color.setHex(cfg.disc);
+    minDiscMat.color.setHex(cfg.disc);
+    goldL.color.setHex(cfg.gold);
+
+    hemiL.color.setHex(isLight ? 0xf8fafc : 0xdbeafe);
+    hemiL.groundColor.setHex(isLight ? 0x334155 : 0x0b101d);
+    hemiL.intensity = isLight ? 0.44 : 0.56;
+    keyL.intensity = isLight ? 1.82 : 1.92;
+    rimL.intensity = isLight ? 0.75 : 0.95;
+    goldL.intensity = isLight ? 0.65 : 1.05;
+
+    renderer.toneMappingExposure = isLight ? 0.90 : 1.08;
+    if (exposurePass) exposurePass.uniforms.exposure.value = isLight ? 0.90 : 1.04;
+    if (bloomPass) {
+      bloomPass.enabled = !isLight;
+      bloomPass.strength = isLight ? 0 : 0.38;
+    }
+
+    buildStudioEnv(accentHex);
+    adaptSceneForTheme(isLight);
+    syncThemeMenuUI();
+  }
+  applySceneTheme(currentPreset);
+
+  var UI_TXT = {
+    ge: { back: "← პორტფოლიო", twin: "3D ტყუპი", vision: "ხედვა", chal: "გამოწვევები", arch: "არქიტექტურა", mod: "მოდულები", road: "გზამკვლევი", ctrlLbl: "ინტერაქტიული პარამეტრები", kpiLbl: "ცოცხალი ტელემეტრია", ins: "3D ინსპექტორი", defInsT: "დააკლიკეთ 3D კომპონენტებს", kVis: "01 // ხედვა & სტრატეგია", kChal: "02 // გამოწვევები & გარანტიები", kArch: "03 // სისტემური არქიტექტურა", kMod: "04 // ტექნიკური მოდულები & BOM", kRoad: "05 // გზამკვლევი & პრინციპები" },
+    en: { back: "← Portfolio", twin: "3D Twin", vision: "Vision", chal: "Challenges", arch: "Architecture", mod: "Modules", road: "Roadmap", ctrlLbl: "INTERACTIVE PARAMETERS", kpiLbl: "LIVE TELEMETRY & METRICS", ins: "3D INSPECTOR", defInsT: "Click Any 3D Component", kVis: "01 // Vision & Strategic Scale", kChal: "02 // Domain Challenges & Guardrails", kArch: "03 // Technical Architecture", kMod: "04 // System Modules & Stack", kRoad: "05 // Roadmap & Principles" }
+  };
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = String(text);
+    return node;
+  }
+
+  function renderEditorialWebsite() {
+    var root = $("editorial-root");
+    root.innerHTML = "";
+    var t = UI_TXT[lang] || UI_TXT.en;
+    var W = (PAYLOAD.website && (PAYLOAD.website[lang] || PAYLOAD.website.en || PAYLOAD.website.ge)) || null;
+    var dos = PAYLOAD.dossier || {};
+
+    var hm = $("hero-metrics"); hm.innerHTML = "";
+    var heroStats = (W && Array.isArray(W.heroMetrics) && W.heroMetrics.length)
+      ? W.heroMetrics
+      : [
+          { label: lang === "ge" ? "დომენი" : "Domain", value: (dos.category && (dos.category[lang] || dos.category.en)) || "DeepTech" },
+          { label: lang === "ge" ? "სტატუსი" : "Status", value: (dos.status && (dos.status[lang] || dos.status.en)) || "Active" }
+        ];
+    heroStats.slice(0, 4).forEach(function (m) {
+      var box = el("div", "hmetric");
+      box.appendChild(el("small", "", m.label || ""));
+      box.appendChild(el("strong", "", m.value || "—"));
+      hm.appendChild(box);
+    });
+
+    if (W) {
+      if ((W.pillars && W.pillars.length) || W.vision || W.positioning) {
+        var s1 = el("section", "sec"); s1.id = "vision";
+        var w1 = el("div", "wrap");
+        w1.appendChild(el("span", "kicker", t.kVis));
+        w1.appendChild(el("h2", "sec-title", W.visionTitle || (dos.title && dos.title[lang]) || ""));
+        if (W.executiveSummary) w1.appendChild(el("p", "sec-desc", W.executiveSummary));
+        if (W.pillars && W.pillars.length) {
+          var g3 = el("div", "grid-3"); g3.style.marginBottom = "18px";
+          W.pillars.forEach(function (p) {
+            var c = el("article", "panel ecard");
+            if (p.metric) c.appendChild(el("div", "ecard-num", p.metric));
+            c.appendChild(el("h3", "ecard-title", p.title || ""));
+            c.appendChild(el("p", "ecard-desc", p.desc || ""));
+            g3.appendChild(c);
+          });
+          w1.appendChild(g3);
+        }
+        if (W.vision || W.positioning) {
+          var g2 = el("div", "grid-2");
+          if (W.vision) {
+            var cv = el("div", "panel ecard"); cv.appendChild(el("span", "ecard-code", "PROJECT VISION"));
+            cv.appendChild(el("h3", "ecard-title", W.vision.title || "")); cv.appendChild(el("p", "ecard-desc", W.vision.desc || ""));
+            g2.appendChild(cv);
+          }
+          if (W.positioning) {
+            var cp = el("div", "panel ecard"); cp.appendChild(el("span", "ecard-code", "STRATEGIC POSITIONING"));
+            cp.appendChild(el("h3", "ecard-title", W.positioning.title || "")); cp.appendChild(el("p", "ecard-desc", W.positioning.desc || ""));
+            g2.appendChild(cp);
+          }
+          w1.appendChild(g2);
+        }
+        s1.appendChild(w1); root.appendChild(s1);
+      }
+
+      if ((W.challenges && W.challenges.length) || W.guardrail) {
+        var s2 = el("section", "sec"); s2.id = "challenges";
+        var w2 = el("div", "wrap");
+        w2.appendChild(el("span", "kicker", t.kChal));
+        w2.appendChild(el("h2", "sec-title", W.challengesTitle || ""));
+        if (W.challengesSubtitle) w2.appendChild(el("p", "sec-desc", W.challengesSubtitle));
+        if (W.challenges && W.challenges.length) {
+          var gc = el("div", "grid-3");
+          W.challenges.forEach(function (ch, idx) {
+            var cc = el("article", "panel ecard");
+            cc.appendChild(el("span", "ecard-code", ch.code || ("TARGET 0" + (idx + 1))));
+            cc.appendChild(el("h3", "ecard-title", ch.title || ""));
+            cc.appendChild(el("p", "ecard-desc", ch.desc || ""));
+            gc.appendChild(cc);
+          });
+          w2.appendChild(gc);
+        }
+        if (W.guardrail) w2.appendChild(el("div", "guardrail", W.guardrail));
+        s2.appendChild(w2); root.appendChild(s2);
+      }
+
+      if (W.architecture && W.architecture.length) {
+        var s3 = el("section", "sec"); s3.id = "architecture";
+        var w3 = el("div", "wrap");
+        w3.appendChild(el("span", "kicker", t.kArch));
+        w3.appendChild(el("h2", "sec-title", W.architectureTitle || ""));
+        var ga = el("div", "grid-3");
+        W.architecture.forEach(function (ly, idx) {
+          var ca = el("article", "panel ecard");
+          ca.appendChild(el("span", "ecard-code", ly.code || ("LAYER 0" + (idx + 1))));
+          ca.appendChild(el("h3", "ecard-title", ly.title || ""));
+          ca.appendChild(el("p", "ecard-desc", ly.desc || ""));
+          if (Array.isArray(ly.tags) && ly.tags.length) {
+            var chp = el("div", "chips");
+            ly.tags.forEach(function (tg) { chp.appendChild(el("span", "chip", tg)); });
+            ca.appendChild(chp);
+          }
+          ga.appendChild(ca);
+        });
+        w3.appendChild(ga); s3.appendChild(w3); root.appendChild(s3);
+      }
+
+      if (W.tabs && W.tabs.length) {
+        var s4 = el("section", "sec"); s4.id = "modules";
+        var w4 = el("div", "wrap");
+        w4.appendChild(el("span", "kicker", t.kMod));
+        w4.appendChild(el("h2", "sec-title", W.tabsTitle || ""));
+        var card4 = el("div", "panel ecard");
+        var bar = el("div", "tab-bar"), ul = el("ul", "tab-list");
+        function selectTab(idx) {
+          bar.querySelectorAll(".tab-btn").forEach(function (b, j) { b.classList.toggle("active", j === idx); });
+          ul.innerHTML = "";
+          (W.tabs[idx].items || []).forEach(function (item) { ul.appendChild(el("li", "", item)); });
+        }
+        W.tabs.forEach(function (tb, idx) {
+          var b = el("button", "tab-btn" + (idx === 0 ? " active" : ""), tb.label || ("Tab " + (idx + 1)));
+          b.type = "button"; b.onclick = function () { selectTab(idx); };
+          bar.appendChild(b);
+        });
+        card4.appendChild(bar); card4.appendChild(ul); selectTab(0);
+        w4.appendChild(card4); s4.appendChild(w4); root.appendChild(s4);
+      }
+
+      if ((W.roadmap && W.roadmap.length) || (W.principles && W.principles.length)) {
+        var s5 = el("section", "sec"); s5.id = "roadmap";
+        var w5 = el("div", "wrap");
+        w5.appendChild(el("span", "kicker", t.kRoad));
+        w5.appendChild(el("h2", "sec-title", W.roadmapTitle || ""));
+        if (W.roadmap && W.roadmap.length) {
+          var gr = el("div", "grid-3"); gr.style.marginBottom = "20px";
+          W.roadmap.forEach(function (ph, idx) {
+            var cr = el("article", "panel ecard");
+            cr.appendChild(el("span", "ecard-code", ph.phase || ("PHASE 0" + (idx + 1))));
+            cr.appendChild(el("h3", "ecard-title", ph.title || ""));
+            cr.appendChild(el("p", "ecard-desc", ph.desc || ""));
+            gr.appendChild(cr);
+          });
+          w5.appendChild(gr);
+        }
+        if (W.principles && W.principles.length) {
+          var gp = el("div", "grid-3");
+          W.principles.forEach(function (pr) { gp.appendChild(el("div", "principle-pill", pr)); });
+          w5.appendChild(gp);
+        }
+        s5.appendChild(w5); root.appendChild(s5);
+      }
+    } else if (dos && (dos.summary || dos.detailHtml)) {
+      var sf = el("section", "sec"); sf.id = "vision";
+      var wf = el("div", "wrap");
+      wf.appendChild(el("span", "kicker", t.kVis));
+      wf.appendChild(el("h2", "sec-title", (dos.title && (dos.title[lang] || dos.title.en)) || ""));
+      var cf = el("div", "panel ecard");
+      if (dos.summary && dos.summary[lang]) cf.appendChild(el("div", "guardrail", dos.summary[lang]));
+      if (dos.detailHtml && dos.detailHtml[lang]) {
+        var rich = el("div", "dossier-rich");
+        rich.innerHTML = dos.detailHtml[lang];
+        cf.appendChild(rich);
+      }
+      wf.appendChild(cf); sf.appendChild(wf); root.appendChild(sf);
+    }
+  }
+
+  function paintSlider(inp) { var span = (Number(inp.max) - Number(inp.min)) || 1; inp.style.setProperty("--p", ((Number(inp.value) - Number(inp.min)) / span) * 100 + "%"); }
+  function initTelemetryWidget() {
+    var lines = Array.isArray(PAYLOAD.tickerLines) ? PAYLOAD.tickerLines : [];
+    var card = $("telemetry-card");
+    if (!hasOverlayFn && !lines.length) { card.classList.remove("show"); return; }
+    card.classList.add("show");
+    if (hasOverlayFn) $("tele-canvas").style.display = "block";
+    if (lines.length) {
+      var tk = $("tele-ticker"); tk.style.display = "flex"; tk.innerHTML = "";
+      lines.slice(0, 4).forEach(function (l) { tk.appendChild(el("div", "tele-line", l)); });
+    }
+  }
+  initTelemetryWidget();
+
   function buildUI() {
-    const L = PAYLOAD.i18n[lang];
+    var L = (PAYLOAD.i18n && PAYLOAD.i18n[lang]) || {};
+    var t = UI_TXT[lang] || UI_TXT.en;
     document.documentElement.lang = lang === "ge" ? "ka" : "en";
-    $("title").textContent = L.title || ""; $("subtitle").textContent = L.subtitle || ""; $("status").textContent = L.status || ""; $("hint").textContent = L.inspectHint || "";
-    const tg = $("tags"); tg.innerHTML = ""; (PAYLOAD.tags || []).forEach((x) => { const s = document.createElement("span"); s.textContent = x; tg.appendChild(s); });
+    $("btn-back-link").textContent = t.back;
+    $("foot-back").textContent = t.back;
+    $("nav-twin").textContent = t.twin;
+    $("nav-vision").textContent = t.vision;
+    $("nav-challenges").textContent = t.chal;
+    $("nav-arch").textContent = t.arch;
+    $("nav-modules").textContent = t.mod;
+    $("nav-road").textContent = t.road;
+    $("sb-ctrl-lbl").textContent = t.ctrlLbl;
+    $("sb-kpi-lbl").textContent = t.kpiLbl;
+    $("btn-lang").textContent = lang === "ge" ? "EN" : "KA";
 
-    const kp = $("kpis"); kp.innerHTML = ""; kpiEls.length = 0;
-    (L.kpis || []).forEach((name) => {
-      const d = document.createElement("div"); d.className = "kpi";
-      const s = document.createElement("small"); s.textContent = name;
-      const b = document.createElement("b"); b.textContent = "—";
-      d.append(s, b); kp.appendChild(d); kpiEls.push(b);
+    $("title").textContent = L.title || (PAYLOAD.dossier && PAYLOAD.dossier.title && PAYLOAD.dossier.title[lang]) || "";
+    $("subtitle").textContent = L.subtitle || (PAYLOAD.dossier && PAYLOAD.dossier.summary && PAYLOAD.dossier.summary[lang]) || "";
+    $("status").textContent = L.status || "ACTIVE";
+    if (!selectedObj) {
+      $("ins-kicker").textContent = t.ins;
+      $("ins-title").textContent = t.defInsT;
+      $("ins-desc").textContent = L.inspectHint || "";
+    }
+
+    var tg = $("tags"); tg.innerHTML = "";
+    (PAYLOAD.tags || []).forEach(function (tag) { tg.appendChild(el("span", "", tag)); });
+
+    var kp = $("kpis"); kp.innerHTML = ""; kpiEls.length = 0; kpiLast.length = 0; kpiPaths.length = 0;
+    (L.kpis || []).forEach(function (name, idx) {
+      var box = el("div", "kpi");
+      box.appendChild(el("small", "", name));
+      var b = el("b", "", "—"); box.appendChild(b);
+      var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      svg.setAttribute("class", "kpi-spark"); svg.setAttribute("viewBox", "0 0 100 16"); svg.setAttribute("preserveAspectRatio", "none");
+      var path = document.createElementNS("http://www.w3.org/2000/svg", "path"); svg.appendChild(path);
+      box.appendChild(svg); kp.appendChild(box);
+      kpiEls.push(b); kpiLast.push(""); kpiPaths.push(path);
+      if (!kpiHistory[idx]) kpiHistory[idx] = [];
     });
 
-    const c = $("controls"); c.innerHTML = "";
-    const ct = document.createElement("div"); ct.className = "ctitle"; ct.textContent = L10[lang].params; c.appendChild(ct);
-    sliders.forEach((s, i) => {
-      const k = "param" + (i + 1);
-      const row = document.createElement("div"); row.className = "row";
-      const lab = document.createElement("label");
-      const n = document.createElement("span"); n.textContent = (L.sliders || [])[i] || k;
-      const v = document.createElement("span"); v.textContent = state[k] + (s.unit || "");
-      lab.append(n, v);
-      const inp = document.createElement("input"); inp.type = "range"; inp.min = s.min; inp.max = s.max; inp.step = s.step || 1; inp.value = state[k]; paintSlider(inp);
-      inp.addEventListener("input", () => { state[k] = Number(inp.value); v.textContent = inp.value + (s.unit || ""); paintSlider(inp); });
-      row.append(lab, inp); c.appendChild(row);
+    var ctrl = $("controls"); ctrl.innerHTML = "";
+    var ctrlLabels = L.controls || L.sliders || [];
+    rawControls.forEach(function (c, idx) {
+      var pKey = "param" + (idx + 1), row = el("div", "ctrl-row");
+      var lab = el("label"), n = el("span", "", ctrlLabels[idx] || c.label || pKey), v = el("span");
+      lab.appendChild(n); lab.appendChild(v); row.appendChild(lab);
+      var setVal = function (val) { state[pKey] = val; if (c.key) state[c.key] = val; };
+
+      if (c.type === "segmented" && Array.isArray(c.options)) {
+        v.textContent = c.options[state[pKey]] || "";
+        var seg = el("div", "ctrl-seg");
+        c.options.forEach(function (optText, oi) {
+          var b = el("button", oi === Number(state[pKey]) ? "on" : "", optText); b.type = "button";
+          b.onclick = function () { setVal(oi); v.textContent = optText; playTick(); seg.querySelectorAll("button").forEach(function (b2, j) { b2.classList.toggle("on", j === oi); }); };
+          seg.appendChild(b);
+        });
+        row.appendChild(seg);
+      } else if (c.type === "toggle") {
+        var onT = lang === "ge" ? "ჩართული" : "ON", offT = lang === "ge" ? "გამორთული" : "OFF";
+        v.textContent = state[pKey] ? onT : offT;
+        var tb = el("button", "ctrl-btn" + (state[pKey] ? " on" : ""), v.textContent); tb.type = "button";
+        tb.onclick = function () { var nxt = state[pKey] ? 0 : 1; setVal(nxt); playTick(); tb.classList.toggle("on", Boolean(nxt)); tb.textContent = v.textContent = nxt ? onT : offT; };
+        row.appendChild(tb);
+      } else if (c.type === "action") {
+        v.textContent = "×" + (state[pKey] || 0);
+        var ab = el("button", "ctrl-btn", c.actionLabel || n.textContent); ab.type = "button";
+        ab.onclick = function () { var nxt = (state[pKey] || 0) + 1; setVal(nxt); v.textContent = "×" + nxt; playInspectChime(); };
+        row.appendChild(ab);
+      } else {
+        v.textContent = state[pKey] + (c.unit || "");
+        var inp = document.createElement("input"); inp.type = "range";
+        inp.min = c.min !== undefined ? c.min : 0; inp.max = c.max !== undefined ? c.max : 100; inp.step = c.step || 1; inp.value = state[pKey];
+        paintSlider(inp);
+        inp.oninput = function () { setVal(Number(inp.value)); v.textContent = inp.value + (c.unit || ""); paintSlider(inp); playTick(); };
+        row.appendChild(inp);
+      }
+      ctrl.appendChild(row);
     });
 
-    const b = $("buttons"); b.innerHTML = "";
-    (L.cameras || []).forEach((name, i) => { const bt = document.createElement("button"); bt.textContent = name; bt.onclick = () => goPreset(i); b.appendChild(bt); });
-    const pb = document.createElement("button");
-    const setP = () => { pb.textContent = state.paused ? L10[lang].play : L10[lang].pause; pb.classList.toggle("on", state.paused); };
-    pb.onclick = () => { state.paused = !state.paused; setP(); }; setP();
-    const lb = document.createElement("button"); lb.textContent = L10[lang].lang;
-    lb.onclick = () => { lang = lang === "ge" ? "en" : "ge"; localStorage.setItem("architect_lang", lang); buildUI(); $("inspect").classList.remove("show"); };
-    b.append(pb, lb);
+    var camRow = $("cam-pills"); camRow.innerHTML = "";
+    (L.cameras || []).forEach(function (name, idx) {
+      var btn = el("button", "cam-btn" + (idx === activePresetIdx ? " on" : ""), name); btn.type = "button";
+      btn.onclick = function () { goPreset(idx); }; camRow.appendChild(btn);
+    });
+
+    renderEditorialWebsite();
   }
   buildUI();
 
-  /* ---------- picking ---------- */
-  const ray = new THREE.Raycaster(), mouse = new THREE.Vector2();
-  const topInfo = (o) => { while (o && !o.userData.inspect) o = o.parent; return o; };
-  let downAt = null, lastMove = 0;
-  renderer.domElement.addEventListener("pointerdown", (e) => { downAt = [e.clientX, e.clientY]; });
-  renderer.domElement.addEventListener("pointermove", (e) => {
-    const now = performance.now(); if (now - lastMove < 60) return; lastMove = now;
-    mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(mouse, camera);
-    renderer.domElement.style.cursor = ray.intersectObjects(inspectables, true).length ? "pointer" : "grab";
-  });
-  renderer.domElement.addEventListener("pointerup", (e) => {
-    if (!downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 5) return;
-    mouse.set((e.clientX / innerWidth) * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); ray.setFromCamera(mouse, camera);
-    const hit = ray.intersectObjects(inspectables, true)[0]; const box = $("inspect");
-    if (!hit) { box.classList.remove("show"); return; }
-    const info = (topInfo(hit.object) || { userData: {} }).userData.inspect || {};
+  /* ---------- Actions, Theme Dropdown & 3D Picking ---------- */
+  function showInspectCard(obj) {
+    var info = (obj && obj.userData && obj.userData.inspect) || {};
     $("ins-title").textContent = (lang === "ge" ? info.geTitle : info.enTitle) || info.enTitle || info.geTitle || "";
     $("ins-desc").textContent = (lang === "ge" ? info.geDesc : info.enDesc) || info.enDesc || info.geDesc || "";
-    box.classList.add("show");
+    $("inspect").classList.add("selected"); selectedObj = obj;
+    var box3 = new THREE.Box3().setFromObject(obj), ctr = box3.getCenter(new THREE.Vector3()), sz = box3.getSize(new THREE.Vector3());
+    reticle.position.set(ctr.x, Math.max(0.04, box3.min.y + 0.03), ctr.z);
+    reticle.scale.setScalar(Math.max(0.55, Math.max(sz.x, sz.z) * 0.72)); reticle.visible = true;
+    playInspectChime();
+  }
+
+  $("ins-close").onclick = function () { selectedObj = null; reticle.visible = false; $("inspect").classList.remove("selected"); buildUI(); };
+  $("btn-tour").onclick = toggleTour;
+  $("btn-mode").onclick = cycleRenderMode;
+  $("btn-audio").onclick = function () { audioOn = !audioOn; this.classList.toggle("on", audioOn); if (audioOn) playInspectChime(); };
+  $("btn-pause").onclick = function () { state.paused = !state.paused; this.classList.toggle("on", state.paused); this.textContent = state.paused ? "▶" : "❚❚"; };
+  $("btn-reset").onclick = function () { stopTour(); controls.autoRotate = !PREVIEW; goPreset(0); };
+
+  var themeDd = $("theme-dd");
+  $("btn-theme").onclick = function (e) {
+    e.stopPropagation();
+    var isOpen = themeDd.classList.toggle("open");
+    this.setAttribute("aria-expanded", String(isOpen));
+  };
+  document.querySelectorAll("#theme-menu .tm-item").forEach(function (item) {
+    item.onclick = function (e) {
+      e.stopPropagation();
+      applySceneTheme(item.getAttribute("data-preset"));
+      themeDd.classList.remove("open");
+      $("btn-theme").setAttribute("aria-expanded", "false");
+    };
   });
-  addEventListener("resize", () => {
-    camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-    renderer.setSize(innerWidth, innerHeight); if (composer) composer.setSize(innerWidth, innerHeight);
+  document.addEventListener("click", function (e) {
+    if (themeDd && !themeDd.contains(e.target)) {
+      themeDd.classList.remove("open");
+      $("btn-theme").setAttribute("aria-expanded", "false");
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && themeDd && themeDd.classList.contains("open")) {
+      themeDd.classList.remove("open");
+      $("btn-theme").setAttribute("aria-expanded", "false");
+    }
+  });
+  window.addEventListener("storage", function (e) {
+    if (e.key === "pi_theme_preset" && e.newValue && SCENE_THEMES[e.newValue]) {
+      applySceneTheme(e.newValue);
+    }
   });
 
-  /* ---------- loop ---------- */
-  const clock = new THREE.Clock(); let failed = false, frames = 0;
-  (function loop() {
-    requestAnimationFrame(loop);
-    const dt = Math.min(clock.getDelta(), 0.05);
-    if (!state.paused) state.elapsed += dt;
-    const sdt = state.paused ? 0 : dt;
+  $("btn-lang").onclick = function () {
+    lang = lang === "ge" ? "en" : "ge";
+    try { localStorage.setItem("pi_lang", lang); localStorage.setItem("architect_lang", lang); } catch (_) {}
+    buildUI();
+    if (selectedObj) showInspectCard(selectedObj);
+  };
+  $("btn-shot").onclick = function () {
+    if (composer && bloomEnabled) composer.render(); else renderer.render(scene, camera);
+    var a = document.createElement("a"); a.download = "architect-3d-" + Date.now() + ".png";
+    a.href = renderer.domElement.toDataURL("image/png"); a.click();
+  };
+
+  var ray = new THREE.Raycaster(), mouse = new THREE.Vector2(), downAt = null;
+  renderer.domElement.addEventListener("pointerdown", function (e) { downAt = [e.clientX, e.clientY]; });
+  renderer.domElement.addEventListener("pointerup", function (e) {
+    if (!inspectables.length || !downAt || Math.hypot(e.clientX - downAt[0], e.clientY - downAt[1]) > 6) { downAt = null; return; }
+    downAt = null;
+    var rect = renderer.domElement.getBoundingClientRect();
+    mouse.set(((e.clientX - rect.left) / rect.width) * 2 - 1, -((e.clientY - rect.top) / rect.height) * 2 + 1);
+    ray.setFromCamera(mouse, camera);
+    var hit = ray.intersectObjects(inspectables, true)[0];
+    if (!hit) { $("ins-close").click(); return; }
+    var cur = hit.object; while (cur && !cur.userData.inspect) cur = cur.parent;
+    if (cur) showInspectCard(cur);
+  });
+
+  var clock = new THREE.Clock(), failed = false, frames = 0;
+  var compassEl = $("compass-pill"), teleCanvas = $("tele-canvas"), teleCtx = teleCanvas ? teleCanvas.getContext("2d") : null;
+
+  var isStageVisible = true, stageRafId = null;
+  function loop() {
+    if (document.hidden || !isStageVisible) {
+      stageRafId = null;
+      return;
+    }
+    stageRafId = requestAnimationFrame(loop);
+    var dt = Math.min(clock.getDelta(), 0.05);
+    if (tourActive && inspectables.length) {
+      tourTimer += dt;
+      if (tourTimer > 5.0) { tourTimer = 0; tourIdx = (tourIdx + 1) % inspectables.length; focusInspectableForTour(inspectables[tourIdx]); }
+    }
     if (camAnim) {
-      camAnim.t = Math.min(1, camAnim.t + dt / 1.4);
-      const k = camAnim.t < 0.5 ? 4 * camAnim.t ** 3 : 1 - Math.pow(-2 * camAnim.t + 2, 3) / 2;
-      camera.position.lerpVectors(camAnim.fromP, camAnim.toP, k); controls.target.lerpVectors(camAnim.fromT, camAnim.toT, k);
+      camAnim.t = Math.min(1, camAnim.t + dt / 1.0);
+      var k = camAnim.t < 0.5 ? 4 * Math.pow(camAnim.t, 3) : 1 - Math.pow(-2 * camAnim.t + 2, 3) / 2;
+      camera.position.lerpVectors(camAnim.fromP, camAnim.toP, k);
+      controls.target.lerpVectors(camAnim.fromT, camAnim.toT, k);
       if (camAnim.t >= 1) camAnim = null;
     }
-    sweep.rotation.z -= sdt * 0.9;
-    const pos = dustG.attributes.position;
-    for (let i = 0; i < dustN; i++) { let y = pos.getY(i) + dsp[i] * sdt; if (y > 9) y = 0; pos.setY(i, y); }
-    pos.needsUpdate = true;
-    if (!failed) { try { updateFn(ctx, sdt); } catch (e) { failed = true; showError("updateWorld error: " + e.message); } }
+    if (!PREVIEW) {
+      if (!state.paused) state.elapsed += dt;
+      var sdt = state.paused ? 0 : dt;
+      if (floorMode === "radar") sweep.rotation.z += sdt * 0.6;
+      if (dust.visible && !state.paused) {
+        var pos = dustG.attributes.position;
+        for (var i = 0; i < dustN; i++) { var y = pos.getY(i) + dsp[i] * sdt; if (y > 7.7) y = 0.2; pos.setY(i, y); }
+        pos.needsUpdate = true;
+      }
+      if (reticle.visible) reticleMat.opacity = 0.55 + 0.35 * Math.sin(state.elapsed * 4.5);
+      if (hasInjected && !failed) { try { updateWorld(ctx, sdt); } catch (e) { failed = true; showError("updateWorld error: " + e.message); } }
+      if (hasOverlayFn && teleCtx && !failed && frames % 2 === 0) { try { drawOverlay(ctx, teleCtx, teleCanvas.width, teleCanvas.height); } catch (_) {} }
+      if (performance.now() - lastSparkSample > 240) lastSparkSample = performance.now();
+    }
+    if (frames % 6 === 0 && compassEl) {
+      var azm = Math.round(((Math.atan2(camera.position.x - controls.target.x, camera.position.z - controls.target.z) * 180 / Math.PI) + 360) % 360);
+      compassEl.textContent = "AZM " + String(azm).padStart(3, "0") + "° // " + camera.position.distanceTo(controls.target).toFixed(1) + "m";
+    }
     controls.update();
-    if (composer) composer.render(); else renderer.render(scene, camera);
-    if (++frames === 8) $("veil").classList.add("out");
-  })();
-
-  /* ---------- built-in preview scene (only used when opened directly) ---------- */
-  function demoBuild(c) {
-    const T = c.THREE, g = c.world;
-    const metal = new T.MeshStandardMaterial({ color: 0x1a1d26, metalness: 0.72, roughness: 0.28 });
-    const glow = (col) => new T.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 2.2, metalness: 0.2, roughness: 0.3 });
-    const base = new T.Mesh(new T.CylinderGeometry(2.6, 3, 0.5, 64), metal); base.position.y = 0.25; g.add(base);
-    const trim = new T.Mesh(new T.TorusGeometry(2.62, 0.035, 12, 128), glow(c.gold)); trim.rotation.x = Math.PI / 2; trim.position.y = 0.5; g.add(trim);
-    const col = new T.Mesh(new T.CylinderGeometry(0.5, 0.7, 2, 48), metal); col.position.y = 1.5; g.add(col);
-    c.makeInspectable(col, { geTitle: "ცენტრალური მოდული", enTitle: "Core Module", geDesc: "პრემიუმ მეტალის სვეტი — ინტერაქტიული ობიექტის მაგალითი.", enDesc: "Anodized metal column — an example of an inspectable object." });
-    const core = new T.Mesh(new T.IcosahedronGeometry(0.55, 2), glow(c.accent)); core.position.y = 3.1; g.add(core);
-    c.makeInspectable(core, { geTitle: "ენერგეტიკული ბირთვი", enTitle: "Energy Core", geDesc: "ბზინვარება რეაგირებს პარამეტრებზე.", enDesc: "Emissive core that reacts to the sliders." });
-    c.demo = { core, rings: [] };
-    for (let i = 0; i < 3; i++) { const r = new T.Mesh(new T.TorusGeometry(1.1 + i * 0.45, 0.025, 12, 128), glow(i % 2 ? c.accent : c.goldBright)); r.position.y = 3.1; g.add(r); c.demo.rings.push(r); }
-    const pts = []; for (let i = 0; i < 6; i++) { const a = (i / 6) * 6.283; const p = new T.Mesh(new T.BoxGeometry(0.5, 1.2 + (i % 3) * 0.4, 0.5), metal); p.position.set(Math.cos(a) * 4.8, 0.6 + (i % 3) * 0.2, Math.sin(a) * 4.8); g.add(p); const t = new T.Mesh(new T.BoxGeometry(0.5, 0.04, 0.5), glow(c.gold)); t.position.set(p.position.x, p.position.y * 2 + 0.02 - (i % 3 ? 0 : 0), p.position.z); t.position.y = p.geometry.parameters.height + p.position.y - p.geometry.parameters.height / 2 + 0.02; g.add(t); }
+    if (composer && bloomEnabled) {
+      try { composer.render(); } catch (_) { bloomEnabled = false; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.render(scene, camera); }
+    } else { renderer.render(scene, camera); }
+    frames++;
   }
-  function demoUpdate(c, dt) {
-    const s = c.state, d = c.demo; if (!d) return;
-    d.core.rotation.y += dt * (0.3 + s.param1 / 40); d.core.rotation.x += dt * 0.2;
-    d.core.material.emissiveIntensity = 0.6 + (s.param2 / 100) * 3.4;
-    d.core.position.y = 3.1 + (s.param3 / 100 - 0.5) * 1.2 + Math.sin(s.elapsed * 1.5) * 0.08;
-    d.rings.forEach((r, i) => { r.position.y = d.core.position.y; r.rotation.x = Math.PI / 2 + Math.sin(s.elapsed * (0.6 + i * 0.3)) * 0.5; r.rotation.y += dt * (0.4 + i * 0.25) * (s.param1 / 50); });
-    c.setKpi(0, (s.param1 * 2.4).toFixed(0) + " kW"); c.setKpi(1, (20 + s.param2 * 0.35).toFixed(1) + " °C");
-    c.setKpi(2, (70 + s.param3 * 0.28).toFixed(1) + " %"); c.setKpi(3, s.paused ? "PAUSED" : "ONLINE");
+  function startStageLoop() {
+    if (stageRafId === null && !document.hidden && isStageVisible) {
+      clock.getDelta();
+      stageRafId = requestAnimationFrame(loop);
+    }
   }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      isStageVisible = entries[0] ? entries[0].isIntersecting : true;
+      if (isStageVisible) startStageLoop();
+    }, { rootMargin: "80px 0px" }).observe($("stage-wrap"));
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) startStageLoop();
+  });
+  startStageLoop();
 })();
 </script>
 </body>
