@@ -2,19 +2,61 @@
 <html lang="ka" data-theme="light">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- PWA_META_START -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="application-name" content="π × ARCHITECT" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="π × ARCHITECT" />
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png" />
+  <!-- PWA_META_END -->
   <meta name="theme-color" id="metaThemeColor" content="#06080e" />
+  <!-- PERF_THEME_BOOT_START -->
+  <script>
+    (function () {
+      var r = document.documentElement;
+      var presets = {
+        botanical: ["light", "#eaefe9"],
+        champagne: ["light", "#f8efe4"],
+        glacier: ["light", "#edf3f8"],
+        obsidian: ["dark", "#06080e"],
+        "emerald-noir": ["dark", "#070b09"],
+        "arctic-noir": ["dark", "#050b14"]
+      };
+      var pr = "glacier", lg = "ge";
+      try {
+        pr = localStorage.getItem("pi_theme_preset") || "glacier";
+        lg = localStorage.getItem("pi_lang") || "ge";
+      } catch (_) {}
+      if (pr === "dark") pr = "obsidian";
+      else if (pr === "light") pr = "botanical";
+      if (!presets[pr]) pr = "glacier";
+      r.setAttribute("data-theme", presets[pr][0]);
+      r.setAttribute("data-style-theme", pr);
+      r.setAttribute("lang", lg === "en" ? "en" : "ka");
+      var m = document.getElementById("metaThemeColor");
+      if (m) m.setAttribute("content", presets[pr][1]);
+    })();
+  </script>
+  <!-- PERF_THEME_BOOT_END -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2306080e'/><text x='50' y='70' font-family='serif' font-size='68' font-weight='bold' fill='%23d4a024' text-anchor='middle'>%CF%80</text></svg>" />
   <title>π × ARCHITECT // DeepTech Founder Portfolio — Physical AI, Mathematics &amp; Venture IP</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&family=Noto+Serif+Georgian:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
+  <link rel="dns-prefetch" href="https://images.unsplash.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'" />
+  <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" /></noscript>
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
+  <!-- PERF_BODY_STYLE_START --><script>(function(){var d={botanical:"left-bleed",champagne:"corner-inset",glacier:"right-inset",obsidian:"left-bleed","emerald-noir":"left-bleed","arctic-noir":"right-inset"};var pr=document.documentElement.getAttribute("data-style-theme")||"glacier";var st=d[pr]||"left-bleed";try{st=localStorage.getItem("pi_card_style")||st;}catch(_){}if(st!=="left-bleed"&&st!=="right-inset"&&st!=="corner-inset")st="left-bleed";document.body.dataset.cardStyle=st;})();</script><!-- PERF_BODY_STYLE_END -->
   <!-- Procedural Volumetric God-Light, Illuminated Motes & Cosmic Orbital Canvas -->
   <canvas id="bgCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
@@ -165,6 +207,11 @@
         </div>
         <!-- THEME_DROPDOWN_END -->
 
+        <button id="pwaInstallBtn" class="icon-btn pwa-install-btn" type="button" hidden aria-label="Install Web App">
+          <i class="fa-solid fa-download" aria-hidden="true"></i>
+          <span class="pwa-install-lbl" data-pwa-i18n="pwa_btn">App</span>
+        </button>
+
         <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
           <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
         </button>
@@ -189,6 +236,11 @@
           <span data-i18n="nav_eng">ხედვა &amp; კაპიტალი</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
+        <button id="pwaDrawerInstallBtn" class="mobile-nav-link pwa-drawer-install" type="button" hidden>
+          <span data-pwa-i18n="pwa_drawer_btn">მთავარ ეკრანზე დამატება (App)</span>
+          <i class="fa-solid fa-mobile-screen-button"></i>
+        </button>
+
         <div class="mobile-sub-list">
           <a href="#practical" class="mobile-sub-link" data-eng-anchor="practical">
             <span data-i18n="nav_deliv">სწრაფი დანერგვა</span>
@@ -840,5 +892,42 @@
   <!-- Three.js r160.1 (UMD). For 100% offline/zero-CDN self-hosting, save locally to vendor/three.min.js and change src -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="app.js" defer></script>
+  <!-- PWA_IOS_MODAL_START -->
+  <div class="modal-overlay" id="pwaIosModal" role="dialog" aria-modal="true" aria-labelledby="pwaIosTitle">
+    <div class="modal-box" style="width: min(460px, 100%);">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges">
+            <span class="status-pill active" data-pwa-i18n="pwa_ios_badge">WEB APP INSTALL</span>
+          </div>
+          <h3 id="pwaIosTitle" class="modal-title" data-pwa-i18n="pwa_ios_title">დამატება მთავარ ეკრანზე</h3>
+        </div>
+        <button id="pwaIosCloseBtn" class="modal-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" style="gap: 12px;">
+        <p class="skill-desc" data-pwa-i18n="pwa_ios_desc">
+          დააყენეთ π × ARCHITECT როგორც სრულეკრანიანი ვებ-აპლიკაცია სწრაფი გაშვებისთვის:
+        </p>
+        <div class="pwa-ios-steps">
+          <div class="pwa-ios-step">
+            <span class="pwa-step-num">1</span>
+            <span data-pwa-i18n="pwa_ios_s1">ბრაუზერის ქვედა პანელში დააჭირეთ <b>Share</b> (⬆) ღილაკს.</span>
+          </div>
+          <div class="pwa-ios-step">
+            <span class="pwa-step-num">2</span>
+            <span data-pwa-i18n="pwa_ios_s2">ჩამონათვალში აირჩიეთ <b>Add to Home Screen</b> (+).</span>
+          </div>
+          <div class="pwa-ios-step">
+            <span class="pwa-step-num">3</span>
+            <span data-pwa-i18n="pwa_ios_s3">დაადასტურეთ <b>Add</b> — აპი გამოჩნდება თქვენს ეკრანზე.</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content: flex-end;">
+        <button type="button" id="pwaIosOkBtn" class="btn-primary modal-btn" data-pwa-i18n="pwa_ios_ok">გასაგებია</button>
+      </div>
+    </div>
+  </div>
+  <!-- PWA_IOS_MODAL_END -->
 </body>
 </html>

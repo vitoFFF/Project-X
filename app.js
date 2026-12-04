@@ -4829,6 +4829,18 @@ let filteredProjectIds = allProjects.map(p => p.id);
 let currentOpenProjectId = null;
 let chaosController = null;
 let bgController = null;
+/* === PERF_JS_APPLIED === */
+const dirtyViews = { capabilities: true, projects: true };
+
+function buildProjImgAttrs(url, idx) {
+  const prio = idx < 6 ? '' : ' fetchpriority="low"';
+  if (!url || !url.includes('images.unsplash.com')) {
+    return `src="${escapeHtmlAttr(url)}"${prio}`;
+  }
+  const w600 = url.replace('w=1400', 'w=600').replace('fm=jpg', 'fm=webp');
+  const w960 = url.replace('w=1400', 'w=960').replace('fm=jpg', 'fm=webp');
+  return `src="${escapeHtmlAttr(w600)}" srcset="${escapeHtmlAttr(w600)} 600w, ${escapeHtmlAttr(w960)} 960w" sizes="(max-width: 720px) 92vw, 320px"${prio}`;
+}
 
 function safeGet(k) { try { return localStorage.getItem(k); } catch (_) { return null; } }
 function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
@@ -5354,6 +5366,7 @@ function setEngJumpActive(anchorId) {
 function navigateTo(view, anchorId = null, pushHash = true) {
   const validViews = new Set(['home', 'capabilities', 'projects', 'engineering']);
   const safeView = validViews.has(view) ? view : 'home';
+  const prevView = currentView;
   currentView = safeView;
 
   document.querySelectorAll('.page-view').forEach(v => {
@@ -5371,6 +5384,15 @@ function navigateTo(view, anchorId = null, pushHash = true) {
 
   setNavActive(safeView);
 
+  if (safeView === 'capabilities' && dirtyViews.capabilities) {
+    renderCapabilities();
+    dirtyViews.capabilities = false;
+  } else if (safeView === 'projects' && dirtyViews.projects) {
+    renderProjCategoryTabs();
+    renderProjects();
+    dirtyViews.projects = false;
+  }
+
   if (safeView === 'engineering') {
     setEngJumpActive(anchorId || 'practical');
   }
@@ -5387,8 +5409,10 @@ function navigateTo(view, anchorId = null, pushHash = true) {
       }
       observeReveals();
     });
-  } else {
+  } else if (prevView !== safeView || pushHash) {
     window.scrollTo({ top: 0, behavior: 'auto' });
+    observeReveals();
+  } else {
     observeReveals();
   }
 }
@@ -5469,10 +5493,11 @@ function applyLanguage(lang) {
 /* THEME_SUITE_PATCH:APPLY_LANG_DROPDOWN_START */
   if (chaosController) chaosController.updateHud();
   if (typeof syncThemeDropdownLanguage === 'function') syncThemeDropdownLanguage();
-  renderCapabilities();
+  if (currentView === 'capabilities') { renderCapabilities(); dirtyViews.capabilities = false; }
+  else dirtyViews.capabilities = true;
 /* THEME_SUITE_PATCH:APPLY_LANG_DROPDOWN_END */
-  renderProjCategoryTabs();
-  renderProjects();
+  if (currentView === 'projects') { renderProjCategoryTabs(); renderProjects(); dirtyViews.projects = false; }
+  else dirtyViews.projects = true;
   if (currentOpenProjectId) openModal(currentOpenProjectId);
 }
 
@@ -5738,7 +5763,7 @@ function renderProjects() {
           <span class="cat-count">${items.length}</span>
         </div>
         <div class="proj-cards">
-          ${items.map(p => {
+          ${items.map((p, pIdx) => {
             const visibleTags = p.t.slice(0, 2);
             const extra = p.t.length - visibleTags.length;
             const hasLiveDemo = p.demoLive !== undefined ? Boolean(p.demoLive) : Boolean(p.demo);
@@ -5751,7 +5776,7 @@ function renderProjects() {
             return `
               <article role="button" tabindex="0" class="surface-card interactive project-card ${tierCls} ${hasLiveDemo ? 'has-demo' : ''}" onclick="openModal('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${p.id}');}">
                 <div class="card-media">
-                  <img src="${escapeHtmlAttr(media.img)}" alt="${safeAlt}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.__projFallbackSvg('${p.cat}','${p.id}');" />
+                  <img ${buildProjImgAttrs(media.img, pIdx)} alt="${safeAlt}" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=window.__projFallbackSvg('${p.cat}','${p.id}');" />
                   <span class="media-caption">${escapeHtmlAttr(media.cap)}</span>
                 </div>
                 <div class="project-card-body">
@@ -5780,7 +5805,7 @@ function renderProjects() {
                   <div class="project-card-foot">
                     <span class="foot-brief"><span>${ctaLabel}</span><i class="fa-solid fa-arrow-right"></i></span>
                     ${hasLiveDemo
-                      ? `<a href="${p.demo}" target="_blank" rel="noopener" class="demo-launch-pill ${isFlagship ? '' : 'subtle'}" onclick="event.stopPropagation()"><span class="demo-dot"></span><span>${i18n[currentLang].pr_live_demo}</span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 9px;"></i></a>`
+                      ? `<a href="${p.demo}" target="_blank" rel="noopener" class="demo-launch-pill ${isFlagship ? '' : 'subtle'}" onclick="event.stopPropagation();if(window.__pwaOpenDemo){event.preventDefault();window.__pwaOpenDemo('${p.demo}');}"><span class="demo-dot"></span><span>${i18n[currentLang].pr_live_demo}</span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 9px;"></i></a>`
                       : `<i class="fa-solid fa-arrow-up-right-from-square foot-ext"></i>`}
                   </div>
                 </div>
@@ -5858,7 +5883,7 @@ function openModal(projectId) {
   const canOpenDemo = project.demo && (project.demoLive !== false);
   if (canOpenDemo) {
     demoBtn.style.display = 'inline-flex';
-    demoBtn.onclick = () => window.open(`${project.demo}?v=${Date.now()}`, '_blank', 'noopener');
+    demoBtn.onclick = () => window.__pwaOpenDemo ? window.__pwaOpenDemo(project.demo) : window.open(`${project.demo}?v=${Date.now()}`, '_blank', 'noopener');
   } else {
     demoBtn.style.display = 'none';
     demoBtn.onclick = null;
@@ -5944,10 +5969,11 @@ async function runVerifiedDemoGeneration(regenPrompt) {
     if (!res.ok || !data.ok) throw new Error(data.error || `HTTP ${res.status}`);
 
     project.demoLive = true;
-    renderProjects();
+    if (currentView === 'projects') { renderProjects(); dirtyViews.projects = false; }
+    else dirtyViews.projects = true;
     if (demoBtn) {
       demoBtn.style.display = 'inline-flex';
-      demoBtn.onclick = () => window.open(`${project.demo}?v=${Date.now()}`, '_blank', 'noopener');
+      demoBtn.onclick = () => window.__pwaOpenDemo ? window.__pwaOpenDemo(project.demo) : window.open(`${project.demo}?v=${Date.now()}`, '_blank', 'noopener');
     }
 
     const chars = data.qa_stats?.chars || 0;
@@ -5992,14 +6018,21 @@ function initAmbientBackdrop() {
   const ctx = canvas.getContext('2d');
   if (!ctx) return null;
 
+  const staticCanvas = document.createElement('canvas');
+  const sctx = staticCanvas.getContext('2d');
+
   let w = 0, h = 0, dpr = 1;
   let rafId = null;
+  let resizeRafId = null;
+  let cachedPreset = null;
+  let cachedDark = null;
 
   const orbitalParticles = [];
   const godLightMotes = [];
 
+  // 128x320 sprites cut startup computation 4x with identical ultra-soft ray falloff
   function createBeamSprite(mode) {
-    const sw = 256, sh = 640;
+    const sw = 128, sh = 320;
     const off = document.createElement('canvas');
     off.width = sw;
     off.height = sh;
@@ -6036,8 +6069,16 @@ function initAmbientBackdrop() {
     return off;
   }
 
-  const beamSpriteDark = createBeamSprite('dark');
-  const beamSpriteLight = createBeamSprite('light');
+  let beamSpriteDark = null;
+  let beamSpriteLight = null;
+  function getBeamSprite(isDark) {
+    if (isDark) {
+      if (!beamSpriteDark) beamSpriteDark = createBeamSprite('dark');
+      return beamSpriteDark;
+    }
+    if (!beamSpriteLight) beamSpriteLight = createBeamSprite('light');
+    return beamSpriteLight;
+  }
 
   const volumetricRays = [
     { angle: 0.24, width: 220, length: 0.92, alpha: 0.16, speed: 0.00028, sway: 0.020, phase: 0.0 },
@@ -6052,6 +6093,31 @@ function initAmbientBackdrop() {
     { angle: 1.22, width: 240, length: 0.82, alpha: 0.11, speed: 0.00023, sway: 0.021, phase: 4.7 }
   ];
 
+  const WASH_PALETTES = {
+    botanical:      ['#F0F4EF', '#EAEFE9', '#E2EAE2'],
+    champagne:      ['#FAF3EA', '#F8EFE4', '#F1E4D5'],
+    glacier:        ['#F2F7FB', '#EDF3F8', '#E4EEF7'],
+    'emerald-noir': ['#080D0B', '#070B09', '#050806'],
+    'arctic-noir':  ['#07101C', '#050B14', '#040810']
+  };
+
+  const DOT_MAP = {
+    botanical: 'rgba(17, 61, 46, 0.055)',
+    champagne: 'rgba(120, 72, 36, 0.055)',
+    glacier: 'rgba(14, 116, 144, 0.055)',
+    'emerald-noir': 'rgba(52, 211, 153, 0.055)',
+    'arctic-noir': 'rgba(56, 189, 248, 0.055)'
+  };
+
+  const ORB_PALETTES = {
+    botanical:      ['rgba(17, 61, 46, 0.11)',   'rgba(182, 141, 58, 0.14)', 'rgba(182, 141, 58, 0.44)', 'rgba(17, 61, 46, 0.36)'],
+    champagne:      ['rgba(155, 94, 46, 0.13)',  'rgba(184, 118, 62, 0.11)', 'rgba(184, 118, 62, 0.44)', 'rgba(98, 74, 58, 0.34)'],
+    glacier:        ['rgba(14, 165, 233, 0.13)', 'rgba(13, 148, 136, 0.11)', 'rgba(14, 165, 233, 0.42)', 'rgba(13, 148, 136, 0.36)'],
+    'emerald-noir': ['rgba(235, 208, 126, 0.12)','rgba(52, 211, 153, 0.11)', 'rgba(235, 208, 126, 0.72)','rgba(52, 211, 153, 0.66)'],
+    'arctic-noir':  ['rgba(56, 189, 248, 0.13)', 'rgba(45, 212, 191, 0.11)', 'rgba(56, 189, 248, 0.72)', 'rgba(45, 212, 191, 0.66)'],
+    obsidian:       ['rgba(212, 160, 36, 0.11)', 'rgba(56, 189, 248, 0.10)', 'rgba(235, 185, 68, 0.72)', 'rgba(56, 189, 248, 0.68)']
+  };
+
   for (let i = 0; i < 240; i++) {
     const ring = i % 3;
     orbitalParticles.push({
@@ -6060,11 +6126,14 @@ function initAmbientBackdrop() {
       rxFactor: 0.24 + ring * 0.09 + (Math.random() - 0.5) * 0.04,
       ryFactor: 0.14 + ring * 0.06 + (Math.random() - 0.5) * 0.03,
       tilt: -0.42 + ring * 0.28,
+      cosT: Math.cos(-0.42 + ring * 0.28),
+      sinT: Math.sin(-0.42 + ring * 0.28),
       size: 0.7 + Math.random() * 1.5,
       isGold: Math.random() > 0.38,
       alpha: 0.24 + Math.random() * 0.62
     });
   }
+  orbitalParticles.sort((a, b) => (a.isGold ? 0 : 1) - (b.isGold ? 0 : 1));
 
   for (let i = 0; i < 68; i++) {
     godLightMotes.push({
@@ -6078,58 +6147,34 @@ function initAmbientBackdrop() {
     });
   }
 
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth;
-    h = window.innerHeight;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  }
+  function rebuildStaticLayer(preset, isDark) {
+    if (!sctx || w <= 0 || h <= 0) return;
+    staticCanvas.width = canvas.width;
+    staticCanvas.height = canvas.height;
+    sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    sctx.clearRect(0, 0, w, h);
 
-/* THEME_SUITE_PATCH:AMBIENT_DRAW_START */
-  function draw(time = 0) {
-    if (w <= 0 || h <= 0) resize();
-    ctx.clearRect(0, 0, w, h);
-    const preset = document.documentElement.getAttribute('data-style-theme') || 'obsidian';
-    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-
-    const washPalettes = {
-      botanical:      ['#F0F4EF', '#EAEFE9', '#E2EAE2'],
-      champagne:      ['#FAF3EA', '#F8EFE4', '#F1E4D5'],
-      glacier:        ['#F2F7FB', '#EDF3F8', '#E4EEF7'],
-      'emerald-noir': ['#080D0B', '#070B09', '#050806'],
-      'arctic-noir':  ['#07101C', '#050B14', '#040810']
-    };
-    if (washPalettes[preset]) {
-      const wp = washPalettes[preset];
-      const baseWash = ctx.createLinearGradient(0, 0, w, h);
+    if (WASH_PALETTES[preset]) {
+      const wp = WASH_PALETTES[preset];
+      const baseWash = sctx.createLinearGradient(0, 0, w, h);
       baseWash.addColorStop(0, wp[0]);
       baseWash.addColorStop(0.55, wp[1]);
       baseWash.addColorStop(1, wp[2]);
-      ctx.fillStyle = baseWash;
-      ctx.fillRect(0, 0, w, h);
+      sctx.fillStyle = baseWash;
+      sctx.fillRect(0, 0, w, h);
     }
 
-    const dotMap = {
-      botanical: 'rgba(17, 61, 46, 0.055)',
-      champagne: 'rgba(120, 72, 36, 0.055)',
-      glacier: 'rgba(14, 116, 144, 0.055)',
-      'emerald-noir': 'rgba(52, 211, 153, 0.055)',
-      'arctic-noir': 'rgba(56, 189, 248, 0.055)'
-    };
     const gridStep = 48;
-    ctx.fillStyle = dotMap[preset] || (isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.055)');
+    sctx.fillStyle = DOT_MAP[preset] || (isDark ? 'rgba(255, 255, 255, 0.06)' : 'rgba(15, 23, 42, 0.055)');
     for (let x = 24; x < w; x += gridStep) {
       for (let y = 24; y < h; y += gridStep) {
-        ctx.fillRect(x, y, 1.1, 1.1);
+        sctx.fillRect(x, y, 1.1, 1.1);
       }
     }
 
-    const diag = Math.hypot(w, h);
     const ox = -32, oy = -32;
     const hazeRadius = Math.max(w, h) * 0.82;
-    const rayGrad = ctx.createRadialGradient(ox, oy, 8, ox, oy, hazeRadius);
+    const rayGrad = sctx.createRadialGradient(ox, oy, 8, ox, oy, hazeRadius);
     if (preset === 'arctic-noir') {
       rayGrad.addColorStop(0.0, 'rgba(224, 247, 255, 0.28)');
       rayGrad.addColorStop(0.14, 'rgba(56, 189, 248, 0.18)');
@@ -6165,21 +6210,58 @@ function initAmbientBackdrop() {
       rayGrad.addColorStop(0.42, 'rgba(182, 141, 58, 0.11)');
       rayGrad.addColorStop(1.0, 'rgba(255, 255, 255, 0)');
     }
-    ctx.fillStyle = rayGrad;
-    ctx.fillRect(0, 0, w, h);
+    sctx.fillStyle = rayGrad;
+    sctx.fillRect(0, 0, w, h);
+
+    cachedPreset = preset;
+    cachedDark = isDark;
+  }
+
+  function resize() {
+    const nextW = window.innerWidth;
+    const nextH = window.innerHeight;
+    const nextDpr = nextW <= 768 ? 1 : Math.min(window.devicePixelRatio || 1, 1.25);
+    if (nextW === w && nextH === h && nextDpr === dpr) return;
+
+    w = nextW;
+    h = nextH;
+    dpr = nextDpr;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const preset = document.documentElement.getAttribute('data-style-theme') || 'obsidian';
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    rebuildStaticLayer(preset, isDark);
+  }
+
+  function draw(time = 0) {
+    if (w <= 0 || h <= 0) resize();
+    const preset = document.documentElement.getAttribute('data-style-theme') || 'obsidian';
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    if (preset !== cachedPreset || isDark !== cachedDark) {
+      rebuildStaticLayer(preset, isDark);
+    }
+
+    ctx.clearRect(0, 0, w, h);
+    if (sctx) ctx.drawImage(staticCanvas, 0, 0, w, h);
+
+    const diag = Math.hypot(w, h);
+    const ox = -32, oy = -32;
 
     ctx.save();
     ctx.translate(ox, oy);
     ctx.globalCompositeOperation = 'screen';
-    const sprite = isDark ? beamSpriteDark : beamSpriteLight;
+    const sprite = getBeamSprite(isDark);
     const rayIntensity = (preset === 'botanical' || preset === 'champagne') ? 0.65 : (isDark ? 1.0 : 1.3);
+    const wScale = Math.max(0.75, w / 1280);
     for (let i = 0; i < volumetricRays.length; i++) {
       const ray = volumetricRays[i];
       const swayOffset = Math.sin(time * ray.speed + ray.phase) * ray.sway;
       const shimmer = 0.84 + 0.16 * Math.sin(time * ray.speed * 1.6 + ray.phase * 1.7);
       const theta = ray.angle + swayOffset;
       const len = diag * ray.length;
-      const beamW = ray.width * Math.max(0.75, w / 1280);
+      const beamW = ray.width * wScale;
 
       ctx.save();
       ctx.rotate(theta - Math.PI * 0.5);
@@ -6188,6 +6270,11 @@ function initAmbientBackdrop() {
       ctx.restore();
     }
     ctx.restore();
+
+    const moteBaseRgb = preset === 'arctic-noir'
+      ? '186, 230, 253'
+      : (isDark ? '255, 240, 192' : '255, 255, 255');
+    const moteMaxA = isDark ? 0.65 : 0.60;
 
     for (let i = 0; i < godLightMotes.length; i++) {
       const m = godLightMotes[i];
@@ -6202,7 +6289,7 @@ function initAmbientBackdrop() {
       const normDist = (m.dist - 0.04) / 0.64;
       const envelope = Math.sin(Math.max(0, Math.min(1, normDist)) * Math.PI);
       const twinkle = 0.45 + 0.55 * Math.sin(time * m.twinkleSpeed + m.phase);
-      const alpha = envelope * twinkle * (isDark ? 0.65 : 0.60);
+      const alpha = envelope * twinkle * moteMaxA;
 
       if (alpha > 0.015) {
         const mx = ox + Math.cos(m.angle) * (m.dist * diag);
@@ -6210,24 +6297,13 @@ function initAmbientBackdrop() {
         if (mx >= -10 && mx <= w + 10 && my >= -10 && my <= h + 10) {
           ctx.beginPath();
           ctx.arc(mx, my, m.r, 0, Math.PI * 2);
-          ctx.fillStyle = preset === 'arctic-noir'
-            ? `rgba(186, 230, 253, ${alpha})`
-            : (isDark ? `rgba(255, 240, 192, ${alpha})` : `rgba(255, 255, 255, ${alpha})`);
+          ctx.fillStyle = `rgba(${moteBaseRgb}, ${alpha})`;
           ctx.fill();
         }
       }
     }
 
-    const orbPalettes = {
-      botanical:      ['rgba(17, 61, 46, 0.11)',   'rgba(182, 141, 58, 0.14)', 'rgba(182, 141, 58, 0.44)', 'rgba(17, 61, 46, 0.36)'],
-      champagne:      ['rgba(155, 94, 46, 0.13)',  'rgba(184, 118, 62, 0.11)', 'rgba(184, 118, 62, 0.44)', 'rgba(98, 74, 58, 0.34)'],
-      glacier:        ['rgba(14, 165, 233, 0.13)', 'rgba(13, 148, 136, 0.11)', 'rgba(14, 165, 233, 0.42)', 'rgba(13, 148, 136, 0.36)'],
-      'emerald-noir': ['rgba(235, 208, 126, 0.12)','rgba(52, 211, 153, 0.11)', 'rgba(235, 208, 126, 0.72)','rgba(52, 211, 153, 0.66)'],
-      'arctic-noir':  ['rgba(56, 189, 248, 0.13)', 'rgba(45, 212, 191, 0.11)', 'rgba(56, 189, 248, 0.72)', 'rgba(45, 212, 191, 0.66)'],
-      obsidian:       ['rgba(212, 160, 36, 0.11)', 'rgba(56, 189, 248, 0.10)', 'rgba(235, 185, 68, 0.72)', 'rgba(56, 189, 248, 0.68)']
-    };
-    const pal = orbPalettes[preset] || orbPalettes.obsidian;
-
+    const pal = ORB_PALETTES[preset] || ORB_PALETTES.obsidian;
     const cx = w > 1024 ? w * 0.72 : w * 0.5;
     const cy = h * 0.44;
     const baseRadius = Math.min(w, h) * 0.48;
@@ -6245,6 +6321,7 @@ function initAmbientBackdrop() {
       ctx.restore();
     }
 
+    let lastGold = null;
     for (let i = 0; i < orbitalParticles.length; i++) {
       const p = orbitalParticles[i];
       p.angle += p.speed;
@@ -6252,19 +6329,25 @@ function initAmbientBackdrop() {
       const ry = baseRadius * p.ryFactor * 2.4;
       const lx = Math.cos(p.angle) * rx;
       const ly = Math.sin(p.angle) * ry;
-      const cosT = Math.cos(p.tilt);
-      const sinT = Math.sin(p.tilt);
+      const px = lx * p.cosT - ly * p.sinT;
+      const py = lx * p.sinT + ly * p.cosT;
+      const sx = cx + px;
+      const sy = cy + py;
 
+      if (sx < -6 || sx > w + 6 || sy < -6 || sy > h + 6) continue;
+
+      if (p.isGold !== lastGold) {
+        lastGold = p.isGold;
+        ctx.fillStyle = p.isGold ? pal[2] : pal[3];
+      }
       ctx.beginPath();
-      ctx.arc(lx * cosT - ly * sinT, lx * sinT + ly * cosT, p.size, 0, Math.PI * 2);
+      ctx.arc(px, py, p.size, 0, Math.PI * 2);
       ctx.globalAlpha = p.alpha;
-      ctx.fillStyle = p.isGold ? pal[2] : pal[3];
       ctx.fill();
     }
     ctx.globalAlpha = 1;
     ctx.restore();
   }
-/* THEME_SUITE_PATCH:AMBIENT_DRAW_END */
 
   function loop(ts) {
     if (!document.hidden) {
@@ -6273,13 +6356,26 @@ function initAmbientBackdrop() {
     rafId = requestAnimationFrame(loop);
   }
 
+  function onResize() {
+    if (resizeRafId !== null) return;
+    resizeRafId = requestAnimationFrame(() => {
+      resizeRafId = null;
+      resize();
+      draw(performance.now());
+    });
+  }
+
   resize();
-  window.addEventListener('resize', () => { resize(); draw(performance.now()); }, { passive: true });
+  window.addEventListener('resize', onResize, { passive: true });
   rafId = requestAnimationFrame(loop);
 
   bgController = {
     redraw: () => draw(performance.now()),
-    destroy: () => { if (rafId) cancelAnimationFrame(rafId); }
+    destroy: () => {
+      if (rafId) cancelAnimationFrame(rafId);
+      if (resizeRafId) cancelAnimationFrame(resizeRafId);
+      window.removeEventListener('resize', onResize);
+    }
   };
   return bgController;
 }
@@ -6342,6 +6438,7 @@ function initChaosEngine() {
   let w = 0, h = 0, dpr = 1;
   let userPaused = false;
   let isHomeActive = currentView === 'home';
+  let isInViewport = true;
   let isPageVisible = !document.hidden;
   let contextLost = false;
   let rafId = null;
@@ -6368,9 +6465,12 @@ function initChaosEngine() {
   let lastPtrY = 0;
   let draggingSystem = null;
   let hoveredBob = null;
+  let touchIntentPending = false;
+  let lastHoverRaycastTs = 0;
 
   /* --- WebGL Renderer Configuration --- */
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  const initIsCompact = (container.clientWidth || window.innerWidth) <= 768;
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, initIsCompact ? 1.5 : 1.75));
   renderer.setClearColor(0x000000, 0);
   if ('outputColorSpace' in renderer && THREE.SRGBColorSpace) {
     renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -6378,7 +6478,7 @@ function initChaosEngine() {
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.22;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = initIsCompact ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 45);
@@ -6531,7 +6631,7 @@ function initChaosEngine() {
   const keyLight = new THREE.DirectionalLight(0xfff4d6, 2.4);
   keyLight.position.set(-3.8, 5.2, 6.4);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(1024, 1024);
+  keyLight.shadow.mapSize.set(initIsCompact ? 512 : 1024, initIsCompact ? 512 : 1024);
   keyLight.shadow.camera.near = 1;
   keyLight.shadow.camera.far = 16;
   keyLight.shadow.camera.left = -3;
@@ -7239,43 +7339,54 @@ function initChaosEngine() {
     return ((((a + Math.PI) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI)) - Math.PI;
   }
 
-  function derivatives(state) {
-    const [a1, a2, v1, v2] = state;
+  const _k1 = new Float64Array(4), _k2 = new Float64Array(4);
+  const _k3 = new Float64Array(4), _k4 = new Float64Array(4);
+  const _tmpS = new Float64Array(4);
+
+  function derivativesInto(s, out) {
+    const a1 = s[0], a2 = s[1], v1 = s[2], v2 = s[3];
     const delta = a1 - a2;
     const sinD = Math.sin(delta);
     const cosD = Math.cos(delta);
     const denomBase = 2 * m1 + m2 - m2 * Math.cos(2 * delta);
 
-    const acc1 = (
+    out[0] = v1;
+    out[1] = v2;
+    out[2] = (
       -g * (2 * m1 + m2) * Math.sin(a1)
       - m2 * g * Math.sin(a1 - 2 * a2)
       - 2 * sinD * m2 * (v2 * v2 * l2 + v1 * v1 * l1 * cosD)
     ) / (l1 * denomBase);
-
-    const acc2 = (
+    out[3] = (
       2 * sinD * (
         v1 * v1 * l1 * (m1 + m2)
         + g * (m1 + m2) * Math.cos(a1)
         + v2 * v2 * l2 * m2 * cosD
       )
     ) / (l2 * denomBase);
-
-    return [v1, v2, acc1, acc2];
   }
 
   function rk4StepState(s, dt) {
-    const k1 = derivatives(s);
-    const s2 = [s[0] + 0.5 * dt * k1[0], s[1] + 0.5 * dt * k1[1], s[2] + 0.5 * dt * k1[2], s[3] + 0.5 * dt * k1[3]];
-    const k2 = derivatives(s2);
-    const s3 = [s[0] + 0.5 * dt * k2[0], s[1] + 0.5 * dt * k2[1], s[2] + 0.5 * dt * k2[2], s[3] + 0.5 * dt * k2[3]];
-    const k3 = derivatives(s3);
-    const s4 = [s[0] + dt * k3[0], s[1] + dt * k3[1], s[2] + dt * k3[2], s[3] + dt * k3[3]];
-    const k4 = derivatives(s4);
+    const hdt = 0.5 * dt;
+    derivativesInto(s, _k1);
 
-    s[0] = wrapPi(s[0] + (dt / 6) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]));
-    s[1] = wrapPi(s[1] + (dt / 6) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]));
-    s[2] += (dt / 6) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2]);
-    s[3] += (dt / 6) * (k1[3] + 2 * k2[3] + 2 * k3[3] + k4[3]);
+    _tmpS[0] = s[0] + hdt * _k1[0]; _tmpS[1] = s[1] + hdt * _k1[1];
+    _tmpS[2] = s[2] + hdt * _k1[2]; _tmpS[3] = s[3] + hdt * _k1[3];
+    derivativesInto(_tmpS, _k2);
+
+    _tmpS[0] = s[0] + hdt * _k2[0]; _tmpS[1] = s[1] + hdt * _k2[1];
+    _tmpS[2] = s[2] + hdt * _k2[2]; _tmpS[3] = s[3] + hdt * _k2[3];
+    derivativesInto(_tmpS, _k3);
+
+    _tmpS[0] = s[0] + dt * _k3[0]; _tmpS[1] = s[1] + dt * _k3[1];
+    _tmpS[2] = s[2] + dt * _k3[2]; _tmpS[3] = s[3] + dt * _k3[3];
+    derivativesInto(_tmpS, _k4);
+
+    const dt6 = dt / 6;
+    s[0] = wrapPi(s[0] + dt6 * (_k1[0] + 2 * _k2[0] + 2 * _k3[0] + _k4[0]));
+    s[1] = wrapPi(s[1] + dt6 * (_k1[1] + 2 * _k2[1] + 2 * _k3[1] + _k4[1]));
+    s[2] += dt6 * (_k1[2] + 2 * _k2[2] + 2 * _k3[2] + _k4[2]);
+    s[3] += dt6 * (_k1[3] + 2 * _k2[3] + 2 * _k3[3] + _k4[3]);
 
     if (!Number.isFinite(s[0]) || !Number.isFinite(s[1]) || !Number.isFinite(s[2]) || !Number.isFinite(s[3])) {
       reset();
@@ -7285,15 +7396,16 @@ function initChaosEngine() {
   function pushTrailPoint(s, zPlane, outerTrail, innerTrail) {
     const x1 = l1 * Math.sin(s[0]);
     const y1 = -l1 * Math.cos(s[0]);
-    innerTrail.push({ x: x1, y: y1, z: zPlane });
-    if (innerTrail.length > MAX_INNER_TRAIL) innerTrail.shift();
 
-    outerTrail.push({
-      x: x1 + l2 * Math.sin(s[1]),
-      y: y1 - l2 * Math.cos(s[1]),
-      z: zPlane
-    });
-    if (outerTrail.length > MAX_TRAIL_POINTS) outerTrail.shift();
+    const ptIn = innerTrail.length >= MAX_INNER_TRAIL ? innerTrail.shift() : { x: 0, y: 0, z: zPlane };
+    ptIn.x = x1; ptIn.y = y1; ptIn.z = zPlane;
+    innerTrail.push(ptIn);
+
+    const ptOut = outerTrail.length >= MAX_TRAIL_POINTS ? outerTrail.shift() : { x: 0, y: 0, z: zPlane };
+    ptOut.x = x1 + l2 * Math.sin(s[1]);
+    ptOut.y = y1 - l2 * Math.cos(s[1]);
+    ptOut.z = zPlane;
+    outerTrail.push(ptOut);
   }
 
   /* --- Sync 3D Geometry with Physics + Camera --- */
@@ -7405,7 +7517,7 @@ function initChaosEngine() {
   function resize() {
     const rect = container.getBoundingClientRect();
     if (rect.width <= 0 || rect.height <= 0) return false;
-    const nextDpr = Math.min(window.devicePixelRatio || 1, 2);
+    const nextDpr = Math.min(window.devicePixelRatio || 1, rect.width <= 768 ? 1.5 : 1.75);
     const nextW = rect.width;
     const nextH = rect.height;
 
@@ -7465,30 +7577,51 @@ function initChaosEngine() {
     }
 
     if (e.button === 0 || e.pointerType === 'touch') {
-      isOrbiting = true;
       lastPtrX = e.clientX;
       lastPtrY = e.clientY;
-      if (!userOrbited) {
-        targetAzimuth = currentAzimuth;
-        targetPolar = currentPolar;
-        userOrbited = true;
-        updateHud();
-      }
-      if (e.pointerType === 'mouse') {
+      if (e.pointerType === 'touch') {
+        touchIntentPending = true;
+      } else {
+        isOrbiting = true;
+        if (!userOrbited) {
+          targetAzimuth = currentAzimuth;
+          targetPolar = currentPolar;
+          userOrbited = true;
+          updateHud();
+        }
         try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+        updateCursorState();
+        wakeRenderForInteraction(30);
       }
-      updateCursorState();
-      wakeRenderForInteraction(30);
     }
   }
 
-  function onPointerMove(e) {
+  function onActiveMove(e) {
     if (!isHomeActive) return;
-    const { nx, ny } = updateNdc(e);
-    hoverParallaxX = 0;
-    hoverParallaxY = 0;
+    if (!draggingSystem && !isOrbiting && !touchIntentPending) return;
+
+    if (touchIntentPending) {
+      const adx = Math.abs(e.clientX - lastPtrX);
+      const ady = Math.abs(e.clientY - lastPtrY);
+      if (adx < 8 && ady < 8) return;
+      touchIntentPending = false;
+      if (adx >= ady) {
+        isOrbiting = true;
+        if (!userOrbited) {
+          targetAzimuth = currentAzimuth;
+          targetPolar = currentPolar;
+          userOrbited = true;
+          updateHud();
+        }
+        updateCursorState();
+        wakeRenderForInteraction(30);
+      } else {
+        return;
+      }
+    }
 
     if (draggingSystem) {
+      updateNdc(e);
       if (e.cancelable) e.preventDefault();
       raycaster.setFromCamera(pointerNdc, camera);
       if (raycaster.ray.intersectPlane(dragPlane, dragIntersect)) {
@@ -7526,17 +7659,27 @@ function initChaosEngine() {
       targetAzimuth -= dx * 0.0085;
       targetPolar = THREE.MathUtils.clamp(targetPolar - dy * 0.0065, 0.38, Math.PI - 0.38);
       wakeRenderForInteraction(36);
-      return;
     }
+  }
 
+  function onCanvasHoverMove(e) {
+    if (!isHomeActive || !isInViewport || draggingSystem || isOrbiting || e.pointerType !== 'mouse') return;
+    const now = performance.now();
+    if (now - lastHoverRaycastTs < 32) return;
+    lastHoverRaycastTs = now;
+    updateNdc(e);
     raycaster.setFromCamera(pointerNdc, camera);
     const hits = raycaster.intersectObjects(hitTargets, false);
-    hoveredBob = hits.length > 0 ? hits[0].object : null;
-    updateCursorState();
-    if (userPaused) wakeRenderForInteraction(14);
+    const nextHover = hits.length > 0 ? hits[0].object : null;
+    if (nextHover !== hoveredBob) {
+      hoveredBob = nextHover;
+      updateCursorState();
+      if (userPaused) wakeRenderForInteraction(14);
+    }
   }
 
   function onPointerUp(e) {
+    touchIntentPending = false;
     if (draggingSystem || isOrbiting) {
       draggingSystem = null;
       isOrbiting = false;
@@ -7573,7 +7716,7 @@ function initChaosEngine() {
 
   /* --- Render Loop Scheduling --- */
   function shouldRun() {
-    return !contextLost && isHomeActive && isPageVisible && (!userPaused || settleFrames > 0);
+    return !contextLost && isHomeActive && isPageVisible && isInViewport && (!userPaused || settleFrames > 0);
   }
 
   function stopLoop() {
@@ -7720,7 +7863,8 @@ function initChaosEngine() {
   if (camBtn) camBtn.addEventListener('click', recenterCamera);
 
   canvas.addEventListener('pointerdown', onPointerDown);
-  window.addEventListener('pointermove', onPointerMove);
+  canvas.addEventListener('pointermove', onCanvasHoverMove, { passive: true });
+  window.addEventListener('pointermove', onActiveMove);
   window.addEventListener('pointerup', onPointerUp);
   window.addEventListener('pointercancel', onPointerUp);
   canvas.addEventListener('pointerleave', onPointerLeave);
@@ -7732,6 +7876,14 @@ function initChaosEngine() {
   if ('ResizeObserver' in window) {
     resizeObserver = new ResizeObserver(handleResize);
     resizeObserver.observe(container);
+  }
+  let visObserver = null;
+  if ('IntersectionObserver' in window) {
+    visObserver = new IntersectionObserver((entries) => {
+      isInViewport = entries[0] ? entries[0].isIntersecting : true;
+      syncLoop();
+    }, { rootMargin: '80px 0px' });
+    visObserver.observe(container);
   }
   window.addEventListener('resize', handleResize, { passive: true });
   document.addEventListener('visibilitychange', handleVisibilityChange);
@@ -7761,10 +7913,12 @@ function initChaosEngine() {
     destroy: () => {
       stopLoop();
       if (resizeObserver) resizeObserver.disconnect();
+      if (visObserver) visObserver.disconnect();
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       canvas.removeEventListener('pointerdown', onPointerDown);
-      window.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointermove', onCanvasHoverMove);
+      window.removeEventListener('pointermove', onActiveMove);
       window.removeEventListener('pointerup', onPointerUp);
       window.removeEventListener('pointercancel', onPointerUp);
       canvas.removeEventListener('pointerleave', onPointerLeave);
@@ -8099,32 +8253,244 @@ document.addEventListener('DOMContentLoaded', () => {
     scrollTopBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
   }
 
-  // Header Scroll & Engineering Section Scroll-Spy
+  // Header Scroll & Engineering Section Scroll-Spy (rAF-coalesced, cached state)
   const header = document.getElementById('siteHeader');
   const engSectionIds = ['practical', 'deeptech', 'opportunities'];
+  let scrollTicking = false;
+  let lastScrolled = null;
   window.addEventListener('scroll', () => {
-    if (header) header.classList.toggle('scrolled', window.scrollY > 12);
-    if (currentView === 'engineering') {
-      const y = window.scrollY + 160;
-      let activeAnchor = 'practical';
-      engSectionIds.forEach(id => {
-        const sec = document.getElementById(id);
-        if (sec && sec.offsetTop <= y) activeAnchor = id;
-      });
-      setEngJumpActive(activeAnchor);
-    }
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+      scrollTicking = false;
+      const sy = window.scrollY;
+      const isScrolled = sy > 12;
+      if (header && isScrolled !== lastScrolled) {
+        lastScrolled = isScrolled;
+        header.classList.toggle('scrolled', isScrolled);
+      }
+      if (currentView === 'engineering') {
+        const y = sy + 160;
+        let activeAnchor = 'practical';
+        engSectionIds.forEach(id => {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= y) activeAnchor = id;
+        });
+        setEngJumpActive(activeAnchor);
+      }
+    });
   }, { passive: true });
 
+  // Desktop mouse-only spotlight coalesced to display refresh rate
   const projGridEl = document.getElementById('projectGrid');
   if (projGridEl) {
+    let spotRaf = null;
+    let spotCard = null;
+    let spotX = 0, spotY = 0;
     projGridEl.addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
       const card = e.target.closest('.project-card');
       if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty('--mx', `${e.clientX - r.left}px`);
-      card.style.setProperty('--my', `${e.clientY - r.top}px`);
+      spotCard = card;
+      spotX = e.clientX;
+      spotY = e.clientY;
+      if (spotRaf !== null) return;
+      spotRaf = requestAnimationFrame(() => {
+        spotRaf = null;
+        if (!spotCard) return;
+        const r = spotCard.getBoundingClientRect();
+        spotCard.style.setProperty('--mx', `${spotX - r.left}px`);
+        spotCard.style.setProperty('--my', `${spotY - r.top}px`);
+      });
     }, { passive: true });
   }
 
   observeReveals();
 });
+
+/* === PWA_RUNTIME_START === */
+(function initPwaRuntime() {
+  const PWA_I18N = {
+    ge: {
+      pwa_btn: 'App',
+      pwa_drawer_btn: 'მთავარ ეკრანზე დამატება (App)',
+      pwa_ios_badge: 'WEB APP INSTALL',
+      pwa_ios_title: 'დამატება მთავარ ეკრანზე',
+      pwa_ios_desc: 'დააყენეთ π × ARCHITECT როგორც სრულეკრანიანი ვებ-აპლიკაცია სწრაფი გაშვებისთვის:',
+      pwa_ios_s1: 'ბრაუზერის პანელში დააჭირეთ <b>Share</b> (⬆) ღილაკს.',
+      pwa_ios_s2: 'ჩამონათვალში აირჩიეთ <b>Add to Home Screen</b> (+).',
+      pwa_ios_s3: 'დაადასტურეთ <b>Add</b> — აპი გამოჩნდება თქვენს ეკრანზე.',
+      pwa_ios_ok: 'გასაგებია'
+    },
+    en: {
+      pwa_btn: 'App',
+      pwa_drawer_btn: 'Add to Home Screen (App)',
+      pwa_ios_badge: 'WEB APP INSTALL',
+      pwa_ios_title: 'Install as Mobile WebApp',
+      pwa_ios_desc: 'Install π × ARCHITECT onto your home screen for instant fullscreen launch:',
+      pwa_ios_s1: 'Tap the browser <b>Share</b> (⬆) button.',
+      pwa_ios_s2: 'Scroll down and tap <b>Add to Home Screen</b> (+).',
+      pwa_ios_s3: 'Tap <b>Add</b> — the app icon will appear on your home screen.',
+      pwa_ios_ok: 'Got it'
+    }
+  };
+
+  window.__pwaIsStandalone = function () {
+    return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  };
+
+  window.__pwaOpenDemo = function (url) {
+    const full = `${url}?v=${Date.now()}`;
+    if (window.__pwaIsStandalone()) {
+      window.location.assign(full);
+    } else {
+      window.open(full, '_blank', 'noopener');
+    }
+  };
+
+  function syncPwaLang() {
+    const dict = PWA_I18N[typeof currentLang === 'string' && currentLang === 'en' ? 'en' : 'ge'];
+    document.querySelectorAll('[data-pwa-i18n]').forEach((el) => {
+      const k = el.getAttribute('data-pwa-i18n');
+      if (dict[k] !== undefined) el.innerHTML = dict[k];
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    // 1. Register Service Worker cleanly (HTTPS or localhost only)
+    if (
+      'serviceWorker' in navigator &&
+      (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+    ) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    syncPwaLang();
+    document.getElementById('langToggle')?.addEventListener('click', () => setTimeout(syncPwaLang, 0));
+
+    // 2. Dismiss mobile keyboard smoothly on Search Enter
+    ['skillSearch', 'projSearch'].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') el.blur();
+        });
+      }
+    });
+
+    // 3. Install Prompt (Android Chrome/Edge) + iOS Safari Guide
+    const installBtn = document.getElementById('pwaInstallBtn');
+    const drawerInstallBtn = document.getElementById('pwaDrawerInstallBtn');
+    const iosModal = document.getElementById('pwaIosModal');
+    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    let deferredPrompt = null;
+
+    function setInstallVisible(visible) {
+      const show = Boolean(visible) && !window.__pwaIsStandalone();
+      if (installBtn) installBtn.hidden = !show;
+      if (drawerInstallBtn) drawerInstallBtn.hidden = !show;
+    }
+
+    if (isIos && !window.__pwaIsStandalone()) {
+      setInstallVisible(true);
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      setInstallVisible(true);
+    });
+
+    window.addEventListener('appinstalled', () => {
+      deferredPrompt = null;
+      setInstallVisible(false);
+    });
+
+    function openIosModal() {
+      syncPwaLang();
+      if (iosModal) {
+        iosModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeIosModal() {
+      if (iosModal) {
+        iosModal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+    }
+
+    async function handleInstallClick() {
+      if (deferredPrompt) {
+        try {
+          deferredPrompt.prompt();
+          await deferredPrompt.userChoice;
+        } catch (_) {}
+        deferredPrompt = null;
+        setInstallVisible(false);
+      } else if (isIos) {
+        openIosModal();
+      }
+    }
+
+    installBtn?.addEventListener('click', handleInstallClick);
+    drawerInstallBtn?.addEventListener('click', () => {
+      document.getElementById('mobileMenuBtn')?.click();
+      handleInstallClick();
+    });
+    document.getElementById('pwaIosCloseBtn')?.addEventListener('click', closeIosModal);
+    document.getElementById('pwaIosOkBtn')?.addEventListener('click', closeIosModal);
+    iosModal?.addEventListener('click', (e) => { if (e.target === iosModal) closeIosModal(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && iosModal?.classList.contains('open')) closeIosModal();
+    });
+
+    // 4. Native Mobile Back-Button Support for Open Modals
+    const modalIds = ['projectModal', 'investorModal', 'pinModal', 'pwaIosModal'];
+    let hasModalHistory = false;
+    let ignoreNextPop = false;
+    let closingFromPop = false;
+
+    const anyModalOpen = () => modalIds.some((id) => document.getElementById(id)?.classList.contains('open'));
+
+    const mo = new MutationObserver(() => {
+      const openNow = anyModalOpen();
+      if (openNow && !hasModalHistory && !closingFromPop) {
+        try {
+          history.pushState({ ...(history.state || {}), __pwaModal: true }, '');
+          hasModalHistory = true;
+        } catch (_) {}
+      } else if (!openNow && hasModalHistory && !closingFromPop) {
+        hasModalHistory = false;
+        ignoreNextPop = true;
+        try { history.back(); } catch (_) { ignoreNextPop = false; }
+      }
+    });
+
+    modalIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) mo.observe(el, { attributes: true, attributeFilter: ['class'] });
+    });
+
+    window.addEventListener('popstate', (e) => {
+      if (ignoreNextPop) {
+        ignoreNextPop = false;
+        e.stopImmediatePropagation();
+        return;
+      }
+      if (hasModalHistory && anyModalOpen()) {
+        hasModalHistory = false;
+        closingFromPop = true;
+        if (document.getElementById('pinModal')?.classList.contains('open') && typeof closePinModal === 'function') closePinModal();
+        if (document.getElementById('projectModal')?.classList.contains('open') && typeof closeModal === 'function') closeModal();
+        if (document.getElementById('investorModal')?.classList.contains('open') && typeof closeInvestorModal === 'function') closeInvestorModal();
+        if (iosModal?.classList.contains('open')) closeIosModal();
+        closingFromPop = false;
+        e.stopImmediatePropagation();
+      }
+    }, true);
+  });
+})();
+/* === PWA_RUNTIME_END === */

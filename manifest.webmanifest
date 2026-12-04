@@ -1,0 +1,78 @@
+{
+  "id": "./index.html",
+  "name": "π × ARCHITECT — DeepTech & Physical AI",
+  "short_name": "π × ARCHITECT",
+  "description": "Founder DeepTech IP Portfolio: Applied Mathematics, Physical AI, Computer Vision, Robotics & 3D Digital Twins.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#06080e",
+  "theme_color": "#06080e",
+  "lang": "ka",
+  "categories": [
+    "technology",
+    "science",
+    "productivity",
+    "business"
+  ],
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ventures & IP",
+      "short_name": "Projects",
+      "url": "./index.html#/projects",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Tech Arsenal (18)",
+      "short_name": "Arsenal",
+      "url": "./index.html#/capabilities",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    },
+    {
+      "name": "Capital & Roadmap",
+      "short_name": "Roadmap",
+      "url": "./index.html#/engineering",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192"
+        }
+      ]
+    }
+  ]
+}

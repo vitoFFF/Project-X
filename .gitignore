@@ -2,3 +2,5 @@ _backup_before_*/
 __pycache__/
 *.pyc
 .env
+.optimize_backups/
+.pwa_backups/

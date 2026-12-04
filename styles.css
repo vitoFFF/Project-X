@@ -98,7 +98,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 86px; font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
+html { scroll-behavior: smooth; scroll-padding-top: 86px; font-size: 16px; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
   background-color: var(--bg-base);
   color: var(--text-main);
@@ -161,7 +161,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
     rgba(56, 189, 248, 0.035) 60%,
     transparent 76%
   );
-  filter: blur(36px);
+  filter: none;
   will-change: transform, opacity;
   animation: pulseFlare 9s ease-in-out infinite alternate;
 }
@@ -191,7 +191,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
     rgba(56, 189, 248, 0.018) 68%,
     transparent 88%
   );
-  filter: blur(48px);
+  filter: none;
   will-change: transform, opacity;
   animation: breatheBeam 11s ease-in-out infinite alternate;
 }
@@ -220,7 +220,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
     rgba(212, 160, 36, 0.14) 35%,
     transparent 70%
   );
-  filter: blur(42px);
+  filter: none;
 }
 
 :root[data-theme="light"] .god-light-rim-right {
@@ -2786,3 +2786,232 @@ body[data-card-style="corner-inset"] #view-projects .project-card-foot {
   }
 }
 /* === MOBILE_UI_FIX_END === */
+
+/* === PERF_OPT_START === */
+/* Zero-blur radial glow replacement (identical softness, zero offscreen blur layer) */
+.god-light-source {
+  top: -360px;
+  left: -360px;
+  width: 1020px;
+  height: 1020px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 250, 232, 0.52) 0%,
+    rgba(255, 235, 178, 0.34) 16%,
+    rgba(232, 186, 78, 0.17) 32%,
+    rgba(212, 160, 36, 0.07) 50%,
+    rgba(56, 189, 248, 0.022) 66%,
+    transparent 80%
+  );
+  filter: none !important;
+  will-change: transform, opacity;
+}
+
+:root[data-theme="light"] .god-light-source {
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(255, 255, 255, 0.90) 0%,
+    rgba(255, 252, 240, 0.62) 20%,
+    rgba(254, 240, 199, 0.24) 40%,
+    rgba(245, 212, 130, 0.06) 58%,
+    transparent 80%
+  );
+}
+
+.god-light-haze {
+  background: radial-gradient(
+    ellipse 74% 66% at 18% 18%,
+    rgba(255, 234, 176, 0.14) 0%,
+    rgba(235, 188, 76, 0.085) 26%,
+    rgba(212, 160, 36, 0.036) 52%,
+    rgba(56, 189, 248, 0.012) 72%,
+    transparent 90%
+  );
+  filter: none !important;
+  will-change: auto;
+}
+
+:root[data-theme="light"] .god-light-haze {
+  background: radial-gradient(
+    ellipse 74% 66% at 18% 18%,
+    rgba(255, 255, 255, 0.48) 0%,
+    rgba(255, 251, 240, 0.20) 32%,
+    rgba(255, 248, 228, 0.06) 58%,
+    transparent 85%
+  );
+}
+
+.god-light-rim-right {
+  background: radial-gradient(
+    circle at 60% 45%,
+    rgba(56, 189, 248, 0.065) 0%,
+    rgba(212, 160, 36, 0.11) 36%,
+    transparent 74%
+  );
+  filter: none !important;
+}
+
+:root[data-theme="light"] .god-light-rim-right {
+  background: radial-gradient(
+    circle at 60% 45%,
+    rgba(56, 189, 248, 0.065) 0%,
+    rgba(255, 255, 255, 0.22) 40%,
+    transparent 74%
+  );
+}
+
+/* Prevent nested backdrop-filter passes on category wrappers (desktop + mobile) */
+.category-group,
+:root[data-style-theme="glacier"] .category-group,
+:root[data-style-theme="arctic-noir"] .category-group {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Skip offscreen layout & paint for 56+ project cards and 18 skill cards without clipping hover shadows */
+.project-card,
+.skill-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
+
+/* Isolate static editorial card layouts on desktop & mobile */
+.pillar-card,
+.flagship-card,
+.portal-card,
+.delivery-card,
+.deeptech-card,
+.opp-card {
+  contain: layout style;
+}
+
+/* Mobile-tuned frosted blur & blending (preserves full visual sheen without thermal throttling) */
+@media (max-width: 768px) {
+  :root[data-theme="dark"] .god-light-overlay {
+    mix-blend-mode: normal;
+    opacity: 0.90;
+  }
+
+  .surface-card,
+  :root[data-style-theme="glacier"] .surface-card,
+  :root[data-style-theme="glacier"] .project-card,
+  :root[data-style-theme="arctic-noir"] .surface-card,
+  :root[data-style-theme="arctic-noir"] .project-card {
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
+  }
+}
+
+/* Prevent sticky hover highlights after tapping on touch devices */
+@media (hover: none) {
+  .nav-link:hover,
+  .filter-pill:hover,
+  .btn-secondary:hover,
+  .tag-chip:hover {
+    transform: none;
+  }
+}
+/* === PERF_OPT_END === */
+
+/* === PWA_APP_STYLE_START === */
+/* Safe-area support for notched iPhones & edge-to-edge Android WebApps */
+.site-header {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.mobile-drawer {
+  padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+}
+.site-footer {
+  padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px));
+}
+.modal-overlay {
+  padding: max(10px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(10px, env(safe-area-inset-left, 0px));
+}
+.modal-body,
+.mobile-drawer,
+.theme-menu {
+  overscroll-behavior: contain;
+}
+
+@media (max-width: 520px) {
+  .theme-menu {
+    top: calc(72px + env(safe-area-inset-top, 0px));
+  }
+}
+
+/* Native app feel when launched from mobile Home Screen */
+@media (display-mode: standalone) {
+  html,
+  body {
+    overscroll-behavior-y: contain;
+  }
+  .site-header,
+  .btn-primary,
+  .btn-secondary,
+  .filter-pill,
+  .nav-link,
+  .mobile-nav-link,
+  .hero-metric,
+  .icon-btn,
+  .sim-icon-btn {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+  }
+}
+
+/* Unobtrusive Install App Button & iOS Guide */
+.pwa-install-btn[hidden],
+.pwa-drawer-install[hidden] {
+  display: none !important;
+}
+.pwa-install-btn {
+  border-color: var(--border-accent);
+  color: var(--gold);
+  gap: 6px;
+}
+.pwa-install-lbl {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+}
+.pwa-drawer-install {
+  border-color: var(--border-accent) !important;
+  color: var(--gold) !important;
+}
+@media (max-width: 480px) {
+  .pwa-install-lbl { display: none; }
+}
+
+.pwa-ios-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.pwa-ios-step {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 11px 13px;
+  border-radius: 13px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-soft);
+}
+.pwa-step-num {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  background: var(--gold-tint);
+  color: var(--gold);
+  border: 1px solid var(--border-accent);
+}
+/* === PWA_APP_STYLE_END === */
