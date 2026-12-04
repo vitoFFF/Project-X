@@ -273,7 +273,7 @@
     "demo_folder": "Demo/AgTech",
     "demo_filename": "06-vine-mind-chkhaveri-vineyard.html",
     "demo_exists": true,
-    "demo_size_bytes": 169466,
+    "demo_size_bytes": 208726,
     "prompt_path": "prompts/06-vine-mind-chkhaveri-vineyard.prompt.md",
     "prompt_filename": "06-vine-mind-chkhaveri-vineyard.prompt.md"
   },
@@ -412,7 +412,7 @@
     "demo_folder": "Demo/Computer-Vision",
     "demo_filename": "63-smart-view-spatial-hospitality.html",
     "demo_exists": true,
-    "demo_size_bytes": 114,
+    "demo_size_bytes": 308873,
     "prompt_path": "prompts/63-smart-view-spatial-hospitality.prompt.md",
     "prompt_filename": "63-smart-view-spatial-hospitality.prompt.md"
   },
@@ -826,7 +826,7 @@
     "demo_folder": "Demo/Robotics-Hardware",
     "demo_filename": "19-robotic-arm-cycloidal-drive.html",
     "demo_exists": true,
-    "demo_size_bytes": 105,
+    "demo_size_bytes": 121393,
     "prompt_path": "prompts/19-robotic-arm-cycloidal-drive.prompt.md",
     "prompt_filename": "19-robotic-arm-cycloidal-drive.prompt.md"
   },
@@ -2486,5 +2486,101 @@
     "demo_size_bytes": 102678,
     "prompt_path": "prompts/40-smart-home-automation.prompt.md",
     "prompt_filename": "40-smart-home-automation.prompt.md"
+  },
+  {
+    "id": "64",
+    "slug": "64-axiom-pq-messenger",
+    "cat": "apps",
+    "category_meta": {
+      "icon": "📱",
+      "ge": "Apps & Platforms",
+      "en": "Apps & Platforms"
+    },
+    "accent_hex": "#f472b6",
+    "status": "prototype",
+    "status_label": {
+      "ge": "Open-Source პროტოტიპი",
+      "en": "Open-Source Prototype"
+    },
+    "title": {
+      "ge": "AXIOM // PQ — პოსტ-კვანტური Zero-Metadata მესენჯერი",
+      "en": "AXIOM // PQ — Sovereign Post-Quantum E2EE Messenger"
+    },
+    "summary": {
+      "ge": "ტელეფონის ნომრების გარეშე, Rust-ზე ნულიდან აგებული სუვერენული მესენჯერი: X25519 + Module-LWE მესერები (ML-KEM-1024) + HQC კოდები, SPQR Triple Ratchet, Sealed Sender, ფიზიკური შენონის OTP რეჟიმი და Duress PIN.",
+      "en": "Zero-phone-number Rust E2EE messenger braiding Curve25519, Module-LWE lattices (ML-KEM-1024), and HQC error-correcting codes with SPQR Triple Ratchet, Sealed Sender, Shannon OTP mode, and Duress PIN."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "",
+      "en": ""
+    },
+    "tags": [
+      "Rust / Zeroize",
+      "ML-KEM-1024",
+      "X25519 + HQC",
+      "SPQR Triple Ratchet",
+      "Sealed Sender",
+      "ProVerif Formal Proof",
+      "Shannon OTP",
+      "4KB Fixed Padding"
+    ],
+    "demo_path": "Demo/Apps-Platforms/64-axiom-pq-messenger.html",
+    "demo_folder": "Demo/Apps-Platforms",
+    "demo_filename": "64-axiom-pq-messenger.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/64-axiom-pq-messenger.prompt.md",
+    "prompt_filename": "64-axiom-pq-messenger.prompt.md"
+  },
+  {
+    "id": "65",
+    "slug": "65-axiom-pq-formal-lab",
+    "cat": "science",
+    "category_meta": {
+      "icon": "🔬",
+      "ge": "Science",
+      "en": "Science & Math"
+    },
+    "accent_hex": "#a78bfa",
+    "status": "rnd",
+    "status_label": {
+      "ge": "კრიპტო-მათემატიკური R&D",
+      "en": "Crypto-Math R&D"
+    },
+    "title": {
+      "ge": "AXIOM // Core — ჰიბრიდული PQC კომბინატორი & ProVerif ფორმალური ლაბი",
+      "en": "AXIOM // Core — Hybrid PQC Combiner & Formal Proof Lab"
+    },
+    "summary": {
+      "ge": "სუფთა მათემატიკური Rust კრიპტო-ბირთვი (`core-crypto`): ციკლოტომური რგოლი R_q = Z_3329[X]/(X^256+1), კვაზი-ციკლური HQC კოდები, CustomMathSlot ტრეიტი და დოლევ-იაოს სიმბოლური ვერიფიკაცია.",
+      "en": "Pure mathematical Rust crypto-kernel (`core-crypto`) bridging cyclotomic ring R_q = Z_3329[X]/(X^256+1), quasi-cyclic HQC codes, a CustomMathSlot trait, and Dolev-Yao symbolic verification."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "",
+      "en": ""
+    },
+    "tags": [
+      "Module-LWE",
+      "ProVerif .pv",
+      "HKDF Combiner",
+      "HQC Codes",
+      "CustomMathSlot",
+      "NIST KATs"
+    ],
+    "demo_path": "Demo/Science-Math/65-axiom-pq-formal-lab.html",
+    "demo_folder": "Demo/Science-Math",
+    "demo_filename": "65-axiom-pq-formal-lab.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/65-axiom-pq-formal-lab.prompt.md",
+    "prompt_filename": "65-axiom-pq-formal-lab.prompt.md"
   }
 ]

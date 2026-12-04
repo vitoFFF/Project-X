@@ -7,7 +7,7 @@ const allSkills = [
   { id: "sk2", track: "foundation", accent: "gold", icon: "✧", status: "rnd", pill: { ge: "ფუნდამენტი / კვლევა", en: "Core Foundation / Research" }, title: { ge: "ფიზიკა & მეცნიერული მოდელირება", en: "Physics & Scientific Modeling" }, desc: { ge: "ფიზიკური ინტუიცია, გამოთვლითი დინამიკა, ლაგრანჟის მექანიკა და ასტროფიზიკა.", en: "Physical intuition, computational dynamics, Lagrangian mechanics, and astrophysics." }, tags: ["Classical mechanics", "Lagrangian mechanics", "Newtonian dynamics", "Oscillations & waves", "Electrodynamics", "Thermodynamics", "Optics", "Quantum mechanics", "General Relativity", "Astrophysics", "Cosmology", "Orbital mechanics", "Runge-Kutta simulation", "NumPy / SciPy", "Model validation"] },
   { id: "sk3", track: "software", accent: "emerald", icon: "✳", status: "active", pill: { ge: "გამოყენებითი / წარმოება", en: "Applied / Production" }, title: { ge: "ხელოვნური ინტელექტტი & ML", en: "Artificial Intelligence & ML" }, desc: { ge: "LLM ინტეგრაცია, ავტონომიური მრავალაგენტიანი სისტემები, RAG და მოდელების შეფასება.", en: "LLM integration, autonomous multi-agent pipelines, RAG, and model evaluation." }, tags: ["LLM APIs", "Prompt engineering", "RAG architecture", "Embeddings", "Vector search", "Multi-agent systems", "LangGraph", "CrewAI", "Agent Zero", "Hermes agent", "Tool calling", "Worker / verifier patterns", "Local LLMs", "Quantization", "PyTorch", "TensorFlow", "Reinforcement learning", "OpenRouter / Groq"] },
   { id: "sk4", track: "software", accent: "blue", icon: "◉", status: "prototype", pill: { ge: "პროტოტიპი / გამოყენებითი", en: "Prototype / Applied" }, title: { ge: "კომპიუტერული ხედვა & ვიდეოანალიტიკა", en: "Computer Vision & Video Analytics" }, desc: { ge: "ვიზუალური აღქმის მილსადენები, ობიექტების დევნება და CCTV რეალურ დროში ანალიზი.", en: "Visual perception pipelines, object tracking, and real-time CCTV analysis." }, tags: ["OpenCV", "YOLOv8 / YOLOv11", "MediaPipe", "DeepSORT", "Object detection", "Pose estimation", "Face mesh", "Hand tracking", "Semantic segmentation", "RTSP parsing", "Camera occupancy", "Edge vision (Jetson)"] },
-  { id: "sk5", track: "software", accent: "blue", icon: "⌘", status: "active", pill: { ge: "პრაქტიკული დეველოპმენტი", en: "Practical Development" }, title: { ge: "პროგრამირების ენები", en: "Programming Languages" }, desc: { ge: "მრავალპარადიგმული პროგრამული ინჟინერია დაბალი დონის C++-დან ასინქრონულ ღრუბლოვან აპლიკაციებამდე.", en: "Cross-paradigm software engineering from bare-metal C++ to asynchronous cloud apps." }, tags: ["Python", "C / C++ (Embedded)", "TypeScript", "JavaScript", "Bash / Shell", "SQL", "C#", "Go", "PHP", "HTML5 / CSS3"] },
+  { id: "sk5", track: "software", accent: "blue", icon: "⌘", status: "active", pill: { ge: "პრაქტიკული დეველოპმენტი", en: "Practical Development" }, title: { ge: "პროგრამირების ენები", en: "Programming Languages" }, desc: { ge: "მრავალპარადიგმული პროგრამული ინჟინერია დაბალი დონის C++-დან ასინქრონულ ღრუბლოვან აპლიკაციებამდე.", en: "Cross-paradigm software engineering from bare-metal C++ to asynchronous cloud apps." }, tags: ["Python", "C / C++ (Embedded)", "TypeScript", "JavaScript", "Bash / Shell", "SQL", "C#", "Go", "PHP", "HTML5 / CSS3", "Rust"] },
   { id: "sk6", track: "software", accent: "blue", icon: "▣", status: "active", pill: { ge: "Full-Stack დანერგვა", en: "Full-Stack Delivery" }, title: { ge: "ვებ და Full-Stack სისტემები", en: "Web & Full-Stack Systems" }, desc: { ge: "მაღალმწარმოებლური ინტერფეისები, ტელემეტრიის მართვის პანელები და API სისტემები.", en: "High-performance reactive user interfaces, telemetry dashboards, and API engines." }, tags: ["Next.js", "React", "Node.js", "Express", "Flask", "REST APIs", "WebSockets", "PWA architectures", "Tailwind CSS", "Three.js", "p5.js", "Admin dashboards", "React Native (Concept)"] },
   { id: "sk7", track: "software", accent: "emerald", icon: "◫", status: "active", pill: { ge: "მონაცემთა ინჟინერია", en: "Data Engineering" }, title: { ge: "მონაცემთა ბაზები, ETL & ავტომატიზაცია", en: "Databases, ETL & Workflow Ops" }, desc: { ge: "მონაცემთა შეგროვება, რელაციური სქემები, ვექტორული ბაზები და განმეორებადი ავტომატური პროცესები.", en: "Data acquisition, relational schemas, vector databases, and repeatable automated flows." }, tags: ["PostgreSQL", "Supabase", "SQLite", "pgvector", "Chroma", "MySQL", "n8n Automation", "ETL pipelines", "Web scraping", "Google Maps workflows", "Data enrichment"] },
   { id: "sk8", track: "hardware", accent: "orange", icon: "⌁", status: "prototype", pill: { ge: "ტექნიკური აპარატურა", en: "Hands-On Hardware" }, title: { ge: "ჩაშენებული სისტემები & ელექტრონიკა", en: "Embedded Systems & Electronics" }, desc: { ge: "მიკროკონტროლერების პროგრამული უზრუნველყოფა, ძრავების მართვა, სენსორული ინტერფეისები და PCB დიზაინი.", en: "Microcontroller firmware, motor drives, sensor interfaces, and PCB designs." }, tags: ["ESP32 / ESP32-S3", "STM32", "Arduino", "Raspberry Pi", "NVIDIA Jetson", "GPIO / PWM / ADC", "I²C / SPI / UART", "IMU (MPU6050)", "HX711 load cells", "Relay logic", "EEPROM / NVS", "AP web panels"] },
@@ -17,7 +17,7 @@ const allSkills = [
   { id: "sk12", track: "applied", accent: "violet", icon: "⬡", status: "prototype", pill: { ge: "სივრცითი გამოთვლები", en: "Spatial Computing" }, title: { ge: "3D მოდელირება, CAD & ციფრული ტყუპები", en: "3D Modeling, CAD & Digital Twins" }, desc: { ge: "წერტილოვანი ღრუბლები, Structure from Motion, მექანიკური CAD და რელიეფის მოდელირება.", en: "Point cloud synthesis, structure from motion, mechanical CAD, and terrain modeling." }, tags: ["Blender 3D", "RealityCapture", "COLMAP (SfM/MVS)", "Meshroom", "Dense point clouds", "CAD (.STEP/.STL)", "3D printing fabrication", "Digital twin architectures"] },
   { id: "sk13", track: "applied", accent: "blue", icon: "🎮", status: "concept", pill: { ge: "სიმულაციები", en: "Simulations" }, title: { ge: "თამაშის ძრავები & ინტერაქტიული 3D", en: "Game Engines & Interactive 3D" }, desc: { ge: "ფიზიკური სიმულაციების ძრავები, ინტერაქტიული სამეცნიერო დემონსტრატორები და WebGL.", en: "Physics sandbox engines, interactive scientific demonstrators, and WebGL." }, tags: ["Unreal Engine 5", "Unity3D (C#)", "Godot Engine", "OpenXR concepts", "Interactive WebGL", "Procedural physics"] },
   { id: "sk14", track: "applied", accent: "emerald", icon: "🌿", status: "active", pill: { ge: "საველე AgriTech", en: "Field AgriTech" }, title: { ge: "ზუსტი მევენახეობა & AgriTech", en: "Precision Viticulture & AgriTech" }, desc: { ge: "მიკროკლიმატის ტელემეტრია, ფოთლის ტენიანობის დაავადებათა პროგნოზირება და ნიადაგის ტენიანობის ბადეები.", en: "Microclimate telemetry, leaf-wetness disease prediction, and soil moisture grids." }, tags: ["Microclimate stations", "Leaf-wetness sensors", "Soil NPK / Moisture", "Disease models (Mildew)", "Vineyard mapping", "Plant data models", "Automated drip control"] },
-  { id: "sk15", track: "software", accent: "violet", icon: "🔐", status: "prototype", pill: { ge: "უსაფრთხოება & ინფრა", en: "Security & Infra" }, title: { ge: "Linux უსაფრთხოება & დიაგნოსტიკა", en: "Linux Security & Diagnostics" }, desc: { ge: "ქსელური პაკეტების ინსპექტირება, კამერების ნაკადების აუდიტი და მოწყვლადობების ტესტირება.", en: "Traffic packet inspection, camera stream auditing, and network vulnerability tests." }, tags: ["Linux (Parrot / Kali)", "Nmap scanning", "Wireshark (PCAP)", "RTSP stream audits", "Docker", "OSINT (Sherlock/Maigret)", "Network architecture"] },
+  { id: "sk15", track: "software", accent: "violet", icon: "🔐", status: "prototype", pill: { ge: "უსაფრთხოება & ინფრა", en: "Security & Infra" }, title: { ge: "Linux უსაფრთხოება & დიაგნოსტიკა", en: "Linux Security & Diagnostics" }, desc: { ge: "ქსელური პაკეტების ინსპექტირება, კამერების ნაკადების აუდიტი და მოწყვლადობების ტესტირება.", en: "Traffic packet inspection, camera stream auditing, and network vulnerability tests." }, tags: ["Linux (Parrot / Kali)", "Nmap scanning", "Wireshark (PCAP)", "RTSP stream audits", "Docker", "OSINT (Sherlock/Maigret)", "Network architecture", "Post-Quantum Cryptography", "ML-KEM / ML-DSA", "ProVerif", "Zero-Metadata E2EE"] },
   { id: "sk16", track: "hardware", accent: "orange", icon: "🚗", status: "prototype", pill: { ge: "ავტოინჟინერია", en: "Automotive" }, title: { ge: "ავტომობილის დიაგნოსტიკა & CAN", en: "Automotive Diagnostics & CAN" }, desc: { ge: "ECU-ს ცოცხალი ტელემეტრია, DTC შეცდომების კოდების წაკითხვა/გასუფთავება და OBD-II ინტერფეისები.", en: "Live ECU telemetry extraction, DTC fault code clearing, and OBD-II interfaces." }, tags: ["OBD-II Protocol", "ELM327 Bluetooth", "Python CAN communication", "ECU live telemetry", "DTC fault analysis", "Automotive sensors"] },
   { id: "sk17", track: "applied", accent: "gold", icon: "◇", status: "active", pill: { ge: "არქიტექტურა & გრანტები", en: "Architecture & Grants" }, title: { ge: "სისტემური არქიტექტურა & BOM", en: "Systems Architecture & BOMs" }, desc: { ge: "კომპლექსური იდეების დეკომპოზიცია კომპონენტების სპეციფიკაციებად (BOM), MVP-ებად და GITA-ს საგრანტო დოსიეებად.", en: "Decomposing ambiguous ideas into Bills of Materials, MVPs, and GITA grant dossiers." }, tags: ["System Architecture", "MVP Scoping", "Bill of Materials (BOM)", "Proof of Concept", "Cost estimation", "GITA / EU grant dossiers", "Human-in-the-loop"] },
   { id: "sk18", track: "foundation", accent: "violet", icon: "⌬", status: "rnd", pill: { ge: "მომავლის კვლევები", en: "Frontier Research" }, title: { ge: "ინოვაციური კვლევები & BCI", en: "Emerging Research & BCI" }, desc: { ge: "კომპლექსური სისტემები, ტვინი-კომპიუტერის ინტერფეისები (BCI), ნეირო-AI და მაგნიტური ლევიტაცია.", en: "Complex systems, Brain-Computer Interfaces, neuromorphic ideas, and MagLev physics." }, tags: ["EEG / BCI signal processing", "Neuro-AI", "Cellular automata", "Emergent complexity", "Quantum computing basics", "Magnetic levitation", "AGI architectures"] }
@@ -4394,6 +4394,176 @@ const allProjects = [
       }
     },
     "demoLive": true
+  },
+  {
+    "id": "64",
+    "cat": "apps",
+    "s": "prototype",
+    "flagship": true,
+    "n": {
+      "ge": "AXIOM // PQ — პოსტ-კვანტური Zero-Metadata მესენჯერი",
+      "en": "AXIOM // PQ — Sovereign Post-Quantum E2EE Messenger"
+    },
+    "statusLabel": {
+      "ge": "Open-Source პროტოტიპი",
+      "en": "Open-Source Prototype"
+    },
+    "tagline": {
+      "ge": "დღევანდელი დაშიფრული ჩატები „Harvest Now, Decrypt Later“ კვანტური ბომბია — AXIOM აერთიანებს 3 უცხო მათემატიკურ სამყაროს, 0% მეტამონაცემს და Rust RAM-ის თვითგანადგურებას.",
+      "en": "Every chat sent today is hoarded for tomorrow’s quantum decryption—AXIOM braids 3 alien math worlds, 0% metadata, and self-erasing Rust silicon."
+    },
+    "highlights": {
+      "ge": [
+        "Defense / Enterprise / VIP",
+        "Open Source + B2B Audit",
+        "3-Layer PQC + 4KB Padding"
+      ],
+      "en": [
+        "Defense / Enterprise / VIP",
+        "Open Source + B2B Audit",
+        "3-Layer PQC + 4KB Padding"
+      ]
+    },
+    "d": {
+      "ge": "ტელეფონის ნომრების გარეშე, Rust-ზე ნულიდან აგებული სუვერენული მესენჯერი: X25519 + Module-LWE მესერები (ML-KEM-1024) + HQC კოდები, SPQR Triple Ratchet, Sealed Sender, ფიზიკური შენონის OTP რეჟიმი და Duress PIN.",
+      "en": "Zero-phone-number Rust E2EE messenger braiding Curve25519, Module-LWE lattices (ML-KEM-1024), and HQC error-correcting codes with SPQR Triple Ratchet, Sealed Sender, Shannon OTP mode, and Duress PIN."
+    },
+    "t": [
+      "Rust / Zeroize",
+      "ML-KEM-1024",
+      "X25519 + HQC",
+      "SPQR Triple Ratchet",
+      "Sealed Sender",
+      "ProVerif Formal Proof",
+      "Shannon OTP",
+      "4KB Fixed Padding"
+    ],
+    "demo": "Demo/Apps-Platforms/64-axiom-pq-messenger.html",
+    "dossier": {
+      "buyer": {
+        "ge": "Defense / Enterprise / VIP",
+        "en": "Defense / Enterprise / VIP"
+      },
+      "ticket": {
+        "ge": "Open Source + B2B ($4.5k–$25k)",
+        "en": "Open Source + B2B ($4.5k–$25k)"
+      },
+      "moat": {
+        "ge": "Multi-Math PQC + ProVerif",
+        "en": "Multi-Math PQC + ProVerif"
+      },
+      "hook": {
+        "ge": "Signal-იც კი გიმაგრებს ტელეფონის ნომერს — AXIOM-ში სერვერი „ბრმა ფოსტალიონია“, ყოველი მესიჯი 4,096-ბაიტიანი იდენტური კუბია, ხოლო Duress PIN მთავარ საცავს მილიწამში აქრობს.",
+        "en": "Even Signal binds your phone number—AXIOM turns the server into a blind postman, pads every message into identical 4,096-byte cubes, and vaporizes vaults in milliseconds under duress."
+      },
+      "psych": {
+        "ge": "პარანოიდული სუვერენიტეტი & კერკჰოფსის ნდობა — დახურულ მესენჯერებში „გჯერა“; აქ ღია Rust კოდთან ერთად ProVerif მათემატიკურად ამტკიცებს, რომ ბექდორი ფიზიკურად შეუძლებელია.",
+        "en": "Sovereign Immunity & Kerckhoffs Proof—legacy apps demand blind faith; AXIOM pairs reproducible open-source Rust with machine-checked ProVerif theorems proving backdoors impossible."
+      },
+      "luxury": {
+        "ge": "Titanium Obsidian Edition კომუნიკაციის სისტემა — ინტერაქტიული 3D Module-LWE მესერით, HKDF კომბინატორის შეტევის სიმულატორითა და ბიომეტრიის გარეშე მომუშავე ელიტური მობილური UI-თ.",
+        "en": "Titanium Obsidian Edition communication suite featuring an interactive 3D Module-LWE lattice core, live HKDF attack simulator, and zero-biometric sovereign mobile UX."
+      },
+      "mech": {
+        "ge": "4-კრეიტიანი Rust Workspace (core-crypto, protocol, relay-server, cli-client); ტრანსკრიპტზე (pk, ct) მიბმული HKDF-SHA512 კომბინატორი: SS_X25519 ‖ SS_MLKEM ‖ SS_HQC ‖ CustomMathSlot; ასინქრონული PQXDH და SPQR რატჩეტი.",
+        "en": "4-crate Rust workspace (core-crypto, protocol, relay-server, cli-client); transcript-bound HKDF-SHA512 combiner fusing SS_X25519 ‖ SS_MLKEM ‖ SS_HQC ‖ CustomMathSlot with async PQXDH and SPQR ratcheting."
+      },
+      "edge": {
+        "ge": "თუ კვანტური შორი გატეხს X25519-ს ან ალგებრული შეტევა გაარღვევს მესერებს, HQC კოდები და საკუთარი მათემატიკური სლოტი 100% იცავს K_final გასაღებს — პლუს ფიზიკური NFC/QR ვერნამის OTP უსასრულო გამოთვლითი სიმძლავრის წინააღმდეგ.",
+        "en": "Even if Shor shatters ECC or new math breaks lattices, HQC codes and CustomMathSlot uphold 256-bit security—augmented by offline Shannon One-Time Pad (pad.bin) offering literal unconditional secrecy."
+      },
+      "guard": {
+        "ge": "მხოლოდ აუდიტირებული constant-time Rust კრეიტები (ml-kem, hqc-kem, ml-dsa >= 0.1.2, chacha20poly1305); მეხსიერების ZeroizeOnDrop ჰიგიენა, OsRng და ფორმალური ProVerif ვერიფიკაცია დოლევ-იაოს მოდელში.",
+        "en": "Strictly audited constant-time Rust crates (ml-kem, hqc-kem, ml-dsa >= 0.1.2, chacha20poly1305); ZeroizeOnDrop RAM hygiene, OsRng entropy, and Dolev-Yao formal verification in ProVerif."
+      },
+      "extra": {
+        "ge": "<b>AI Demo Showcase მოთხოვნები:</b> შექმენი პრემიუმ Obsidian/Platinum ლუქს-ინტერფეისი ქართულად (Dark/Light გადამრთველით): (1) 3D Three.js Module-LWE მესერის სცენა; (2) ინტერაქტიული HKDF Combiner შეტევის სიმულატორი (X25519 / ML-KEM გატეხვის ტესტი); (3) სმარტფონის მაკეტი 3 ცოცხალი ეკრანით (დაშიფრული ჩატი Ratchet #042 მთვლელით, BLAKE3 Safety Number QR, Duress PIN &amp; OTP საცავი); (4) 6-ფაზიანი ინტერაქტიული Roadmap ჩეკლისტი.",
+        "en": "<b>Interactive Demo Showcase Blueprint:</b> Build a luxury Obsidian/Platinum UI (Dark/Light toggle): (1) 3D Three.js Module-LWE Lattice sculpture; (2) Interactive HKDF Combiner Attack Simulator; (3) Titanium Mobile App Mockup with 3 live screens (Encrypted Chat + Ratchet counter, BLAKE3 Safety QR, Duress PIN &amp; OTP Vault); (4) 6-Phase interactive Roadmap checklist."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "65",
+    "cat": "science",
+    "s": "rnd",
+    "flagship": false,
+    "n": {
+      "ge": "AXIOM // Core — ჰიბრიდული PQC კომბინატორი & ProVerif ფორმალური ლაბი",
+      "en": "AXIOM // Core — Hybrid PQC Combiner & Formal Proof Lab"
+    },
+    "statusLabel": {
+      "ge": "კრიპტო-მათემატიკური R&D",
+      "en": "Crypto-Math R&D"
+    },
+    "tagline": {
+      "ge": "მათემატიკოსის უსაფრთხო კვლევითი პოლიგონი: გამოსცადე საკუთარი ალგებრული შიფრები HKDF კომბინატორში რისკის გარეშე და დაამტკიცე პროტოკოლი ProVerif-ით.",
+      "en": "A cryptographer’s zero-risk sandbox: inject experimental algebraic primitives into a transcript-bound HKDF combiner and prove secrecy symbolically in ProVerif."
+    },
+    "highlights": {
+      "ge": [
+        "Crypto Labs / SecOps",
+        "Open-Source SDK + Audits",
+        "IND-CCA2 + Dolev-Yao Proof"
+      ],
+      "en": [
+        "Crypto Labs / SecOps",
+        "Open-Source SDK + Audits",
+        "IND-CCA2 + Dolev-Yao Proof"
+      ]
+    },
+    "d": {
+      "ge": "სუფთა მათემატიკური Rust კრიპტო-ბირთვი (`core-crypto`): ციკლოტომური რგოლი R_q = Z_3329[X]/(X^256+1), კვაზი-ციკლური HQC კოდები, CustomMathSlot ტრეიტი და დოლევ-იაოს სიმბოლური ვერიფიკაცია.",
+      "en": "Pure mathematical Rust crypto-kernel (`core-crypto`) bridging cyclotomic ring R_q = Z_3329[X]/(X^256+1), quasi-cyclic HQC codes, a CustomMathSlot trait, and Dolev-Yao symbolic verification."
+    },
+    "t": [
+      "Module-LWE",
+      "ProVerif .pv",
+      "HKDF Combiner",
+      "HQC Codes",
+      "CustomMathSlot",
+      "NIST KATs"
+    ],
+    "demo": "Demo/Science-Math/65-axiom-pq-formal-lab.html",
+    "dossier": {
+      "buyer": {
+        "ge": "Crypto Labs / SecOps",
+        "en": "Crypto Labs / SecOps"
+      },
+      "ticket": {
+        "ge": "Open-Source SDK + Audits",
+        "en": "Open-Source SDK + Audits"
+      },
+      "moat": {
+        "ge": "IND-CCA2 + Dolev-Yao Proof",
+        "en": "IND-CCA2 + Dolev-Yao Proof"
+      },
+      "hook": {
+        "ge": "კრიპტოგრაფიაში „მე მჯერა“ არ მუშაობს — ჩასვი შენი ახალი ალგებრული სქემა, შეამოწმე ML-KEM-512/768/1024 ხმაურის ზღვრები და მიიღე მანქანური მტკიცებულება.",
+        "en": "In cryptography, hope is fatal—inspect ML-KEM-512/768/1024 noise bounds live, wrap novel math inside CustomMathSlot, and run automated ProVerif secrecy proofs."
+      },
+      "psych": {
+        "ge": "ფორმალური აბსოლუტიზმი — კომპანიები და თავდაცვის სექტორი იხდიან იმ ინფრასტრუქტურაში, სადაც უსაფრთხოება დამტკიცებულია სიმბოლური თეორემებით.",
+        "en": "Formal Certainty—critical infrastructure buyers trust cryptographic kernels backed by machine-verified symbolic proofs and KAT vectors."
+      },
+      "luxury": {
+        "ge": "აკადემიური თეთრი ფურცლის (Whitepaper) დონის ინტერაქტიული მათემატიკური ლაბორატორია ბრაუზერსა და Rust CLI-ში.",
+        "en": "Whitepaper-grade interactive mathematical verification lab engineered for cryptographers and high-assurance architects."
+      },
+      "mech": {
+        "ge": "Random Oracle მოდელში Adv_comb <= min(Adv_ECC, Adv_LWE, Adv_HQC) + negl(λ); ტრანსკრიპტზე მიბმული HKDF და Tamarin/ProVerif მოდელირება.",
+        "en": "Random Oracle bound Adv_comb <= min(Adv_ECC, Adv_LWE, Adv_HQC) + negl(λ) via transcript-bound HKDF paired with ProVerif/Tamarin verification."
+      },
+      "edge": {
+        "ge": "ინოვაციური CustomMathSlot არქიტექტურა საშუალებას გაძლევს შექმნა საკუთარი კრიპტო-მეთოდი ნულოვანი რისკით, სტანდარტების დასუსტების გარეშე.",
+        "en": "CustomMathSlot trait lets mathematicians pioneer new algebraic assumptions safely without weakening production IND-CCA2 bounds."
+      },
+      "guard": {
+        "ge": "სრული CI/CD ჰიგიენა: cargo-audit, NIST Known Answer Tests (KAT) და ნეგატიური ტესტები დაზიანებულ ciphertext/AAD-ზე.",
+        "en": "Full CI/CD hygiene enforcing cargo-audit, NIST Known Answer Tests (KAT), and negative tampered-AAD regression suites."
+      }
+    },
+    "demoLive": false
   }
 ];
 
@@ -5081,6 +5251,14 @@ const PROJECT_MEDIA_MAP = {
   "63": {
     "img": "https://images.unsplash.com/photo-1517840901100-8179e982acb7?fm=jpg&q=80&w=1400&auto=format&fit=crop",
     "cap": "7+ RTSP · WAITER PWA · 10X ROI"
+  },
+  "64": {
+    "img": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "RUST · ML-KEM-1024 · ZERO-METADATA"
+  },
+  "65": {
+    "img": "https://images.unsplash.com/photo-1758685734226-e5a8327bf502?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "MODULE-LWE · HQC · PROVERIF"
   }
 };
 
@@ -7717,7 +7895,7 @@ function observeReveals() {
 
 /* ---------------- BOOTSTRAP ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
-  const savedPreset = safeGet('pi_theme_preset') || (safeGet('pi_theme') === 'light' ? 'botanical' : 'obsidian');
+  const savedPreset = safeGet('pi_theme_preset') || 'glacier';
   const savedStyle = safeGet('pi_card_style') || (THEME_PRESETS[savedPreset]?.defaultStyle) || 'left-bleed';
 
   initAmbientBackdrop();
