@@ -1,0 +1,3272 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaTheme" content="#04070d" />
+  <title>VINE MIND — ჩხავერის ვენახის ინტელექტი | 4D Terroir Digital Twin</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&family=Noto+Serif+Georgian:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("pi_theme") || "dark";
+        document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+      } catch (_) {}
+    })();
+  </script>
+
+  <style>
+    :root {
+      --font-sans: "Noto Sans Georgian", "Plus Jakarta Sans", system-ui, sans-serif;
+      --font-display: "Noto Serif Georgian", "Cinzel", Georgia, serif;
+      --font-mono: "JetBrains Mono", "Noto Sans Georgian", ui-monospace, monospace;
+      --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      --radius-lg: 22px;
+      --radius-xl: 28px;
+    }
+
+    :root[data-theme="dark"] {
+      --bg: #04070d;
+      --bg-elevated: rgba(11, 17, 29, 0.84);
+      --bg-card: linear-gradient(155deg, rgba(16, 24, 41, 0.88), rgba(7, 11, 20, 0.96));
+      --bg-subtle: rgba(255, 255, 255, 0.045);
+      --border: rgba(255, 255, 255, 0.085);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --border-gold: rgba(212, 160, 36, 0.44);
+      --text: #f8fafc;
+      --text-soft: #cbd5e1;
+      --muted: #94a3b8;
+      --gold: #d4a024;
+      --gold-b: #f6d374;
+      --gold-tint: rgba(212, 160, 36, 0.14);
+      --emerald: #10b981;
+      --emerald-tint: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --cyan: #22d3ee;
+      --shadow: 0 28px 68px -18px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    :root[data-theme="light"] {
+      --bg: #eaeff6;
+      --bg-elevated: rgba(255, 255, 255, 0.90);
+      --bg-card: linear-gradient(155deg, rgba(255, 255, 255, 0.97), rgba(242, 247, 253, 0.93));
+      --bg-subtle: rgba(15, 23, 42, 0.045);
+      --border: rgba(15, 23, 42, 0.09);
+      --border-strong: rgba(15, 23, 42, 0.16);
+      --border-gold: rgba(198, 119, 10, 0.40);
+      --text: #0b1120;
+      --text-soft: #334155;
+      --muted: #475569;
+      --gold: #c6770a;
+      --gold-b: #e29612;
+      --gold-tint: rgba(212, 145, 24, 0.13);
+      --emerald: #047857;
+      --emerald-tint: rgba(5, 150, 105, 0.11);
+      --amber: #d97706;
+      --rose: #be123c;
+      --cyan: #0891b2;
+      --shadow: 0 22px 54px -18px rgba(15, 23, 42, 0.13), inset 0 1px 0 rgba(255, 255, 255, 0.96);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 84px; overflow-x: hidden; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 15px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+      transition: background-color 0.35s var(--ease), color 0.3s ease;
+    }
+    a, button, input { font: inherit; color: inherit; }
+    a { text-decoration: none; }
+    button { background: none; border: none; cursor: pointer; }
+
+    .ambient-glow {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 68% 54% at 15% 12%, rgba(212, 160, 36, 0.12), transparent 65%),
+        radial-gradient(ellipse 60% 52% at 86% 24%, rgba(16, 185, 129, 0.09), transparent 68%);
+    }
+    :root[data-theme="light"] .ambient-glow {
+      background:
+        radial-gradient(ellipse 68% 54% at 15% 12%, rgba(255, 255, 255, 0.88), transparent 65%),
+        radial-gradient(ellipse 60% 52% at 86% 24%, rgba(16, 185, 129, 0.08), transparent 68%);
+    }
+
+    .wrap { width: min(1380px, calc(100% - 44px)); margin-inline: auto; position: relative; z-index: 2; }
+    @media (max-width: 720px) { .wrap { width: calc(100% - 28px); } }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--emerald), var(--gold), transparent);
+      opacity: 0.48;
+      pointer-events: none;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--bg) 82%, transparent);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner { height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 11px; display: grid; place-items: center;
+      font-family: "Cinzel", serif; font-weight: 800; font-size: 19px; color: var(--gold-b);
+      background: linear-gradient(135deg, var(--gold-tint), var(--emerald-tint));
+      border: 1px solid var(--border-gold); flex-shrink: 0;
+    }
+    .brand-txt { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+    .brand-txt strong { font-family: "Cinzel", serif; font-size: 13px; letter-spacing: 0.1em; white-space: nowrap; }
+    .brand-txt span { font-family: var(--font-mono); font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .nav-links {
+      display: flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px;
+      background: var(--bg-elevated); border: 1px solid var(--border);
+    }
+    .nav-links a {
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      color: var(--text-soft); white-space: nowrap; transition: all 0.2s var(--ease);
+    }
+    .nav-links a:hover { color: var(--text); background: var(--bg-subtle); }
+    @media (max-width: 1020px) { .nav-links { display: none; } }
+
+    .actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .pill-btn {
+      height: 36px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--bg-elevated); font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--text-soft); display: inline-flex; align-items: center; gap: 6px;
+      transition: all 0.2s var(--ease); white-space: nowrap;
+    }
+    .pill-btn:hover { border-color: var(--border-gold); color: var(--text); transform: translateY(-1px); }
+    .pill-btn.gold { background: linear-gradient(135deg, var(--gold-b), var(--gold)); color: #090d16; border-color: transparent; }
+
+    .hero { padding: 34px 0 56px; }
+    .hero-head { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 20px; margin-bottom: 24px; }
+    .hero-badge-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      background: var(--emerald-tint); color: var(--emerald);
+      border: 1px solid color-mix(in srgb, var(--emerald) 35%, transparent);
+    }
+    .status-chip i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 10px currentColor; }
+    .loc-chip {
+      padding: 5px 12px; border-radius: 999px; font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      background: var(--gold-tint); color: var(--gold); border: 1px solid var(--border-gold);
+    }
+
+    h1.hero-title {
+      font-family: var(--font-display); font-size: clamp(28px, 4.2vw, 48px); font-weight: 700;
+      line-height: 1.18; letter-spacing: -0.02em; margin-bottom: 10px;
+    }
+    .gold-txt {
+      background: linear-gradient(135deg, var(--gold-b) 0%, var(--gold) 58%, var(--emerald) 100%);
+      -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-tagline { font-size: clamp(15px, 1.8vw, 18px); color: var(--text-soft); max-width: 780px; }
+
+    .hero-kpis { display: grid; grid-template-columns: repeat(4, minmax(115px, 1fr)); gap: 10px; }
+    @media (max-width: 820px) { .hero-kpis { width: 100%; grid-template-columns: repeat(2, 1fr); } }
+    .hkpi { padding: 12px 14px; border-radius: 14px; background: var(--bg-elevated); border: 1px solid var(--border); }
+    .hkpi span { display: block; font-family: var(--font-mono); font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .hkpi strong { display: block; font-family: var(--font-display); font-size: 19px; color: var(--gold-b); margin-top: 2px; }
+
+    .twin-shell {
+      border-radius: var(--radius-xl); overflow: hidden; border: 1px solid var(--border-gold);
+      box-shadow: 0 36px 90px -24px rgba(0, 0, 0, 0.85);
+    }
+    .twin-grid { display: grid; grid-template-columns: minmax(0, 1fr) 378px; min-height: 660px; }
+    @media (max-width: 1080px) { .twin-grid { grid-template-columns: 1fr; } }
+
+    .twin-viewport { position: relative; min-height: 660px; background: #04070e; overflow: hidden; }
+    @media (max-width: 720px) { .twin-viewport { min-height: 460px; } }
+    #twinCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+    #twinCanvas:active { cursor: grabbing; }
+    #twinCanvas.hover-target { cursor: pointer; }
+
+    .lightning-flash {
+      position: absolute; inset: 0; pointer-events: none; z-index: 3;
+      background: radial-gradient(circle at 50% 15%, rgba(215, 236, 255, 0.72), rgba(165, 205, 255, 0.16) 70%);
+      opacity: 0; transition: opacity 0.06s linear;
+    }
+
+    .twin-hud-top {
+      position: absolute; top: 14px; left: 14px; right: 14px;
+      display: flex; justify-content: space-between; align-items: flex-start;
+      gap: 8px; pointer-events: none; z-index: 4; flex-wrap: wrap;
+    }
+    .twin-hud-left { display: flex; flex-direction: column; gap: 7px; align-items: flex-start; }
+    .twin-pill-bar {
+      pointer-events: auto; display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+      border-radius: 13px; background: color-mix(in srgb, var(--bg-elevated) 86%, transparent);
+      border: 1px solid var(--border-strong); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+    }
+    .cam-chip {
+      padding: 6px 10px; border-radius: 9px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      color: var(--text-soft); transition: all 0.2s var(--ease);
+    }
+    .cam-chip:hover { background: var(--bg-subtle); color: var(--text); }
+    .cam-chip.active { background: linear-gradient(135deg, var(--gold-b), var(--gold)); color: #080c16; }
+    .cam-chip.season-active { background: linear-gradient(135deg, #34d399, #059669); color: #04130d; }
+    .hud-mob-toggle { display: none; }
+    @media (max-width: 768px) {
+      .twin-hud-top {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+        right: auto;
+        max-width: calc(100% - 28px);
+      }
+      .hud-mob-toggle {
+        pointer-events: auto;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 13px;
+        border-radius: 12px;
+        background: color-mix(in srgb, var(--bg-elevated) 90%, transparent);
+        border: 1px solid var(--border-gold);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--text);
+        box-shadow: 0 10px 26px rgba(0, 0, 0, 0.32);
+      }
+      .twin-hud-top:not(.mob-open) .twin-hud-left,
+      .twin-hud-top:not(.mob-open) > .twin-pill-bar {
+        display: none;
+      }
+      .twin-hud-top.mob-open {
+        right: 14px;
+        max-height: calc(100% - 28px);
+        overflow-y: auto;
+      }
+      .twin-hud-top.mob-open .twin-hud-left {
+        width: 100%;
+      }
+      .twin-hud-top.mob-open .twin-pill-bar {
+        width: 100%;
+        background: color-mix(in srgb, var(--bg-elevated) 94%, transparent);
+      }
+    }
+
+    .twin-gis-badge {
+      position: absolute; right: 14px; bottom: 14px; padding: 8px 12px; border-radius: 12px;
+      background: color-mix(in srgb, var(--bg-elevated) 84%, transparent);
+      border: 1px solid var(--border); backdrop-filter: blur(12px);
+      font-family: var(--font-mono); font-size: 10px; color: var(--muted);
+      letter-spacing: 0.04em; pointer-events: none; z-index: 4; display: flex; align-items: center; gap: 8px;
+    }
+    .twin-gis-badge i { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); box-shadow: 0 0 8px var(--emerald); }
+    @media (max-width: 900px) { .twin-gis-badge { display: none; } }
+
+    .twin-sidebar {
+      padding: 17px; border-left: 1px solid var(--border);
+      background: color-mix(in srgb, var(--bg-elevated) 92%, transparent);
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    @media (max-width: 1080px) { .twin-sidebar { border-left: 0; border-top: 1px solid var(--border); } }
+
+    .sb-title {
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.07em;
+      text-transform: uppercase; color: var(--gold); display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .play4d-btn {
+      padding: 3px 9px; border-radius: 999px; font-family: var(--font-mono); font-size: 9.5px; font-weight: 700;
+      background: var(--emerald-tint); color: var(--emerald);
+      border: 1px solid color-mix(in srgb, var(--emerald) 45%, transparent); transition: all 0.2s;
+    }
+    .play4d-btn.playing { background: linear-gradient(135deg, var(--gold-b), var(--gold)); color: #080c16; border-color: transparent; }
+
+    .ctrl-group {
+      padding: 11px 12px; border-radius: 13px; background: var(--bg-subtle); border: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 600; margin-bottom: 4px; gap: 6px; }
+    .slider-row label span:last-child { font-family: var(--font-mono); color: var(--emerald); font-size: 10.5px; white-space: nowrap; }
+    input[type=range] {
+      -webkit-appearance: none; appearance: none; width: 100%; height: 5px; border-radius: 99px;
+      background: linear-gradient(90deg, var(--emerald) var(--pct, 50%), var(--border-strong) var(--pct, 50%));
+      cursor: pointer;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none; width: 14px; height: 14px; border-radius: 50%;
+      background: var(--gold-b); border: 2px solid #080c16; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+    }
+
+    .layer-toggles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+    .layer-btn {
+      padding: 6.5px 9px; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-elevated);
+      font-family: var(--font-mono); font-size: 10px; font-weight: 600; color: var(--text-soft);
+      display: flex; align-items: center; justify-content: space-between; transition: all 0.2s;
+    }
+    .layer-btn.on { border-color: color-mix(in srgb, var(--emerald) 55%, transparent); color: var(--emerald); background: var(--emerald-tint); }
+
+    .tele-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; }
+    .tele-box { padding: 8px 10px; border-radius: 11px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    .tele-box small { display: block; font-family: var(--font-mono); font-size: 9px; color: var(--muted); }
+    .tele-box strong { display: block; font-family: var(--font-mono); font-size: 14.5px; margin-top: 2px; color: var(--text); }
+
+    .risk-bars { display: flex; flex-direction: column; gap: 6px; }
+    .risk-row { font-size: 11.5px; }
+    .risk-row-top { display: flex; justify-content: space-between; margin-bottom: 3px; font-weight: 600; }
+    .risk-row-top span:last-child { font-family: var(--font-mono); font-size: 11px; }
+    .risk-track { height: 6px; border-radius: 99px; background: var(--bg-subtle); overflow: hidden; }
+    .risk-fill { height: 100%; border-radius: 99px; transition: width 0.25s ease, background-color 0.25s ease; }
+
+    .chart-box { padding: 9px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border); }
+    #riskChart { width: 100%; height: 74px; display: block; }
+
+    .sec { padding: 62px 0; border-top: 1px solid var(--border); }
+    @media (max-width: 720px) { .sec { padding: 42px 0; } }
+    .kicker {
+      display: inline-flex; padding: 5px 12px; border-radius: 999px; background: var(--gold-tint);
+      border: 1px solid var(--border-gold); color: var(--gold); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 12px;
+    }
+    .sec-title { font-family: var(--font-display); font-size: clamp(24px, 3.3vw, 36px); font-weight: 700; line-height: 1.24; margin-bottom: 10px; }
+    .sec-desc { color: var(--muted); max-width: 760px; margin-bottom: 26px; font-size: 15px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    @media (max-width: 1020px) { .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+    .pad { padding: 24px; }
+    .var-card { padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+    .var-num { font-family: "Cinzel", serif; font-size: 28px; font-weight: 800; color: var(--emerald); line-height: 1.1; }
+    .var-name { font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+    .var-note { font-size: 13px; color: var(--muted); }
+
+    .arch-card { padding: 22px; display: flex; flex-direction: column; gap: 9px; }
+    .arch-code { font-family: var(--font-mono); font-size: 10.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.07em; }
+    .arch-title { font-family: var(--font-display); font-size: 17.5px; font-weight: 700; }
+    .arch-desc { font-size: 13.2px; color: var(--text-soft); line-height: 1.6; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 6px; }
+    .chip { font-family: var(--font-mono); font-size: 10.5px; padding: 3.5px 9px; border-radius: 7px; background: var(--bg-subtle); border: 1px solid var(--border); color: var(--text-soft); }
+
+    .guardrail {
+      margin-top: 18px; padding: 16px 20px; border-radius: 16px; background: var(--gold-tint);
+      border: 1px solid var(--border-gold); border-left: 4px solid var(--gold); font-size: 13.5px; line-height: 1.6;
+    }
+
+    .bom-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+    .bom-tab {
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg-elevated);
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: var(--text-soft); transition: all 0.2s;
+    }
+    .bom-tab.active { background: linear-gradient(135deg, var(--gold-b), var(--gold)); color: #090d16; border-color: transparent; }
+    .bom-list { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    @media (max-width: 680px) { .bom-list { grid-template-columns: 1fr; } }
+    .bom-list li {
+      padding: 12px 14px; border-radius: 12px; background: var(--bg-subtle); border: 1px solid var(--border);
+      font-family: var(--font-mono); font-size: 12px; display: flex; align-items: center; gap: 9px;
+    }
+    .bom-list li::before { content: "◆"; color: var(--emerald); font-size: 10px; }
+
+    .road-card { padding: 20px; display: flex; flex-direction: column; gap: 7px; }
+    .road-phase { font-family: var(--font-mono); font-size: 11px; font-weight: 700; color: var(--emerald); }
+    .road-title { font-family: var(--font-display); font-size: 16.5px; font-weight: 700; }
+    .road-deliv { font-size: 13px; color: var(--muted); }
+
+    .principle-pill { padding: 16px 18px; border-radius: 16px; background: var(--bg-subtle); border: 1px solid var(--border); font-size: 13.5px; line-height: 1.58; }
+
+    footer { padding: 30px 0; border-top: 1px solid var(--border); font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+  </style>
+</head>
+<body>
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="../../index.html#/projects" class="brand">
+        <div class="brand-mark">π</div>
+        <div class="brand-txt">
+          <strong>VINE MIND // 06</strong>
+          <span data-t="brandSub">ბახვი, გურია • 4D სივრცითი ტერუარის ტყუპი</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="Section Navigation">
+        <a href="#twin" data-t="navTwin">4D ტყუპი</a>
+        <a href="#terroir" data-t="navTerroir">ტერუარი</a>
+        <a href="#pathogens" data-t="navRisk">მიკროკლიმატი</a>
+        <a href="#architecture" data-t="navArch">არქიტექტურა</a>
+        <a href="#lora-bom" data-t="navBom">LoRa &amp; BOM</a>
+        <a href="#roadmap" data-t="navRoad">გზამკვლევი</a>
+      </nav>
+
+      <div class="actions">
+        <button id="langBtn" class="pill-btn" type="button">KA / EN</button>
+        <button id="themeBtn" class="pill-btn" type="button">☀ / ☾</button>
+        <a href="../../index.html#/projects" class="pill-btn gold" data-t="backBtn">← პორტფოლიო</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="twin">
+      <div class="wrap">
+        <div class="hero-head">
+          <div>
+            <div class="hero-badge-row">
+              <span class="status-chip"><i></i><span data-t="statusBadge">4D DIGITAL TWIN • VINE-MIND-06</span></span>
+              <span class="loc-chip" data-t="locBadge">ბახვი, გურია • საქართველო</span>
+            </div>
+            <h1 class="hero-title"><span class="gold-txt" data-t="heroTitle">VINE MIND — ჩხავერის ვენახის ინტელექტი</span></h1>
+            <p class="hero-tagline" data-t="heroTagline">სადაც 20-წლიანი გურული ჩხავერის ტრადიცია ხვდება 4D სივრცით ინტელექტს — ავტონომიური აგრო-რობოტები, სეზონური ფენოლოგიისა და ამინდის სიმულაცია, ESP32/SX1262 LoRa ტელემეტრია და დრონით 3D რეკონსტრუქცია ერთიან ცოცხალ ეკოსისტემაში.</p>
+          </div>
+
+          <div class="hero-kpis">
+            <div class="hkpi"><span data-t="kArea">ფართობი</span><strong>5–6 ha</strong></div>
+            <div class="hkpi"><span data-t="kVines">სულ ვაზი</span><strong>~10,000</strong></div>
+            <div class="hkpi"><span data-t="kNodes">ავტონომიური</span><strong>3 Rovers</strong></div>
+            <div class="hkpi"><span data-t="kTwin">ძრავი</span><strong>4D WebGL</strong></div>
+          </div>
+        </div>
+
+        <div class="card twin-shell">
+          <div class="twin-grid">
+            <div class="twin-viewport" id="twinViewport">
+              <canvas id="twinCanvas"></canvas>
+              <div class="lightning-flash" id="lightningFlash"></div>
+
+              <div class="twin-hud-top">
+                <button type="button" class="hud-mob-toggle" id="hudMobToggle" aria-expanded="false" data-t="btnHudMenu">☰ 4D მენიუ ▾</button>
+                <div class="twin-hud-left">
+                  <div class="twin-pill-bar" id="camPresets">
+                    <button type="button" class="cam-chip active" data-cam="0" data-t="camOverview">ტერუარი (3D)</button>
+                    <button type="button" class="cam-chip" data-cam="1" data-t="camChkhaveri">ჩხავერის ბლოკი</button>
+                    <button type="button" class="cam-chip" data-cam="2" data-t="camRovers">აგრო-რობოტები</button>
+                    <button type="button" class="cam-chip" data-cam="3" data-t="camMast">LoRa &amp; მეტეო</button>
+                    <button type="button" class="cam-chip" data-cam="4" data-t="camTop">ორთოგეგმა (Top)</button>
+                  </div>
+                  <div class="twin-pill-bar" id="seasonPresets">
+                    <button type="button" class="cam-chip" data-season="10" data-t="sWinBtn">❄ ზამთარი</button>
+                    <button type="button" class="cam-chip" data-season="37" data-t="sSprBtn">⛈ გაზაფხული</button>
+                    <button type="button" class="cam-chip" data-season="62" data-t="sSumBtn">☀ ზაფხული</button>
+                    <button type="button" class="cam-chip season-active" data-season="88" data-t="sAutBtn">🍇 შემოდგომა</button>
+                  </div>
+                </div>
+
+                <div class="twin-pill-bar">
+                  <button type="button" class="cam-chip active" id="soundBtn" data-t="btnSoundOn">🔊 ხმა</button>
+                  <button type="button" class="cam-chip" id="zoomInBtn" title="Zoom In">+</button>
+                  <button type="button" class="cam-chip" id="zoomOutBtn" title="Zoom Out">−</button>
+                  <button type="button" class="cam-chip" id="resetCamBtn" title="Reset View">⟲</button>
+                  <button type="button" class="cam-chip active" id="autoOrbitBtn" data-t="btnOrbit">360° ორბიტა</button>
+                </div>
+              </div>
+
+              <div class="twin-gis-badge">
+                <i></i>
+                <span id="gisBadgeText" data-t="gisCoord">4D TERROIR TWIN • 41.938°N 42.114°E • ბახვი</span>
+              </div>
+            </div>
+
+            <aside class="twin-sidebar">
+              <div class="sb-title">
+                <span data-t="sbControlTitle">4D დროის, სეზონის &amp; ამინდის მართვა</span>
+                <button type="button" id="play4dBtn" class="play4d-btn" data-t="btnPlay4d">▶ 4D PLAY</button>
+              </div>
+
+              <div class="ctrl-group">
+                <div class="slider-row">
+                  <label><span data-t="lblSeason">სეზონური ფაზა (4D წელი)</span><span id="valSeason">შემოდგომა • ჩხავერის რთველი</span></label>
+                  <input type="range" id="seasonSlider" min="0" max="100" value="88" />
+                </div>
+                <div class="slider-row">
+                  <label><span data-t="lblDayTime">დღე-ღამის მზის ციკლი (4D)</span><span id="valDayTime">17:45 • ოქროს საათი</span></label>
+                  <input type="range" id="daySlider" min="5.5" max="22.5" step="0.1" value="17.75" />
+                </div>
+                <div class="slider-row">
+                  <label><span data-t="lblHumidity">გურიის ტენიანობა / ნისლი</span><span id="valHumidity">76%</span></label>
+                  <input type="range" id="humiditySlider" min="35" max="98" value="76" />
+                </div>
+              </div>
+
+              <div class="sb-title"><span data-t="sbLayers">ციფრული ფენები</span></div>
+              <div class="layer-toggles">
+                <button type="button" class="layer-btn on" data-layer="rovers"><span data-t="layRovers">აგრო-რობოტები</span><span>ON</span></button>
+                <button type="button" class="layer-btn on" data-layer="weather"><span data-t="layWeather">ამინდი FX</span><span>ON</span></button>
+                <button type="button" class="layer-btn on" data-layer="lora"><span data-t="layLora">LoRa ქსელი</span><span>ON</span></button>
+                <button type="button" class="layer-btn on" data-layer="risk"><span data-t="layRisk">რისკის რუკა</span><span>ON</span></button>
+                <button type="button" class="layer-btn on" data-layer="drone"><span data-t="layDrone">UAV დრონი</span><span>ON</span></button>
+                <button type="button" class="layer-btn on" data-layer="contours"><span data-t="layTopo">3D რელიეფი</span><span>ON</span></button>
+              </div>
+
+              <div class="sb-title"><span data-t="sbTelemetry">საველე ტელემეტრია (ESP32/SX1262)</span></div>
+              <div class="tele-grid">
+                <div class="tele-box"><small data-t="tTemp">ტემპერატურა</small><strong id="telTemp">17.8 °C</strong></div>
+                <div class="tele-box"><small data-t="tLeaf">ფოთლის სისველე</small><strong id="telLeaf">6.8 სთ</strong></div>
+                <div class="tele-box"><small data-t="tSoil">ნიადაგის ტენი</small><strong id="telSoil">34%</strong></div>
+                <div class="tele-box"><small data-t="tLink">LoRa RSSI</small><strong id="telLink">-84 dBm</strong></div>
+              </div>
+
+              <div class="sb-title"><span data-t="sbDisease">დაავადებების ალბათური ინდექსი</span></div>
+              <div class="risk-bars">
+                <div class="risk-row">
+                  <div class="risk-row-top"><span>Plasmopara viticola <small style="color:var(--muted);" data-t="disDowny">(ჭრაქი)</small></span><span id="pctDowny">54%</span></div>
+                  <div class="risk-track"><div class="risk-fill" id="barDowny" style="width:54%;background:var(--amber);"></div></div>
+                </div>
+                <div class="risk-row">
+                  <div class="risk-row-top"><span>Erysiphe necator <small style="color:var(--muted);" data-t="disPowdery">(ნაცარი)</small></span><span id="pctPowdery">38%</span></div>
+                  <div class="risk-track"><div class="risk-fill" id="barPowdery" style="width:38%;background:var(--emerald);"></div></div>
+                </div>
+                <div class="risk-row">
+                  <div class="risk-row-top"><span>Botrytis cinerea <small style="color:var(--muted);" data-t="disBotrytis">(სიდამპლე)</small></span><span id="pctBotrytis">74%</span></div>
+                  <div class="risk-track"><div class="risk-fill" id="barBotrytis" style="width:74%;background:var(--rose);"></div></div>
+                </div>
+              </div>
+
+              <div class="chart-box">
+                <div class="sb-title" style="margin-bottom:5px;"><span data-t="sbChart">მიკროკლიმატის 7-დღიანი პროფილი</span></div>
+                <canvas id="riskChart" width="320" height="74"></canvas>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="terroir">
+      <div class="wrap">
+        <span class="kicker" data-t="s1Kicker">01 // ტერუარის მემკვიდრეობა &amp; ხედვა</span>
+        <h2 class="sec-title" data-t="s1Title">პრემიუმ ტერუარზე დაფუძნებული ზუსტი მევენახეობა ბახვში.</h2>
+        <p class="sec-desc" data-t="s1Desc">VINE MIND გურიის ნოტიო მიკროკლიმატში 5–6 ჰექტარ ვენახს გარდაქმნის გაზომვად, პროგნოზირებად და სივრცით-დროით ციფრულ ეკოსისტემად — სადაც ტრადიციული დასავლურ-ქართული ჯიშები იმართება ფიზიკურ მონაცემებზე დაყრდნობით.</p>
+
+        <div class="grid-3" style="margin-bottom: 18px;">
+          <article class="card var-card">
+            <div class="var-num">~5,000</div>
+            <h3 class="var-name" data-t="v1Name">ჩხავერი (Chkhaveri)</h3>
+            <p class="var-note" data-t="v1Note">ძირითადი 20-წლიანი არსებული მასივი მაღალი ვენახის ფორმირებით — აუმჯობესებს აერაციას გურიის ტენიან შემოდგომაზე. გრძელვადიან ხედვაში განიხილება გაფართოება ~10,000 ძირამდე.</p>
+          </article>
+          <article class="card var-card">
+            <div class="var-num">~4,000</div>
+            <h3 class="var-name" data-t="v2Name">ცოლიკოური (Tsolikouri)</h3>
+            <p class="var-note" data-t="v2Note">ახალი ნარგაობა — მოითხოვს ადრეული ფოთლის ტენიანობის კონტროლსა და საველე მიკროზონირებას ზრდის ფაზებში.</p>
+          </article>
+          <article class="card var-card">
+            <div class="var-num">~1,000</div>
+            <h3 class="var-name" data-t="v3Name">ციცქა (Tsitska)</h3>
+            <p class="var-note" data-t="v3Note">ახალი ნარგაობა — სრული ინტეგრაცია 4D ციფრულ ტყუპში მიმდინარე ~10,000 ძირიან საბაზისო ეკოსისტემაში.</p>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <div class="card pad">
+            <div class="arch-code">PROJECT VISION</div>
+            <h3 class="arch-title" style="margin:6px 0;" data-t="visTitle">ცოცხალი ციფრული მოდელი</h3>
+            <p class="arch-desc" data-t="visDesc">ვენახის ცოცხალი ციფრული მოდელი, რომელიც რეალურ გარემოს ზომავს, მის ცვლილებებს აღრიცხავს და აგრონომიულ გადაწყვეტილებებს მონაცემებით ამყარებს.</p>
+          </div>
+          <div class="card pad">
+            <div class="arch-code">STRATEGIC POSITIONING</div>
+            <h3 class="arch-title" style="margin:6px 0;" data-t="posTitle">სენსორული ინჟინერია × 4D AI &amp; რობოტიკა</h3>
+            <p class="arch-desc" data-t="posDesc">პრემიუმ კლასის, terroir-ზე ორიენტირებული AgTech სისტემა, რომელიც აერთიანებს სენსორულ ინჟინერიას, ავტონომიურ სკანირების როვერებს, პროგნოზულ აგრონომიასა და რეალურ დროში 4D ვიზუალიზაციას.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="pathogens">
+      <div class="wrap">
+        <span class="kicker" data-t="s2Kicker">02 // გურიის მიკროკლიმატი &amp; პათოგენური ინტელექტი</span>
+        <h2 class="sec-title" data-t="s2Title">საველე გამოწვევებიდან ალბათურ ადრეულ გაფრთხილებამდე.</h2>
+        <p class="sec-desc" data-t="s2Desc">სისტემა ზომავს ჰაერის ტემპერატურას, ტენიანობას (RH), ფოთლის სისველის ხანგრძლივობას, ნალექს, ქარს, მზის რადიაციასა და ვარჯის სიმკვრივეს ზონირებული რისკის რუკების შესაქმნელად.</p>
+
+        <div class="grid-3">
+          <article class="card arch-card">
+            <span class="arch-code" style="color:var(--amber);">TARGET 01 // PLASMOPARA VITICOLA</span>
+            <h3 class="arch-title" data-t="p1Title">ვაზის ჭრაქი (Downy Mildew)</h3>
+            <p class="arch-desc" data-t="p1Desc">მოდელი აფასებს ტემპერატურის, ფოთლის სისველის ხანგრძლივობისა და გაზაფხულის ნალექის ეპიზოდების კომბინაციას დაბლობ და ჩრდილოვან ზონებში.</p>
+          </article>
+          <article class="card arch-card">
+            <span class="arch-code" style="color:var(--emerald);">TARGET 02 // ERYSIPHE NECATOR</span>
+            <h3 class="arch-title" data-t="p2Title">ნაცარი (Powdery Mildew)</h3>
+            <p class="arch-desc" data-t="p2Desc">აკონტროლებს ვარჯის შიდა მიკროკლიმატურ ჯიბეებს, ჰაერცვლის სიჩქარესა და ზაფხულის ტემპერატურულ-ტენიანობის დიაპაზონებს.</p>
+          </article>
+          <article class="card arch-card">
+            <span class="arch-code" style="color:var(--rose);">TARGET 03 // BOTRYTIS CINEREA</span>
+            <h3 class="arch-title" data-t="p3Title">ნაცრისფერი სიდამპლე (Botrytis)</h3>
+            <p class="arch-desc" data-t="p3Desc">კრიტიკული გურიის ნოტიო შემოდგომაზე ჩხავერის გვიანი რთველის წინ — განსაზღვრავს კრიტიკულ მიკროზონებს ადრეული პრევენციისთვის.</p>
+          </article>
+        </div>
+
+        <div class="guardrail" data-t="safetyNote">
+          <strong>აგრონომიული უსაფრთხოების პრინციპი:</strong> მოდელები წარმოადგენს აგრონომიული გადაწყვეტილების ახსნად მხარდაჭერას და არა ლაბორატორიულ დიაგნოზს ან ავტომატური შეწამვლის ბრძანებას. ყოველი ჩარევა მოითხოვს ადამიანის დამოწმებას.
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="architecture">
+      <div class="wrap">
+        <span class="kicker" data-t="s3Kicker">03 // 6-ფენიანი ტექნიკური არქიტექტურა</span>
+        <h2 class="sec-title" data-t="s3Title">სილიკონიდან და აგრო-როვერებიდან 4D ციფრულ ტყუპამდე.</h2>
+        <p class="sec-desc" data-t="s3Desc">მოდულური, ენერგოეფექტური არქიტექტურა გათვლილი საველე საიმედოობასა და სრულ ტელემეტრიულ გამჭვირვალობაზე.</p>
+
+        <div class="grid-3">
+          <article class="card arch-card">
+            <span class="arch-code">LAYER 01 // SENSING</span>
+            <h3 class="arch-title" data-t="l1Title">საველე სენსორები &amp; მეტეო</h3>
+            <p class="arch-desc" data-t="l1Desc">ჰაერის ტემპერატურა/RH, ფოთლის სისველე, წვიმა, ქარი, მზის რადიაცია, ნიადაგის ტენი და ტემპერატურა აგრონომიული პრიორიტეტებით.</p>
+            <div class="chips"><span class="chip">Leaf Wetness</span><span class="chip">Soil Moisture</span><span class="chip">Weather Baseline</span></div>
+          </article>
+          <article class="card arch-card">
+            <span class="arch-code">LAYER 02 // EDGE &amp; RF</span>
+            <h3 class="arch-title" data-t="l2Title">ESP32/SX1262 Edge კვანძები</h3>
+            <p class="arch-desc" data-t="l2Desc">ულტრადაბალი ენერგომოხმარება, მზის კვება + BMS, IP67 კორპუსი. საწყისი განლაგების პარამეტრი 2.5m × 1.5m (გადასამოწმებელი RF ტესტით).</p>
+            <div class="chips"><span class="chip">ESP32</span><span class="chip">SX1262 LoRa</span><span class="chip">Solar IP67</span></div>
+          </article>
+          <article class="card arch-card">
+            <span class="arch-code">LAYER 03 // ROBOTICS &amp; UAV</span>
+            <h3 class="arch-title" data-t="l3Title">UAV &amp; 4-ბორბლიანი აგრო-როვერები</h3>
+            <p class="arch-desc" data-t="l3Desc">დრონის ორთოფოტო/DSM და რიგებში მოსიარულე მულტისპექტრული აგრო-რობოტები, რომლებიც ოპტიკურად სკანირებენ ფოთლებსა და მტევნებს დაავადების ნიშნებზე.</p>
+            <div class="chips"><span class="chip">4WD Rover</span><span class="chip">LiDAR / NDVI</span><span class="chip">Orthomosaic</span></div>
+          </article>
+          <article class="card arch-card">
+            <span class="arch-code">LAYER 04 // PREDICTIVE</span>
+            <h3 class="arch-title" data-t="l4Title">მონაცემთა &amp; მოდელების ფენა</h3>
+            <p class="arch-desc" data-t="l4Desc">დროის ნიშნულით შენახული ტელემეტრია და გეოპროდუქტები: ზონალური რისკის შეფასება, ტენდენციები და ახსნადი რისკ-ფაქტორები.</p>
+            <div class="chips"><span class="chip">Time-Series</span><span class="chip">Probabilistic Risk</span><span class="chip">Explainable AI</span></div>
+          </article>
+          <article class="card arch-card">
+            <span class="arch-code">LAYER 05 // 4D TWIN</span>
+            <h3 class="arch-title" data-t="l5Title">ინტერაქტიული 4D ციფრული ტყუპი</h3>
+            <p class="arch-desc" data-t="l5Desc">ბოტანიკური 3D ვაზები + რელიეფი, 4-სეზონიანი ამინდის ფიზიკა (თოვლი, შტორმი, მზე, რთველი), დღე-ღამის მზის ციკლი და რისკის ველები.</p>
+            <div class="chips"><span class="chip">4 Seasons FX</span><span class="chip">Diurnal Sun</span><span class="chip">Risk Zones</span></div>
+          </article>
+          <article class="card arch-card">
+            <span class="arch-code">LAYER 06 // DECISION OPS</span>
+            <h3 class="arch-title" data-t="l6Title">აგრონომიული მხარდაჭერა</h3>
+            <p class="arch-desc" data-t="l6Desc">საველე შემოწმებების პრიორიტეტიზაცია, ზონალური შედარებითი ანალიზი და პრევენციული ღონისძიებების ზუსტი დაგეგმვა.</p>
+            <div class="chips"><span class="chip">Early Warning</span><span class="chip">Scouting Priority</span><span class="chip">Human-in-Loop</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="lora-bom">
+      <div class="wrap">
+        <span class="kicker" data-t="s4Kicker">04 // LoRa ტოპოლოგია &amp; საინჟინრო BOM</span>
+        <h2 class="sec-title" data-t="s4Title">Multi-Gateway Star არქიტექტურა და სრული კომპონენტების სპეციფიკაცია.</h2>
+        <p class="sec-desc" data-t="s4Desc">საბოლოო რადიოტოპოლოგია (LoRa P2P vs LoRaWAN) და ზუსტი BOM რაოდენობები ფიქსირდება საველე აზომვის, RF ბმულის ბიუჯეტისა და ენერგო-აუდიტის შემდეგ.</p>
+
+        <div class="card pad" style="margin-bottom: 18px;">
+          <div class="bom-tabs" id="bomTabs">
+            <button type="button" class="bom-tab active" data-bom="sensor_nodes" data-t="bNodes">სენსორული კვანძები</button>
+            <button type="button" class="bom-tab" data-bom="power_system" data-t="bPower">მზის კვება</button>
+            <button type="button" class="bom-tab" data-bom="weather_stations" data-t="bWeather">მეტეოსადგურები</button>
+            <button type="button" class="bom-tab" data-bom="network_and_gateway" data-t="bGateway">LoRa კარიბჭე</button>
+            <button type="button" class="bom-tab" data-bom="mapping_and_central_system" data-t="bCentral">დრონი, როვერი &amp; სერვერი</button>
+          </div>
+          <ul class="bom-list" id="bomList"></ul>
+        </div>
+
+        <div class="grid-2">
+          <div class="card pad">
+            <div class="arch-code">NETWORK DESIGN REQUIREMENTS</div>
+            <h3 class="arch-title" style="margin:6px 0;" data-t="netTitle">უწყვეტი კავშირი და Store-and-Forward</h3>
+            <p class="arch-desc" data-t="netDesc">დაბალი ენერგომოხმარება, მზისა და ბატარეის ავტონომია, IP67 დაცვა, უნიკალური კვანძის იდენტიფიკატორები, დროის ნიშნულები, ბატარეის ტელემეტრია და ლოკალური ბუფერიზაცია ინტერნეტის გათიშვისას.</p>
+          </div>
+          <div class="card pad">
+            <div class="arch-code">OPERATIONAL OUTPUTS</div>
+            <h3 class="arch-title" style="margin:6px 0;" data-t="opTitle">ყოველდღიური საოპერაციო ღირებულება</h3>
+            <p class="arch-desc" data-t="opDesc">ციფრული რუკა + 3D რელიეფი, ცოცხალი მიკროკლიმატის დაფა, მოწყობილობებისა და როვერების ჯანმრთელობის მონიტორინგი, ალბათური რისკის რუკები, სეზონური ისტორია და ზონების შედარებითი ანალიზი.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="roadmap">
+      <div class="wrap">
+        <span class="kicker" data-t="s5Kicker">05 // 6-ფაზიანი გზამკვლევი &amp; პრინციპები</span>
+        <h2 class="sec-title" data-t="s5Title">საველე აზომვიდან ავტონომიურ რობოტულ აღქმამდე.</h2>
+
+        <div class="grid-3" style="margin-bottom: 24px;">
+          <article class="card road-card"><span class="road-phase">PHASE 01</span><h3 class="road-title" data-t="r1T">საველე აზომვა &amp; საბაზისო რუკა</h3><p class="road-deliv" data-t="r1D">ვენახის საზღვრები, რელიეფი, ბლოკები, რიგები, საკონტროლო წერტილები და საწყისი ორთოფოტო.</p></article>
+          <article class="card road-card"><span class="road-phase">PHASE 02</span><h3 class="road-title" data-t="r2T">სენსორული ქსელის პილოტი</h3><p class="road-deliv" data-t="r2D">ESP32/SX1262 კვანძების საცდელი ჯგუფი, მეტეოსადგური, ენერგო-ტესტები და LoRa დაფარვის რუკა.</p></article>
+          <article class="card road-card"><span class="road-phase">PHASE 03</span><h3 class="road-title" data-t="r3T">ტელემეტრია &amp; მონაცემთა პლატფორმა</h3><p class="road-deliv" data-t="r3D">მონაცემთა მიღება, დროითი შენახვა, ხარისხის კონტროლი, მოწყობილობების მონიტორინგი და დაფები.</p></article>
+          <article class="card road-card"><span class="road-phase">PHASE 04</span><h3 class="road-title" data-t="r4T">პრედიქციული რისკის მოდელები</h3><p class="road-deliv" data-t="r4D">ადგილობრივ მონაცემებზე კალიბრირებული ალბათური მოდელები, რისკის ზონები და ადრეული გაფრთხილებები.</p></article>
+          <article class="card road-card"><span class="road-phase">PHASE 05</span><h3 class="road-title" data-t="r5T">4D ციფრული ტყუპი</h3><p class="road-deliv" data-t="r5D">სეზონური და კლიმატური 4D სივრცითი მოდელი, სენსორების ფენები, დროითი სლაიდერი და რისკის რუკები.</p></article>
+          <article class="card road-card"><span class="road-phase">PHASE 06</span><h3 class="road-title" data-t="r6T">ავტონომიური რობოტიკა &amp; აღქმა</h3><p class="road-deliv" data-t="r6D">4-ბორბლიანი რიგებში მოსიარულე აგრო-როვერებისა და UAV დრონის მონაცემების სინქრონიზაცია ტყუპთან.</p></article>
+        </div>
+
+        <div class="grid-3" id="principlesGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-inner">
+      <div data-t="footLoc">VINE-MIND-06 • ბახვი, გურია, საქართველო • π × ARCHITECT Flagship</div>
+      <a href="../../index.html#/projects" class="pill-btn" data-t="backBtn">← პორტფოლიო</a>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.160.1/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+
+  <script>
+  (function () {
+    "use strict";
+
+    var lang = "ge";
+    try { lang = localStorage.getItem("pi_lang") === "en" ? "en" : "ge"; } catch (_) {}
+
+    var I18N = {
+      ge: {
+        brandSub: "ბახვი, გურია • 4D სივრცითი ტერუარის ტყუპი",
+        navTwin: "4D ტყუპი", navTerroir: "ტერუარი", navRisk: "მიკროკლიმატი",
+        navArch: "არქიტექტურა", navBom: "LoRa & BOM", navRoad: "გზამკვლევი", backBtn: "← პორტფოლიო",
+        statusBadge: "4D DIGITAL TWIN • VINE-MIND-06", locBadge: "ბახვი, გურია • საქართველო",
+        heroTitle: "VINE MIND — ჩხავერის ვენახის ინტელექტი",
+        heroTagline: "სადაც 20-წლიანი გურული ჩხავერის ტრადიცია ხვდება 4D სივრცით ინტელექტს — ავტონომიური აგრო-რობოტები, სეზონური ფენოლოგიისა და ამინდის სიმულაცია, ESP32/SX1262 LoRa ტელემეტრია და დრონით 3D რეკონსტრუქცია ერთიან ცოცხალ ეკოსისტემაში.",
+        kArea: "ფართობი", kVines: "სულ ვაზი", kNodes: "ავტონომიური", kTwin: "ძრავი",
+        camOverview: "ტერუარი (3D)", camChkhaveri: "ჩხავერის ბლოკი", camRovers: "აგრო-რობოტები", camMast: "LoRa & მეტეო", camTop: "ორთოგეგმა (Top)",
+        sWinBtn: "❄ ზამთარი", sSprBtn: "⛈ გაზაფხული", sSumBtn: "☀ ზაფხული", sAutBtn: "🍇 შემოდგომა",
+        btnOrbit: "360° ორბიტა", btnSoundOn: "🔊 ხმა", btnSoundOff: "🔇 ხმა", btnHudMenu: "☰ 4D მენიუ ▾", btnPlay4d: "▶ 4D PLAY", btnPause4d: "⏸ PAUSE",
+        sbControlTitle: "4D დროის, სეზონის & ამინდის მართვა",
+        lblSeason: "სეზონური ფაზა (4D წელი)", lblDayTime: "დღე-ღამის მზის ციკლი (4D)",
+        lblHumidity: "გურიის ტენიანობა / ნისლი",
+        sbLayers: "ციფრული ფენები", layRovers: "აგრო-რობოტები", layWeather: "ამინდი FX", layLora: "LoRa ქსელი", layRisk: "რისკის რუკა", layDrone: "UAV დრონი", layTopo: "3D რელიეფი",
+        sbTelemetry: "საველე ტელემეტრია (ESP32/SX1262)", tTemp: "ტემპერატურა", tLeaf: "ფოთლის სისველე", tSoil: "ნიადაგის ტენი", tLink: "LoRa RSSI",
+        sbDisease: "დაავადებების ალბათური ინდექსი", disDowny: "(ჭრაქი)", disPowdery: "(ნაცარი)", disBotrytis: "(სიდამპლე)",
+        sbChart: "მიკროკლიმატის 7-დღიანი პროფილი",
+        s1Kicker: "01 // ტერუარის მემკვიდრეობა & ხედვა", s1Title: "პრემიუმ ტერუარზე დაფუძნებული ზუსტი მევენახეობა ბახვში.",
+        s1Desc: "VINE MIND გურიის ნოტიო მიკროკლიმატში 5–6 ჰექტარ ვენახს გარდაქმნის გაზომვად, პროგნოზირებად და სივრცით-დროით ციფრულ ეკოსისტემად — სადაც ტრადიციული დასავლურ-ქართული ჯიშები იმართება ფიზიკურ მონაცემებზე დაყრდნობით.",
+        v1Name: "ჩხავერი (Chkhaveri)", v1Note: "ძირითადი 20-წლიანი არსებული მასივი მაღალი ფორმირებით — აუმჯობესებს აერაციას გურიის ტენიან შემოდგომაზე. გრძელვადიან ხედვაში განიხილება გაფართოება ~10,000 ძირამდე.",
+        v2Name: "ცოლიკოური (Tsolikouri)", v2Note: "ახალი ნარგაობა — მოითხოვს ადრეული ფოთლის ტენიანობის კონტროლსა და საველე მიკროზონირებას ზრდის ფაზებში.",
+        v3Name: "ციცქა (Tsitska)", v3Note: "ახალი ნარგაობა — სრული ინტეგრაცია 4D ციფრულ ტყუპში მიმდინარე ~10,000 ძირიან საბაზისო ეკოსისტემაში.",
+        visTitle: "ცოცხალი ციფრული მოდელი", visDesc: "ვენახის ცოცხალი ციფრული მოდელი, რომელიც რეალურ გარემოს ზომავს, მის ცვლილებებს აღრიცხავს და აგრონომიულ გადაწყვეტილებებს მონაცემებით ამყარებს.",
+        posTitle: "სენსორული ინჟინერია × 4D AI & რობოტიკა", posDesc: "პრემიუმ კლასის, terroir-ზე ორიენტირებული AgTech სისტემა, რომელიც აერთიანებს სენსორულ ინჟინერიას, ავტონომიურ სკანირების როვერებს, პროგნოზულ აგრონომიასა და რეალურ დროში 4D ვიზუალიზაციას.",
+        s2Kicker: "02 // გურიის მიკროკლიმატი & პათოგენური ინტელექტი", s2Title: "საველე გამოწვევებიდან ალბათურ ადრეულ გაფრთხილებამდე.",
+        s2Desc: "სისტემა ზომავს ჰაერის ტემპერატურას, ტენიანობას (RH), ფოთლის სისველის ხანგრძლივობას, ნალექს, ქარს, მზის რადიაციასა და ვარჯის სიმკვრივეს ზონირებული რისკის რუკების შესაქმნელად.",
+        p1Title: "ვაზის ჭრაქი (Downy Mildew)", p1Desc: "მოდელი აფასებს ტემპერატურის, ფოთლის სისველის ხანგრძლივობისა და გაზაფხულის ნალექის ეპიზოდების კომბინაციას დაბლობ და ჩრდილოვან ზონებში.",
+        p2Title: "ნაცარი (Powdery Mildew)", p2Desc: "აკონტროლებს ვარჯის შიდა მიკროკლიმატურ ჯიბეებს, ჰაერცვლის სიჩქარესა და ზაფხულის ტემპერატურულ-ტენიანობის დიაპაზონებს.",
+        p3Title: "ნაცრისფერი სიდამპლე (Botrytis)", p3Desc: "კრიტიკული გურიის ნოტიო შემოდგომაზე ჩხავერის გვიანი რთველის წინ — განსაზღვრავს კრიტიკულ მიკროზონებს ადრეული პრევენციისთვის.",
+        safetyNote: "<strong>აგრონომიული უსაფრთხოების პრინციპი:</strong> მოდელები წარმოადგენს აგრონომიული გადაწყვეტილების ახსნად მხარდაჭერას და არა ლაბორატორიულ დიაგნოზს ან ავტომატური შეწამვლის ბრძანებას. ყოველი ჩარევა მოითხოვს ადამიანის დამოწმებას.",
+        s3Kicker: "03 // 6-ფენიანი ტექნიკური არქიტექტურა", s3Title: "სილიკონიდან და აგრო-როვერებიდან 4D ციფრულ ტყუპამდე.",
+        s3Desc: "მოდულური, ენერგოეფექტური არქიტექტურა გათვლილი საველე საიმედოობასა და სრულ ტელემეტრიულ გამჭვირვალობაზე.",
+        l1Title: "საველე სენსორები & მეტეო", l1Desc: "ჰაერის ტემპერატურა/RH, ფოთლის სისველე, წვიმა, ქარი, მზის რადიაცია, ნიადაგის ტენი და ტემპერატურა აგრონომიული პრიორიტეტებით.",
+        l2Title: "ESP32/SX1262 Edge კვანძები", l2Desc: "ულტრადაბალი ენერგომოხმარება, მზის კვება + BMS, IP67 კორპუსი. საწყისი განლაგების პარამეტრი 2.5m × 1.5m (გადასამოწმებელი RF ტესტით).",
+        l3Title: "UAV & 4-ბორბლიანი აგრო-როვერები", l3Desc: "დრონის ორთოფოტო/DSM და რიგებში მოსიარულე მულტისპექტრული აგრო-რობოტები, რომლებიც ოპტიკურად სკანირებენ ფოთლებსა და მტევნებს დაავადების ნიშნებზე.",
+        l4Title: "მონაცემთა & მოდელების ფენა", l4Desc: "დროის ნიშნულით შენახული ტელემეტრია და გეოპროდუქტები: ზონალური რისკის შეფასება, ტენდენციები და ახსნადი რისკ-ფაქტორები.",
+        l5Title: "ინტერაქტიული 4D ციფრული ტყუპი", l5Desc: "ბოტანიკური 3D ვაზები + რელიეფი, 4-სეზონიანი ამინდის ფიზიკა (თოვლი, შტორმი, მზე, რთველი), დღე-ღამის მზის ციკლი და რისკის ველები.",
+        l6Title: "აგრონომიული მხარდაჭერა", l6Desc: "საველე შემოწმებების პრიორიტეტიზაცია, ზონალური შედარებითი ანალიზი და პრევენციული ღონისძიებების ზუსტი დაგეგმვა.",
+        s4Kicker: "04 // LoRa ტოპოლოგია & საინჟინრო BOM", s4Title: "Multi-Gateway Star არქიტექტურა და სრული კომპონენტების სპეციფიკაცია.",
+        s4Desc: "საბოლოო რადიოტოპოლოგია (LoRa P2P vs LoRaWAN) და ზუსტი BOM რაოდენობები ფიქსირდება საველე აზომვის, RF ბმულის ბიუჯეტისა და ენერგო-აუდიტის შემდეგ.",
+        bNodes: "სენსორული კვანძები", bPower: "მზის კვება", bWeather: "მეტეოსადგურები", bGateway: "LoRa კარიბჭე", bCentral: "დრონი, როვერი & სერვერი",
+        netTitle: "უწყვეტი კავშირი და Store-and-Forward", netDesc: "დაბალი ენერგომოხმარება, მზისა და ბატარეის ავტონომია, IP67 დაცვა, უნიკალური კვანძის იდენტიფიკატორები, დროის ნიშნულები, ბატარეის ტელემეტრია და ლოკალური ბუფერიზაცია ინტერნეტის გათიშვისას.",
+        opTitle: "ყოველდღიური საოპერაციო ღირებულება", opDesc: "ციფრული რუკა + 3D რელიეფი, ცოცხალი მიკროკლიმატის დაფა, მოწყობილობებისა და როვერების ჯანმრთელობის მონიტორინგი, ალბათური რისკის რუკები, სეზონური ისტორია და ზონების შედარებითი ანალიზი.",
+        s5Kicker: "05 // 6-ფაზიანი გზამკვლევი & პრინციპები", s5Title: "საველე აზომვიდან ავტონომიურ რობოტულ აღქმამდე.",
+        r1T: "საველე აზომვა & საბაზისო რუკა", r1D: "ვენახის საზღვრები, რელიეფი, ბლოკები, რიგები, საკონტროლო წერტილები და საწყისი ორთოფოტო.",
+        r2T: "სენსორული ქსელის პილოტი", r2D: "ESP32/SX1262 კვანძების საცდელი ჯგუფი, მეტეოსადგური, ენერგო-ტესტები და LoRa დაფარვის რუკა.",
+        r3T: "ტელემეტრია & მონაცემთა პლატფორმა", r3D: "მონაცემთა მიღება, დროითი შენახვა, ხარისხის კონტროლი, მოწყობილობების მონიტორინგი და დაფები.",
+        r4T: "პრედიქციული რისკის მოდელები", r4D: "ადგილობრივ მონაცემებზე კალიბრირებული ალბათური მოდელები, რისკის ზონები და ადრეული გაფრთხილებები.",
+        r5T: "4D ციფრული ტყუპი", r5D: "სეზონური და კლიმატური 4D სივრცითი მოდელი, სენსორების ფენები, დროითი სლაიდერი და რისკის რუკები.",
+        r6T: "ავტონომიური რობოტიკა & აღქმა", r6D: "4-ბორბლიანი რიგებში მოსიარულე აგრო-როვერებისა და UAV დრონის მონაცემების სინქრონიზაცია ტყუპთან.",
+        footLoc: "VINE-MIND-06 • ბახვი, გურია, საქართველო • π × ARCHITECT Flagship",
+        seasons: ["ზამთარი • თოვა & მოსვენება", "გაზაფხული • წვიმა & ჭექა-ქუხილი", "ზაფხული • მზიანი ზრდა", "შემოდგომა • ჩხავერის რთველი"],
+        dayPhases: ["ალიონი • ნისლი", "დილა • მზე", "შუადღე • პიკი", "ოქროს საათი", "ღამე • ტელემეტრია"]
+      },
+      en: {
+        brandSub: "Bakhvi, Guria • 4D Spatiotemporal Terroir Twin",
+        navTwin: "4D Twin", navTerroir: "Terroir", navRisk: "Microclimate",
+        navArch: "Architecture", navBom: "LoRa & BOM", navRoad: "Roadmap", backBtn: "← Portfolio",
+        statusBadge: "4D DIGITAL TWIN • VINE-MIND-06", locBadge: "Bakhvi, Guria • Georgia",
+        heroTitle: "VINE MIND — Chkhaveri Terroir Intelligence",
+        heroTagline: "Where 20-year heritage Chkhaveri terroir meets 4D spatial intelligence — uniting autonomous agro-rovers, seasonal phenology & weather physics, ESP32/SX1262 LoRa telemetry, and UAV 3D reconstruction.",
+        kArea: "Vineyard Area", kVines: "Total Vines", kNodes: "Autonomous", kTwin: "Engine",
+        camOverview: "Terroir (3D)", camChkhaveri: "Chkhaveri Block", camRovers: "Agro-Robots", camMast: "LoRa & Weather", camTop: "Ortho (Top)",
+        sWinBtn: "❄ Winter", sSprBtn: "⛈ Spring", sSumBtn: "☀ Summer", sAutBtn: "🍇 Autumn",
+        btnOrbit: "360° Orbit", btnSoundOn: "🔊 Sound", btnSoundOff: "🔇 Muted", btnHudMenu: "☰ 4D Menu ▾", btnPlay4d: "▶ 4D PLAY", btnPause4d: "⏸ PAUSE",
+        sbControlTitle: "4D Time, Season & Weather Control",
+        lblSeason: "Seasonal Phase (4D Year)", lblDayTime: "Diurnal Sun Cycle (4D Day)",
+        lblHumidity: "Guria Humidity / Mist",
+        sbLayers: "Digital Layers", layRovers: "Agro-Robots", layWeather: "Weather FX", layLora: "LoRa Mesh", layRisk: "Risk Heatmap", layDrone: "UAV Drone", layTopo: "3D Terrain",
+        sbTelemetry: "Field Telemetry (ESP32/SX1262)", tTemp: "Air Temp", tLeaf: "Leaf Wetness", tSoil: "Soil Moisture", tLink: "LoRa RSSI",
+        sbDisease: "Probabilistic Disease Index", disDowny: "(Downy)", disPowdery: "(Powdery)", disBotrytis: "(Botrytis)",
+        sbChart: "7-Day Microclimate Profile",
+        s1Kicker: "01 // Terroir Heritage & Vision", s1Title: "Terroir-Focused Precision Viticulture in Bakhvi, Guria.",
+        s1Desc: "VINE MIND transforms a 5–6 hectare vineyard in Guria’s humid microclimate into a measurable, predictive, spatio-temporal digital ecosystem — grounding management of heritage western Georgian varieties in physical telemetry.",
+        v1Name: "Chkhaveri", v1Note: "Main 20-year heritage block trained on elevated trellises for superior Guria airflow. Long-term vision considers expanding Chkhaveri toward ~10,000 vines.",
+        v2Name: "Tsolikouri", v2Note: "Newer planting — continuously monitored for early leaf-wetness accumulation and zonal canopy dynamics.",
+        v3Name: "Tsitska", v3Note: "Newer planting — unified within the ~10,000-vine baseline digital twin ecosystem.",
+        visTitle: "A Living Digital Vineyard Model", visDesc: "A living digital model of the vineyard that measures field conditions, records change over time, and grounds viticultural decisions in data.",
+        posTitle: "Sensor Engineering × 4D AI & Robotics", posDesc: "A premium, terroir-focused AgTech system combining sensor engineering, autonomous scanning rovers, predictive agronomy, and real-time 4D visualization.",
+        s2Kicker: "02 // Guria Microclimate & Pathogen Intelligence", s2Title: "From Humid Site Challenges to Explainable Early Warnings.",
+        s2Desc: "Continuously tracks air temperature, relative humidity, leaf wetness duration, rainfall, wind, solar illumination, and canopy density to surface zonal disease probabilities.",
+        p1Title: "Downy Mildew (Plasmopara viticola)", p1Desc: "Evaluates temperature, continuous leaf-wetness hours, and spring storm rainfall bursts across low-lying humid vineyard pockets.",
+        p2Title: "Powdery Mildew (Erysiphe necator)", p2Desc: "Monitors internal canopy microclimate pockets, airflow patterns, and summer humidity-temperature thresholds.",
+        p3Title: "Grey Mold (Botrytis cinerea)", p3Desc: "Critical during Guria’s humid autumn ahead of late Chkhaveri harvest — flags localized high-risk blocks for timely inspection.",
+        safetyNote: "<strong>Agronomic Safety Guardrail:</strong> Predictive models provide explainable agronomic decision support — they are not laboratory diagnoses or autonomous spraying commands. Human oversight governs all field interventions.",
+        s3Kicker: "03 // 6-Layer Technical Architecture", s3Title: "From Field Silicon & Agro-Rovers to a 4D Digital Twin.",
+        s3Desc: "A modular, solar-autonomous architecture engineered for field reliability before automation.",
+        l1Title: "Field Sensing & Weather Stations", l1Desc: "Air temperature/RH, leaf wetness, rainfall, wind speed/direction, solar radiation, and soil temperature/moisture calibrated to agronomic priorities.",
+        l2Title: "ESP32/SX1262 Edge & LoRa Nodes", l2Desc: "Ultra-low-power nodes with solar/battery BMS and IP67 enclosures. Earlier spacing parameter: 2.5m × 1.5m (to be validated via field RF survey).",
+        l3Title: "UAV & 4-Wheel Agro-Rovers", l3Desc: "Drone orthomosaic/DSM fused with autonomous row-patrol rovers performing LiDAR & multispectral optical scanning of vine canopies for early disease stress.",
+        l4Title: "Data & Predictive Model Layer", l4Desc: "Timestamped geospatial and telemetry storage generating zonal disease probability maps, temporal trends, and explainable risk factors.",
+        l5Title: "Interactive 4D Digital Twin", l5Desc: "Botanical 3D grapevines + CAD terrain, 4-season weather physics (snow, thunderstorm, summer sun, harvest), diurnal sun cycle, and risk zones.",
+        l6Title: "Agronomic Decision Support", l6Desc: "Helps vineyard managers prioritize field scouting, verify high-risk pockets, and schedule preventive interventions.",
+        s4Kicker: "04 // LoRa Topology & Engineering BOM", s4Title: "Multi-Gateway Star Architecture & 5-Group BOM Scope.",
+        s4Desc: "Final radio architecture (LoRa P2P vs LoRaWAN) and exact component counts will be locked after terrain survey, RF link-budget tests, and power budgeting.",
+        bNodes: "Sensor Nodes", bPower: "Solar Power", bWeather: "Weather Stations", bGateway: "LoRa Gateways", bCentral: "Drone, Rover & Compute",
+        netTitle: "Resilient Telemetry & Store-and-Forward", netDesc: "Low-power solar/battery autonomy, IP67 protection, unique node IDs, timestamped packets, node health telemetry, and local buffering during internet outages.",
+        opTitle: "Operational Outputs", opDesc: "Digital vineyard map + 3D terrain, live microclimate dashboard, node & rover health diagnostics, probabilistic risk heatmaps, seasonal history, and zone benchmarking.",
+        s5Kicker: "05 // 6-Phase Roadmap & Principles", s5Title: "From Site Survey to Autonomous Perception.",
+        r1T: "Site Survey & Baseline Map", r1D: "Vineyard boundaries, terrain, blocks, rows, ground control points, and baseline orthomosaic.",
+        r2T: "Sensor-Network Pilot", r2D: "Pilot ESP32/SX1262 nodes, weather station, solar/battery endurance tests, and LoRa RF coverage map.",
+        r3T: "Telemetry & Data Platform", r3D: "Time-series ingestion, quality control, hardware health monitoring, and live telemetry dashboards.",
+        r4T: "Predictive Disease Models", r4D: "Locally calibrated probabilistic models, spatial risk zones, and explainable early warnings.",
+        r5T: "4D Digital Twin", r5D: "Interactive seasonal & climatic 4D spatial model, live sensor layers, time sliders, and risk heatmaps.",
+        r6T: "Autonomous Robotics & Perception", r6D: "4-wheel row-patrol agro-rovers and UAV drone scanning synchronized directly into the living twin.",
+        footLoc: "VINE-MIND-06 • Bakhvi, Guria, Georgia • π × ARCHITECT Flagship",
+        seasons: ["Winter • Snow & Dormancy", "Spring • Rain & Thunderstorm", "Summer • Sun & Canopy", "Autumn • Chkhaveri Harvest"],
+        dayPhases: ["Dawn • Mist", "Morning • Sun", "Midday • Peak", "Golden Hour", "Night • Telemetry"]
+      }
+    };
+
+    var BOM_DATA = {
+      sensor_nodes: {
+        ge: ["ESP32 დეველოპმენტ ან ინდუსტრიული მოდული", "SX1262 LoRa რადიო ტრანსივერი", "ადგილზე შერჩეული გარემოს და ნიადაგის სენსორები", "საკუთარი PCB, კონექტორები და გაყვანილობა", "RF ანტენა და ფიდერის კაბელი", "IP67 დაცული კორპუსი და კაბელ-გლანდები"],
+        en: ["ESP32 development board or industrial module", "SX1262 LoRa transceiver module", "Site-selected environmental & soil sensors", "Custom PCB, connectors & wiring harness", "RF antenna and feed line", "IP67 enclosure and cable glands"]
+      },
+      power_system: {
+        ge: ["მზის პანელი გაზომილი ენერგობიუჯეტის მიხედვით", "დატენვადი აკუმულატორი ავტონომიურობის მიზნისთვის", "მზის დამტენი კონტროლერი / MPPT BMS სქემა", "ძაბვის რეგულაცია და დაცვის წრედები", "სამონტაჟო ფურნიტურა და ამინდგამძლე კაბელირება"],
+        en: ["Solar panel sized to measured energy budget", "Rechargeable battery sized for autonomy target", "Solar charge controller / BMS circuit", "Voltage regulation and protection circuitry", "Weatherproof mounting hardware & cabling"]
+      },
+      weather_stations: {
+        ge: ["ჰაერის ტემპერატურისა და ტენიანობის (RH) სენსორი", "ნალექის მზომი (Rain Gauge)", "ქარის სიჩქარისა და მიმართულების სენსორი", "მზის რადიაციის / განათების სენსორი", "ანძა, რადიაციული ფარი და სამონტაჟო კვანძები"],
+        en: ["Air temperature & relative-humidity sensor", "Tipping-bucket rain gauge", "Wind speed & direction anemometer", "Solar radiation / illumination pyranometer", "Mast, radiation shield & mounting hardware"]
+      },
+      network_and_gateway: {
+        ge: ["LoRa კარიბჭე (Gateway) ან მრავალარხიანი მიმღები", "კარიბჭის გარე ანტენა და ანძის კომპლექტი", "Backhaul მოდემი / ქსელური ინტერფეისი", "ელვისა და იმპულსური ძაბვის დაცვა", "კარიბჭის კვების წყარო და სარეზერვო ბატარეა"],
+        en: ["LoRa gateway or multi-channel receiver hardware", "External gateway antenna & mast assembly", "Backhaul modem / cellular or LAN interface", "Surge and lightning protection", "Gateway power supply & backup battery"]
+      },
+      mapping_and_central_system: {
+        ge: ["4WD აგრო-როვერის პლატფორმა (LiDAR + NDVI სკანერი)", "UAV დრონის პლატფორმა და გადაღების სენსორი", "ფოტოგრამეტრიული დამუშავების სამუშაო სადგური", "დროითი და სივრცითი მონაცემების საცავი + ბექაფი", "ცენტრალური სერვერი ან Edge-Compute კვანძი", "საველე კალიბრაციისა და ინსტალაციის აქსესუარები"],
+        en: ["4WD Agro-Rover chassis (LiDAR + NDVI scanner payload)", "Drone platform & mapping camera payload", "Photogrammetry processing workstation / compute", "Redundant geospatial & time-series storage", "Central server or Edge-Compute node", "Field-calibration & navigation beacon tools"]
+      }
+    };
+
+    var PRINCIPLES = [
+      { ge: "01 // საიმედოობა ავტონომიურობაზე წინ: ჯერ სტაბილური გაზომვა და კავშირი, შემდეგ მაღალი დონის ავტომატიზაცია.", en: "01 // Reliability before autonomy: establish stable sensing and radio links before higher automation." },
+      { ge: "02 // ადგილობრივი კალიბრაცია: მოდელები უნდა ასახავდეს ბახვის ვენახის სპეციფიკურ მიკროკლიმატსა და ისტორიას.", en: "02 // Local-data calibration: models reflect this vineyard’s exact microclimate and agronomic history." },
+      { ge: "03 // გაზომვადი და ახსნადი შედეგები: ყველა პროგნოზს ახლავს რისკ-ფაქტორები და მონაცემთა ხარისხის ინდიკატორი.", en: "03 // Explainable outputs: every risk score surfaces its contributing environmental factors and data quality." },
+      { ge: "04 // მოდულური მასშტაბირება: პილოტური ზონიდან მთელ ვენახზე გაფართოება არქიტექტურის გადაწყობის გარეშე.", en: "04 // Modular scaling: expand seamlessly from pilot blocks to all 5–6 hectares without rebuilding." },
+      { ge: "05 // ადამიანის საბოლოო კონტროლი: აგრონომიული ჩარევები საჭიროებს პასუხისმგებელი პირის დადასტურებას.", en: "05 // Human oversight: agronomic interventions and irreversible field actions require human approval." }
+    ];
+
+    var currentBom = "sensor_nodes";
+    function renderBom() {
+      var list = document.getElementById("bomList");
+      if (list) list.innerHTML = BOM_DATA[currentBom][lang].map(function (it) { return "<li>" + it + "</li>"; }).join("");
+    }
+    function renderPrinciples() {
+      var g = document.getElementById("principlesGrid");
+      if (g) g.innerHTML = PRINCIPLES.map(function (p) { return '<div class="principle-pill">' + p[lang] + "</div>"; }).join("");
+    }
+    document.querySelectorAll("#bomTabs .bom-tab").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        currentBom = btn.dataset.bom;
+        document.querySelectorAll("#bomTabs .bom-tab").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        renderBom();
+      });
+    });
+
+    /* =========================================================================
+       THREE.JS RENDERER, ATMOSPHERIC SKY DOME, VOLUMETRIC FOG & LIGHTNING
+    ========================================================================= */
+    var canvas = document.getElementById("twinCanvas");
+    var viewport = document.getElementById("twinViewport");
+    var lightningOverlay = document.getElementById("lightningFlash");
+    var renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true, alpha: false, powerPreference: "high-performance" });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+    var scene = new THREE.Scene();
+    scene.fog = new THREE.FogExp2(0x0d1526, 0.014);
+    var camera = new THREE.PerspectiveCamera(40, 1, 0.1, 130);
+
+    var skyUniforms = {
+      uSunDir: { value: new THREE.Vector3(0.6, 0.45, 0.5).normalize() },
+      uZenith: { value: new THREE.Color(0x071022) },
+      uHorizon: { value: new THREE.Color(0x1f2b3d) },
+      uGlowCol: { value: new THREE.Color(0xd4a024) },
+      uNight: { value: 0.35 },
+      uStorm: { value: 0.0 },
+      uLightning: { value: 0.0 }
+    };
+    var skyMat = new THREE.ShaderMaterial({
+      uniforms: skyUniforms,
+      side: THREE.BackSide,
+      depthWrite: false,
+      vertexShader: [
+        "varying vec3 vDir;",
+        "void main() { vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }"
+      ].join("\n"),
+      fragmentShader: [
+        "uniform vec3 uSunDir, uZenith, uHorizon, uGlowCol;",
+        "uniform float uNight, uStorm, uLightning;",
+        "varying vec3 vDir;",
+        "float hash(vec3 p) { p = fract(p * 0.3183099 + 0.1); p *= 17.0; return fract(p.x * p.y * p.z * (p.x + p.y + p.z)); }",
+        "void main() {",
+        "  vec3 d = normalize(vDir);",
+        "  float h = clamp(d.y * 0.85 + 0.12, 0.0, 1.0);",
+        "  vec3 col = mix(uHorizon, uZenith, pow(h, 0.68));",
+        "  float sunAmt = max(0.0, dot(d, normalize(uSunDir)));",
+        "  col += uGlowCol * pow(sunAmt, 10.0) * (0.45 - 0.25 * uNight) * (1.0 - 0.85 * uStorm);",
+        "  col += uGlowCol * pow(sunAmt, 180.0) * (1.2 - uNight) * (1.0 - 0.9 * uStorm);",
+        "  if (uNight > 0.15 && uStorm < 0.4 && d.y > 0.05) {",
+        "    float st = step(0.9965, hash(floor(d * 210.0)));",
+        "    col += vec3(0.85, 0.92, 1.0) * st * uNight * (1.0 - uStorm * 2.0) * smoothstep(0.05, 0.45, d.y);",
+        "  }",
+        "  col += vec3(0.75, 0.88, 1.0) * uLightning * (0.4 + 0.6 * smoothstep(0.0, 0.7, d.y));",
+        "  gl_FragColor = vec4(col, 1.0);",
+        "}"
+      ].join("\n")
+    });
+    var skyDome = new THREE.Mesh(new THREE.SphereGeometry(62, 32, 20), skyMat);
+    skyDome.raycast = function () {};
+    scene.add(skyDome);
+
+    var pmrem = new THREE.PMREMGenerator(renderer);
+    function buildEnvMap(isDark) {
+      var c = document.createElement("canvas"); c.width = 256; c.height = 128;
+      var cx = c.getContext("2d");
+      var g = cx.createLinearGradient(0, 0, 0, 128);
+      g.addColorStop(0.0, isDark ? "#0a162b" : "#62a1e8");
+      g.addColorStop(0.45, isDark ? "#233652" : "#cde4fa");
+      g.addColorStop(0.52, isDark ? "#664c1f" : "#ffefc8");
+      g.addColorStop(1.0, isDark ? "#050910" : "#1d2922");
+      cx.fillStyle = g; cx.fillRect(0, 0, 256, 128);
+      var tex = new THREE.CanvasTexture(c);
+      tex.mapping = THREE.EquirectangularReflectionMapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      var rt = pmrem.fromEquirectangular(tex);
+      tex.dispose();
+      return rt.texture;
+    }
+    var envDark = buildEnvMap(true), envLight = buildEnvMap(false);
+    scene.environment = envDark;
+
+    var hemiL = new THREE.HemisphereLight(0xc7dcf7, 0x101f19, 0.72);
+    scene.add(hemiL);
+
+    var sunL = new THREE.DirectionalLight(0xffe7b8, 2.5);
+    sunL.position.set(10.5, 11.5, 7.5);
+    sunL.castShadow = true;
+    sunL.shadow.mapSize.set(2048, 2048);
+    sunL.shadow.camera.near = 2; sunL.shadow.camera.far = 38;
+    sunL.shadow.camera.left = -10.5; sunL.shadow.camera.right = 10.5;
+    sunL.shadow.camera.top = 9.5; sunL.shadow.camera.bottom = -9.5;
+    sunL.shadow.bias = -0.0005; sunL.shadow.normalBias = 0.025;
+    scene.add(sunL);
+
+    var rimL = new THREE.DirectionalLight(0x10b981, 0.75);
+    rimL.position.set(-10, 6.5, -8.5);
+    scene.add(rimL);
+
+    var lightningL = new THREE.DirectionalLight(0xdbeafe, 0.0);
+    lightningL.position.set(-4, 14, -5);
+    scene.add(lightningL);
+
+    /* =========================================================================
+       TERRAIN TOPOGRAPHY, TEXTURES & DYNAMIC SNOW / WETNESS SHADER HOOK
+    ========================================================================= */
+    var TERRAIN_W = 16.0, TERRAIN_D = 13.5, SEGS_W = 112, SEGS_D = 96;
+    function roadCenterX(z) { return 0.75 + Math.sin(z * 0.40) * 0.32; }
+    function wallZAt(x) { return 0.45 + Math.sin(x * 0.28) * 0.15; }
+    function creekZAt(x) { return 5.35 + Math.sin(x * 0.38) * 0.30; }
+
+    function terrainHeight(x, z) {
+      var wz = wallZAt(x);
+      var dxRoad = x - roadCenterX(z);
+      var roadClear = 1 - 0.72 * Math.exp(-(dxRoad * dxRoad) / 0.65);
+      var wallSharp = 4.4 * roadClear + 0.95 * (1 - roadClear);
+      var terraceDrop = 0.44 * (1 + Math.tanh((z - wz) * wallSharp));
+      var upperStepZ = -2.55 + Math.sin(x * 0.22) * 0.18;
+      var upperStep = 0.19 * (1 + Math.tanh((z - upperStepZ) * 2.1));
+      var slope = -z * 0.11;
+      var roll = Math.sin(x * 0.33 + 0.4) * 0.15 + Math.cos(x * 0.20 - z * 0.25) * 0.11;
+      var cz = creekZAt(x);
+      var dc = z - cz;
+      var creekDip = -0.46 * Math.exp(-(dc * dc) / 0.48);
+      return 0.92 + slope - terraceDrop - upperStep + roll + creekDip;
+    }
+
+    function terrainNormal(x, z, outVec) {
+      var e = 0.08;
+      var hL = terrainHeight(x - e, z), hR = terrainHeight(x + e, z);
+      var hD = terrainHeight(x, z - e), hU = terrainHeight(x, z + e);
+      return (outVec || new THREE.Vector3()).set(hL - hR, 2 * e, hD - hU).normalize();
+    }
+
+    var BLOCK_SPECS = {
+      chkhaveri: { rows: [-4.65, -3.80, -2.95, -2.10, -1.25, -0.40], xStart: -6.25, xEnd: -0.20, vinesPerRow: 19, postsPerRow: 7, trunkH: 0.50, trunkR: 0.036, cordonY: 0.52 },
+      tsolikouri: { rows: [-3.05, -2.20, -1.35, -0.50], xStart: 1.60, xEnd: 6.35, vinesPerRow: 15, postsPerRow: 6, trunkH: 0.36, trunkR: 0.025, cordonY: 0.38 },
+      tsitska: { rows: [1.35, 2.20, 3.05, 3.90], xStart: -6.05, xEnd: -0.20, vinesPerRow: 18, postsPerRow: 7, trunkH: 0.35, trunkR: 0.024, cordonY: 0.37 }
+    };
+
+    var weatherShaderUniforms = {
+      uSnowCover: { value: 0.0 },
+      uWetness: { value: 0.25 }
+    };
+
+    function enhanceWeatherMaterial(mat, keepCreekClear) {
+      mat.onBeforeCompile = function (shader) {
+        shader.uniforms.uSnowCover = weatherShaderUniforms.uSnowCover;
+        shader.uniforms.uWetness = weatherShaderUniforms.uWetness;
+        shader.vertexShader = shader.vertexShader
+          .replace("#include <common>", "#include <common>\nvarying vec3 vWPos;\nvarying vec3 vWNorm;")
+          .replace(
+            "#include <begin_vertex>",
+            "#include <begin_vertex>\n#ifdef USE_INSTANCING\n  vWPos = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\n  vWNorm = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * objectNormal);\n#else\n  vWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\n  vWNorm = normalize(mat3(modelMatrix) * objectNormal);\n#endif"
+          );
+        var creekLine = keepCreekClear
+          ? "float cd = abs(vWPos.z - (5.35 + sin(vWPos.x * 0.38) * 0.30)); m *= smoothstep(0.24, 0.68, cd);"
+          : "";
+        shader.fragmentShader = shader.fragmentShader
+          .replace(
+            "#include <common>",
+            "#include <common>\nuniform float uSnowCover;\nuniform float uWetness;\nvarying vec3 vWPos;\nvarying vec3 vWNorm;\nfloat calcVineSnowMask() {\n  float n = fract(sin(dot(floor(vWPos.xz * 20.0), vec2(12.9898, 78.233))) * 43758.5453);\n  float up = smoothstep(0.38, 0.84, vWNorm.y);\n  float m = clamp(uSnowCover * up * (0.85 + 0.25 * n), 0.0, 1.0);\n  " + creekLine + "\n  return m;\n}"
+          )
+          .replace(
+            "#include <color_fragment>",
+            "#include <color_fragment>\nfloat _smC = calcVineSnowMask();\ndiffuseColor.rgb *= mix(1.0, 0.70, uWetness * (1.0 - _smC));\ndiffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.90, 0.94, 0.99), _smC);"
+          )
+          .replace(
+            "#include <roughnessmap_fragment>",
+            "#include <roughnessmap_fragment>\nfloat _smR = calcVineSnowMask();\nroughnessFactor = mix(roughnessFactor, 0.14, uWetness * (1.0 - _smR) * 0.86);\nroughnessFactor = mix(roughnessFactor, 0.52, _smR);"
+          );
+      };
+      return mat;
+    }
+
+    function makeTerrainTextures() {
+      var W = 1024, H = 1024;
+      var c = document.createElement("canvas"); c.width = W; c.height = H;
+      var cx = c.getContext("2d");
+      var bumpC = document.createElement("canvas"); bumpC.width = 512; bumpC.height = 512;
+      var bcx = bumpC.getContext("2d");
+
+      cx.fillStyle = "#26432b"; cx.fillRect(0, 0, W, H);
+      bcx.fillStyle = "#7a7a7a"; bcx.fillRect(0, 0, 512, 512);
+
+      for (var i = 0; i < 4200; i++) {
+        var rx = Math.random() * W, ry = Math.random() * H, rad = 4 + Math.random() * 24;
+        var gHue = 46 + Math.floor(Math.random() * 30);
+        cx.fillStyle = "rgba(" + Math.round(gHue * 0.50) + "," + gHue + "," + Math.round(gHue * 0.54) + ", 0.18)";
+        cx.beginPath(); cx.arc(rx, ry, rad, 0, Math.PI * 2); cx.fill();
+      }
+      function w2p(wx, wz) { return { x: ((wx + TERRAIN_W * 0.5) / TERRAIN_W) * W, y: ((wz + TERRAIN_D * 0.5) / TERRAIN_D) * H }; }
+
+      Object.keys(BLOCK_SPECS).forEach(function (k) {
+        var sp = BLOCK_SPECS[k];
+        sp.rows.forEach(function (rz, idx) {
+          var p0 = w2p(sp.xStart - 0.18, rz), p1 = w2p(sp.xEnd + 0.18, rz);
+          cx.strokeStyle = idx % 2 === 0 ? "rgba(50, 92, 52, 0.36)" : "rgba(40, 76, 44, 0.36)";
+          cx.lineWidth = 34; cx.lineCap = "round";
+          cx.beginPath(); cx.moveTo(p0.x, p0.y - 24); cx.lineTo(p1.x, p1.y - 24); cx.stroke();
+          cx.strokeStyle = "#3f2f21"; cx.lineWidth = 17;
+          cx.beginPath(); cx.moveTo(p0.x, p0.y); cx.lineTo(p1.x, p1.y); cx.stroke();
+          cx.strokeStyle = "#281c12"; cx.lineWidth = 7;
+          cx.beginPath(); cx.moveTo(p0.x, p0.y); cx.lineTo(p1.x, p1.y); cx.stroke();
+          bcx.strokeStyle = "#525252"; bcx.lineWidth = 8;
+          bcx.beginPath(); bcx.moveTo(p0.x * 0.5, p0.y * 0.5); bcx.lineTo(p1.x * 0.5, p1.y * 0.5); bcx.stroke();
+        });
+      });
+
+      cx.lineCap = "round"; cx.strokeStyle = "#2f2a24"; cx.lineWidth = 22; cx.beginPath();
+      for (var sx = -7.6; sx <= 7.6; sx += 0.25) {
+        var pt = w2p(sx, wallZAt(sx)); if (sx === -7.6) cx.moveTo(pt.x, pt.y); else cx.lineTo(pt.x, pt.y);
+      }
+      cx.stroke();
+
+      function strokePath(pts, w, col) {
+        cx.strokeStyle = col; cx.lineWidth = w; cx.beginPath();
+        pts.forEach(function (p, i) { var q = w2p(p[0], p[1]); if (i === 0) cx.moveTo(q.x, q.y); else cx.lineTo(q.x, q.y); });
+        cx.stroke();
+      }
+      var mainRoad = [], spurRoad = [[roadCenterX(-5.2), -5.2], [2.4, -5.15], [4.2, -4.85]], creekPts = [];
+      for (var rz = -6.2; rz <= 4.7; rz += 0.25) mainRoad.push([roadCenterX(rz), rz]);
+      for (var cxPos = -8.0; cxPos <= 8.0; cxPos += 0.25) creekPts.push([cxPos, creekZAt(cxPos)]);
+      strokePath(mainRoad, 36, "#4f463a"); strokePath(mainRoad, 26, "#7c705f"); strokePath(mainRoad, 16, "#90826f");
+      strokePath(spurRoad, 28, "#4f463a"); strokePath(spurRoad, 20, "#7c705f");
+      var mPad = w2p(4.5, -4.75); cx.fillStyle = "#6e6559"; cx.beginPath(); cx.ellipse(mPad.x, mPad.y, 76, 54, 0, 0, Math.PI * 2); cx.fill();
+      strokePath(creekPts, 52, "#23302a"); strokePath(creekPts, 32, "#192324"); strokePath(creekPts, 18, "#0f191c");
+
+      for (var g = 0; g < 12000; g++) {
+        var gx = Math.random() * W, gy = Math.random() * H;
+        cx.fillStyle = g % 2 === 0 ? "rgba(255,255,255,0.035)" : "rgba(0,0,0,0.055)";
+        cx.fillRect(gx, gy, 2, 2);
+      }
+      var albedo = new THREE.CanvasTexture(c);
+      albedo.colorSpace = THREE.SRGBColorSpace;
+      albedo.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      return { albedo: albedo, bump: new THREE.CanvasTexture(bumpC) };
+    }
+
+    function makeGrapeLeafTexture() {
+      var c = document.createElement("canvas"); c.width = 256; c.height = 256;
+      var cx = c.getContext("2d");
+      cx.clearRect(0, 0, 256, 256);
+
+      // Authentic 5-lobed serrated Vitis vinifera leaf silhouette
+      cx.save();
+      cx.translate(128, 146);
+      cx.beginPath();
+      var pts = [
+        [0, 62], [-18, 72], [-44, 62], [-66, 36], [-54, 24], [-86, 16], [-104, -14],
+        [-74, -22], [-88, -56], [-52, -62], [-34, -44], [-22, -98], [0, -118],
+        [22, -98], [34, -44], [52, -62], [88, -56], [74, -22], [104, -14],
+        [86, 16], [54, 24], [66, 36], [44, 62], [18, 72], [0, 62]
+      ];
+      cx.moveTo(pts[0][0], pts[0][1]);
+      for (var i = 1; i < pts.length; i++) cx.lineTo(pts[i][0], pts[i][1]);
+      cx.closePath();
+
+      var gr = cx.createRadialGradient(0, -10, 12, 0, -10, 120);
+      gr.addColorStop(0, "#ffffff");
+      gr.addColorStop(0.75, "#e2e8e0");
+      gr.addColorStop(1, "#c4d0be");
+      cx.fillStyle = gr;
+      cx.fill();
+
+      // Botanical leaf veins
+      cx.strokeStyle = "rgba(255, 255, 255, 0.48)";
+      cx.lineWidth = 3.2;
+      [[0, 56, 0, -104], [0, 40, -78, -42], [0, 40, 78, -42], [0, 48, -76, 10], [0, 48, 76, 10]].forEach(function (v) {
+        cx.beginPath(); cx.moveTo(v[0], v[1]); cx.lineTo(v[2], v[3]); cx.stroke();
+      });
+      cx.strokeStyle = "rgba(60, 80, 55, 0.35)";
+      cx.lineWidth = 2;
+      cx.stroke();
+
+      // Petiole stem
+      cx.strokeStyle = "#b8a890";
+      cx.lineWidth = 5;
+      cx.beginPath(); cx.moveTo(0, 60); cx.lineTo(0, 96); cx.stroke();
+      cx.restore();
+
+      var tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function makeBarkTexture() {
+      var c = document.createElement("canvas"); c.width = 128; c.height = 256;
+      var cx = c.getContext("2d");
+      cx.fillStyle = "#4d3523"; cx.fillRect(0, 0, 128, 256);
+      for (var i = 0; i < 180; i++) {
+        var x = Math.random() * 128, y = Math.random() * 256;
+        cx.fillStyle = i % 2 === 0 ? "rgba(28, 17, 10, 0.55)" : "rgba(110, 82, 56, 0.35)";
+        cx.fillRect(x, y, 2 + Math.random() * 3, 18 + Math.random() * 44);
+      }
+      var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+      t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+      return t;
+    }
+
+    function makeSolarPanelTex() {
+      var c = document.createElement("canvas"); c.width = 192; c.height = 128;
+      var cx = c.getContext("2d"); cx.fillStyle = "#0b1a3d"; cx.fillRect(0, 0, 192, 128);
+      for (var r = 0; r < 4; r++) for (var col = 0; col < 6; col++) {
+        cx.fillStyle = "#153270"; cx.fillRect(col * 32 + 2, r * 32 + 2, 28, 28);
+        cx.fillStyle = "rgba(203,213,225,0.35)"; cx.fillRect(col * 32 + 16, r * 32 + 2, 1, 28);
+      }
+      cx.strokeStyle = "#cbd5e1"; cx.lineWidth = 5; cx.strokeRect(2, 2, 188, 124);
+      var t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+    }
+
+    function makeRadialGlowTex() {
+      var c = document.createElement("canvas"); c.width = 64; c.height = 64;
+      var cx = c.getContext("2d"); var g = cx.createRadialGradient(32, 32, 1, 32, 32, 31);
+      g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(0.35, "rgba(255,255,255,0.55)"); g.addColorStop(1, "rgba(255,255,255,0)");
+      cx.fillStyle = g; cx.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c);
+    }
+
+    function makeScanBeamTex() {
+      var c = document.createElement("canvas"); c.width = 128; c.height = 128;
+      var cx = c.getContext("2d");
+      var g = cx.createLinearGradient(0, 0, 0, 128);
+      g.addColorStop(0, "rgba(255,255,255,0.88)");
+      g.addColorStop(0.55, "rgba(255,255,255,0.28)");
+      g.addColorStop(1, "rgba(255,255,255,0.0)");
+      cx.fillStyle = g; cx.fillRect(0, 0, 128, 128);
+      // Horizontal laser scanline highlights
+      cx.fillStyle = "rgba(255,255,255,0.75)";
+      cx.fillRect(0, 96, 128, 4);
+      return new THREE.CanvasTexture(c);
+    }
+
+    var terrainTextures = makeTerrainTextures();
+    var grapeLeafTex = makeGrapeLeafTexture();
+    var barkTex = makeBarkTexture();
+    var solarTex = makeSolarPanelTex();
+    var glowTex = makeRadialGlowTex();
+    var scanBeamTex = makeScanBeamTex();
+
+    var world = new THREE.Group();
+    scene.add(world);
+
+    /* =========================================================================
+       TERRAIN, CUTAWAY PEDESTAL, CREEK, STONE WALL & MARANI ESTATE
+    ========================================================================= */
+    var tGeo = new THREE.PlaneGeometry(TERRAIN_W, TERRAIN_D, SEGS_W, SEGS_D);
+    tGeo.rotateX(-Math.PI / 2);
+    var tPos = tGeo.attributes.position;
+    for (var ti = 0; ti < tPos.count; ti++) tPos.setY(ti, terrainHeight(tPos.getX(ti), tPos.getZ(ti)));
+    tGeo.computeVertexNormals();
+    var terrainMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({
+      map: terrainTextures.albedo, bumpMap: terrainTextures.bump, bumpScale: 0.045, roughness: 0.86, metalness: 0.04
+    }), true);
+    var terrainMesh = new THREE.Mesh(tGeo, terrainMat);
+    terrainMesh.receiveShadow = true;
+    terrainMesh.raycast = function () {};
+    world.add(terrainMesh);
+
+    var PEDESTAL_BOT = -1.35;
+    (function buildPedestal() {
+      var positions = [], uvs = [], hw = TERRAIN_W * 0.5, hd = TERRAIN_D * 0.5;
+      function wall(steps, fn) {
+        for (var i = 0; i < steps; i++) {
+          var p0 = fn(i / steps), p1 = fn((i + 1) / steps);
+          var y0 = terrainHeight(p0[0], p0[1]), y1 = terrainHeight(p1[0], p1[1]);
+          positions.push(p0[0], y0, p0[1], p0[0], PEDESTAL_BOT, p0[1], p1[0], y1, p1[1], p1[0], y1, p1[1], p0[0], PEDESTAL_BOT, p0[1], p1[0], PEDESTAL_BOT, p1[1]);
+          uvs.push(i / steps, 1, i / steps, 0, (i + 1) / steps, 1, (i + 1) / steps, 1, i / steps, 0, (i + 1) / steps, 0);
+        }
+      }
+      wall(SEGS_W, function (t) { return [-hw + t * TERRAIN_W, hd]; });
+      wall(SEGS_W, function (t) { return [hw - t * TERRAIN_W, -hd]; });
+      wall(SEGS_D, function (t) { return [-hw, -hd + t * TERRAIN_D]; });
+      wall(SEGS_D, function (t) { return [hw, hd - t * TERRAIN_D]; });
+      var sg = new THREE.BufferGeometry();
+      sg.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+      sg.setAttribute("uv", new THREE.Float32BufferAttribute(uvs, 2));
+      sg.computeVertexNormals();
+      var sc = document.createElement("canvas"); sc.width = 256; sc.height = 64;
+      var scx = sc.getContext("2d"); var gr = scx.createLinearGradient(0, 0, 0, 64);
+      gr.addColorStop(0, "#33261b"); gr.addColorStop(0.5, "#1f1d24"); gr.addColorStop(1, "#090c14");
+      scx.fillStyle = gr; scx.fillRect(0, 0, 256, 64);
+      var skirt = new THREE.Mesh(sg, new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(sc), roughness: 0.85, side: THREE.DoubleSide }));
+      skirt.raycast = function () {};
+      world.add(skirt);
+
+      var brassEdges = new THREE.LineSegments(
+        new THREE.EdgesGeometry(new THREE.BoxGeometry(TERRAIN_W + 0.16, 0.08, TERRAIN_D + 0.16)),
+        new THREE.LineBasicMaterial({ color: 0xd4a024, transparent: true, opacity: 0.55 })
+      );
+      brassEdges.position.y = PEDESTAL_BOT; brassEdges.raycast = function () {};
+      world.add(brassEdges);
+
+      var basePlate = new THREE.Mesh(
+        new THREE.BoxGeometry(TERRAIN_W + 0.14, 0.09, TERRAIN_D + 0.14),
+        new THREE.MeshStandardMaterial({ color: 0x0b101a, metalness: 0.72, roughness: 0.34 })
+      );
+      basePlate.position.y = PEDESTAL_BOT - 0.05; basePlate.raycast = function () {};
+      world.add(basePlate);
+    })();
+
+    var contourGroup = new THREE.Group();
+    var wireMat = new THREE.LineBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.18 });
+    (function buildContours() {
+      var lv = [];
+      for (var r = 0; r <= SEGS_D; r += 4) for (var c = 0; c < SEGS_W; c++) {
+        var i0 = r * (SEGS_W + 1) + c;
+        lv.push(tPos.getX(i0), tPos.getY(i0) + 0.015, tPos.getZ(i0), tPos.getX(i0 + 1), tPos.getY(i0 + 1) + 0.015, tPos.getZ(i0 + 1));
+      }
+      var g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(lv, 3));
+      var l = new THREE.LineSegments(g, wireMat); l.raycast = function () {};
+      contourGroup.add(l);
+    })();
+    world.add(contourGroup);
+
+    var waterMat = new THREE.MeshPhysicalMaterial({
+      color: 0x0d3b3e, metalness: 0.22, roughness: 0.06, clearcoat: 1.0, clearcoatRoughness: 0.05, transparent: true, opacity: 0.88
+    });
+    (function buildWallAndCreek() {
+      var wGeo = new THREE.PlaneGeometry(15.8, 0.94, 64, 4); wGeo.rotateX(-Math.PI / 2);
+      var wp = wGeo.attributes.position;
+      for (var i = 0; i < wp.count; i++) {
+        var wx = wp.getX(i), cz = creekZAt(wx);
+        wp.setZ(i, cz + wp.getZ(i)); wp.setY(i, terrainHeight(wx, cz) + 0.14);
+      }
+      wGeo.computeVertexNormals();
+      var wm = new THREE.Mesh(wGeo, waterMat); wm.raycast = function () {};
+      world.add(wm);
+
+      var stMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.88, metalness: 0.05 }), false);
+      var coords = [];
+      for (var sx = -7.5; sx <= 7.5; sx += 0.28) {
+        var wz = wallZAt(sx); if (Math.abs(sx - roadCenterX(wz)) < 0.72) continue;
+        for (var tier = 0; tier < 3; tier++) coords.push([sx + (tier % 2) * 0.11, terrainHeight(sx, wz + 0.1) + 0.08 + tier * 0.21, wz + 0.04]);
+      }
+      var wInst = new THREE.InstancedMesh(new THREE.DodecahedronGeometry(0.18, 0), stMat, coords.length);
+      wInst.castShadow = true; wInst.receiveShadow = true;
+      var d = new THREE.Object3D(), c = new THREE.Color();
+      coords.forEach(function (p, idx) {
+        d.position.set(p[0], p[1], p[2]); d.rotation.set(idx * 0.4, idx * 0.7, 0); d.scale.set(1.35, 0.65, 0.85); d.updateMatrix();
+        wInst.setMatrixAt(idx, d.matrix);
+        var v = 0.34 + (idx % 5) * 0.04; c.setRGB(v * 1.08, v, v * 0.9); wInst.setColorAt(idx, c);
+      });
+      wInst.instanceMatrix.needsUpdate = true; if (wInst.instanceColor) wInst.instanceColor.needsUpdate = true;
+      wInst.raycast = function () {};
+      world.add(wInst);
+    })();
+
+    var inspectables = [];
+    function tagInspect(obj, data) { obj.userData.inspect = data; inspectables.push(obj); return obj; }
+    var goldMat = new THREE.MeshStandardMaterial({ color: 0xe5b842, metalness: 0.92, roughness: 0.20 });
+    var darkMetalMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.80, roughness: 0.28 });
+    var timberPostMat = new THREE.MeshStandardMaterial({ color: 0x5c4632, metalness: 0.08, roughness: 0.82 });
+    var barkMat = new THREE.MeshStandardMaterial({ map: barkTex, roughness: 0.92, metalness: 0.04 });
+    var solarPanelMat = new THREE.MeshPhysicalMaterial({ map: solarTex, metalness: 0.35, roughness: 0.14, clearcoat: 1.0 });
+    var hitProxyMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+
+    // Boutique Gurian Marani Pavilion + Clay Qvevri Display
+    var pavilionGlowMat, maraniPointLight;
+    (function buildMarani() {
+      var mx = 4.5, mz = -4.75, my = terrainHeight(mx, mz);
+      var marani = new THREE.Group(); marani.position.set(mx, my, mz);
+      var stoneMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x70675c, roughness: 0.88 }), false);
+      var timberMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x453121, roughness: 0.72 }), false);
+      var roofMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x1d2430, roughness: 0.40, metalness: 0.65 }), false);
+      pavilionGlowMat = new THREE.MeshStandardMaterial({ color: 0xffd27d, emissive: 0xf59e0b, emissiveIntensity: 1.45, roughness: 0.15 });
+
+      var plinth = new THREE.Mesh(new THREE.BoxGeometry(2.3, 0.7, 1.6), stoneMat); plinth.position.y = -0.22; plinth.castShadow = true; plinth.receiveShadow = true;
+      var wall = new THREE.Mesh(new THREE.BoxGeometry(1.75, 0.72, 0.75), stoneMat); wall.position.set(-0.1, 0.48, -0.25); wall.castShadow = true;
+      var glass = new THREE.Mesh(new THREE.BoxGeometry(1.55, 0.56, 0.56), pavilionGlowMat); glass.position.set(-0.1, 0.44, 0.06);
+      var deck = new THREE.Mesh(new THREE.BoxGeometry(2.1, 0.06, 0.75), timberMat); deck.position.set(0, 0.15, 0.36); deck.receiveShadow = true;
+      var roof = new THREE.Mesh(new THREE.BoxGeometry(2.45, 0.08, 1.65), roofMat); roof.position.set(0, 0.94, 0.05); roof.rotation.x = 0.12; roof.castShadow = true;
+      var trim = new THREE.Mesh(new THREE.BoxGeometry(2.48, 0.025, 1.68), goldMat); trim.position.set(0, 0.91, 0.05); trim.rotation.x = 0.12;
+      [plinth, wall, glass, deck, roof, trim].forEach(function (m) { marani.add(m); });
+
+      [[-0.95, 0.65], [0.95, 0.65], [-0.95, -0.55], [0.95, -0.55]].forEach(function (cp) {
+        var col = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.78, 0.06), timberMat);
+        col.position.set(cp[0], 0.52, cp[1]); col.castShadow = true; marani.add(col);
+      });
+
+      // Traditional clay Qvevri amphorae flanking the Marani terrace
+      var clayMat = new THREE.MeshStandardMaterial({ color: 0x9c5534, roughness: 0.76, metalness: 0.06 });
+      [1.22, 1.52].forEach(function (qx, qi) {
+        var pts = [new THREE.Vector2(0.02, 0), new THREE.Vector2(0.11, 0.12), new THREE.Vector2(0.15, 0.24), new THREE.Vector2(0.08, 0.36), new THREE.Vector2(0.10, 0.39)];
+        var qv = new THREE.Mesh(new THREE.LatheGeometry(pts, 14), clayMat);
+        qv.position.set(qx, 0.14 - qi * 0.02, 0.25 + qi * 0.12); qv.castShadow = true; marani.add(qv);
+      });
+
+      maraniPointLight = new THREE.PointLight(0xf59e0b, 1.4, 5.8);
+      maraniPointLight.position.set(0, 0.65, 0.50);
+      marani.add(maraniPointLight);
+
+      tagInspect(marani, {
+        k_ge: "მარანი & საველე ცენტრი • BAKHVI HUB", k_en: "MARANI PAVILION & EDGE HUB",
+        t_ge: "გურული მარანი, ქვევრები და Edge-Compute", t_en: "Heritage Marani, Qvevri & Edge Hub",
+        d_ge: "ზედა ტერასის მარნის პავილიონი, სადაც განთავსებულია ლოკალური Edge-Compute სერვერი, როვერების დოკ-სადგური და Store-and-Forward ბუფერი.",
+        d_en: "Upper-terrace tasting pavilion housing the local Edge-Compute server, rover charging dock, and store-and-forward buffer."
+      });
+      world.add(marani);
+    })();
+
+    /* =========================================================================
+       SCULPTED BOTANICAL 3D GRAPEVINES ("GRAPE TREES") & PERIMETER FOREST
+    ========================================================================= */
+    function mergeBufferGeometries(geos) {
+      var totalVerts = 0, totalIdx = 0;
+      geos.forEach(function (g) {
+        totalVerts += g.attributes.position.count;
+        totalIdx += g.index ? g.index.count : g.attributes.position.count;
+      });
+      var pos = new Float32Array(totalVerts * 3);
+      var norm = new Float32Array(totalVerts * 3);
+      var uv = new Float32Array(totalVerts * 2);
+      var idx = new Uint32Array(totalIdx);
+      var vOff = 0, iOff = 0;
+      geos.forEach(function (g) {
+        var p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv;
+        pos.set(p.array, vOff * 3);
+        norm.set(n.array, vOff * 3);
+        if (u) uv.set(u.array, vOff * 2);
+        if (g.index) {
+          var ia = g.index.array;
+          for (var i = 0; i < ia.length; i++) idx[iOff + i] = ia[i] + vOff;
+          iOff += ia.length;
+        } else {
+          for (var j = 0; j < p.count; j++) idx[iOff + j] = vOff + j;
+          iOff += p.count;
+        }
+        vOff += p.count;
+      });
+      var out = new THREE.BufferGeometry();
+      out.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+      out.setAttribute("normal", new THREE.BufferAttribute(norm, 3));
+      out.setAttribute("uv", new THREE.BufferAttribute(uv, 2));
+      out.setIndex(new THREE.BufferAttribute(idx, 1));
+      return out;
+    }
+
+    // Build custom gnarled grapevine trunk + bilateral cordons geometry
+    function buildVineWoodGeometry(trunkH, trunkR) {
+      var trunkCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, 0, 0),
+        new THREE.Vector3(0.018, trunkH * 0.35, 0.014),
+        new THREE.Vector3(-0.015, trunkH * 0.72, -0.010),
+        new THREE.Vector3(0, trunkH, 0)
+      ]);
+      var armL = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, trunkH * 0.94, 0),
+        new THREE.Vector3(-0.10, trunkH + 0.04, 0.02),
+        new THREE.Vector3(-0.22, trunkH + 0.01, -0.01)
+      ]);
+      var armR = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0, trunkH * 0.94, 0),
+        new THREE.Vector3(0.10, trunkH + 0.04, -0.02),
+        new THREE.Vector3(0.22, trunkH + 0.01, 0.01)
+      ]);
+      var caneL = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-0.10, trunkH + 0.04, 0.01),
+        new THREE.Vector3(-0.13, trunkH + 0.21, 0.05),
+        new THREE.Vector3(-0.08, trunkH + 0.29, -0.02)
+      ]);
+      var caneR = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(0.10, trunkH + 0.04, -0.01),
+        new THREE.Vector3(0.14, trunkH + 0.22, -0.05),
+        new THREE.Vector3(0.09, trunkH + 0.29, 0.02)
+      ]);
+      return mergeBufferGeometries([
+        new THREE.TubeGeometry(trunkCurve, 8, trunkR, 6, false),
+        new THREE.TubeGeometry(armL, 6, trunkR * 0.56, 5, false),
+        new THREE.TubeGeometry(armR, 6, trunkR * 0.56, 5, false),
+        new THREE.TubeGeometry(caneL, 5, trunkR * 0.30, 4, false),
+        new THREE.TubeGeometry(caneR, 5, trunkR * 0.30, 4, false)
+      ]);
+    }
+
+    // Build custom 3D Crossed Cambered Grape-Leaf Cluster Geometry
+    function buildGrapeLeafClusterGeo() {
+      var g1 = new THREE.PlaneGeometry(0.16, 0.16, 2, 2);
+      var p1 = g1.attributes.position;
+      for (var i = 0; i < p1.count; i++) {
+        var x = p1.getX(i), y = p1.getY(i);
+        p1.setZ(i, -0.026 * (x * x * 45 + y * y * 30)); // Organic leaf droop
+      }
+      g1.computeVertexNormals();
+      var g2 = g1.clone();
+      g2.rotateY(0.88);
+      g2.rotateX(0.38);
+      g2.translate(0.02, 0.015, 0.01);
+      var g3 = g1.clone();
+      g3.rotateY(-0.92);
+      g3.rotateX(-0.34);
+      g3.translate(-0.02, 0.01, -0.01);
+      return mergeBufferGeometries([g1, g2, g3]);
+    }
+
+    // Build custom 3D Tapered Grape Cluster (15 plump berries + pedicel stem)
+    function buildGrapeClusterGeo() {
+      var parts = [];
+      var stem = new THREE.CylinderGeometry(0.004, 0.006, 0.045, 5);
+      stem.translate(0, 0.012, 0);
+      parts.push(stem);
+      var rings = [
+        { y: -0.016, r: 0.016, n: 5, br: 0.014 },
+        { y: -0.036, r: 0.014, n: 5, br: 0.013 },
+        { y: -0.056, r: 0.009, n: 3, br: 0.012 },
+        { y: -0.072, r: 0.000, n: 1, br: 0.012 }
+      ];
+      rings.forEach(function (rg, ri) {
+        for (var k = 0; k < rg.n; k++) {
+          var a = (k / rg.n) * Math.PI * 2 + ri * 0.55;
+          var b = new THREE.IcosahedronGeometry(rg.br, 0);
+          b.translate(Math.cos(a) * rg.r, rg.y, Math.sin(a) * rg.r);
+          parts.push(b);
+        }
+      });
+      return mergeBufferGeometries(parts);
+    }
+
+    var leafWindUniform = { uTime: { value: 0 }, uWindAmp: { value: 1.0 } };
+    var leafGeo = buildGrapeLeafClusterGeo();
+    var leafMat = new THREE.MeshStandardMaterial({
+      map: grapeLeafTex,
+      alphaTest: 0.42,
+      side: THREE.DoubleSide,
+      roughness: 0.58,
+      metalness: 0.04
+    });
+    leafMat.onBeforeCompile = function (shader) {
+      shader.uniforms.uTime = leafWindUniform.uTime;
+      shader.uniforms.uWindAmp = leafWindUniform.uWindAmp;
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nuniform float uTime;\nuniform float uWindAmp;")
+        .replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\nvec4 _instPos = instanceMatrix * vec4(0.0, 0.0, 0.0, 1.0);\nfloat _sway = sin(uTime * 2.1 + _instPos.x * 1.4 + _instPos.z * 1.7) * 0.016 * uWindAmp;\ntransformed.x += _sway * (0.5 + position.y * 2.0);\ntransformed.z += _sway * 0.6;"
+        );
+    };
+
+    var grapeGeo = buildGrapeClusterGeo();
+    var grapeMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      roughness: 0.34,
+      metalness: 0.02,
+      clearcoat: 0.55,
+      clearcoatRoughness: 0.24
+    });
+
+    // Build all 3 vineyard blocks and collect dynamic leaf/grape instance metadata
+    var leafInstances = []; // { basePos, rot, baseScale, sunRatio, isChkhaveri, seed }
+    var grapeInstances = []; // { basePos, rot, isChkhaveri, seed }
+    var leafInstMesh, grapeInstMesh;
+
+    (function buildVineyardBlocks() {
+      var specsMeta = [
+        {
+          key: "chkhaveri",
+          inspect: {
+            k_ge: "ვაზის ბლოკი A • 20-წლიანი მასივი", k_en: "BLOCK A • HERITAGE BLOCK",
+            t_ge: "ჩხავერი (~5,000 ძირი)", t_en: "Chkhaveri (~5,000 Vines)",
+            d_ge: "ძირითადი არსებული 20-წლიანი მასივი მაღალი ფორმირებით (აერაცია გურიის ნესტის წინააღმდეგ). შემოდგომაზე მტევნები იღებს ჩხავერის ვარდისფერ-ლალისფერ ტონს.",
+            d_en: "Established 20-year upper-terrace Chkhaveri trained high for airflow against Guria humidity, ripening into translucent rose-ruby clusters in autumn."
+          }
+        },
+        {
+          key: "tsolikouri",
+          inspect: {
+            k_ge: "ვაზის ბლოკი B • ახალი ნარგაობა", k_en: "BLOCK B • NEWER PLANTING",
+            t_ge: "ცოლიკოური (~4,000 ძირი)", t_en: "Tsolikouri (~4,000 Vines)",
+            d_ge: "აღმოსავლეთ ტერასის ახალი ნარგაობა — ოქროსფერი მტევნები და ფოთლის სისველის/ნიადაგის ტენიანობის სენსორული მონიტორინგი.",
+            d_en: "East-terrace newer Tsolikouri planting with honey-gold autumn clusters and real-time leaf-wetness sensing."
+          }
+        },
+        {
+          key: "tsitska",
+          inspect: {
+            k_ge: "ვაზის ბლოკი C • ახალი ნარგაობა", k_en: "BLOCK C • NEWER PLANTING",
+            t_ge: "ციცქა (~1,000 ძირი)", t_en: "Tsitska (~1,000 Vines)",
+            d_ge: "ქვედა ტერასის 1,000-ძირიანი სექცია მდინარის ხეობის სიახლოვეს — პრიორიტეტული ზონა ჭრაქის ადრეული გაფრთხილებისთვის.",
+            d_en: "Lower-terrace 1,000-vine Tsitska parcel near the valley creek — priority zone for Plasmopara viticola early warning."
+          }
+        }
+      ];
+
+      var _s = 7919;
+      function vrnd() { _s = (_s * 16807) % 2147483647; return (_s - 1) / 2147483646; }
+
+      specsMeta.forEach(function (meta) {
+        var sp = BLOCK_SPECS[meta.key], isChk = meta.key === "chkhaveri";
+        var rows = sp.rows, xS = sp.xStart, xE = sp.xEnd, ppr = sp.postsPerRow, vpr = sp.vinesPerRow;
+
+        // Clickable bounding proxy for the block
+        var hitGroup = new THREE.Group();
+        var midX = (xS + xE) * 0.5, midZ = (rows[0] + rows[rows.length - 1]) * 0.5;
+        var hitBox = new THREE.Mesh(
+          new THREE.BoxGeometry(xE - xS + 0.4, 1.15, Math.abs(rows[rows.length - 1] - rows[0]) + 0.7),
+          hitProxyMat
+        );
+        hitBox.position.set(midX, terrainHeight(midX, midZ) + 0.48, midZ);
+        hitGroup.add(hitBox);
+        tagInspect(hitGroup, meta.inspect);
+        world.add(hitGroup);
+
+        var postInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.024, 0.032, 0.82, 7), timberPostMat, rows.length * ppr);
+        var dripInst = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.009, 0.009, xE - xS, 6), new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.5 }), rows.length);
+        var vineWoodGeo = buildVineWoodGeometry(sp.trunkH, sp.trunkR);
+        var woodInst = new THREE.InstancedMesh(vineWoodGeo, barkMat, rows.length * vpr);
+        postInst.castShadow = true; woodInst.castShadow = true; woodInst.receiveShadow = true;
+
+        var d = new THREE.Object3D(), pIdx = 0, dIdx = 0, vIdx = 0, wireSegs = [];
+        rows.forEach(function (rz) {
+          var wf = [], wt = [];
+          for (var i = 0; i < ppr; i++) {
+            var px = xS + (xE - xS) * (i / (ppr - 1)), py = terrainHeight(px, rz);
+            var isEnd = (i === 0 || i === ppr - 1);
+            d.position.set(px, py + 0.39, rz);
+            d.rotation.set(0, 0, isEnd ? (i === 0 ? 0.14 : -0.14) : 0);
+            d.scale.set(isEnd ? 1.25 : 1, sp.trunkH > 0.42 ? 1.16 : 1, isEnd ? 1.25 : 1);
+            d.updateMatrix();
+            postInst.setMatrixAt(pIdx++, d.matrix);
+            wf.push(new THREE.Vector3(px, py + sp.cordonY, rz));
+            wt.push(new THREE.Vector3(px, py + sp.cordonY + 0.28, rz));
+          }
+          for (var w = 0; w < wf.length - 1; w++) {
+            wireSegs.push(wf[w].x, wf[w].y, wf[w].z, wf[w + 1].x, wf[w + 1].y, wf[w + 1].z);
+            wireSegs.push(wt[w].x, wt[w].y, wt[w].z, wt[w + 1].x, wt[w + 1].y, wt[w + 1].z);
+          }
+
+          var mx = (xS + xE) * 0.5, my = terrainHeight(mx, rz);
+          var slopeAng = Math.atan2(terrainHeight(xE, rz) - terrainHeight(xS, rz), xE - xS);
+          d.position.set(mx, my + 0.15, rz); d.rotation.set(0, 0, Math.PI * 0.5 + slopeAng); d.scale.set(1, 1, 1); d.updateMatrix();
+          dripInst.setMatrixAt(dIdx++, d.matrix);
+
+          for (var j = 0; j < vpr; j++) {
+            var vx = xS + 0.18 + (xE - xS - 0.36) * (j / (vpr - 1)), vy = terrainHeight(vx, rz);
+            d.position.set(vx, vy - 0.02, rz);
+            d.rotation.set((vrnd() - 0.5) * 0.08, (vrnd() - 0.5) * 0.35, (vrnd() - 0.5) * 0.08);
+            d.scale.set(1, 0.94 + vrnd() * 0.14, 1);
+            d.updateMatrix();
+            woodInst.setMatrixAt(vIdx++, d.matrix);
+
+            // 16 rich crossed leaf-clusters per vine = ~3,936 lush 3D clusters (11,800+ leaf blades!)
+            for (var l = 0; l < 16; l++) {
+              var lx = vx + (vrnd() - 0.5) * 0.38;
+              var ly = vy + sp.cordonY + 0.02 + vrnd() * 0.30;
+              var lz = rz + (vrnd() - 0.5) * 0.22;
+              leafInstances.push({
+                pos: new THREE.Vector3(lx, ly, lz),
+                rot: new THREE.Euler((vrnd() - 0.5) * 0.7, vrnd() * Math.PI * 2, (vrnd() - 0.5) * 0.6),
+                baseScale: 0.78 + vrnd() * 0.45,
+                sunRatio: (ly - (vy + sp.cordonY)) / 0.30,
+                isChk: isChk,
+                seed: vrnd() * 6.28
+              });
+            }
+
+            // 4 hanging 3D grape clusters per vine = 984 plump clusters!
+            for (var g = 0; g < 4; g++) {
+              var gx = vx + (g - 1.5) * 0.095 + (vrnd() - 0.5) * 0.03;
+              var gy = vy + sp.cordonY + 0.01 - vrnd() * 0.02;
+              var gz = rz + (g % 2 === 0 ? 0.075 : -0.075) + (vrnd() - 0.5) * 0.025;
+              grapeInstances.push({
+                pos: new THREE.Vector3(gx, gy, gz),
+                rot: new THREE.Euler((vrnd() - 0.5) * 0.14, vrnd() * Math.PI * 2, (vrnd() - 0.5) * 0.14),
+                baseScale: 0.88 + vrnd() * 0.28,
+                isChk: isChk,
+                seed: vrnd() * 6.28
+              });
+            }
+          }
+        });
+
+        postInst.instanceMatrix.needsUpdate = true; dripInst.instanceMatrix.needsUpdate = true; woodInst.instanceMatrix.needsUpdate = true;
+        var wg = new THREE.BufferGeometry(); wg.setAttribute("position", new THREE.Float32BufferAttribute(wireSegs, 3));
+        var wires = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: 0x94a3b8, transparent: true, opacity: 0.45 }));
+        [postInst, dripInst, woodInst, wires].forEach(function (o) { o.raycast = function () {}; world.add(o); });
+      });
+
+      leafInstMesh = new THREE.InstancedMesh(leafGeo, leafMat, leafInstances.length);
+      leafInstMesh.castShadow = true; leafInstMesh.receiveShadow = true; leafInstMesh.raycast = function () {};
+      world.add(leafInstMesh);
+
+      grapeInstMesh = new THREE.InstancedMesh(grapeGeo, grapeMat, grapeInstances.length);
+      grapeInstMesh.castShadow = true; grapeInstMesh.raycast = function () {};
+      world.add(grapeInstMesh);
+    })();
+
+    // Colchic Perimeter Cypresses & Broadleaf Oaks / Chestnuts (seasonal colors + winter snow caps)
+    var perimeterBroadleafMats = [];
+    (function buildPerimeterTrees() {
+      var treeSpecs = [
+        [-7.15, -5.65, 1.25, 1], [-7.25, -3.50, 1.18, 0], [-7.12, -1.15, 1.32, 1], [-7.25, 1.85, 1.12, 0], [-6.95, 4.25, 1.22, 1],
+        [7.05, -5.45, 1.22, 0], [7.22, -2.75, 1.35, 1], [7.15, 0.25, 1.16, 0], [5.25, 2.75, 1.06, 0], [2.65, 3.25, 0.96, 0], [6.85, 3.85, 1.18, 1]
+      ];
+      var cypMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x1e4d38, roughness: 0.82 }), false);
+      treeSpecs.forEach(function (ts) {
+        var tx = ts[0], tz = ts[1], ty = terrainHeight(tx, tz), sc = ts[2], isCyp = ts[3] === 1;
+        var tg = new THREE.Group(); tg.position.set(tx, ty, tz);
+        var trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.055 * sc, 0.095 * sc, (isCyp ? 0.95 : 0.82) * sc, 7), barkMat);
+        trunk.position.y = (isCyp ? 0.45 : 0.38) * sc; trunk.castShadow = true; tg.add(trunk);
+
+        if (isCyp) {
+          for (var t = 0; t < 4; t++) {
+            var cone = new THREE.Mesh(new THREE.ConeGeometry((0.46 - t * 0.08) * sc, (0.85 - t * 0.08) * sc, 8), cypMat);
+            cone.position.y = (0.72 + t * 0.44) * sc; cone.castShadow = true; tg.add(cone);
+          }
+        } else {
+          var oakMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x2f6839, roughness: 0.78 }), false);
+          perimeterBroadleafMats.push({ mat: oakMat, puffs: [] });
+          var item = perimeterBroadleafMats[perimeterBroadleafMats.length - 1];
+          [[0, 1.12, 0, 0.56], [-0.34, 0.96, 0.20, 0.40], [0.32, 0.94, -0.22, 0.42], [0.15, 1.24, 0.24, 0.38]].forEach(function (pf) {
+            var puff = new THREE.Mesh(new THREE.DodecahedronGeometry(pf[3] * sc, 1), oakMat);
+            puff.position.set(pf[0] * sc, pf[1] * sc, pf[2] * sc);
+            puff.castShadow = true; tg.add(puff);
+            item.puffs.push(puff);
+          });
+        }
+        tg.traverse(function (o) { o.raycast = function () {}; });
+        world.add(tg);
+      });
+    })();
+
+    /* =========================================================================
+       LORA GATEWAY, WEATHER MAST, EDGE NODES & UAV PHOTOGRAMMETRY DRONE
+    ========================================================================= */
+    var loraGroup = new THREE.Group(); world.add(loraGroup);
+    var anemometerRotor = null, flowPackets = [];
+    (function buildHardware() {
+      var gx = 0.75, gz = -5.05, gy = terrainHeight(gx, gz);
+      var g = new THREE.Group(); g.position.set(gx, gy, gz);
+      var shieldMat = new THREE.MeshStandardMaterial({ color: 0xf1f5f9, roughness: 0.35 });
+      var pole = new THREE.Mesh(new THREE.CylinderGeometry(0.038, 0.052, 2.25, 14), darkMetalMat); pole.position.y = 1.12; pole.castShadow = true; g.add(pole);
+      var box = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.30, 0.16), shieldMat); box.position.set(0, 1.02, 0.07); g.add(box);
+      var panel = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.025, 0.40), solarPanelMat); panel.position.set(0, 1.56, 0.14); panel.rotation.x = 0.52; g.add(panel);
+      for (var p = 0; p < 6; p++) {
+        var pl = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.095, 0.018, 14), shieldMat);
+        pl.position.set(-0.18, 1.38 + p * 0.028, 0); g.add(pl);
+      }
+      var armC = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.012, 0.44, 8), darkMetalMat); armC.rotation.z = Math.PI * 0.5; armC.position.y = 1.82; g.add(armC);
+      var rg = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.14, 14), shieldMat); rg.position.set(-0.20, 1.88, 0); g.add(rg);
+      anemometerRotor = new THREE.Group(); anemometerRotor.position.set(0.20, 1.88, 0);
+      for (var c = 0; c < 3; c++) {
+        var a = (c * Math.PI * 2) / 3;
+        var ar = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.006, 0.11, 6), goldMat);
+        ar.rotation.z = Math.PI * 0.5; ar.rotation.y = a; ar.position.set(Math.cos(a) * 0.055, 0, -Math.sin(a) * 0.055); anemometerRotor.add(ar);
+        var cup = new THREE.Mesh(new THREE.SphereGeometry(0.024, 8, 8), darkMetalMat); cup.position.set(Math.cos(a) * 0.11, 0, -Math.sin(a) * 0.11); anemometerRotor.add(cup);
+      }
+      g.add(anemometerRotor);
+      var whip = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.018, 0.68, 8), shieldMat); whip.position.y = 2.55; g.add(whip);
+      var bcn = new THREE.Mesh(new THREE.SphereGeometry(0.068, 14, 14), new THREE.MeshBasicMaterial({ color: 0xf6d374 })); bcn.position.y = 2.91; g.add(bcn);
+      var halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xf5cd6a, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false }));
+      halo.position.copy(bcn.position); halo.scale.set(0.75, 0.75, 1); halo.raycast = function () {}; g.add(halo);
+      tagInspect(g, {
+        k_ge: "LORA კარიბჭე & მეტეოსადგური", k_en: "LORA GATEWAY & WEATHER BASELINE",
+        t_ge: "Multi-Gateway Star კვანძი & მეტეო", t_en: "Gateway & Weather Station",
+        d_ge: "ზედა ბორცვის ცენტრალური LoRa კარიბჭე, სტივენსონის რადიაციული ფარი, 3-ფიალიანი ანემომეტრი, ნალექის მზომი და მზის პანელი.",
+        d_en: "Upper-ridge LoRa gateway + full weather mast (Stevenson radiation shield, 3-cup anemometer, rain gauge, monocrystalline solar)."
+      });
+      loraGroup.add(g);
+      var gwPos = new THREE.Vector3(gx, gy + 2.91, gz);
+
+      [[-5.1, -3.35], [-1.5, -1.25], [5.1, -1.75], [-3.2, 2.60], [3.6, 2.15]].forEach(function (nc, idx) {
+        var nx = nc[0], nz = nc[1], ny = terrainHeight(nx, nz);
+        var ng = new THREE.Group(); ng.position.set(nx, ny, nz);
+        var np = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.028, 1.12, 10), darkMetalMat); np.position.y = 0.56; np.castShadow = true; ng.add(np);
+        var nb = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.20, 0.11), darkMetalMat); nb.position.set(0, 0.62, 0.04); ng.add(nb);
+        var nsp = new THREE.Mesh(new THREE.BoxGeometry(0.32, 0.018, 0.24), solarPanelMat); nsp.position.set(0, 0.96, 0.07); nsp.rotation.x = 0.48; ng.add(nsp);
+        var prb = new THREE.Mesh(new THREE.RingGeometry(0.10, 0.14, 24), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.65, side: THREE.DoubleSide }));
+        prb.rotation.x = -Math.PI / 2; prb.position.y = 0.04; ng.add(prb);
+        var nw = new THREE.Mesh(new THREE.CylinderGeometry(0.008, 0.011, 0.36, 8), goldMat); nw.position.y = 1.24; ng.add(nw);
+        var nbcn = new THREE.Mesh(new THREE.SphereGeometry(0.046, 12, 12), new THREE.MeshBasicMaterial({ color: 0x10b981 })); nbcn.position.y = 1.43; ng.add(nbcn);
+        var nh = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x10b981, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+        nh.position.copy(nbcn.position); nh.scale.set(0.45, 0.45, 1); nh.raycast = function () {}; ng.add(nh);
+        tagInspect(ng, {
+          k_ge: "EDGE NODE #0" + (idx + 1) + " • ESP32 + SX1262", k_en: "EDGE NODE #0" + (idx + 1) + " • ESP32 + SX1262",
+          t_ge: "მზის სენსორული კვანძი (IP67)", t_en: "Solar Sensor End-Node (IP67)",
+          d_ge: "ზომავს ფოთლის სისველეს, ტემპერატურას/RH-ს და ნიადაგის ტენს (2.5m × 1.5m დაგეგმილი ბადე) SX1262 LoRa არხით.",
+          d_en: "Logs leaf wetness, T/RH & soil moisture on ESP32 + SX1262 LoRa (planned 2.5m × 1.5m mesh parameter)."
+        });
+        loraGroup.add(ng);
+
+        var nPos = new THREE.Vector3(nx, ny + 1.43, nz);
+        var mid = nPos.clone().add(gwPos).multiplyScalar(0.5); mid.y += 1.25;
+        var curve = new THREE.QuadraticBezierCurve3(nPos, mid, gwPos);
+        var tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.012, 6, false), new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.32 }));
+        tube.raycast = function () {}; loraGroup.add(tube);
+        var pkt = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 10), new THREE.MeshBasicMaterial({ color: 0xf6d374 }));
+        pkt.raycast = function () {}; loraGroup.add(pkt);
+        flowPackets.push({ mesh: pkt, curve: curve, t: idx * 0.19 });
+      });
+    })();
+
+    var droneGroup = new THREE.Group(); world.add(droneGroup);
+    var rotors = [];
+    (function buildDrone() {
+      var cMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.65, roughness: 0.25 });
+      var body = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.085, 0.24), cMat); body.castShadow = true; droneGroup.add(body);
+      var cap = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.02, 0.16), goldMat); cap.position.y = 0.048; droneGroup.add(cap);
+      var gimbal = new THREE.Mesh(new THREE.SphereGeometry(0.065, 12, 12), darkMetalMat); gimbal.position.set(0.06, -0.075, 0); droneGroup.add(gimbal);
+      [[-0.28, -0.24], [0.28, -0.24], [-0.28, 0.24], [0.28, 0.24]].forEach(function (rp, ri) {
+        var arm = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.022, 0.028), goldMat);
+        arm.position.set(rp[0] * 0.5, 0.01, rp[1] * 0.5); arm.rotation.y = Math.atan2(rp[0], rp[1]); droneGroup.add(arm);
+        var rd = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.005, 14), new THREE.MeshBasicMaterial({ color: 0x22d3ee, transparent: true, opacity: 0.36 }));
+        rd.position.set(rp[0], 0.055, rp[1]); droneGroup.add(rd); rotors.push(rd);
+        var led = new THREE.Mesh(new THREE.SphereGeometry(0.018, 8, 8), new THREE.MeshBasicMaterial({ color: ri % 2 === 0 ? 0xfb7185 : 0x10b981 }));
+        led.position.set(rp[0], -0.01, rp[1]); droneGroup.add(led);
+      });
+      var cone = new THREE.Mesh(
+        new THREE.ConeGeometry(1.45, 3.1, 28, 1, true),
+        new THREE.MeshBasicMaterial({ color: 0x10b981, transparent: true, opacity: 0.10, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending })
+      );
+      cone.position.y = -1.58; cone.raycast = function () {}; droneGroup.add(cone);
+      tagInspect(droneGroup, {
+        k_ge: "LAYER 03 • UAV ფოტოგრამეტრია", k_en: "LAYER 03 • UAV 3D/4D RECONSTRUCTION",
+        t_ge: "მულტისპექტრული UAV სკანერი", t_en: "Multispectral UAV Scanner",
+        d_ge: "დრონი ასრულებს აეროფოტოგადაღებას ვაზის რიგების გასწვრივ — ორთოფოტო, DSM/DTM რელიეფი და ვარჯის სიმკვრივის რუკა.",
+        d_en: "Performs automated aerial passes across vine rows to compute orthomosaic, DSM/DTM terrain, and canopy vigor indices."
+      });
+    })();
+
+    // Risk Contour Iso-Rings & Ground Glow Zones
+    var riskGroup = new THREE.Group(); world.add(riskGroup);
+    var riskHotspots = [
+      { x: -2.8, z: -2.10, r: 1.85, labelGe: "Botrytis რისკ-ზონა (ჩხავერი)", labelEn: "Botrytis Risk Pocket (Chkhaveri)" },
+      { x: 3.9, z: -1.75, r: 1.55, labelGe: "ჭრაქის რისკ-ზონა (ცოლიკოური)", labelEn: "Downy Mildew Zone (Tsolikouri)" },
+      { x: -2.6, z: 2.62, r: 1.65, labelGe: "ნაცრისა & ჭრაქის ზონა (ქვედა ტერასა)", labelEn: "Powdery & Downy Zone (Lower Terrace)" }
+    ];
+    var hotspotRingMats = [], hotspotFillMats = [];
+    riskHotspots.forEach(function (hs) {
+      var pts = [];
+      for (var i = 0; i <= 48; i++) {
+        var a = (i / 48) * Math.PI * 2, px = hs.x + Math.cos(a) * hs.r, pz = hs.z + Math.sin(a) * hs.r;
+        pts.push(new THREE.Vector3(px, terrainHeight(px, pz) + 0.06, pz));
+      }
+      var lm = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.75 });
+      var line = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), lm); line.raycast = function () {};
+      hotspotRingMats.push(lm);
+
+      var fillGeo = new THREE.CircleGeometry(hs.r, 32); fillGeo.rotateX(-Math.PI / 2);
+      var fp = fillGeo.attributes.position;
+      for (var k = 0; k < fp.count; k++) fp.setY(k, terrainHeight(hs.x + fp.getX(k), hs.z + fp.getZ(k)) + 0.045);
+      var fm = new THREE.MeshBasicMaterial({ map: glowTex, color: 0xf59e0b, transparent: true, opacity: 0.25, depthWrite: false, blending: THREE.AdditiveBlending });
+      var fillMesh = new THREE.Mesh(fillGeo, fm); fillMesh.position.set(hs.x, 0, hs.z);
+      hotspotFillMats.push(fm);
+
+      var hg = new THREE.Group(); hg.add(line, fillMesh);
+      tagInspect(hg, {
+        k_ge: "LAYER 04 • პათოგენური ზონირება", k_en: "LAYER 04 • ZONAL RISK HEATMAP",
+        t_ge: hs.labelGe, t_en: hs.labelEn,
+        d_ge: "ფოთლის სისველის, ტენიანობის, აგრო-როვერის სკანირებისა და ვარჯის სიმკვრივის ალბათური სითბური ზონა.",
+        d_en: "Probabilistic hotspot computed from leaf wetness, agro-rover optical scans, humidity & canopy density."
+      });
+      riskGroup.add(hg);
+    });
+
+    /* =========================================================================
+       AUTONOMOUS 4-WHEEL AGRO-ROBOTS WALKING ALONG VINEYARD ROWS & SCANNING
+    ========================================================================= */
+    var roverGroup = new THREE.Group(); world.add(roverGroup);
+    var rovers = [];
+
+    function buildRowPatrolCurve(alleys, xMin, xMax) {
+      var pts = [];
+      for (var i = 0; i < alleys.length; i++) {
+        var z = alleys[i], forward = (i % 2 === 0);
+        var xA = forward ? xMin : xMax, xB = forward ? xMax : xMin;
+        for (var s = 0; s <= 12; s++) {
+          var x = xA + (xB - xA) * (s / 12);
+          pts.push(new THREE.Vector3(x, 0, z));
+        }
+        // Smooth headland U-turn to next alley
+        if (i < alleys.length - 1) {
+          var nextZ = alleys[i + 1], midZ = (z + nextZ) * 0.5, rad = Math.abs(nextZ - z) * 0.5;
+          var dir = forward ? 1 : -1;
+          for (var u = 1; u <= 5; u++) {
+            var ang = (u / 6) * Math.PI;
+            pts.push(new THREE.Vector3(xB + dir * Math.sin(ang) * Math.max(0.42, rad), 0, midZ - Math.cos(ang) * rad));
+          }
+        }
+      }
+      // Smooth perimeter return back to alley 0 start
+      var lastZ = alleys[alleys.length - 1], firstZ = alleys[0];
+      var endX = (alleys.length % 2 === 1) ? xMax : xMin;
+      var outerX = xMin - 0.52;
+      if (endX > xMin + 0.5) {
+        pts.push(new THREE.Vector3(endX + 0.45, 0, lastZ + 0.35));
+        for (var r = 1; r <= 8; r++) {
+          var rx = endX + 0.45 + (outerX - (endX + 0.45)) * (r / 8);
+          pts.push(new THREE.Vector3(rx, 0, lastZ + 0.46));
+        }
+      }
+      for (var rz = 1; rz <= 8; rz++) {
+        var tz = lastZ + 0.46 + (firstZ - (lastZ + 0.46)) * (rz / 8);
+        pts.push(new THREE.Vector3(outerX, 0, tz));
+      }
+      return new THREE.CatmullRomCurve3(pts, true, "catmullrom", 0.28);
+    }
+
+    function createAgroRover(cfg) {
+      var root = new THREE.Group();
+      var chassisMat = new THREE.MeshStandardMaterial({ color: 0x111827, metalness: 0.72, roughness: 0.28 });
+      var whiteShellMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.35, roughness: 0.25 });
+      var tireMat = new THREE.MeshStandardMaterial({ color: 0x0b0f17, metalness: 0.08, roughness: 0.86 });
+      var rimMat = new THREE.MeshStandardMaterial({ color: 0xe5b842, metalness: 0.90, roughness: 0.22 });
+
+      // Sleek beveled lower chassis + protective aluminum skid & solar top canopy
+      var body = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.075, 0.20), chassisMat);
+      body.position.y = 0.095; body.castShadow = true; root.add(body);
+
+      var cowl = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.045, 0.17), whiteShellMat);
+      cowl.position.set(-0.02, 0.145, 0); cowl.castShadow = true; root.add(cowl);
+
+      var railL = new THREE.Mesh(new THREE.BoxGeometry(0.38, 0.018, 0.018), goldMat); railL.position.set(0, 0.12, 0.105); root.add(railL);
+      var railR = railL.clone(); railR.position.z = -0.105; root.add(railR);
+
+      var solarDeck = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.012, 0.15), solarPanelMat);
+      solarDeck.position.set(-0.03, 0.172, 0); root.add(solarDeck);
+
+      // Dual LED headlights (+X forward)
+      var headMat = new THREE.MeshBasicMaterial({ color: 0xfff7d6 });
+      [-0.06, 0.06].forEach(function (lz) {
+        var lamp = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.020, 0.032), headMat);
+        lamp.position.set(0.184, 0.105, lz); root.add(lamp);
+      });
+      var headGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0xffeeb5, transparent: true, opacity: 0.45, blending: THREE.AdditiveBlending, depthWrite: false }));
+      headGlow.position.set(0.34, 0.07, 0); headGlow.scale.set(0.45, 0.25, 1); headGlow.raycast = function () {}; root.add(headGlow);
+
+      // 4 Articulated Wheels + Struts
+      var wheels = [];
+      [[-0.125, 0.125], [0.125, 0.125], [-0.125, -0.125], [0.125, -0.125]].forEach(function (wp) {
+        var strut = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.055, 0.024), darkMetalMat);
+        strut.position.set(wp[0], 0.075, wp[1] * 0.82); root.add(strut);
+
+        var wg = new THREE.Group(); wg.position.set(wp[0], 0.058, wp[1]);
+        var tire = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.058, 0.044, 16), tireMat);
+        tire.rotation.x = Math.PI * 0.5; tire.castShadow = true; wg.add(tire);
+        var rim = new THREE.Mesh(new THREE.CylinderGeometry(0.034, 0.034, 0.047, 10), rimMat);
+        rim.rotation.x = Math.PI * 0.5; wg.add(rim);
+        var spoke = new THREE.Mesh(new THREE.BoxGeometry(0.054, 0.010, 0.050), chassisMat);
+        wg.add(spoke);
+        root.add(wg);
+        wheels.push(wg);
+      });
+
+      // Optical / Multispectral + LiDAR Mast & Dual-Side Canopy Scanner Head
+      var mast = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.018, 0.24, 8), darkMetalMat);
+      mast.position.set(0.09, 0.27, 0); mast.castShadow = true; root.add(mast);
+
+      var scannerHead = new THREE.Group();
+      scannerHead.position.set(0.09, 0.39, 0);
+      var pod = new THREE.Mesh(new THREE.BoxGeometry(0.09, 0.055, 0.11), whiteShellMat); pod.castShadow = true; scannerHead.add(pod);
+      var lidarPuck = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.026, 0.026, 12), goldMat);
+      lidarPuck.position.y = 0.042; scannerHead.add(lidarPuck);
+
+      // Left & Right Multispectral Laser Scan Fans aiming straight at adjacent grapevine canopies
+      var scanBeamMat = new THREE.MeshBasicMaterial({
+        map: scanBeamTex, color: 0x10b981, transparent: true, opacity: 0.52,
+        side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending
+      });
+      var beamL = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.44, 14, 1, true), scanBeamMat);
+      beamL.rotation.x = -Math.PI * 0.5; beamL.position.z = 0.25; beamL.raycast = function () {}; scannerHead.add(beamL);
+      var beamR = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.44, 14, 1, true), scanBeamMat);
+      beamR.rotation.x = Math.PI * 0.5; beamR.position.z = -0.25; beamR.raycast = function () {}; scannerHead.add(beamR);
+
+      var statusHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, color: 0x10b981, transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }));
+      statusHalo.position.set(0, 0.075, 0); statusHalo.scale.set(0.28, 0.28, 1); statusHalo.raycast = function () {}; scannerHead.add(statusHalo);
+      root.add(scannerHead);
+      roverGroup.add(root);
+
+      return {
+        group: root,
+        wheels: wheels,
+        scannerHead: scannerHead,
+        lidarPuck: lidarPuck,
+        beamMat: scanBeamMat,
+        haloMat: statusHalo.material,
+        curve: buildRowPatrolCurve(cfg.alleys, cfg.xMin, cfg.xMax),
+        t: cfg.startT,
+        speed: cfg.speed
+      };
+    }
+
+    rovers.push(createAgroRover({
+      alleys: [-4.225, -3.375, -2.525, -1.675, -0.825],
+      xMin: -6.28, xMax: -0.14, startT: 0.08, speed: 0.017
+    }));
+    rovers.push(createAgroRover({
+      alleys: [-2.625, -1.775, -0.925],
+      xMin: 1.54, xMax: 6.38, startT: 0.42, speed: 0.022
+    }));
+    rovers.push(createAgroRover({
+      alleys: [1.775, 2.625, 3.475],
+      xMin: -6.08, xMax: -0.14, startT: 0.72, speed: 0.020
+    }));
+
+    /* =========================================================================
+       REALISTIC 4-SEASON WEATHER FX (SNOW, RAIN, SPLASHES, LEAVES, FIREFLIES)
+    ========================================================================= */
+    var weatherFxGroup = new THREE.Group(); world.add(weatherFxGroup);
+
+    // 1. Winter Snowfall (2,200 3D snowflakes)
+    var SNOW_COUNT = 2200;
+    var snowPos = new Float32Array(SNOW_COUNT * 3);
+    var snowSeeds = new Float32Array(SNOW_COUNT);
+    for (var si = 0; si < SNOW_COUNT; si++) {
+      snowPos[si * 3] = (Math.random() - 0.5) * 18.0;
+      snowPos[si * 3 + 1] = Math.random() * 8.5;
+      snowPos[si * 3 + 2] = (Math.random() - 0.5) * 15.5;
+      snowSeeds[si] = Math.random() * 6.28;
+    }
+    var snowGeo = new THREE.BufferGeometry();
+    snowGeo.setAttribute("position", new THREE.BufferAttribute(snowPos, 3));
+    var snowMat = new THREE.PointsMaterial({
+      map: glowTex, color: 0xf1f5ff, size: 0.12, transparent: true, opacity: 0.0, depthWrite: false
+    });
+    var snowPoints = new THREE.Points(snowGeo, snowMat);
+    snowPoints.raycast = function () {};
+    weatherFxGroup.add(snowPoints);
+
+    // 2. Spring Rain Streaks (1,400 fast slanted lines) + Ground Splash Ripples
+    var RAIN_COUNT = 1400;
+    var rainPos = new Float32Array(RAIN_COUNT * 6);
+    var rainOrigins = new Float32Array(RAIN_COUNT * 3);
+    for (var ri = 0; ri < RAIN_COUNT; ri++) {
+      var rx = (Math.random() - 0.5) * 17.5, ry = Math.random() * 9.0, rz = (Math.random() - 0.5) * 15.0;
+      rainOrigins[ri * 3] = rx; rainOrigins[ri * 3 + 1] = ry; rainOrigins[ri * 3 + 2] = rz;
+      rainPos[ri * 6] = rx; rainPos[ri * 6 + 1] = ry; rainPos[ri * 6 + 2] = rz;
+      rainPos[ri * 6 + 3] = rx - 0.07; rainPos[ri * 6 + 4] = ry - 0.36; rainPos[ri * 6 + 5] = rz + 0.03;
+    }
+    var rainGeo = new THREE.BufferGeometry();
+    rainGeo.setAttribute("position", new THREE.BufferAttribute(rainPos, 3));
+    var rainMat = new THREE.LineBasicMaterial({ color: 0xaed4f7, transparent: true, opacity: 0.0, depthWrite: false });
+    var rainLines = new THREE.LineSegments(rainGeo, rainMat);
+    rainLines.raycast = function () {};
+    weatherFxGroup.add(rainLines);
+
+    var SPLASH_COUNT = 30, splashPool = [];
+    var splashGeo = new THREE.RingGeometry(0.04, 0.065, 16); splashGeo.rotateX(-Math.PI / 2);
+    for (var spI = 0; spI < SPLASH_COUNT; spI++) {
+      var sm = new THREE.MeshBasicMaterial({ color: 0xcbe4ff, transparent: true, opacity: 0.0, side: THREE.DoubleSide, depthWrite: false });
+      var mesh = new THREE.Mesh(splashGeo, sm);
+      var sx = (Math.random() - 0.5) * 13.0, sz = (Math.random() - 0.5) * 11.0;
+      mesh.position.set(sx, terrainHeight(sx, sz) + 0.04, sz);
+      mesh.raycast = function () {};
+      weatherFxGroup.add(mesh);
+      splashPool.push({ mesh: mesh, mat: sm, phase: Math.random() });
+    }
+
+    // 3. Autumn Falling Leaves (260 instanced drifting golden/crimson leaves)
+    var AUTUMN_LEAF_COUNT = 260;
+    var fallLeafGeo = new THREE.PlaneGeometry(0.11, 0.11);
+    var fallLeafMat = new THREE.MeshBasicMaterial({ map: grapeLeafTex, alphaTest: 0.4, side: THREE.DoubleSide, transparent: true, opacity: 0.0 });
+    var fallLeavesMesh = new THREE.InstancedMesh(fallLeafGeo, fallLeafMat, AUTUMN_LEAF_COUNT);
+    fallLeavesMesh.raycast = function () {};
+    var fallLeafData = [], _fc = new THREE.Color();
+    for (var fi = 0; fi < AUTUMN_LEAF_COUNT; fi++) {
+      fallLeafData.push({
+        x: (Math.random() - 0.5) * 14.5, y: 0.5 + Math.random() * 3.8, z: (Math.random() - 0.5) * 12.0,
+        seed: Math.random() * 6.28, sp: 0.35 + Math.random() * 0.35
+      });
+      _fc.setHSL(0.03 + Math.random() * 0.09, 0.78, 0.45 + Math.random() * 0.18);
+      fallLeavesMesh.setColorAt(fi, _fc);
+    }
+    if (fallLeavesMesh.instanceColor) fallLeavesMesh.instanceColor.needsUpdate = true;
+    weatherFxGroup.add(fallLeavesMesh);
+
+    // 4. Summer Sunlit Pollen Motes / Dusk Fireflies (160 glowing sprites)
+    var FIREFLY_COUNT = 160;
+    var ffPos = new Float32Array(FIREFLY_COUNT * 3), ffSeeds = new Float32Array(FIREFLY_COUNT);
+    for (var ffi = 0; ffi < FIREFLY_COUNT; ffi++) {
+      var fx = (Math.random() - 0.5) * 14.0, fz = (Math.random() - 0.5) * 11.5;
+      ffPos[ffi * 3] = fx; ffPos[ffi * 3 + 1] = terrainHeight(fx, fz) + 0.35 + Math.random() * 1.1; ffPos[ffi * 3 + 2] = fz;
+      ffSeeds[ffi] = Math.random() * 6.28;
+    }
+    var ffGeo = new THREE.BufferGeometry(); ffGeo.setAttribute("position", new THREE.BufferAttribute(ffPos, 3));
+    var ffMat = new THREE.PointsMaterial({ map: glowTex, color: 0xfde047, size: 0.16, transparent: true, opacity: 0.0, blending: THREE.AdditiveBlending, depthWrite: false });
+    var fireflyPoints = new THREE.Points(ffGeo, ffMat); fireflyPoints.raycast = function () {};
+    weatherFxGroup.add(fireflyPoints);
+
+    var reticle = new THREE.Mesh(
+      new THREE.RingGeometry(0.46, 0.55, 48),
+      new THREE.MeshBasicMaterial({ color: 0xf6d374, transparent: true, opacity: 0.92, side: THREE.DoubleSide })
+    );
+    reticle.rotation.x = -Math.PI / 2; reticle.visible = false; reticle.raycast = function () {};
+    world.add(reticle);
+
+    /* =========================================================================
+       4D SEASONAL PHENOLOGY, WEATHER STATE, DIURNAL SUN & RISK TELEMETRY
+    ========================================================================= */
+    var seasonSlider = document.getElementById("seasonSlider");
+    var daySlider = document.getElementById("daySlider");
+    var humiditySlider = document.getElementById("humiditySlider");
+    var play4dBtn = document.getElementById("play4dBtn");
+
+    var playing4d = false;
+    var layers = { rovers: true, weather: true, lora: true, risk: true, drone: true, contours: true };
+    var currentInspectObj = null;
+    var weatherState = { snow: 0, storm: 0, summer: 0, autumn: 1, nightFactor: 0.2, lightningTimer: 2.5, lightningEnergy: 0 };
+    var lastFoliageKey = "";
+
+    function smoothstep(edge0, edge1, x) {
+      var t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+      return t * t * (3 - 2 * t);
+    }
+
+    function updateRangeVisual(el) {
+      var min = Number(el.min), max = Number(el.max), val = Number(el.value);
+      el.style.setProperty("--pct", ((val - min) / (max - min)) * 100 + "%");
+    }
+
+    function formatClock(hr) {
+      var h = Math.floor(hr);
+      var m = Math.round((hr - h) * 60);
+      if (m === 60) { h++; m = 0; }
+      return (h < 10 ? "0" : "") + h + ":" + (m < 10 ? "0" : "") + m;
+    }
+
+    // Pre-allocated scratch math objects for zero-GC updates
+    var _dummyObj = new THREE.Object3D();
+    var _leafColor = new THREE.Color();
+    var _springCol = new THREE.Color(0x74cc2e);
+    var _summerCol = new THREE.Color(0x217a36);
+    var _autChkCol = new THREE.Color(0x9e2a2b);
+    var _autChkAlt = new THREE.Color(0xc95b1e);
+    var _autWhtCol = new THREE.Color(0xdaa520);
+    var _autWhtAlt = new THREE.Color(0xe6b82e);
+    var _grapeGreen = new THREE.Color(0x63ad39);
+    var _grapeChkRipe = new THREE.Color(0x7a1234);
+    var _grapeWhtRipe = new THREE.Color(0xe2b830);
+    var _oakWin = new THREE.Color(0x4b382a);
+    var _oakSum = new THREE.Color(0x2d6b38);
+    var _oakAut = new THREE.Color(0xc45d1c);
+
+    function updateFoliageAndGrapes(s) {
+      var key = Math.round(s * 200);
+      if (key === lastFoliageKey) return;
+      lastFoliageKey = key;
+
+      // Leaf emergence & autumn abscission curve
+      var leafGrow = 0;
+      if (s > 0.20) {
+        if (s < 0.48) leafGrow = smoothstep(0.20, 0.46, s);
+        else if (s < 0.88) leafGrow = 1.0;
+        else leafGrow = 1.0 - 0.18 * smoothstep(0.88, 1.0, s);
+      }
+
+      var sprToSum = smoothstep(0.26, 0.48, s);
+      var sumToAut = smoothstep(0.70, 0.90, s);
+
+      for (var i = 0; i < leafInstances.length; i++) {
+        var lf = leafInstances[i];
+        var sc = leafGrow < 0.01 ? 0.0001 : lf.baseScale * (0.28 + 0.72 * leafGrow);
+        _dummyObj.position.copy(lf.pos);
+        _dummyObj.rotation.copy(lf.rot);
+        _dummyObj.scale.setScalar(sc);
+        _dummyObj.updateMatrix();
+        leafInstMesh.setMatrixAt(i, _dummyObj.matrix);
+
+        _leafColor.copy(_springCol).lerp(_summerCol, sprToSum);
+        var shade = 0.74 + lf.sunRatio * 0.42;
+        _leafColor.multiplyScalar(shade);
+
+        if (sumToAut > 0.001) {
+          var targetAut = lf.isChk
+            ? (lf.sunRatio > 0.48 ? _autChkCol : _autChkAlt)
+            : (lf.sunRatio > 0.48 ? _autWhtCol : _autWhtAlt);
+          _leafColor.lerp(targetAut, sumToAut * (0.75 + 0.25 * Math.sin(lf.seed)));
+        }
+        leafInstMesh.setColorAt(i, _leafColor);
+      }
+      leafInstMesh.instanceMatrix.needsUpdate = true;
+      if (leafInstMesh.instanceColor) leafInstMesh.instanceColor.needsUpdate = true;
+
+      // 3D Grape Cluster growth & veraison ripening
+      var grapeGrow = s < 0.40 ? 0.0001 : (0.18 + 0.94 * smoothstep(0.40, 0.85, s));
+      var ripeness = smoothstep(0.62, 0.86, s);
+      for (var g = 0; g < grapeInstances.length; g++) {
+        var gr = grapeInstances[g];
+        _dummyObj.position.copy(gr.pos);
+        _dummyObj.rotation.copy(gr.rot);
+        _dummyObj.scale.setScalar(s < 0.40 ? 0.0001 : gr.baseScale * grapeGrow);
+        _dummyObj.updateMatrix();
+        grapeInstMesh.setMatrixAt(g, _dummyObj.matrix);
+
+        _leafColor.copy(_grapeGreen).lerp(gr.isChk ? _grapeChkRipe : _grapeWhtRipe, ripeness);
+        grapeInstMesh.setColorAt(g, _leafColor);
+      }
+      grapeInstMesh.instanceMatrix.needsUpdate = true;
+      if (grapeInstMesh.instanceColor) grapeInstMesh.instanceColor.needsUpdate = true;
+
+      // Perimeter Broadleaf Oaks (bare in winter, lush emerald in summer, fiery copper-gold in autumn)
+      var oakScale = s < 0.20 ? 0.001 : (0.35 + 0.65 * smoothstep(0.20, 0.44, s));
+      perimeterBroadleafMats.forEach(function (item) {
+        item.mat.color.copy(_oakWin).lerp(_oakSum, smoothstep(0.20, 0.45, s)).lerp(_oakAut, sumToAut);
+        item.puffs.forEach(function (puff) { puff.scale.setScalar(oakScale); });
+      });
+    }
+
+    
+    /* =========================================================================
+       FREE PROCEDURAL 4-SEASON SOUNDSCAPE ENGINE (WEB AUDIO API)
+       Zero external audio files — responds live to Season, Time-of-Day & Storm
+    ========================================================================= */
+    var soundEnabled = true;
+    var VineAudioEngine = (function () {
+      var ctx = null;
+      var master = null;
+      var reverbNode = null;
+      var dryBus = null;
+      var wetBus = null;
+      var ready = false;
+      var unlocked = false;
+
+      var gWinWind, gWinFrost, gRainBody, gRainDrops, gCreek, gSumBreeze, gAutRustle, gCicada;
+      var fWinWind, fCreek, fAutRustle, fRainDrops;
+      var pinkBuf = null, whiteBuf = null;
+
+      var birdTimer = 1.4;
+      var cricketTimer = 0.8;
+      var owlTimer = 7.0;
+      var lastThunderTs = -10;
+
+      function makeNoiseBuffer(audioCtx, seconds, pink) {
+        var len = Math.floor(audioCtx.sampleRate * seconds);
+        var buf = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+        for (var ch = 0; ch < 2; ch++) {
+          var data = buf.getChannelData(ch);
+          var b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+          for (var i = 0; i < len; i++) {
+            var w = Math.random() * 2 - 1;
+            if (!pink) {
+              data[i] = w * 0.55;
+            } else {
+              b0 = 0.99886 * b0 + w * 0.0555179;
+              b1 = 0.99332 * b1 + w * 0.0750759;
+              b2 = 0.96900 * b2 + w * 0.1538520;
+              b3 = 0.86650 * b3 + w * 0.3104856;
+              b4 = 0.55000 * b4 + w * 0.5329522;
+              b5 = -0.7616 * b5 - w * 0.0168980;
+              data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + w * 0.5362) * 0.095;
+              b6 = w * 0.115926;
+            }
+          }
+          // Seamless loop crossfade on last 1500 samples
+          var fade = Math.min(1500, Math.floor(len * 0.05));
+          for (var f = 0; f < fade; f++) {
+            var t = f / fade;
+            data[f] = data[f] * t + data[len - fade + f] * (1 - t);
+          }
+        }
+        return buf;
+      }
+
+      function makeValleyReverb(audioCtx) {
+        var len = Math.floor(audioCtx.sampleRate * 2.2);
+        var imp = audioCtx.createBuffer(2, len, audioCtx.sampleRate);
+        for (var ch = 0; ch < 2; ch++) {
+          var d = imp.getChannelData(ch);
+          for (var i = 0; i < len; i++) {
+            var env = Math.pow(1 - i / len, 2.8);
+            d[i] = (Math.random() * 2 - 1) * env * 0.45;
+          }
+        }
+        var conv = audioCtx.createConvolver();
+        conv.buffer = imp;
+        return conv;
+      }
+
+      function createLoop(buf, filterType, freq, q) {
+        var src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        var flt = ctx.createBiquadFilter();
+        flt.type = filterType;
+        flt.frequency.value = freq;
+        if (q) flt.Q.value = q;
+        var g = ctx.createGain();
+        g.gain.value = 0.0001;
+        src.connect(flt);
+        flt.connect(g);
+        g.connect(dryBus);
+        src.start();
+        return { src: src, flt: flt, gain: g };
+      }
+
+      function init() {
+        if (ready) return;
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        ctx = new AC();
+
+        var comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -16;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+
+        master = ctx.createGain();
+        master.gain.value = 0.0;
+        master.connect(comp);
+        comp.connect(ctx.destination);
+
+        dryBus = ctx.createGain();
+        dryBus.gain.value = 0.88;
+        dryBus.connect(master);
+
+        reverbNode = makeValleyReverb(ctx);
+        wetBus = ctx.createGain();
+        wetBus.gain.value = 0.34;
+        wetBus.connect(reverbNode);
+        reverbNode.connect(master);
+
+        pinkBuf = makeNoiseBuffer(ctx, 4.5, true);
+        whiteBuf = makeNoiseBuffer(ctx, 4.0, false);
+
+        // 1. Winter howling alpine breeze + crystalline snow-air hiss
+        var winW = createLoop(pinkBuf, "bandpass", 250, 1.35);
+        fWinWind = winW.flt; gWinWind = winW.gain;
+        var winF = createLoop(whiteBuf, "bandpass", 2400, 1.8);
+        gWinFrost = winF.gain;
+
+        // 2. Spring rain sheet + textured raindrop patter on vine leaves
+        var rBody = createLoop(pinkBuf, "lowpass", 1350, 0.7);
+        gRainBody = rBody.gain;
+        var rDrops = createLoop(whiteBuf, "bandpass", 3400, 1.6);
+        fRainDrops = rDrops.flt; gRainDrops = rDrops.gain;
+
+        // 3. Mountain creek water babble
+        var crk = createLoop(pinkBuf, "bandpass", 620, 0.95);
+        fCreek = crk.flt; gCreek = crk.gain;
+
+        // 4. Warm Summer valley breeze + afternoon cicadas
+        var sBrz = createLoop(pinkBuf, "lowpass", 360, 0.6);
+        gSumBreeze = sBrz.gain;
+
+        var cic = createLoop(whiteBuf, "bandpass", 5500, 5.5);
+        gCicada = cic.gain;
+        // Subtle 14 Hz tremolo for cicada buzz
+        var cicLfo = ctx.createOscillator();
+        var cicLfoGain = ctx.createGain();
+        cicLfo.frequency.value = 14.5;
+        cicLfoGain.gain.value = 0.012;
+        cicLfo.connect(cicLfoGain);
+        cicLfoGain.connect(gCicada.gain);
+        cicLfo.start();
+
+        // 5. Autumn rustling dry leaves
+        var autR = createLoop(whiteBuf, "bandpass", 2150, 1.4);
+        fAutRustle = autR.flt; gAutRustle = autR.gain;
+
+        ready = true;
+      }
+
+      function unlock() {
+        if (!soundEnabled) return;
+        if (!ready) init();
+        if (!ctx) return;
+        if (ctx.state === "suspended") ctx.resume();
+        if (!unlocked) {
+          unlocked = true;
+          master.gain.setTargetAtTime(0.68, ctx.currentTime, 0.35);
+        }
+      }
+
+      function toggle() {
+        soundEnabled = !soundEnabled;
+        if (soundEnabled) {
+          if (!ready) init();
+          if (ctx && ctx.state === "suspended") ctx.resume();
+          if (master) {
+            unlocked = true;
+            master.gain.setTargetAtTime(0.68, ctx.currentTime, 0.2);
+          }
+        } else if (master && ctx) {
+          master.gain.setTargetAtTime(0.0, ctx.currentTime, 0.15);
+        }
+        var btn = document.getElementById("soundBtn");
+        if (btn) {
+          btn.classList.toggle("active", soundEnabled);
+          var dict = I18N[lang];
+          btn.textContent = soundEnabled ? dict.btnSoundOn : dict.btnSoundOff;
+        }
+      }
+
+      function playBirdPhrase(species) {
+        if (!ready || !unlocked || !soundEnabled || ctx.state !== "running") return;
+        var now = ctx.currentTime;
+        var pan = ctx.createStereoPanner();
+        pan.pan.value = (Math.random() - 0.5) * 1.6;
+        pan.connect(dryBus);
+        pan.connect(wetBus);
+
+        if (species === 0) {
+          // Liquid Blackbird / Thrush warble
+          var base = 1950 + Math.random() * 550;
+          var notes = 3 + Math.floor(Math.random() * 3);
+          var t = now;
+          for (var n = 0; n < notes; n++) {
+            var osc = ctx.createOscillator();
+            var g = ctx.createGain();
+            var dur = 0.09 + Math.random() * 0.09;
+            var f0 = base * (0.85 + Math.random() * 0.35);
+            var f1 = f0 * (Math.random() > 0.45 ? 1.24 : 0.78);
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(f0, t);
+            osc.frequency.exponentialRampToValueAtTime(f1, t + dur);
+            g.gain.setValueAtTime(0.0001, t);
+            g.gain.linearRampToValueAtTime(0.048, t + 0.018);
+            g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+            osc.connect(g); g.connect(pan);
+            osc.start(t); osc.stop(t + dur + 0.02);
+            t += dur + 0.03 + Math.random() * 0.04;
+          }
+        } else if (species === 1) {
+          // Rapid Songbird FM trill
+          var osc2 = ctx.createOscillator();
+          var mod = ctx.createOscillator();
+          var modG = ctx.createGain();
+          var g2 = ctx.createGain();
+          var fBase = 3600 + Math.random() * 1100;
+          var d2 = 0.24 + Math.random() * 0.16;
+          osc2.type = "sine";
+          osc2.frequency.setValueAtTime(fBase, now);
+          osc2.frequency.exponentialRampToValueAtTime(fBase * 0.84, now + d2);
+          mod.frequency.value = 34 + Math.random() * 14;
+          modG.gain.value = 260;
+          mod.connect(modG); modG.connect(osc2.frequency);
+          g2.gain.setValueAtTime(0.0001, now);
+          g2.gain.linearRampToValueAtTime(0.036, now + 0.025);
+          g2.gain.exponentialRampToValueAtTime(0.0001, now + d2);
+          osc2.connect(g2); g2.connect(pan);
+          osc2.start(now); mod.start(now);
+          osc2.stop(now + d2 + 0.02); mod.stop(now + d2 + 0.02);
+        } else if (species === 2) {
+          // Cheerful Chaffinch descending cascade
+          var seq = [4300, 3950, 3500, 3100, 2650];
+          var tc = now;
+          seq.forEach(function (freq, idx) {
+            var o = ctx.createOscillator();
+            var gc = ctx.createGain();
+            var d = idx === seq.length - 1 ? 0.14 : 0.065;
+            o.type = "triangle";
+            o.frequency.setValueAtTime(freq, tc);
+            o.frequency.exponentialRampToValueAtTime(freq * 0.88, tc + d);
+            gc.gain.setValueAtTime(0.0001, tc);
+            gc.gain.linearRampToValueAtTime(0.030, tc + 0.012);
+            gc.gain.exponentialRampToValueAtTime(0.0001, tc + d);
+            o.connect(gc); gc.connect(pan);
+            o.start(tc); o.stop(tc + d + 0.02);
+            tc += d + 0.018;
+          });
+        } else {
+          // Soft distant Guria valley Cuckoo / Dove two-note echo
+          [635, 505].forEach(function (f, i) {
+            var t0 = now + i * 0.24;
+            var o3 = ctx.createOscillator();
+            var g3 = ctx.createGain();
+            o3.type = "sine";
+            o3.frequency.setValueAtTime(f, t0);
+            o3.frequency.exponentialRampToValueAtTime(f * 0.96, t0 + 0.16);
+            g3.gain.setValueAtTime(0.0001, t0);
+            g3.gain.linearRampToValueAtTime(0.042, t0 + 0.03);
+            g3.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.18);
+            o3.connect(g3); g3.connect(pan);
+            o3.start(t0); o3.stop(t0 + 0.20);
+          });
+        }
+      }
+
+      function playCricketChirp() {
+        if (!ready || !unlocked || !soundEnabled || ctx.state !== "running") return;
+        var now = ctx.currentTime;
+        var pan = ctx.createStereoPanner();
+        pan.pan.value = (Math.random() - 0.5) * 1.7;
+        pan.connect(dryBus);
+        pan.connect(wetBus);
+        var freq = 3950 + Math.random() * 480;
+        var pulses = 3 + Math.floor(Math.random() * 2);
+        for (var p = 0; p < pulses; p++) {
+          var t0 = now + p * 0.042;
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.value = freq;
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(0.024, t0 + 0.006);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.028);
+          osc.connect(g); g.connect(pan);
+          osc.start(t0); osc.stop(t0 + 0.034);
+        }
+      }
+
+      function playOwlHoot() {
+        if (!ready || !unlocked || !soundEnabled || ctx.state !== "running") return;
+        var now = ctx.currentTime;
+        var pan = ctx.createStereoPanner();
+        pan.pan.value = (Math.random() - 0.5) * 1.4;
+        pan.connect(wetBus);
+        [0, 0.42, 0.72].forEach(function (off, idx) {
+          var t0 = now + off;
+          var dur = idx === 2 ? 0.48 : 0.24;
+          var osc = ctx.createOscillator();
+          var g = ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(idx === 0 ? 395 : 365, t0);
+          osc.frequency.exponentialRampToValueAtTime(340, t0 + dur);
+          g.gain.setValueAtTime(0.0001, t0);
+          g.gain.linearRampToValueAtTime(0.042, t0 + 0.06);
+          g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+          osc.connect(g); g.connect(pan);
+          osc.start(t0); osc.stop(t0 + dur + 0.04);
+        });
+      }
+
+      function triggerThunder(strength) {
+        if (!ready || !unlocked || !soundEnabled || ctx.state !== "running") return;
+        var now = ctx.currentTime;
+        if (now - lastThunderTs < 2.1) return;
+        lastThunderTs = now;
+
+        var delay = 0.14 + Math.random() * 0.28;
+        var t0 = now + delay;
+        var pan = ctx.createStereoPanner();
+        pan.pan.value = (Math.random() - 0.5) * 1.2;
+        pan.connect(dryBus);
+        pan.connect(wetBus);
+
+        // Deep rolling thunder body
+        var src = ctx.createBufferSource();
+        src.buffer = pinkBuf;
+        src.loop = true;
+        var lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(520 * strength + 180, t0);
+        lp.frequency.exponentialRampToValueAtTime(62, t0 + 3.4);
+
+        var g = ctx.createGain();
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(0.46 * strength, t0 + 0.08);
+        g.gain.exponentialRampToValueAtTime(0.18 * strength, t0 + 0.9);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + 3.8);
+
+        src.connect(lp); lp.connect(g); g.connect(pan);
+        src.start(t0); src.stop(t0 + 3.9);
+
+        // Sub-bass pressure boom
+        var sub = ctx.createOscillator();
+        var subG = ctx.createGain();
+        sub.type = "sine";
+        sub.frequency.setValueAtTime(62, t0);
+        sub.frequency.exponentialRampToValueAtTime(30, t0 + 1.4);
+        subG.gain.setValueAtTime(0.0001, t0);
+        subG.gain.linearRampToValueAtTime(0.24 * strength, t0 + 0.06);
+        subG.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5);
+        sub.connect(subG); subG.connect(pan);
+        sub.start(t0); sub.stop(t0 + 1.55);
+      }
+
+      function update(dt, ws, dayHour, humidity, fxEnabled, timeSec) {
+        if (!ready || !unlocked || !soundEnabled || ctx.state !== "running") return;
+        var now = ctx.currentTime;
+        var fxMul = fxEnabled ? 1.0 : 0.25;
+
+        // Smooth ambient crossfades across all 4 seasons
+        var gust = 0.5 + 0.5 * Math.sin(timeSec * 0.42) * Math.cos(timeSec * 0.19);
+        fWinWind.frequency.setTargetAtTime(190 + gust * 240, now, 0.25);
+        gWinWind.gain.setTargetAtTime((0.08 + gust * 0.10) * ws.snow * fxMul, now, 0.35);
+        gWinFrost.gain.setTargetAtTime(0.022 * ws.snow * fxMul, now, 0.35);
+
+        gRainBody.gain.setTargetAtTime(0.17 * ws.storm * fxMul, now, 0.25);
+        fRainDrops.frequency.setTargetAtTime(2800 + Math.sin(timeSec * 1.9) * 650, now, 0.15);
+        gRainDrops.gain.setTargetAtTime(0.055 * ws.storm * fxMul, now, 0.25);
+
+        // Guria mountain creek runs year-round, quieter under winter snow
+        var creekLvl = (0.065 + ws.storm * 0.045) * (1.0 - ws.snow * 0.65);
+        fCreek.frequency.setTargetAtTime(540 + Math.sin(timeSec * 0.7) * 110, now, 0.2);
+        gCreek.gain.setTargetAtTime(creekLvl, now, 0.35);
+
+        // Summer warm breeze & midday cicadas
+        gSumBreeze.gain.setTargetAtTime((0.055 + gust * 0.04) * ws.summer, now, 0.35);
+        var middayHeat = Math.max(0, 1.0 - Math.abs(dayHour - 14.2) / 3.8);
+        gCicada.gain.setTargetAtTime(0.026 * ws.summer * middayHeat, now, 0.45);
+
+        // Autumn dry rustling leaves
+        fAutRustle.frequency.setTargetAtTime(1750 + gust * 900, now, 0.25);
+        gAutRustle.gain.setTargetAtTime((0.032 + gust * 0.068) * ws.autumn * fxMul, now, 0.3);
+
+        // Scheduled Birds (Spring lulls, Summer morning/evening, mild Autumn)
+        var birdActivity = (ws.summer * 1.0 + ws.storm * 0.42 + ws.autumn * 0.35) * (1.0 - ws.nightFactor * 0.92);
+        if (birdActivity > 0.12) {
+          birdTimer -= dt * (0.65 + birdActivity * 0.95);
+          if (birdTimer <= 0) {
+            var sp = Math.floor(Math.random() * (ws.storm > 0.3 || ws.summer > 0.3 ? 4 : 3));
+            playBirdPhrase(sp);
+            birdTimer = 1.4 + Math.random() * (3.2 - birdActivity * 1.4);
+          }
+        }
+
+        // Summer / Early Autumn Evening & Night Crickets
+        var cricketActivity = (ws.summer * 1.0 + ws.autumn * 0.45) * Math.max(0, ws.nightFactor * 1.25 - 0.05);
+        if (cricketActivity > 0.15) {
+          cricketTimer -= dt * (0.8 + cricketActivity);
+          if (cricketTimer <= 0) {
+            playCricketChirp();
+            cricketTimer = 0.55 + Math.random() * 1.15;
+          }
+        }
+
+        // Autumn / Winter Night Owl
+        var owlActivity = (ws.autumn * 0.8 + ws.snow * 0.6) * ws.nightFactor;
+        if (owlActivity > 0.35) {
+          owlTimer -= dt;
+          if (owlTimer <= 0) {
+            playOwlHoot();
+            owlTimer = 7.5 + Math.random() * 8.5;
+          }
+        }
+      }
+
+      return { unlock: unlock, toggle: toggle, triggerThunder: triggerThunder, update: update };
+    })();
+
+    function update4DState() {
+      var sVal = Number(seasonSlider.value);
+      var dVal = Number(daySlider.value);
+      var hVal = Number(humiditySlider.value);
+      var s = sVal / 100;
+
+      updateRangeVisual(seasonSlider);
+      updateRangeVisual(daySlider);
+      updateRangeVisual(humiditySlider);
+
+      var sIdx = sVal < 25 ? 0 : (sVal < 50 ? 1 : (sVal < 75 ? 2 : 3));
+      document.getElementById("valSeason").textContent = I18N[lang].seasons[sIdx];
+      document.querySelectorAll("#seasonPresets .cam-chip").forEach(function (btn, idx) {
+        btn.classList.toggle("season-active", idx === sIdx);
+      });
+
+      var dIdx = dVal < 8.0 ? 0 : (dVal < 11.5 ? 1 : (dVal < 16.5 ? 2 : (dVal < 19.4 ? 3 : 4)));
+      document.getElementById("valDayTime").textContent = formatClock(dVal) + " • " + I18N[lang].dayPhases[dIdx];
+      document.getElementById("valHumidity").textContent = hVal + "%";
+
+      // Compute 4-Season Weather Intensities
+      var snow = 1.0 - smoothstep(0.17, 0.26, s);
+      var storm = smoothstep(0.22, 0.30, s) * (1.0 - smoothstep(0.45, 0.53, s));
+      var summer = smoothstep(0.46, 0.56, s) * (1.0 - smoothstep(0.71, 0.78, s));
+      var autumn = smoothstep(0.71, 0.82, s);
+
+      weatherState.snow = snow;
+      weatherState.storm = storm;
+      weatherState.summer = summer;
+      weatherState.autumn = autumn;
+
+      // Update terrain / stone / roof snow & wetness uniforms
+      weatherShaderUniforms.uSnowCover.value = snow;
+      weatherShaderUniforms.uWetness.value = Math.min(1.0, storm * 0.95 + Math.max(0, (hVal - 72) / 26) * 0.45 * (1 - snow));
+      leafWindUniform.uWindAmp.value = 0.75 + storm * 2.1 + autumn * 0.55;
+
+      // Diurnal Sun Arc + Seasonal Atmospheric Sky & Fog
+      var isDarkTheme = document.documentElement.getAttribute("data-theme") !== "light";
+      var dayNorm = (dVal - 6.0) / 13.0;
+      var sunElev = Math.sin(Math.max(-0.22, Math.min(Math.PI + 0.22, dayNorm * Math.PI)));
+      var sunAz = (dayNorm - 0.5) * Math.PI * 0.95;
+      var sunVec = new THREE.Vector3(Math.sin(sunAz) * 0.85, Math.max(-0.18, sunElev), Math.cos(sunAz) * 0.65).normalize();
+
+      var daylight = Math.max(0, Math.min(1, (sunElev + 0.08) * 1.45));
+      var goldenFactor = Math.exp(-Math.pow(sunElev - 0.22, 2) / 0.045) * (daylight > 0.05 ? 1 : 0) * (1 - storm * 0.85);
+      var nightFactor = Math.max(0, Math.min(1, 1 - daylight * 1.35));
+      weatherState.nightFactor = nightFactor;
+
+      sunL.position.copy(sunVec).multiplyScalar(15);
+      if (sunL.position.y < 1.8) sunL.position.y = 1.8;
+
+      var sunCol = new THREE.Color(0xfff5e0)
+        .lerp(new THREE.Color(0xffae4d), goldenFactor * 0.85)
+        .lerp(new THREE.Color(0xa6bddb), storm * 0.75 + snow * 0.45)
+        .lerp(new THREE.Color(0x6c8cc4), nightFactor);
+      sunL.color.copy(sunCol);
+      sunL.intensity = (0.60 + daylight * 2.25) * (1.0 - storm * 0.52) * (1.0 - snow * 0.18);
+
+      hemiL.intensity = ((isDarkTheme ? 0.36 : 0.64) + daylight * 0.56) * (1.0 - storm * 0.32);
+      rimL.intensity = 0.55 + nightFactor * 0.55 + snow * 0.30;
+
+      // Sky & Fog colors adapt seamlessly to Winter Snow, Spring Storm, Summer Sun & Autumn Mist
+      var zenCol = new THREE.Color(0x050914)
+        .lerp(new THREE.Color(isDarkTheme ? 0x183d6e : 0x4287d6), daylight)
+        .lerp(new THREE.Color(isDarkTheme ? 0x182232 : 0x62738a), storm * 0.82)
+        .lerp(new THREE.Color(isDarkTheme ? 0x263447 : 0x9eb2c9), snow * 0.65);
+
+      var horCol = new THREE.Color(0x0d1526)
+        .lerp(new THREE.Color(isDarkTheme ? 0x294b6e : 0xb5d6f2), daylight)
+        .lerp(new THREE.Color(isDarkTheme ? 0x1c2636 : 0x768599), storm * 0.78)
+        .lerp(new THREE.Color(isDarkTheme ? 0x475b73 : 0xdbe6f2), snow * 0.72);
+      horCol.lerp(new THREE.Color(0x9a5422), goldenFactor * (isDarkTheme ? 0.62 : 0.38));
+
+      skyUniforms.uSunDir.value.copy(sunVec);
+      skyUniforms.uZenith.value.copy(zenCol);
+      skyUniforms.uHorizon.value.copy(horCol);
+      skyUniforms.uGlowCol.value.copy(goldenFactor > 0.3 ? new THREE.Color(0xf6b74b) : sunCol);
+      skyUniforms.uNight.value = nightFactor;
+      skyUniforms.uStorm.value = storm;
+
+      scene.fog.color.copy(horCol);
+      scene.fog.density = 0.008 + ((hVal - 35) / 63) * 0.014 + snow * 0.016 + storm * 0.015;
+
+      // Creek water turns icy slate-blue in Winter
+      var baseWater = isDarkTheme ? 0x0d3b3e : 0x175d63;
+      waterMat.color.setHex(baseWater).lerp(new THREE.Color(0x6c8ca8), snow * 0.75);
+      waterMat.roughness = 0.06 + snow * 0.24;
+
+      if (pavilionGlowMat) pavilionGlowMat.emissiveIntensity = 0.35 + nightFactor * 1.85 + goldenFactor * 0.7 + storm * 0.8 + snow * 0.65;
+      if (maraniPointLight) maraniPointLight.intensity = 0.30 + nightFactor * 1.9 + goldenFactor * 0.8 + storm * 0.85 + snow * 0.7;
+
+      // Realistic Seasonal Telemetry & Pathogen Risk Indices
+      var diurnalTempOffset = Math.sin(Math.max(0, Math.min(Math.PI, dayNorm * Math.PI))) * 4.5 - 2.0;
+      var seasonalBaseTemp = 2.0 * snow + 15.0 * storm + 25.5 * summer + 16.5 * autumn;
+      if (seasonalBaseTemp < 1) seasonalBaseTemp = 16.0;
+      var tempC = (seasonalBaseTemp + diurnalTempOffset - (hVal - 65) * 0.05).toFixed(1);
+      var leafHrs = (1.2 + Math.pow((hVal - 30) / 68, 1.35) * 9.5 + storm * 3.8).toFixed(1);
+      var soilPct = Math.round(22 + (hVal - 35) * 0.34 + storm * 14 + snow * 6);
+      var rssiDbm = Math.round(-79 - (hVal - 35) * 0.11 - storm * 5 - snow * 3);
+
+      // Fungal pathogens drop to dormant baseline during winter freeze
+      var activeBio = 1.0 - snow * 0.86;
+      var rDowny = Math.min(96, Math.max(5, Math.round(((hVal - 35) * 1.08 + storm * 28) * activeBio)));
+      var rPowdery = Math.min(94, Math.max(6, Math.round((26 + summer * 42 + (1 - storm) * 10 - Math.max(0, hVal - 84) * 0.9) * activeBio)));
+      var rBotrytis = Math.min(98, Math.max(5, Math.round(((hVal - 38) * 1.02 + autumn * 36 + storm * 14) * activeBio)));
+
+      document.getElementById("telTemp").textContent = tempC + " °C";
+      document.getElementById("telLeaf").textContent = leafHrs + (lang === "ge" ? " სთ" : " hrs");
+      document.getElementById("telSoil").textContent = Math.min(72, soilPct) + "%";
+      document.getElementById("telLink").textContent = rssiDbm + " dBm";
+
+      function setBar(pctId, barId, val) {
+        document.getElementById(pctId).textContent = val + "%";
+        var el = document.getElementById(barId);
+        el.style.width = val + "%";
+        el.style.background = val >= 68 ? "var(--rose)" : (val >= 42 ? "var(--amber)" : "var(--emerald)");
+      }
+      setBar("pctDowny", "barDowny", rDowny);
+      setBar("pctPowdery", "barPowdery", rPowdery);
+      setBar("pctBotrytis", "barBotrytis", rBotrytis);
+
+      var rVals = [rBotrytis / 100, rDowny / 100, rPowdery / 100];
+      hotspotRingMats.forEach(function (lm, idx) {
+        var v = rVals[idx];
+        lm.color.setHex(v > 0.65 ? 0xfb7185 : (v > 0.40 ? 0xf59e0b : 0x10b981));
+        lm.opacity = 0.22 + v * 0.68;
+      });
+      hotspotFillMats.forEach(function (fm, idx) {
+        var v = rVals[idx];
+        fm.color.setHex(v > 0.65 ? 0xfb7185 : (v > 0.40 ? 0xf59e0b : 0x10b981));
+        fm.opacity = 0.08 + v * 0.34;
+      });
+
+      updateFoliageAndGrapes(s);
+      drawRiskChart(hVal, rDowny, rBotrytis);
+    }
+
+    function drawRiskChart(hVal, rDowny, rBotrytis) {
+      var cvs = document.getElementById("riskChart");
+      if (!cvs) return;
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var cssW = cvs.clientWidth || 310, cssH = cvs.clientHeight || 74;
+      if (cvs.width !== Math.round(cssW * dpr)) {
+        cvs.width = Math.round(cssW * dpr);
+        cvs.height = Math.round(cssH * dpr);
+      }
+      var c2 = cvs.getContext("2d");
+      c2.setTransform(dpr, 0, 0, dpr, 0, 0);
+      c2.clearRect(0, 0, cssW, cssH);
+
+      var isDark = document.documentElement.getAttribute("data-theme") !== "light";
+      c2.strokeStyle = isDark ? "rgba(255,255,255,0.07)" : "rgba(15,23,42,0.07)";
+      c2.lineWidth = 1;
+      [18, 38, 58].forEach(function (y) { c2.beginPath(); c2.moveTo(0, y); c2.lineTo(cssW, y); c2.stroke(); });
+
+      function drawCurve(base, amp, strokeCol, fillRgb) {
+        var pts = [];
+        for (var i = 0; i <= 24; i++) {
+          var x = (i / 24) * cssW;
+          var v = Math.min(98, Math.max(5, base + Math.sin(i * 0.52 + hVal * 0.05) * amp));
+          pts.push([x, cssH - 8 - (v / 100) * (cssH - 16)]);
+        }
+        var grad = c2.createLinearGradient(0, 0, 0, cssH);
+        grad.addColorStop(0, "rgba(" + fillRgb + ", 0.22)");
+        grad.addColorStop(1, "rgba(" + fillRgb + ", 0.0)");
+        c2.fillStyle = grad;
+        c2.beginPath(); c2.moveTo(pts[0][0], cssH);
+        pts.forEach(function (p) { c2.lineTo(p[0], p[1]); });
+        c2.lineTo(pts[pts.length - 1][0], cssH); c2.closePath(); c2.fill();
+
+        c2.strokeStyle = strokeCol; c2.lineWidth = 2; c2.beginPath();
+        pts.forEach(function (p, idx) { if (idx === 0) c2.moveTo(p[0], p[1]); else c2.lineTo(p[0], p[1]); });
+        c2.stroke();
+
+        var last = pts[pts.length - 1];
+        c2.fillStyle = strokeCol; c2.beginPath(); c2.arc(last[0] - 2, last[1], 3, 0, Math.PI * 2); c2.fill();
+      }
+      drawCurve(hVal * 0.85, 8, "#10b981", "16, 185, 129");
+      drawCurve(rDowny, 11, "#f59e0b", "245, 158, 11");
+      drawCurve(rBotrytis, 9, "#fb7185", "251, 113, 133");
+    }
+
+    function pause4dPlay() {
+      if (!playing4d) return;
+      playing4d = false;
+      play4dBtn.classList.remove("playing");
+      play4dBtn.textContent = I18N[lang].btnPlay4d;
+    }
+
+    [seasonSlider, daySlider, humiditySlider].forEach(function (sl) {
+      sl.addEventListener("input", function () {
+        if (sl === seasonSlider || sl === daySlider) pause4dPlay();
+        update4DState();
+      });
+    });
+
+    document.querySelectorAll("#seasonPresets .cam-chip").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        pause4dPlay();
+        seasonSlider.value = btn.dataset.season;
+        if (btn.dataset.season === "37") humiditySlider.value = 90;
+        else if (btn.dataset.season === "10") humiditySlider.value = 72;
+        else if (btn.dataset.season === "62") humiditySlider.value = 58;
+        else humiditySlider.value = 76;
+        update4DState();
+      });
+    });
+
+    play4dBtn.addEventListener("click", function () {
+      playing4d = !playing4d;
+      this.classList.toggle("playing", playing4d);
+      this.textContent = playing4d ? I18N[lang].btnPause4d : I18N[lang].btnPlay4d;
+    });
+
+    document.querySelectorAll(".layer-btn").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var key = btn.dataset.layer;
+        layers[key] = !layers[key];
+        btn.classList.toggle("on", layers[key]);
+        btn.querySelector("span:last-child").textContent = layers[key] ? "ON" : "OFF";
+        roverGroup.visible = layers.rovers;
+        weatherFxGroup.visible = layers.weather;
+        loraGroup.visible = layers.lora;
+        riskGroup.visible = layers.risk;
+        droneGroup.visible = layers.drone;
+        contourGroup.visible = layers.contours;
+      });
+    });
+
+    /* =========================================================================
+       CAMERA ORBIT, PRESETS, HOVER POINTER & RAYCAST PICKING
+    ========================================================================= */
+    var CAM_PRESETS = [
+      { az: 0.64, pol: 1.04, dist: 16.2, tx: 0.0, ty: 0.45, tz: -0.2 },
+      { az: -0.70, pol: 1.12, dist: 9.2, tx: -2.8, ty: 0.72, tz: -2.5 },
+      { az: 0.55, pol: 1.16, dist: 4.8, tx: -3.2, ty: 0.55, tz: -2.5 },
+      { az: 0.28, pol: 1.14, dist: 8.6, tx: 0.85, ty: 1.45, tz: -3.7 },
+      { az: 0.00, pol: 0.12, dist: 17.8, tx: 0.0, ty: 0.30, tz: 0.0 }
+    ];
+    var camState = Object.assign({}, CAM_PRESETS[0]);
+    var camGoal = Object.assign({}, CAM_PRESETS[0]);
+    var autoOrbit = true;
+    var dragging = false, downPos = null, lastPtr = { x: 0, y: 0 };
+    var ray = new THREE.Raycaster(), ptrNdc = new THREE.Vector2();
+
+    function applyCameraPreset(idx) {
+      var p = CAM_PRESETS[idx];
+      if (!p) return;
+      document.querySelectorAll("#camPresets .cam-chip").forEach(function (b, bIdx) {
+        b.classList.toggle("active", bIdx === idx);
+      });
+      Object.assign(camGoal, p);
+      if (idx === 2 && rovers.length) {
+        var rp = rovers[0].group.position;
+        camGoal.tx = rp.x; camGoal.ty = rp.y + 0.3; camGoal.tz = rp.z;
+        showInspect(rovers[0].group);
+      }
+      if (idx === 4) {
+        autoOrbit = false;
+        document.getElementById("autoOrbitBtn").classList.remove("active");
+      }
+    }
+
+    document.querySelectorAll("#camPresets .cam-chip").forEach(function (btn) {
+      btn.addEventListener("click", function () { applyCameraPreset(Number(btn.dataset.cam)); });
+    });
+    document.getElementById("zoomInBtn").addEventListener("click", function () { camGoal.dist = Math.max(4.2, camGoal.dist - 2.0); });
+    document.getElementById("zoomOutBtn").addEventListener("click", function () { camGoal.dist = Math.min(25.0, camGoal.dist + 2.0); });
+    document.getElementById("resetCamBtn").addEventListener("click", function () {
+      autoOrbit = true; document.getElementById("autoOrbitBtn").classList.add("active"); applyCameraPreset(0);
+    });
+    var hudTopEl = document.querySelector(".twin-hud-top");
+    var hudMobToggle = document.getElementById("hudMobToggle");
+    if (hudMobToggle && hudTopEl) {
+      hudMobToggle.addEventListener("click", function (e) {
+        e.stopPropagation();
+        var isOpen = hudTopEl.classList.toggle("mob-open");
+        hudMobToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+      document.addEventListener("pointerdown", function (e) {
+        if (hudTopEl.classList.contains("mob-open") && !hudTopEl.contains(e.target)) {
+          hudTopEl.classList.remove("mob-open");
+          hudMobToggle.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
+    document.getElementById("soundBtn").addEventListener("click", function () {
+      VineAudioEngine.toggle();
+    });
+    ["pointerdown", "keydown"].forEach(function (ev) {
+      window.addEventListener(ev, function () { VineAudioEngine.unlock(); }, { once: true, passive: true });
+    });
+    document.getElementById("autoOrbitBtn").addEventListener("click", function () {
+      autoOrbit = !autoOrbit; this.classList.toggle("active", autoOrbit);
+    });
+    canvas.addEventListener("dblclick", function () {
+      autoOrbit = true; document.getElementById("autoOrbitBtn").classList.add("active"); applyCameraPreset(0);
+    });
+
+    canvas.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      downPos = { x: e.clientX, y: e.clientY };
+      lastPtr = { x: e.clientX, y: e.clientY };
+    });
+
+    canvas.addEventListener("pointermove", function (e) {
+      if (dragging) return;
+      var now = performance.now();
+      if (now - (canvas._lastHoverTs || 0) < 45) return;
+      canvas._lastHoverTs = now;
+      var r = canvas.getBoundingClientRect();
+      ptrNdc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      ray.setFromCamera(ptrNdc, camera);
+      canvas.classList.toggle("hover-target", ray.intersectObjects(inspectables, true).length > 0);
+    });
+
+    window.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      var dx = e.clientX - lastPtr.x, dy = e.clientY - lastPtr.y;
+      lastPtr = { x: e.clientX, y: e.clientY };
+      if (Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y) > 4) {
+        autoOrbit = false;
+        document.getElementById("autoOrbitBtn").classList.remove("active");
+        camGoal.az -= dx * 0.008;
+        camGoal.pol = Math.max(0.12, Math.min(1.38, camGoal.pol - dy * 0.006));
+      }
+    });
+
+    window.addEventListener("pointerup", function (e) {
+      if (!dragging) return;
+      var moved = Math.hypot(e.clientX - downPos.x, e.clientY - downPos.y);
+      dragging = false;
+      if (moved < 6) {
+        var r = canvas.getBoundingClientRect();
+        ptrNdc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+        ray.setFromCamera(ptrNdc, camera);
+        var hits = ray.intersectObjects(inspectables, true);
+        if (hits.length) {
+          var obj = hits[0].object;
+          while (obj && !obj.userData.inspect) obj = obj.parent;
+          if (obj && obj.userData.inspect) showInspect(obj);
+        }
+      }
+    });
+
+    function showInspect(obj) {
+      currentInspectObj = obj;
+      var box = new THREE.Box3().setFromObject(obj);
+      var ctr = box.getCenter(new THREE.Vector3());
+      reticle.position.set(ctr.x, terrainHeight(ctr.x, ctr.z) + 0.12, ctr.z);
+      reticle.visible = true;
+    }
+
+    function applyThemeScene() {
+      var isDark = document.documentElement.getAttribute("data-theme") !== "light";
+      scene.environment = isDark ? envDark : envLight;
+      renderer.toneMappingExposure = isDark ? 1.12 : 1.04;
+      wireMat.color.setHex(isDark ? 0x10b981 : 0x047857);
+      wireMat.opacity = isDark ? 0.18 : 0.22;
+      document.getElementById("metaTheme").setAttribute("content", isDark ? "#04070d" : "#eaeff6");
+      update4DState();
+    }
+
+    function applyLanguage(newLang) {
+      lang = newLang === "en" ? "en" : "ge";
+      try { localStorage.setItem("pi_lang", lang); } catch (_) {}
+      document.documentElement.lang = lang === "ge" ? "ka" : "en";
+      var dict = I18N[lang];
+      document.querySelectorAll("[data-t]").forEach(function (el) {
+        var k = el.getAttribute("data-t");
+        if (dict[k] !== undefined) el.innerHTML = dict[k];
+      });
+      document.getElementById("langBtn").textContent = lang === "ge" ? "EN" : "KA";
+      play4dBtn.textContent = playing4d ? dict.btnPause4d : dict.btnPlay4d;
+      document.getElementById("gisBadgeText").textContent = "4D TERROIR TWIN • 41.938°N 42.114°E • " + (lang === "ge" ? "ბახვი" : "BAKHVI");
+
+      var sBtn = document.getElementById("soundBtn");
+      if (sBtn) sBtn.textContent = soundEnabled ? dict.btnSoundOn : dict.btnSoundOff;
+      renderBom();
+      renderPrinciples();
+      update4DState();
+    }
+
+    document.getElementById("langBtn").addEventListener("click", function () { applyLanguage(lang === "ge" ? "en" : "ge"); });
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      var nxt = (document.documentElement.getAttribute("data-theme") || "dark") === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", nxt);
+      try { localStorage.setItem("pi_theme", nxt); } catch (_) {}
+      applyThemeScene();
+    });
+
+    function resizeTwin() {
+      var r = viewport.getBoundingClientRect();
+      if (r.width <= 0 || r.height <= 0) return;
+      renderer.setSize(r.width, r.height, false);
+      camera.aspect = r.width / r.height;
+      camera.updateProjectionMatrix();
+      drawRiskChart(
+        Number(humiditySlider.value),
+        parseInt(document.getElementById("pctDowny").textContent, 10) || 54,
+        parseInt(document.getElementById("pctBotrytis").textContent, 10) || 74
+      );
+    }
+    window.addEventListener("resize", resizeTwin, { passive: true });
+    if ("ResizeObserver" in window) new ResizeObserver(resizeTwin).observe(viewport);
+
+    // Pre-allocated scratch vectors for 60fps animation loop
+    var _rvPos = new THREE.Vector3(), _rvNext = new THREE.Vector3(), _rvFwd = new THREE.Vector3();
+    var _rvUp = new THREE.Vector3(), _rvRight = new THREE.Vector3(), _rvMat = new THREE.Matrix4();
+    var _colHealthy = new THREE.Color(0x10b981), _colAlert = new THREE.Color(0xfb7185), _colWarn = new THREE.Color(0xf59e0b);
+    var _leafM = new THREE.Object3D();
+
+    var clock = new THREE.Clock();
+    function animate() {
+      requestAnimationFrame(animate);
+      var dt = Math.min(clock.getDelta(), 0.05);
+      var t = clock.elapsedTime;
+      leafWindUniform.uTime.value = t;
+
+      // 4D Spacetime Auto-Timeline (cycles through all 4 seasons + diurnal sun smoothly)
+      if (playing4d) {
+        var nextDay = Number(daySlider.value) + dt * 0.85;
+        if (nextDay > 22.5) nextDay = 5.5;
+        daySlider.value = nextDay.toFixed(2);
+        var nextSeason = (Number(seasonSlider.value) + dt * 3.4) % 100;
+        seasonSlider.value = nextSeason.toFixed(1);
+        update4DState();
+      }
+
+      if (autoOrbit) camGoal.az += dt * 0.10;
+      var damp = 1 - Math.exp(-7 * dt);
+      camState.az += (camGoal.az - camState.az) * damp;
+      camState.pol += (camGoal.pol - camState.pol) * damp;
+      camState.dist += (camGoal.dist - camState.dist) * damp;
+      camState.tx += (camGoal.tx - camState.tx) * damp;
+      camState.ty += (camGoal.ty - camState.ty) * damp;
+      camState.tz += (camGoal.tz - camState.tz) * damp;
+
+      var sp = Math.sin(camState.pol);
+      camera.position.set(
+        camState.tx + camState.dist * sp * Math.sin(camState.az),
+        camState.ty + camState.dist * Math.cos(camState.pol),
+        camState.tz + camState.dist * sp * Math.cos(camState.az)
+      );
+      camera.lookAt(camState.tx, camState.ty, camState.tz);
+
+      // Animate LoRa Telemetry Packets
+      flowPackets.forEach(function (fp) {
+        fp.t = (fp.t + dt * 0.40) % 1;
+        fp.curve.getPointAt(fp.t, fp.mesh.position);
+      });
+
+      // Animate UAV Photogrammetry Drone
+      var dx = Math.cos(t * 0.42) * 0.42 * 4.6;
+      var dz = Math.cos(t * 0.84) * 0.84 * 2.4;
+      droneGroup.position.set(Math.sin(t * 0.42) * 4.6, 3.25 + Math.sin(t * 1.4) * 0.12, Math.sin(t * 0.84) * 2.4);
+      droneGroup.rotation.y = Math.atan2(dx, dz);
+      droneGroup.rotation.z = -Math.sin(t * 0.42) * 0.08;
+      rotors.forEach(function (r) { r.rotation.y += dt * 22; });
+
+      if (anemometerRotor) anemometerRotor.rotation.y += dt * (2.6 + weatherState.storm * 7.5 + Math.sin(t * 0.8) * 0.9);
+      waterMat.opacity = 0.84 + Math.sin(t * 1.8) * 0.04;
+
+      // Animate 3 Autonomous 4WD Agro-Robots Walking Along Vineyard Rows & Scanning
+      if (layers.rovers) {
+        var snowSlow = 1.0 - weatherState.snow * 0.45;
+        rovers.forEach(function (rv, idx) {
+          rv.t = (rv.t + dt * rv.speed * snowSlow) % 1;
+          rv.curve.getPointAt(rv.t, _rvPos);
+          rv.curve.getPointAt((rv.t + 0.005) % 1, _rvNext);
+
+          _rvPos.y = terrainHeight(_rvPos.x, _rvPos.z) + 0.005;
+          _rvNext.y = terrainHeight(_rvNext.x, _rvNext.z) + 0.005;
+          rv.group.position.copy(_rvPos);
+
+          // Align rover chassis orientation smoothly to path direction + terrain surface slope
+          _rvFwd.subVectors(_rvNext, _rvPos).normalize();
+          terrainNormal(_rvPos.x, _rvPos.z, _rvUp);
+          _rvRight.crossVectors(_rvFwd, _rvUp).normalize();
+          _rvUp.crossVectors(_rvRight, _rvFwd).normalize();
+          _rvMat.makeBasis(_rvFwd, _rvUp, _rvRight);
+          rv.group.quaternion.setFromRotationMatrix(_rvMat);
+
+          // Spin all 4 rugged wheels proportional to distance covered
+          var wheelSpin = dt * 6.5 * snowSlow;
+          rv.wheels.forEach(function (w) { w.rotation.z -= wheelSpin; });
+
+          // Pan optical scanner turret & spin LiDAR puck
+          rv.scannerHead.rotation.y = Math.sin(t * 1.8 + idx * 2.1) * 0.22;
+          rv.lidarPuck.rotation.y += dt * 11.0;
+
+          // Optical disease anomaly detection when scanning near high-risk pockets
+          var anomaly = 0;
+          for (var h = 0; h < riskHotspots.length; h++) {
+            var hs = riskHotspots[h];
+            var d = Math.hypot(_rvPos.x - hs.x, _rvPos.z - hs.z);
+            if (d < hs.r) anomaly = Math.max(anomaly, (1 - d / hs.r) * (1.0 - weatherState.snow * 0.85));
+          }
+          if (anomaly > 0.35) {
+            rv.beamMat.color.copy(_colWarn).lerp(_colAlert, Math.min(1, anomaly));
+            rv.haloMat.color.copy(rv.beamMat.color);
+            rv.beamMat.opacity = 0.56 + 0.24 * Math.sin(t * 10);
+          } else {
+            rv.beamMat.color.copy(_colHealthy);
+            rv.haloMat.color.copy(_colHealthy);
+            rv.beamMat.opacity = 0.44 + 0.08 * Math.sin(t * 4);
+          }
+        });
+      }
+
+      // Animate Seasonal Weather Physics (Winter Snow, Spring Rain/Thunderstorm, Autumn Leaves, Summer Motes)
+      if (layers.weather) {
+        // 1. Snowfall
+        var snowOp = weatherState.snow;
+        snowMat.opacity = snowOp * 0.88;
+        snowPoints.visible = snowOp > 0.02;
+        if (snowPoints.visible) {
+          for (var si = 0; si < SNOW_COUNT; si++) {
+            var i3 = si * 3;
+            snowPos[i3 + 1] -= dt * (1.1 + (si % 5) * 0.18);
+            snowPos[i3] += Math.sin(t * 1.2 + snowSeeds[si]) * dt * 0.45 + dt * 0.22;
+            snowPos[i3 + 2] += Math.cos(t * 0.9 + snowSeeds[si]) * dt * 0.28;
+            if (snowPos[i3 + 1] < -0.2) {
+              snowPos[i3 + 1] = 8.4;
+              snowPos[i3] = ((si * 37) % 180) * 0.1 - 9.0;
+            }
+          }
+          snowGeo.attributes.position.needsUpdate = true;
+        }
+
+        // 2. Spring Rain + Splash Ripples + Thunderstorm Lightning
+        var stormOp = weatherState.storm;
+        rainMat.opacity = stormOp * 0.52;
+        rainLines.visible = stormOp > 0.02;
+        if (rainLines.visible) {
+          var dropY = dt * 15.5, windX = -dt * 2.6;
+          for (var ri = 0; ri < RAIN_COUNT; ri++) {
+            var r6 = ri * 6;
+            rainPos[r6] += windX; rainPos[r6 + 1] -= dropY;
+            rainPos[r6 + 3] += windX; rainPos[r6 + 4] -= dropY;
+            if (rainPos[r6 + 1] < -0.5) {
+              var rx = rainOrigins[ri * 3], rz = rainOrigins[ri * 3 + 2], ry = 8.6 + (ri % 5) * 0.3;
+              rainPos[r6] = rx; rainPos[r6 + 1] = ry; rainPos[r6 + 2] = rz;
+              rainPos[r6 + 3] = rx - 0.07; rainPos[r6 + 4] = ry - 0.38; rainPos[r6 + 5] = rz + 0.03;
+            }
+          }
+          rainGeo.attributes.position.needsUpdate = true;
+        }
+
+        splashPool.forEach(function (spItem) {
+          spItem.mesh.visible = stormOp > 0.15;
+          if (!spItem.mesh.visible) return;
+          spItem.phase = (spItem.phase + dt * 1.9) % 1;
+          spItem.mesh.scale.setScalar(0.5 + spItem.phase * 2.2);
+          spItem.mat.opacity = (1 - spItem.phase) * stormOp * 0.58;
+        });
+
+        // Lightning Bolt Engine
+        if (stormOp > 0.25) {
+          weatherState.lightningTimer -= dt;
+          if (weatherState.lightningTimer <= 0) {
+            weatherState.lightningEnergy = 1.0;
+            VineAudioEngine.triggerThunder(stormOp);
+            weatherState.lightningTimer = 3.2 + Math.random() * 5.0;
+          }
+        }
+        weatherState.lightningEnergy = Math.max(0, weatherState.lightningEnergy - dt * 3.8);
+        var flash = weatherState.lightningEnergy > 0.12
+          ? weatherState.lightningEnergy * (0.55 + 0.45 * Math.sin(weatherState.lightningEnergy * 34))
+          : 0;
+        skyUniforms.uLightning.value = flash * stormOp;
+        lightningL.intensity = flash * 8.5 * stormOp;
+        lightningOverlay.style.opacity = (flash * 0.45 * stormOp).toFixed(3);
+
+        // 3. Autumn Falling Leaves
+        var autOp = weatherState.autumn;
+        fallLeafMat.opacity = autOp * 0.92;
+        fallLeavesMesh.visible = autOp > 0.12;
+        if (fallLeavesMesh.visible) {
+          for (var fi = 0; fi < AUTUMN_LEAF_COUNT; fi++) {
+            var fl = fallLeafData[fi];
+            fl.y -= dt * fl.sp;
+            fl.x += Math.sin(t * 1.4 + fl.seed) * dt * 0.42 + dt * 0.18;
+            fl.z += Math.cos(t * 1.1 + fl.seed) * dt * 0.25;
+            if (fl.y < terrainHeight(fl.x, fl.z) + 0.04) {
+              fl.y = 1.6 + Math.random() * 2.4;
+              fl.x = (Math.random() - 0.5) * 14.0;
+              fl.z = (Math.random() - 0.5) * 11.5;
+            }
+            _leafM.position.set(fl.x, fl.y, fl.z);
+            _leafM.rotation.set(t * 1.6 + fl.seed, t * 2.2 + fl.seed, Math.sin(t + fl.seed));
+            _leafM.scale.setScalar(1);
+            _leafM.updateMatrix();
+            fallLeavesMesh.setMatrixAt(fi, _leafM.matrix);
+          }
+          fallLeavesMesh.instanceMatrix.needsUpdate = true;
+        }
+
+        // 4. Summer Pollen Motes & Dusk Fireflies
+        var sumOp = weatherState.summer;
+        var duskBoost = 0.35 + weatherState.nightFactor * 0.65;
+        ffMat.opacity = sumOp * duskBoost * 0.85;
+        ffMat.color.setHex(weatherState.nightFactor > 0.35 ? 0xd9f99d : 0xfde68a);
+        fireflyPoints.visible = sumOp > 0.12;
+        if (fireflyPoints.visible) {
+          for (var ffi = 0; ffi < FIREFLY_COUNT; ffi++) {
+            var f3 = ffi * 3;
+            ffPos[f3] += Math.sin(t * 0.8 + ffSeeds[ffi]) * dt * 0.22;
+            ffPos[f3 + 1] += Math.cos(t * 1.4 + ffSeeds[ffi]) * dt * 0.14;
+            ffPos[f3 + 2] += Math.sin(t * 0.6 + ffSeeds[ffi] * 1.3) * dt * 0.22;
+          }
+          ffGeo.attributes.position.needsUpdate = true;
+        }
+      } else {
+        lightningL.intensity = 0;
+        skyUniforms.uLightning.value = 0;
+        lightningOverlay.style.opacity = "0";
+      }
+
+      // Reticle follows moving Drone or Rovers when selected
+      if (reticle.visible) {
+        if (currentInspectObj === droneGroup) {
+          reticle.position.set(droneGroup.position.x, terrainHeight(droneGroup.position.x, droneGroup.position.z) + 0.12, droneGroup.position.z);
+        } else {
+          for (var rvi = 0; rvi < rovers.length; rvi++) {
+            if (currentInspectObj === rovers[rvi].group) {
+              var rp = rovers[rvi].group.position;
+              reticle.position.set(rp.x, rp.y + 0.08, rp.z);
+              break;
+            }
+          }
+        }
+        reticle.scale.setScalar(1 + Math.sin(t * 5) * 0.08);
+      }
+
+      VineAudioEngine.update(dt, weatherState, Number(daySlider.value), Number(humiditySlider.value), layers.weather, t);
+      renderer.render(scene, camera);
+    }
+
+    resizeTwin();
+    applyThemeScene();
+    applyLanguage(lang);
+    animate();
+  })();
+  </script>
+</body>
+</html>

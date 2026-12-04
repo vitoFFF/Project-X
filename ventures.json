@@ -1,0 +1,2585 @@
+{
+  "meta": {
+    "generated_at": "2026-12-03T18:55:28.900689+00:00",
+    "source_file": "app.js",
+    "project_root": "C:/Users/vito/Desktop/Personal Website",
+    "count": 54,
+    "encoding": "UTF-8",
+    "georgian_valid_count": 54,
+    "mojibake_hits": 0,
+    "existing_demos": 54,
+    "missing_demos": 0
+  },
+  "category_order": [
+    "agtech",
+    "ai",
+    "vision",
+    "robotics",
+    "science",
+    "apps",
+    "neuro"
+  ],
+  "categories": {
+    "agtech": {
+      "icon": "🌱",
+      "ge": "AgTech",
+      "en": "AgTech"
+    },
+    "ai": {
+      "icon": "🤖",
+      "ge": "AI & Automation",
+      "en": "AI & Automation"
+    },
+    "vision": {
+      "icon": "👁️",
+      "ge": "Computer Vision",
+      "en": "Computer Vision"
+    },
+    "robotics": {
+      "icon": "⚙️",
+      "ge": "Robotics & Hardware",
+      "en": "Robotics & Hardware"
+    },
+    "science": {
+      "icon": "🔬",
+      "ge": "Science",
+      "en": "Science & Math"
+    },
+    "apps": {
+      "icon": "📱",
+      "ge": "Apps & Platforms",
+      "en": "Apps & Platforms"
+    },
+    "neuro": {
+      "icon": "🧠",
+      "ge": "NeuroTech",
+      "en": "NeuroTech"
+    }
+  },
+  "design_dna": {
+    "brand": "π × ARCHITECT",
+    "obsidian_demo_bg": "#07080c",
+    "obsidian_site_bg": "#06080e",
+    "glass_surface": "linear-gradient(158deg, rgba(20, 27, 46, 0.88), rgba(9, 13, 24, 0.94))",
+    "glass_blur": "blur(18px) saturate(145%)",
+    "border_hairline": "rgba(255, 255, 255, 0.09)",
+    "border_accent": "rgba(212, 160, 36, 0.36)",
+    "fonts": {
+      "google_css2": "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&family=Noto+Serif+Georgian:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap",
+      "sans": "'Noto Sans Georgian', 'Plus Jakarta Sans', sans-serif",
+      "display": "'Noto Serif Georgian', 'Cinzel', Georgia, serif",
+      "mono": "'JetBrains Mono', 'Noto Sans Georgian', monospace"
+    },
+    "colors": {
+      "gold": "#c6770a",
+      "gold-bright": "#f5c44e",
+      "gold-mid": "#df961b",
+      "emerald": "#047857",
+      "blue": "#0284c7",
+      "cyan": "#0891b2",
+      "orange": "#c2410c",
+      "violet": "#6d28d9",
+      "pink": "#be185d",
+      "teal": "#0f766e"
+    },
+    "category_accent_map": {
+      "agtech": "#10b981",
+      "ai": "#38bdf8",
+      "vision": "#22d3ee",
+      "robotics": "#fb923c",
+      "science": "#a78bfa",
+      "apps": "#f472b6",
+      "neuro": "#2dd4bf"
+    }
+  },
+  "ventures": [
+    {
+      "id": "01",
+      "slug": "01-ai-opportunity-lead-intelligence",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "active",
+      "status_label": {
+        "ge": "აქტიური სისტემა • B2B",
+        "en": "Active System • B2B"
+      },
+      "title": {
+        "ge": "AI Opportunity & Lead Intelligence — ასიმეტრიული ბაზრის რადარი",
+        "en": "AI Opportunity & Lead Intelligence — Sovereign Market Radar"
+      },
+      "summary": {
+        "ge": "Worker/Verifier აგენტები სკანირებენ ბაზრის ფარულ დეფიციტებს, რანჟირებენ ეკონომიკურ ტკივილს და ამზადებენ ჰიპერ-პერსონალიზებულ B2B წინადადებებს.",
+        "en": "Autonomous intelligence engine using worker/verifier patterns to detect friction, rank economic distress, and generate ROI-backed B2B proposals."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Python",
+        "Worker/Verifier",
+        "Lead Enrichment",
+        "Asymmetric Intel",
+        "n8n"
+      ],
+      "demo_path": "Demo/AI-Automation/01-ai-opportunity-lead-intelligence.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "01-ai-opportunity-lead-intelligence.html",
+      "demo_exists": true,
+      "demo_size_bytes": 105,
+      "prompt_path": "prompts/01-ai-opportunity-lead-intelligence.prompt.md",
+      "prompt_filename": "01-ai-opportunity-lead-intelligence.prompt.md"
+    },
+    {
+      "id": "02",
+      "slug": "02-vertical-lead-demo-factory",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "prototype",
+      "status_label": {
+        "ge": "მოქმედი პროტოტიპი",
+        "en": "Working Prototype"
+      },
+      "title": {
+        "ge": "ვერტიკალური დემოების ფაბრიკა — მყისიერი კონვერსიის მანქანა",
+        "en": "Vertical Lead & Demo Factory — Instant Conversion Engine"
+      },
+      "summary": {
+        "ge": "აანალიზებს სამიზნე კომპანიის ციფრულ ნაკვალევს და 60 წამში აგენერირებს მის ბრენდზე მორგებულ მუშა ინტერაქტიულ დემოს.",
+        "en": "Analyzes any prospect’s website across clinics, legal, or hospitality and scaffolds a working custom demo bot and dashboard in 60s."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Lead Enrichment",
+        "n8n",
+        "60s Demo Gen",
+        "Personalization",
+        "WhatsApp / CRM"
+      ],
+      "demo_path": "Demo/AI-Automation/02-vertical-lead-demo-factory.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "02-vertical-lead-demo-factory.html",
+      "demo_exists": true,
+      "demo_size_bytes": 92,
+      "prompt_path": "prompts/02-vertical-lead-demo-factory.prompt.md",
+      "prompt_filename": "02-vertical-lead-demo-factory.prompt.md"
+    },
+    {
+      "id": "03",
+      "slug": "03-mathematical-ai-research-lab",
+      "cat": "science",
+      "category_meta": {
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science & Math"
+      },
+      "accent_hex": "#a78bfa",
+      "status": "concept",
+      "status_label": {
+        "ge": "სამეცნიერო ბირთვი",
+        "en": "Scientific Core"
+      },
+      "title": {
+        "ge": "მათემატიკური AI კვლევითი ლაბორატორია — სიმბოლური გონი",
+        "en": "Mathematical AI Research Lab — Symbolic Cortex"
+      },
+      "summary": {
+        "ge": "მაღალგანზომილებიანი კვლევითი გარემო ~4,000 მათემატიკური წიგნით: აერთიანებს LLM ჰიპოთეზებსა და Wolfram სიმბოლურ ალგებრას.",
+        "en": "Formal reasoning lab indexing ~4,000 math books and papers, coupling LLM conjecture synthesis with Wolfram symbolic verification."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "~4,000 Books",
+        "RAG Pipeline",
+        "Wolfram Engine",
+        "Symbolic Math",
+        "Proof Review"
+      ],
+      "demo_path": "Demo/Science-Math/03-mathematical-ai-research-lab.html",
+      "demo_folder": "Demo/Science-Math",
+      "demo_filename": "03-mathematical-ai-research-lab.html",
+      "demo_exists": true,
+      "demo_size_bytes": 92,
+      "prompt_path": "prompts/03-mathematical-ai-research-lab.prompt.md",
+      "prompt_filename": "03-mathematical-ai-research-lab.prompt.md"
+    },
+    {
+      "id": "04",
+      "slug": "04-autonomous-ai-venture-machine",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "concept",
+      "status_label": {
+        "ge": "ვენჩურული Moat",
+        "en": "Venture Moat"
+      },
+      "title": {
+        "ge": "ავტონომიური AI სტარტაპ-ინკუბატორი — ვენჩურული მანქანა",
+        "en": "Autonomous AI Venture Machine — Venture Incubator"
+      },
+      "summary": {
+        "ge": "მრავალაგენტიანი ვენჩურული ძრავა (Scout, Scientist, Builder): პოულობს დეფიციტს, წერს კოდს და ამოწმებს ეკონომიკას.",
+        "en": "Multi-agent architecture connecting market anomaly detection, unit-economics modeling, and code scaffolding behind human approval locks."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "LangGraph",
+        "Supabase",
+        "Economic Modeling",
+        "Human-in-the-Loop",
+        "Approval Gates"
+      ],
+      "demo_path": "Demo/AI-Automation/04-autonomous-ai-venture-machine.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "04-autonomous-ai-venture-machine.html",
+      "demo_exists": true,
+      "demo_size_bytes": 93,
+      "prompt_path": "prompts/04-autonomous-ai-venture-machine.prompt.md",
+      "prompt_filename": "04-autonomous-ai-venture-machine.prompt.md"
+    },
+    {
+      "id": "05",
+      "slug": "05-business-ai-automation-factory",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "prototype",
+      "status_label": {
+        "ge": "მოქმედი გადაწყვეტა",
+        "en": "Deployed Solution"
+      },
+      "title": {
+        "ge": "ბიზნეს AI ავტომატიზაციის ფაბრიკა — შემოსავლის ავტოპილოტი",
+        "en": "Business AI Automation Factory — Enterprise Autopilot"
+      },
+      "summary": {
+        "ge": "ვიწრო ვერტიკალებზე მორგებული B2B ავტოპილოტი: ჯავშნები, პირველადი ტრიაჟი, WhatsApp კომუნიკაცია და გაუქმებული ვიზიტების შევსება.",
+        "en": "High-margin vertical B2B autopilot automating client intake triage, WhatsApp engagement, booking, and canceled-slot recovery."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "n8n",
+        "LLM Agents",
+        "WhatsApp API",
+        "CRM Sync",
+        "Recurring Retainer"
+      ],
+      "demo_path": "Demo/AI-Automation/05-business-ai-automation-factory.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "05-business-ai-automation-factory.html",
+      "demo_exists": true,
+      "demo_size_bytes": 94,
+      "prompt_path": "prompts/05-business-ai-automation-factory.prompt.md",
+      "prompt_filename": "05-business-ai-automation-factory.prompt.md"
+    },
+    {
+      "id": "06",
+      "slug": "06-vine-mind-chkhaveri-vineyard",
+      "cat": "agtech",
+      "category_meta": {
+        "icon": "🌱",
+        "ge": "AgTech",
+        "en": "AgTech"
+      },
+      "accent_hex": "#10b981",
+      "status": "active",
+      "status_label": {
+        "ge": "აქტიური სისტემა",
+        "en": "Active System"
+      },
+      "title": {
+        "ge": "VINE MIND — ჩხავერის ვენახის ინტელექტი",
+        "en": "VINE MIND — Chkhaveri Terroir Intelligence"
+      },
+      "summary": {
+        "ge": "გურიის ნოტიო მიკროკლიმატზე მორგებული ზუსტი მევენახეობის პლატფორმა: ავტონომიური ESP32/LoRa ტელემეტრია, დრონით 3D კარტოგრაფირება და დაავადებების პროგნოზული მოდელები ერთიან 4D ციფრულ ტყუპში.",
+        "en": "Flagship precision-viticulture platform for Guria’s humid microclimate: autonomous ESP32/LoRa telemetry, drone 3D photogrammetry, and probabilistic disease models unified in a 4D digital twin."
+      },
+      "detail_html": {
+        "ge": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">„სადაც 20-წლიანი გურული ჩხავერის ტრადიცია ხვდება 4D სივრცით ინტელექტს.“</div> <p class=\"vm-quote-sub\">ვენახის ცოცხალი ციფრული მოდელი, რომელიც რეალურ გარემოს ზომავს, ცვლილებებს დროში აღრიცხავს და აგრონომიულ გადაწყვეტილებებს გაზომვადი მონაცემებით ამყარებს.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ლოკაცია</span><span class=\"vm-stat-v\">ბახვი, გურია</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ფართობი</span><span class=\"vm-stat-v\">5–6 ჰა</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">სულ ვაზი</span><span class=\"vm-stat-v\">~10,000 ძირი</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ინტერფეისი</span><span class=\"vm-stat-v\">4D ციფრული ტყუპი</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 ვირუსული ჰუკი &amp; ლუქს პოზიციონირება</div> <ul class=\"vm-list\"> <li><b>ვირუსული ეფექტი:</b> გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკის ზონა 72 საათით ადრე, სანამ ფოთოლს ლაქა გაუჩნდება.</li> <li><b>ფსიქოლოგიური ბერკეტი:</b> მემკვიდრეობის დაცვა &amp; ტერუარის პრესტიჟი — კოლექციური ღვინის ბოთლზე QR-ით მიბმული სეზონის ციფრული პასპორტი ზრდის ექსპორტის ფასს.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 ბიზნეს მოდელი &amp; წებოვნება (Moat)</div> <ul class=\"vm-list\"> <li><b>ვინ იხდის &amp; რამდენს:</b> ექსპორტზე ორიენტირებული მარნები და აგრო-გრანტები ($4,500–$12,000 სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).</li> <li><b>Moat:</b> ველზე დამონტაჟებული LoRa კვანძები, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.</li> </ul> </div> </div> <!-- VINE-MIND-DEAL --><div class=\"vm-two-col\"><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">🎯 ვირუსული ჰუკი &amp; ლუქს პოზიციონირება</div><ul class=\"vm-list\"><li><b>ვირუსული მომენტი:</b> გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკი 72 საათით ადრე, სანამ ფოთოლს ლაქა გაუჩნდება.</li><li><b>ფსიქოლოგიური ბერკეტი:</b> მემკვიდრეობის დაცვა &amp; ტერუარის პრესტიჟი — სეზონის ციფრული პასპორტი ზრდის კოლექციური ღვინის ექსპორტის ფასს.</li></ul></div><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">💰 ბიზნეს მოდელი &amp; წებოვნება (Moat)</div><ul class=\"vm-list\"><li><b>ვინ იხდის &amp; ფასი:</b> პრემიუმ მარნები &amp; აგრო-გრანტები ($4.5k–$12k სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).</li><li><b>Moat:</b> საველე LoRa ქსელი, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.</li></ul></div></div> <div class=\"vm-block\"> <div class=\"vm-section-title\">ვაზის ჯიშური სტრუქტურა &amp; სრული კონტექსტი</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>ჩხავერი</strong><span>~5,000 ძირი</span><em>ძირითადი არსებული მასივი</em></div> <div class=\"vm-var\"><strong>ცოლიკოური</strong><span>~4,000 ძირი</span><em>ახალი ნარგაობა</em></div> <div class=\"vm-var\"><strong>ციცქა</strong><span>~1,000 ძირი</span><em>ახალი ნარგაობა</em></div> </div> <p class=\"vm-body-text\">ენერგოეფექტური სენსორული კვანძები და მეტეოსადგურები უწყვეტად აგროვებს გარემოსა და ნიადაგის პარამეტრებს. <b>LoRa (ESP32 + SX1262)</b> რადიოქსელი აკავშირებს ველის კვანძებს, ხოლო ცენტრალური პლატფორმა ტელემეტრიას აერთიანებს დრონის ორთოფოტოებთან, რელიეფის მოდელებთან (DSM/DTM) და 3D რეკონსტრუქციასთან.</p> <p class=\"vm-note-muted\">გრძელვადიან ხედვაში გათვალისწინებულია ჩხავერის მასივის გაფართოება ~10,000 ძირამდე (არ ცვლის მიმდინარე ~10,000 ჯამურ საბაზისო მოცულობას).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფენიანი ტექნიკური არქიტექტურა</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>საველე სენსორები &amp; მეტეოსადგურები</h5><p>ჰაერის ტემპერატურა და ტენიანობა (RH), ფოთლის სისველე, ნალექი, ქარი, მზის რადიაცია, ნიადაგის ტემპერატურა და ტენიანობა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge კვანძები &amp; LoRa ქსელი</h5><p>ESP32 + SX1262, მზის პანელი + BMS აკუმულატორი, IP67 კორპუსი. დაგეგმილი საწყისი ბადე: <code>2.5 m × 1.5 m</code> (საველე RF ტესტით გადასამოწმებელი).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>დრონით კარტოგრაფირება &amp; 3D</h5><p>გეორეფერენსირებული ორთოფოტო, DSM/DTM რელიეფის მოდელები, 3D წერტილოვანი ღრუბელი/მეში და ბლოკ-რიგების რუკა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>დაავადებების პროგნოზული ფენა</h5><p>ზონირებული ალბათური მოდელები და ახსნადი რისკ-ფაქტორები: <b>ჭრაქი</b> (<i>P. viticola</i>), <b>ნაცარი</b> (<i>E. necator</i>) და <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>ინტერაქტიული 4D ციფრული ტყუპი</h5><p>სივრცე + დრო: რელიეფი, ვაზის რიგები, სენსორების ფენა, მიკროკლიმატის ველები, დროითი სლაიდერი და რისკის სითბური რუკები.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>გადაწყვეტილების მხარდაჭერა</h5><p>საველე შემოწმებების პრიორიტეტიზაცია, ადრეული გაფრთხილებები და პრევენციული ღონისძიებების დაგეგმვა ადამიანის დამტკიცებით.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">გურიის სპეციფიკური გამოწვევები</div> <ul class=\"vm-list\"> <li>მაღალი ტენიანობა და ხშირი შემოდგომის ნალექები</li> <li>ჭრაქის, ნაცრისა და Botrytis-ის მაღალი რისკი</li> <li>მკვრივი ვარჯი და ლოკალური მიკროკლიმატური ჯიბეები</li> <li>რელიეფითა და რიგებით გამოწვეული RF დაფარვის ცვალებადობა</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa ტოპოლოგია &amp; BOM სტრუქტურა</div> <ul class=\"vm-list\"> <li><b>ტოპოლოგია:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN ტესტირების ეტაპზე)</li> <li><b>მდგრადობა:</b> Store-and-forward კავშირის წყვეტისას, მზის ავტონომია და კვანძების დიაგნოსტიკა</li> <li><b>BOM ჯგუფები:</b> სენსორული კვანძები · მზის კვება · მეტეოსადგურები · კარიბჭე/Backhaul · დრონი &amp; სერვერი</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფაზიანი განვითარების გზამკვლევი</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>საველე აზომვა</strong><small>საზღვრები, რელიეფი, რიგები და საბაზისო ორთოფოტო</small></div> <div class=\"vm-step\"><span>02</span><strong>სენსორული პილოტი</strong><small>ESP32/SX1262 კვანძები, მეტეო და LoRa დაფარვის ტესტი</small></div> <div class=\"vm-step\"><span>03</span><strong>ტელემეტრიის ბირთვი</strong><small>დროითი შენახვა, QC და მოწყობილობების მონიტორინგი</small></div> <div class=\"vm-step\"><span>04</span><strong>რისკის მოდელები</strong><small>ლოკალური კალიბრაცია, ზონები და ადრეული გაფრთხილებები</small></div> <div class=\"vm-step\"><span>05</span><strong>4D ციფრული ტყუპი</strong><small>3D მოდელი, დროითი სლაიდერი და სითბური რუკები</small></div> <div class=\"vm-step\"><span>06</span><strong>რობოტიკის ინტეგრაცია</strong><small>დრონისა და სახმელეთო როვერის ავტონომიური აღქმა</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">საიმედოობა ავტონომიურობაზე წინ</span> <span class=\"vm-pr-pill\">ლოკალური კალიბრაცია</span> <span class=\"vm-pr-pill\">ახსნადი რისკ-ფაქტორები</span> <span class=\"vm-pr-pill\">მოდულური მასშტაბირება</span> <span class=\"vm-pr-pill\">ადამიანის საბოლოო კონტროლი</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>საინჟინრო პრინციპი:</b> პროგნოზული მოდელები წარმოადგენს აგრონომიული გადაწყვეტილების მხარდაჭერას და არა ლაბორატორიულ დიაგნოზს ან ავტომატური შეწამვლის ბრძანებას.</span> </div> </div>",
+        "en": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">“Where 20-year heritage Chkhaveri terroir meets 4D spatial intelligence.”</div> <p class=\"vm-quote-sub\">A living digital model of the vineyard that measures field conditions, tracks change across time, and grounds viticultural decisions in explainable data.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Location</span><span class=\"vm-stat-v\">Bakhvi, Guria</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Scale</span><span class=\"vm-stat-v\">5–6 Hectares</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Vine Count</span><span class=\"vm-stat-v\">~10,000 Vines</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Interface</span><span class=\"vm-stat-v\">4D Digital Twin</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 Viral Hook &amp; Luxury Positioning</div> <ul class=\"vm-list\"> <li><b>Viral Moment:</b> Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red days before any leaf spots appear.</li> <li><b>Dark Psych Angle:</b> Heritage Fear &amp; Terroir Prestige—turns rare vintage protection and QR bottle provenance into export price power.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 Business Model &amp; Sticky Moat</div> <ul class=\"vm-list\"> <li><b>Who Pays &amp; Pricing:</b> Export wineries, luxury estates &amp; agri-grants ($4,500–$12,000 hardware kit + $350–$850/mo 4D Twin SaaS).</li> <li><b>Moat:</b> Physical LoRa mesh, custom DSM/DTM topography, and multi-season locally calibrated fungal curves.</li> </ul> </div> </div> <!-- VINE-MIND-DEAL --><div class=\"vm-two-col\"><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">🎯 Viral Hook &amp; Luxury Positioning</div><ul class=\"vm-list\"><li><b>Viral Moment:</b> Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red 72h before any leaf spot appears.</li><li><b>Dark Psych Angle:</b> Heritage Fear &amp; Terroir Prestige—digital vintage provenance turns rare bottles into higher-margin exports.</li></ul></div><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">💰 Business Model &amp; Sticky Moat</div><ul class=\"vm-list\"><li><b>Who Pays &amp; Pricing:</b> Luxury wineries, estates &amp; agri-grants ($4.5k–$12k hardware kit + $350–$850/mo 4D Twin SaaS).</li><li><b>Moat:</b> Physical LoRa mesh, custom DSM/DTM terrain geometry, and multi-season locally calibrated pathogen curves.</li></ul></div></div> <div class=\"vm-block\"> <div class=\"vm-section-title\">Varietal Footprint &amp; System Context</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>Chkhaveri</strong><span>~5,000 vines</span><em>Main established heritage block</em></div> <div class=\"vm-var\"><strong>Tsolikouri</strong><span>~4,000 vines</span><em>Newer planting</em></div> <div class=\"vm-var\"><strong>Tsitska</strong><span>~1,000 vines</span><em>Newer planting</em></div> </div> <p class=\"vm-body-text\">Low-power field nodes and weather stations continuously capture air, canopy, and soil telemetry. An <b>ESP32 + SX1262 LoRa</b> radio network links micro-zones across the terrain, fusing sensor streams with drone orthomosaics, DSM/DTM elevation surfaces, and 3D reconstruction inside a spatio-temporal 4D twin.</p> <p class=\"vm-note-muted\">Long-term expansion considers scaling the Chkhaveri block toward ~10,000 vines (baseline footprint remains ~10,000 vines total across all three varieties).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Layer Technical Architecture</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>Field Sensors &amp; Weather Stations</h5><p>Air temperature, relative humidity, leaf wetness, rainfall, wind speed/direction, solar radiation, and soil temperature/moisture.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge Nodes &amp; LoRa Network</h5><p>ESP32 + SX1262 transceiver, solar + BMS autonomy, IP67 enclosures. Earlier layout parameter: <code>2.5 m × 1.5 m</code> (pending on-site RF validation).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>Drone Mapping &amp; 3D Reconstruction</h5><p>Georeferenced orthomosaic, Digital Surface/Terrain Models (DSM/DTM), 3D point cloud/mesh, and row-level block geometry.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>Predictive Disease Modeling</h5><p>Zonal probabilistic forecasts &amp; explainable drivers for <b>Downy Mildew</b> (<i>P. viticola</i>), <b>Powdery Mildew</b> (<i>E. necator</i>), and <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>Interactive 4D Digital Twin</h5><p>3D terrain &amp; vine rows + time slider: live/historical telemetry timelines, microclimate fields, and spatial disease-risk heatmaps.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>Agronomic Decision Support</h5><p>Prioritized field scouting, early-warning notifications, and preventive intervention planning under human oversight.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">Guria Site-Specific Challenges</div> <ul class=\"vm-list\"> <li>High ambient humidity &amp; frequent autumn rainfall</li> <li>Elevated pressure from downy mildew, powdery mildew &amp; Botrytis</li> <li>Dense canopy creating distinct internal microclimate pockets</li> <li>Terrain &amp; vine-row geometry impacting RF link budgets</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa Topology &amp; 5-Group BOM Scope</div> <ul class=\"vm-list\"> <li><b>Topology:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN selected after site RF survey)</li> <li><b>Resilience:</b> Store-and-forward outage buffering, solar autonomy &amp; per-node health monitoring</li> <li><b>BOM Scope:</b> Sensor Nodes · Solar/Battery Power · Weather Stations · Gateways/Backhaul · Drone &amp; Central Compute</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Phase Development Roadmap</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>Site Survey</strong><small>Boundaries, terrain, row map &amp; baseline orthomosaic</small></div> <div class=\"vm-step\"><span>02</span><strong>Network Pilot</strong><small>ESP32/SX1262 pilot nodes, weather station &amp; RF map</small></div> <div class=\"vm-step\"><span>03</span><strong>Data Platform</strong><small>Time-series ingestion, QC &amp; hardware health dashboards</small></div> <div class=\"vm-step\"><span>04</span><strong>Risk Models</strong><small>Locally calibrated probability zones &amp; early warnings</small></div> <div class=\"vm-step\"><span>05</span><strong>4D Digital Twin</strong><small>3D spatial twin, time slider &amp; risk heatmaps</small></div> <div class=\"vm-step\"><span>06</span><strong>Field Robotics</strong><small>Drone &amp; ground-rover perception feeding twin updates</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">Reliability before autonomy</span> <span class=\"vm-pr-pill\">Local-data calibration</span> <span class=\"vm-pr-pill\">Explainable risk factors</span> <span class=\"vm-pr-pill\">Modular scaling</span> <span class=\"vm-pr-pill\">Human oversight</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>Safety Guardrail:</b> Predictive models provide agronomic decision support—they are not laboratory diagnoses or autonomous spraying commands.</span> </div> </div>"
+      },
+      "detail_clean": {
+        "ge": "VINE-MIND-06 • TERROIR INTELLIGENCE\n „სადაც 20-წლიანი გურული ჩხავერის ტრადიცია ხვდება 4D სივრცით ინტელექტს.“\n ვენახის ცოცხალი ციფრული მოდელი, რომელიც რეალურ გარემოს ზომავს, ცვლილებებს დროში აღრიცხავს და აგრონომიულ გადაწყვეტილებებს გაზომვადი მონაცემებით ამყარებს.\n\n  ლოკაციაბახვი, გურია\n ფართობი5–6 ჰა\n სულ ვაზი~10,000 ძირი\n ინტერფეისი4D ციფრული ტყუპი\n\n   🎯 ვირუსული ჰუკი & ლუქს პოზიციონირება\n  ვირუსული ეფექტი: გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკის ზონა 72 საათით ადრე, სანამ ფოთოლს ლაქა გაუჩნდება.\n ფსიქოლოგიური ბერკეტი: მემკვიდრეობის დაცვა & ტერუარის პრესტიჟი — კოლექციური ღვინის ბოთლზე QR-ით მიბმული სეზონის ციფრული პასპორტი ზრდის ექსპორტის ფასს.\n\n  💰 ბიზნეს მოდელი & წებოვნება (Moat)\n  ვინ იხდის & რამდენს: ექსპორტზე ორიენტირებული მარნები და აგრო-გრანტები ($4,500–$12,000 სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).\n Moat: ველზე დამონტაჟებული LoRa კვანძები, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.\n\n 🎯 ვირუსული ჰუკი & ლუქს პოზიციონირება\nვირუსული მომენტი: გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკი 72 საათით ადრე, სანამ ფოთოლს ლაქა გაუჩნდება.\nფსიქოლოგიური ბერკეტი: მემკვიდრეობის დაცვა & ტერუარის პრესტიჟი — სეზონის ციფრული პასპორტი ზრდის კოლექციური ღვინის ექსპორტის ფასს.\n\n💰 ბიზნეს მოდელი & წებოვნება (Moat)\nვინ იხდის & ფასი: პრემიუმ მარნები & აგრო-გრანტები ($4.5k–$12k სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).\nMoat: საველე LoRa ქსელი, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.\n\n  ვაზის ჯიშური სტრუქტურა & სრული კონტექსტი\n  ჩხავერი~5,000 ძირიძირითადი არსებული მასივი\n ცოლიკოური~4,000 ძირიახალი ნარგაობა\n ციცქა~1,000 ძირიახალი ნარგაობა\n\n ენერგოეფექტური სენსორული კვანძები და მეტეოსადგურები უწყვეტად აგროვებს გარემოსა და ნიადაგის პარამეტრებს. LoRa (ESP32 + SX1262) რადიოქსელი აკავშირებს ველის კვანძებს, ხოლო ცენტრალური პლატფორმა ტელემეტრიას აერთიანებს დრონის ორთოფოტოებთან, რელიეფის მოდელებთან (DSM/DTM) და 3D რეკონსტრუქციასთან.\n გრძელვადიან ხედვაში გათვალისწინებულია ჩხავერის მასივის გაფართოება ~10,000 ძირამდე (არ ცვლის მიმდინარე ~10,000 ჯამურ საბაზისო მოცულობას).\n\n  6-ფენიანი ტექნიკური არქიტექტურა\n  01 // FIELD SENSINGსაველე სენსორები & მეტეოსადგურები\nჰაერის ტემპერატურა და ტენიანობა (RH), ფოთლის სისველე, ნალექი, ქარი, მზის რადიაცია, ნიადაგის ტემპერატურა და ტენიანობა.\n\n 02 // EDGE & LORAEdge კვანძები & LoRa ქსელი\nESP32 + SX1262, მზის პანელი + BMS აკუმულატორი, IP67 კორპუსი. დაგეგმილი საწყისი ბადე: 2.5 m × 1.5 m (საველე RF ტესტით გადასამოწმებელი).\n\n 03 // DRONE 3Dდრონით კარტოგრაფირება & 3D\nგეორეფერენსირებული ორთოფოტო, DSM/DTM რელიეფის მოდელები, 3D წერტილოვანი ღრუბელი/მეში და ბლოკ-რიგების რუკა.\n\n 04 // PREDICTIVE AIდაავადებების პროგნოზული ფენა\nზონირებული ალბათური მოდელები და ახსნადი რისკ-ფაქტორები: ჭრაქი (P. viticola), ნაცარი (E. necator) და Botrytis (B. cinerea).\n\n 05 // 4D DIGITAL TWINინტერაქტიული 4D ციფრული ტყუპი\nსივრცე + დრო: რელიეფი, ვაზის რიგები, სენსორების ფენა, მიკროკლიმატის ველები, დროითი სლაიდერი და რისკის სითბური რუკები.\n\n 06 // AGRONOMY OPSგადაწყვეტილების მხარდაჭერა\nსაველე შემოწმებების პრიორიტეტიზაცია, ადრეული გაფრთხილებები და პრევენციული ღონისძიებების დაგეგმვა ადამიანის დამტკიცებით.\n\n   გურიის სპეციფიკური გამოწვევები\n  მაღალი ტენიანობა და ხშირი შემოდგომის ნალექები\n ჭრაქის, ნაცრისა და Botrytis-ის მაღალი რისკი\n მკვრივი ვარჯი და ლოკალური მიკროკლიმატური ჯიბეები\n რელიეფითა და რიგებით გამოწვეული RF დაფარვის ცვალებადობა\n\n  LoRa ტოპოლოგია & BOM სტრუქტურა\n  ტოპოლოგია: Multi-gateway star / star-of-stars (P2P vs LoRaWAN ტესტირების ეტაპზე)\n მდგრადობა: Store-and-forward კავშირის წყვეტისას, მზის ავტონომია და კვანძების დიაგნოსტიკა\n BOM ჯგუფები: სენსორული კვანძები · მზის კვება · მეტეოსადგურები · კარიბჭე/Backhaul · დრონი & სერვერი\n\n  6-ფაზიანი განვითარების გზამკვლევი\n  01საველე აზომვასაზღვრები, რელიეფი, რიგები და საბაზისო ორთოფოტო\n 02სენსორული პილოტიESP32/SX1262 კვანძები, მეტეო და LoRa დაფარვის ტესტი\n 03ტელემეტრიის ბირთვიდროითი შენახვა, QC და მოწყობილობების მონიტორინგი\n 04რისკის მოდელებილოკალური კალიბრაცია, ზონები და ადრეული გაფრთხილებები\n 054D ციფრული ტყუპი3D მოდელი, დროითი სლაიდერი და სითბური რუკები\n 06რობოტიკის ინტეგრაციადრონისა და სახმელეთო როვერის ავტონომიური აღქმა\n\n  საიმედოობა ავტონომიურობაზე წინ ლოკალური კალიბრაცია ახსნადი რისკ-ფაქტორები მოდულური მასშტაბირება ადამიანის საბოლოო კონტროლი\n   საინჟინრო პრინციპი: პროგნოზული მოდელები წარმოადგენს აგრონომიული გადაწყვეტილების მხარდაჭერას და არა ლაბორატორიულ დიაგნოზს ან ავტომატური შეწამვლის ბრძანებას.",
+        "en": "VINE-MIND-06 • TERROIR INTELLIGENCE\n “Where 20-year heritage Chkhaveri terroir meets 4D spatial intelligence.”\n A living digital model of the vineyard that measures field conditions, tracks change across time, and grounds viticultural decisions in explainable data.\n\n  LocationBakhvi, Guria\n Scale5–6 Hectares\n Vine Count~10,000 Vines\n Interface4D Digital Twin\n\n   🎯 Viral Hook & Luxury Positioning\n  Viral Moment: Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red days before any leaf spots appear.\n Dark Psych Angle: Heritage Fear & Terroir Prestige—turns rare vintage protection and QR bottle provenance into export price power.\n\n  💰 Business Model & Sticky Moat\n  Who Pays & Pricing: Export wineries, luxury estates & agri-grants ($4,500–$12,000 hardware kit + $350–$850/mo 4D Twin SaaS).\n Moat: Physical LoRa mesh, custom DSM/DTM topography, and multi-season locally calibrated fungal curves.\n\n 🎯 Viral Hook & Luxury Positioning\nViral Moment: Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red 72h before any leaf spot appears.\nDark Psych Angle: Heritage Fear & Terroir Prestige—digital vintage provenance turns rare bottles into higher-margin exports.\n\n💰 Business Model & Sticky Moat\nWho Pays & Pricing: Luxury wineries, estates & agri-grants ($4.5k–$12k hardware kit + $350–$850/mo 4D Twin SaaS).\nMoat: Physical LoRa mesh, custom DSM/DTM terrain geometry, and multi-season locally calibrated pathogen curves.\n\n  Varietal Footprint & System Context\n  Chkhaveri~5,000 vinesMain established heritage block\n Tsolikouri~4,000 vinesNewer planting\n Tsitska~1,000 vinesNewer planting\n\n Low-power field nodes and weather stations continuously capture air, canopy, and soil telemetry. An ESP32 + SX1262 LoRa radio network links micro-zones across the terrain, fusing sensor streams with drone orthomosaics, DSM/DTM elevation surfaces, and 3D reconstruction inside a spatio-temporal 4D twin.\n Long-term expansion considers scaling the Chkhaveri block toward ~10,000 vines (baseline footprint remains ~10,000 vines total across all three varieties).\n\n  6-Layer Technical Architecture\n  01 // FIELD SENSINGField Sensors & Weather Stations\nAir temperature, relative humidity, leaf wetness, rainfall, wind speed/direction, solar radiation, and soil temperature/moisture.\n\n 02 // EDGE & LORAEdge Nodes & LoRa Network\nESP32 + SX1262 transceiver, solar + BMS autonomy, IP67 enclosures. Earlier layout parameter: 2.5 m × 1.5 m (pending on-site RF validation).\n\n 03 // DRONE 3DDrone Mapping & 3D Reconstruction\nGeoreferenced orthomosaic, Digital Surface/Terrain Models (DSM/DTM), 3D point cloud/mesh, and row-level block geometry.\n\n 04 // PREDICTIVE AIPredictive Disease Modeling\nZonal probabilistic forecasts & explainable drivers for Downy Mildew (P. viticola), Powdery Mildew (E. necator), and Botrytis (B. cinerea).\n\n 05 // 4D DIGITAL TWINInteractive 4D Digital Twin\n3D terrain & vine rows + time slider: live/historical telemetry timelines, microclimate fields, and spatial disease-risk heatmaps.\n\n 06 // AGRONOMY OPSAgronomic Decision Support\nPrioritized field scouting, early-warning notifications, and preventive intervention planning under human oversight.\n\n   Guria Site-Specific Challenges\n  High ambient humidity & frequent autumn rainfall\n Elevated pressure from downy mildew, powdery mildew & Botrytis\n Dense canopy creating distinct internal microclimate pockets\n Terrain & vine-row geometry impacting RF link budgets\n\n  LoRa Topology & 5-Group BOM Scope\n  Topology: Multi-gateway star / star-of-stars (P2P vs LoRaWAN selected after site RF survey)\n Resilience: Store-and-forward outage buffering, solar autonomy & per-node health monitoring\n BOM Scope: Sensor Nodes · Solar/Battery Power · Weather Stations · Gateways/Backhaul · Drone & Central Compute\n\n  6-Phase Development Roadmap\n  01Site SurveyBoundaries, terrain, row map & baseline orthomosaic\n 02Network PilotESP32/SX1262 pilot nodes, weather station & RF map\n 03Data PlatformTime-series ingestion, QC & hardware health dashboards\n 04Risk ModelsLocally calibrated probability zones & early warnings\n 054D Digital Twin3D spatial twin, time slider & risk heatmaps\n 06Field RoboticsDrone & ground-rover perception feeding twin updates\n\n  Reliability before autonomy Local-data calibration Explainable risk factors Modular scaling Human oversight\n   Safety Guardrail: Predictive models provide agronomic decision support—they are not laboratory diagnoses or autonomous spraying commands."
+      },
+      "tags": [
+        "ESP32 / SX1262 LoRa",
+        "4D Digital Twin",
+        "Drone 3D Mapping",
+        "Disease Prediction",
+        "Chkhaveri Terroir",
+        "Bakhvi · Guria",
+        "Solar / IP67"
+      ],
+      "demo_path": "Demo/AgTech/06-vine-mind-chkhaveri-vineyard.html",
+      "demo_folder": "Demo/AgTech",
+      "demo_filename": "06-vine-mind-chkhaveri-vineyard.html",
+      "demo_exists": true,
+      "demo_size_bytes": 169466,
+      "prompt_path": "prompts/06-vine-mind-chkhaveri-vineyard.prompt.md",
+      "prompt_filename": "06-vine-mind-chkhaveri-vineyard.prompt.md"
+    },
+    {
+      "id": "07",
+      "slug": "07-precision-vineyard-systems-suite",
+      "cat": "agtech",
+      "category_meta": {
+        "icon": "🌱",
+        "ge": "AgTech",
+        "en": "AgTech"
+      },
+      "accent_hex": "#10b981",
+      "status": "prototype",
+      "status_label": {
+        "ge": "ინტეგრირებული პროტოტიპი",
+        "en": "Integrated Prototype"
+      },
+      "title": {
+        "ge": "ზუსტი ვენახის სისტემების კომპლექსი — საველე ავტონომია",
+        "en": "Precision Vineyard Systems Suite — Estate Telemetry & Rover"
+      },
+      "summary": {
+        "ge": "გაერთიანებული საველე პლატფორმა: მოდულური NPK სენსორები, 12-კვანძიანი მიკროკლიმატის ქსელი და სახმელეთო როვერი ერთ ეკოსისტემაში.",
+        "en": "Unified field ecosystem integrating modular soil NPK kits, a 12-node solar LoRa microclimate grid, and an autonomous inspection rover."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "ESP32-S3 / LoRa",
+        "12 Solar Nodes",
+        "Soil NPK / Moisture",
+        "Nav2 / SLAM",
+        "RTK GPS"
+      ],
+      "demo_path": "Demo/AgTech/07-precision-vineyard-systems-suite.html",
+      "demo_folder": "Demo/AgTech",
+      "demo_filename": "07-precision-vineyard-systems-suite.html",
+      "demo_exists": true,
+      "demo_size_bytes": 96,
+      "prompt_path": "prompts/07-precision-vineyard-systems-suite.prompt.md",
+      "prompt_filename": "07-precision-vineyard-systems-suite.prompt.md"
+    },
+    {
+      "id": "10",
+      "slug": "10-airnet-industrial-monitoring-controller",
+      "cat": "robotics",
+      "category_meta": {
+        "icon": "⚙️",
+        "ge": "Robotics & Hardware",
+        "en": "Robotics & Hardware"
+      },
+      "accent_hex": "#fb923c",
+      "status": "prototype",
+      "status_label": {
+        "ge": "საინჟინრო აგება",
+        "en": "Engineering Build"
+      },
+      "title": {
+        "ge": "AirNet — ინდუსტრიული დაცვისა და ტელემეტრიის კონტროლერი",
+        "en": "AirNet — Sovereign Industrial Telemetry & Failsafe Box"
+      },
+      "summary": {
+        "ge": "10-არხიანი ინდუსტრიული კონტროლერი კასტომ PCB-ზე: ზღვრული კონტროლი, ავტომატური რელეები და რეზერვირებული SMS განგაში.",
+        "en": "10-channel embedded industrial controller on custom PCB delivering threshold telemetry, relay cutoffs, and cellular SMS alerts."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "ESP32",
+        "10 Sensor Channels",
+        "Custom PCB",
+        "SMS Alerts",
+        "Relay Control"
+      ],
+      "demo_path": "Demo/Robotics-Hardware/10-airnet-industrial-monitoring-controller.html",
+      "demo_folder": "Demo/Robotics-Hardware",
+      "demo_filename": "10-airnet-industrial-monitoring-controller.html",
+      "demo_exists": true,
+      "demo_size_bytes": 103,
+      "prompt_path": "prompts/10-airnet-industrial-monitoring-controller.prompt.md",
+      "prompt_filename": "10-airnet-industrial-monitoring-controller.prompt.md"
+    },
+    {
+      "id": "63",
+      "slug": "63-smart-view-spatial-hospitality",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "active",
+      "status_label": {
+        "ge": "აქტიური სისტემა • 10x ROI",
+        "en": "Active System • 10x ROI"
+      },
+      "title": {
+        "ge": "Smart View — რესტორნის სივრცითი AI & შემოსავლის ძრავა",
+        "en": "Smart View — Spatial Hospitality Intelligence & Revenue Engine"
+      },
+      "summary": {
+        "ge": "რეალურ დროში Edge კომპიუტერული ხედვა რესტორნებისთვის: 7+ კამერის ანალიზი, მისალმების SLA, მაგიდის მკვდარი დრო და ხელის აწევით გამოძახება.",
+        "en": "Real-time Edge CV turning legacy restaurant CCTV into a service-speed brain: monitors 7+ feeds concurrently, greeting SLAs, turnover dead time, and hand-raise summons."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "YOLOv11",
+        "GPU Micro-Batch",
+        "BoT-SORT",
+        "Pose Estimation",
+        "Waiter PWA",
+        "Privacy Blur"
+      ],
+      "demo_path": "Demo/Computer-Vision/63-smart-view-spatial-hospitality.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "63-smart-view-spatial-hospitality.html",
+      "demo_exists": true,
+      "demo_size_bytes": 114,
+      "prompt_path": "prompts/63-smart-view-spatial-hospitality.prompt.md",
+      "prompt_filename": "63-smart-view-spatial-hospitality.prompt.md"
+    },
+    {
+      "id": "11",
+      "slug": "11-smart-gym-ai-fitness",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია / დემო",
+        "en": "Concept / Demo"
+      },
+      "title": {
+        "ge": "Smart Gym — პრემიუმ კლუბის AI ბიომექანიკა",
+        "en": "Smart Gym — Private Club Biomechanics & Retention OS"
+      },
+      "summary": {
+        "ge": "პრემიუმ კლუბების ხედვის სისტემა: ზომავს ვარჯიშის ტექნიკას, ითვლის გამეორებებს და აჩვენებს ტრენაჟორების რეალურ დატვირთვას.",
+        "en": "Privacy-preserving computer vision scoring lifting form, counting reps, and exposing equipment bottlenecks without storing faces."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "YOLOv8",
+        "Pose Estimation",
+        "MediaPipe",
+        "Occupancy AI",
+        "B2B Club SaaS"
+      ],
+      "demo_path": "Demo/Computer-Vision/11-smart-gym-ai-fitness.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "11-smart-gym-ai-fitness.html",
+      "demo_exists": true,
+      "demo_size_bytes": 104,
+      "prompt_path": "prompts/11-smart-gym-ai-fitness.prompt.md",
+      "prompt_filename": "11-smart-gym-ai-fitness.prompt.md"
+    },
+    {
+      "id": "12",
+      "slug": "12-ai-parking-monitor-occupancy",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "prototype",
+      "status_label": {
+        "ge": "პროტოტიპის მიმართულება",
+        "en": "Prototype Direction"
+      },
+      "title": {
+        "ge": "AI პარკინგის ოპერაციული ორაკული",
+        "en": "AI Parking Oracle & Revenue Telemetry"
+      },
+      "summary": {
+        "ge": "სტანდარტული CCTV ნაკადიდან რეალურ დროში თავისუფალი ადგილების, დგომის დროისა და დატვირთვის აღრიცხვა მიწის გათხრის გარეშე.",
+        "en": "Converts ordinary RTSP security feeds into live bay occupancy, dwell monetization, and routing with zero asphalt trenching."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "YOLOv8",
+        "OpenCV",
+        "RTSP Stream",
+        "Slot Mapping",
+        "Zero Retrofit"
+      ],
+      "demo_path": "Demo/Computer-Vision/12-ai-parking-monitor-occupancy.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "12-ai-parking-monitor-occupancy.html",
+      "demo_exists": true,
+      "demo_size_bytes": 94,
+      "prompt_path": "prompts/12-ai-parking-monitor-occupancy.prompt.md",
+      "prompt_filename": "12-ai-parking-monitor-occupancy.prompt.md"
+    },
+    {
+      "id": "13",
+      "slug": "13-real-time-vision-tracking-lab",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "prototype",
+      "status_label": {
+        "ge": "მოქმედი ლაბორატორია",
+        "en": "Working Lab"
+      },
+      "title": {
+        "ge": "რეალური დროის ხედვის & დევნის R&D ლაბორატორია",
+        "en": "Real-Time Vision & Edge SDK Benchmark Lab"
+      },
+      "summary": {
+        "ge": "ვიზუალური გამოთვლების ბენჩმარკ-ლაბორატორია: მრავალობიექტიანი დევნა, სახის ბადე და ჟესტები დაბალ ლატენტობაზე.",
+        "en": "High-speed visual computing lab benchmarking multi-object tracking, 468-point facial meshes, and hand tracking on Edge devices."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "YOLOv8",
+        "DeepSORT",
+        "MediaPipe",
+        "Face Mesh",
+        "Edge SDK"
+      ],
+      "demo_path": "Demo/Computer-Vision/13-real-time-vision-tracking-lab.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "13-real-time-vision-tracking-lab.html",
+      "demo_exists": true,
+      "demo_size_bytes": 95,
+      "prompt_path": "prompts/13-real-time-vision-tracking-lab.prompt.md",
+      "prompt_filename": "13-real-time-vision-tracking-lab.prompt.md"
+    },
+    {
+      "id": "14",
+      "slug": "14-guriago-regional-delivery-platform",
+      "cat": "apps",
+      "category_meta": {
+        "icon": "📱",
+        "ge": "Apps & Platforms",
+        "en": "Apps & Platforms"
+      },
+      "accent_hex": "#f472b6",
+      "status": "concept",
+      "status_label": {
+        "ge": "პროდუქტის კონცეფცია",
+        "en": "Product Concept"
+      },
+      "title": {
+        "ge": "GuriaGo — რეგიონული კომერციისა და ლოგისტიკის მონოპოლია",
+        "en": "GuriaGo — Regional Commerce & Last-Mile Monopoly"
+      },
+      "summary": {
+        "ge": "სამმხრივი რეგიონული კომერციისა და მიტანის არქიტექტურა ოზურგეთისა და სოფლებისთვის: მომხმარებელი, კურიერი და ადმინისტრაცია.",
+        "en": "Three-sided regional commerce and delivery OS engineered for Ozurgeti and surrounding villages, built for patchy cellular coverage."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "React Native",
+        "Dispatch Engine",
+        "Rural Logistics",
+        "Courier Routing",
+        "Local Commerce"
+      ],
+      "demo_path": "Demo/Apps-Platforms/14-guriago-regional-delivery-platform.html",
+      "demo_folder": "Demo/Apps-Platforms",
+      "demo_filename": "14-guriago-regional-delivery-platform.html",
+      "demo_exists": true,
+      "demo_size_bytes": 98,
+      "prompt_path": "prompts/14-guriago-regional-delivery-platform.prompt.md",
+      "prompt_filename": "14-guriago-regional-delivery-platform.prompt.md"
+    },
+    {
+      "id": "15",
+      "slug": "15-smart-stadium-digital-ecosystem",
+      "cat": "apps",
+      "category_meta": {
+        "icon": "📱",
+        "ge": "Apps & Platforms",
+        "en": "Apps & Platforms"
+      },
+      "accent_hex": "#f472b6",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეპტუალური დიზაინი",
+        "en": "Concept Design"
+      },
+      "title": {
+        "ge": "ჭკვიანი სტადიონი — Matchday შემოსავლის ექსპერტ-სისტემა",
+        "en": "Smart Stadium — Matchday Revenue & Crowd OS"
+      },
+      "summary": {
+        "ge": "ციფრული სტადიონის ეკოსისტემა: ელექტრონული ბილეთები, ტურნიკეტების გამტარობა, სერვისები და IoT ტელემეტრია ერთ PWA-ში.",
+        "en": "Digital venue platform connecting live match schedules, in-seat concession services, e-ticketing, and stadium crowd telemetry."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Mobile PWA",
+        "Event Telemetry",
+        "Fan Commerce",
+        "Crowd Flow",
+        "IoT Venue"
+      ],
+      "demo_path": "Demo/Apps-Platforms/15-smart-stadium-digital-ecosystem.html",
+      "demo_folder": "Demo/Apps-Platforms",
+      "demo_filename": "15-smart-stadium-digital-ecosystem.html",
+      "demo_exists": true,
+      "demo_size_bytes": 105204,
+      "prompt_path": "prompts/15-smart-stadium-digital-ecosystem.prompt.md",
+      "prompt_filename": "15-smart-stadium-digital-ecosystem.prompt.md"
+    },
+    {
+      "id": "16",
+      "slug": "16-nino-driving-school-ai",
+      "cat": "apps",
+      "category_meta": {
+        "icon": "📱",
+        "ge": "Apps & Platforms",
+        "en": "Apps & Platforms"
+      },
+      "accent_hex": "#f472b6",
+      "status": "concept",
+      "status_label": {
+        "ge": "პროდუქტის დიზაინი",
+        "en": "Product Design"
+      },
+      "title": {
+        "ge": "Nino ავტოსკოლა — ქართული AI მართვის ინსტრუქტორი",
+        "en": "Nino Driving School — Georgian AI Exam Copilot"
+      },
+      "summary": {
+        "ge": "მართვის სწავლების პლატფორმა ქართულენოვანი ხმოვანი ასისტენტით, 3 საგამოცდო GPS მარშრუტითა და შეცდომების ავტომატური შეფასებით.",
+        "en": "Driving coach tablet app featuring real-time Georgian voice guidance across official exam routes with automated error scoring."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Georgian Voice",
+        "3 Exam Routes",
+        "Tablet Interface",
+        "GPS Tracking",
+        "Error Scoring"
+      ],
+      "demo_path": "Demo/Apps-Platforms/16-nino-driving-school-ai.html",
+      "demo_folder": "Demo/Apps-Platforms",
+      "demo_filename": "16-nino-driving-school-ai.html",
+      "demo_exists": true,
+      "demo_size_bytes": 107,
+      "prompt_path": "prompts/16-nino-driving-school-ai.prompt.md",
+      "prompt_filename": "16-nino-driving-school-ai.prompt.md"
+    },
+    {
+      "id": "17",
+      "slug": "17-mindbar-ai-robotic-coffee",
+      "cat": "robotics",
+      "category_meta": {
+        "icon": "⚙️",
+        "ge": "Robotics & Hardware",
+        "en": "Robotics & Hardware"
+      },
+      "accent_hex": "#fb923c",
+      "status": "concept",
+      "status_label": {
+        "ge": "GITA-ს საგრანტო კონცეფცია",
+        "en": "GITA Grant Concept"
+      },
+      "title": {
+        "ge": "MindBar — ვირუსული რობოტიზებული ყავის ბარი",
+        "en": "MindBar — Autonomous Robotic Coffee Spectacle"
+      },
+      "summary": {
+        "ge": "სასმელების მომზადების ავტონომიური რობოტული კიოსკი სენსორული შეკვეთით, კინემატიკითა და რიგების ჭკვიანი მართვით.",
+        "en": "Automated robotic beverage kiosk uniting touch ordering, multi-axis industrial arm kinematics, and smart queue throughput."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Robotics Kinematics",
+        "Touchscreen Kiosk",
+        "GITA Grant",
+        "Food Automation",
+        "Mechatronics"
+      ],
+      "demo_path": "Demo/Robotics-Hardware/17-mindbar-ai-robotic-coffee.html",
+      "demo_folder": "Demo/Robotics-Hardware",
+      "demo_filename": "17-mindbar-ai-robotic-coffee.html",
+      "demo_exists": true,
+      "demo_size_bytes": 100,
+      "prompt_path": "prompts/17-mindbar-ai-robotic-coffee.prompt.md",
+      "prompt_filename": "17-mindbar-ai-robotic-coffee.prompt.md"
+    },
+    {
+      "id": "18",
+      "slug": "18-drone-mapping-3d-reconstruction",
+      "cat": "science",
+      "category_meta": {
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science & Math"
+      },
+      "accent_hex": "#a78bfa",
+      "status": "rnd",
+      "status_label": {
+        "ge": "აქტიური კვლევა (R&D)",
+        "en": "Active R&D"
+      },
+      "title": {
+        "ge": "დრონით კარტოგრაფია & სუბ-სანტიმეტრიანი 3D რეალობა",
+        "en": "Drone Reality Capture & 3D Asset Twins"
+      },
+      "summary": {
+        "ge": "სივრცითი რეკონსტრუქციის კონვეიერი: დრონის ფოტოების გარდაქმნა წერტილოვან ღრუბლებად, DSM/DTM რელიეფად და 3D მეშებად.",
+        "en": "Spatial reconstruction pipeline transforming aerial UAV captures into dense point clouds, DSM/DTM elevation surfaces, and 3D meshes."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "UAV Photogrammetry",
+        "COLMAP",
+        "RealityCapture",
+        "Point Clouds",
+        "Blender 3D"
+      ],
+      "demo_path": "Demo/Science-Math/18-drone-mapping-3d-reconstruction.html",
+      "demo_folder": "Demo/Science-Math",
+      "demo_filename": "18-drone-mapping-3d-reconstruction.html",
+      "demo_exists": true,
+      "demo_size_bytes": 104919,
+      "prompt_path": "prompts/18-drone-mapping-3d-reconstruction.prompt.md",
+      "prompt_filename": "18-drone-mapping-3d-reconstruction.prompt.md"
+    },
+    {
+      "id": "19",
+      "slug": "19-robotic-arm-cycloidal-drive",
+      "cat": "robotics",
+      "category_meta": {
+        "icon": "⚙️",
+        "ge": "Robotics & Hardware",
+        "en": "Robotics & Hardware"
+      },
+      "accent_hex": "#fb923c",
+      "status": "rnd",
+      "status_label": {
+        "ge": "საინჟინრო კვლევა (R&D)",
+        "en": "Engineering R&D"
+      },
+      "title": {
+        "ge": "ციკლოიდური ამძრავები & სუვერენული რობოტული მკლავი",
+        "en": "Zero-Backlash Cycloidal Drives & Robotic Arm IP"
+      },
+      "summary": {
+        "ge": "მექანიკური CAD და მართვის სისტემა უკუდარტყმის გარეშე მომუშავე ციკლოიდური რედუქტორებისა და მრავალღერძიანი მკლავებისთვის.",
+        "en": "Mechanical CAD, custom cycloidal tooth geometry, and closed-loop C++ motor control for zero-backlash robotic manipulators."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Cycloidal Drives",
+        "Inverse Kinematics",
+        "CAD (.STEP)",
+        "3D Printing",
+        "PID Motor Control"
+      ],
+      "demo_path": "Demo/Robotics-Hardware/19-robotic-arm-cycloidal-drive.html",
+      "demo_folder": "Demo/Robotics-Hardware",
+      "demo_filename": "19-robotic-arm-cycloidal-drive.html",
+      "demo_exists": true,
+      "demo_size_bytes": 105,
+      "prompt_path": "prompts/19-robotic-arm-cycloidal-drive.prompt.md",
+      "prompt_filename": "19-robotic-arm-cycloidal-drive.prompt.md"
+    },
+    {
+      "id": "20",
+      "slug": "20-universe-clock-cosmic-solar",
+      "cat": "science",
+      "category_meta": {
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science & Math"
+      },
+      "accent_hex": "#a78bfa",
+      "status": "concept",
+      "status_label": {
+        "ge": "სამეცნიერო ვიზუალიზაცია",
+        "en": "Science Visualization"
+      },
+      "title": {
+        "ge": "Universe Clock — სამყაროს 3D მექანიკური ქრონოლოგია",
+        "en": "Universe Clock — 3D Mechanical Cosmic Exhibit"
+      },
+      "summary": {
+        "ge": "ინტერაქტიული 3D WebGL სამეცნიერო პლატფორმა, რომელიც კოსმოსის 13.8 მილიარდწლიან ევოლუციას მექანიკური კბილანებით აცოცხლებს.",
+        "en": "Interactive 3D science-communication engine visualizing 13.8 billion years of cosmic history through precision mechanical clockwork."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Astrophysics",
+        "Three.js 3D",
+        "Cosmological Models",
+        "Blender CAD",
+        "Interactive Exhibit"
+      ],
+      "demo_path": "Demo/Science-Math/20-universe-clock-cosmic-solar.html",
+      "demo_folder": "Demo/Science-Math",
+      "demo_filename": "20-universe-clock-cosmic-solar.html",
+      "demo_exists": true,
+      "demo_size_bytes": 109,
+      "prompt_path": "prompts/20-universe-clock-cosmic-solar.prompt.md",
+      "prompt_filename": "20-universe-clock-cosmic-solar.prompt.md"
+    },
+    {
+      "id": "21",
+      "slug": "21-mathematical-physical-simulation-lab",
+      "cat": "science",
+      "category_meta": {
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science & Math"
+      },
+      "accent_hex": "#a78bfa",
+      "status": "prototype",
+      "status_label": {
+        "ge": "კვლევითი ლაბორატორია",
+        "en": "Research Lab"
+      },
+      "title": {
+        "ge": "ქაოსისა და ფიზიკური სიმულაციების ვირუსული ლაბორატორია",
+        "en": "Chaos & Nonlinear Physics Simulation Lab"
+      },
+      "summary": {
+        "ge": "ინტერაქტიული სიმულაციები: არაწრფივი დინამიკა, ფურიეს ეპიციკლები, მაგნიტური ქანქარა და ორბიტალური მექანიკა.",
+        "en": "Interactive browser simulations of nonlinear chaos, Fourier epicycles, magnetic pendulums, and orbital mechanics."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Fourier Series",
+        "Magnetic Pendulum",
+        "Chaos Theory",
+        "Runge-Kutta",
+        "NumPy / SciPy"
+      ],
+      "demo_path": "Demo/Science-Math/21-mathematical-physical-simulation-lab.html",
+      "demo_folder": "Demo/Science-Math",
+      "demo_filename": "21-mathematical-physical-simulation-lab.html",
+      "demo_exists": true,
+      "demo_size_bytes": 102,
+      "prompt_path": "prompts/21-mathematical-physical-simulation-lab.prompt.md",
+      "prompt_filename": "21-mathematical-physical-simulation-lab.prompt.md"
+    },
+    {
+      "id": "22",
+      "slug": "22-wildtrack-wildlife-observation-pwa",
+      "cat": "apps",
+      "category_meta": {
+        "icon": "📱",
+        "ge": "Apps & Platforms",
+        "en": "Apps & Platforms"
+      },
+      "accent_hex": "#f472b6",
+      "status": "concept",
+      "status_label": {
+        "ge": "პროდუქტის კონცეფცია",
+        "en": "Product Concept"
+      },
+      "title": {
+        "ge": "WildTrack — ბიომრავალფეროვნების ოფლაინ-სუვერენული PWA",
+        "en": "WildTrack — Sovereign Offline Biodiversity PWA"
+      },
+      "summary": {
+        "ge": "ოფლაინ-პირველი PWA ბიოლოგებისთვის: GPS კოორდინატები, ფოტოები და ქართული ტაქსონომია კავშირის არარსებობისას.",
+        "en": "Offline-first progressive web app for field biologists logging GPS wildlife sightings with full Georgian localization."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Offline PWA",
+        "Geospatial Logs",
+        "Georgian UI",
+        "Species Catalog",
+        "Bio Mapping"
+      ],
+      "demo_path": "Demo/Apps-Platforms/22-wildtrack-wildlife-observation-pwa.html",
+      "demo_folder": "Demo/Apps-Platforms",
+      "demo_filename": "22-wildtrack-wildlife-observation-pwa.html",
+      "demo_exists": true,
+      "demo_size_bytes": 105,
+      "prompt_path": "prompts/22-wildtrack-wildlife-observation-pwa.prompt.md",
+      "prompt_filename": "22-wildtrack-wildlife-observation-pwa.prompt.md"
+    },
+    {
+      "id": "24",
+      "slug": "24-bakhmaro-mountain-guide-local",
+      "cat": "apps",
+      "category_meta": {
+        "icon": "📱",
+        "ge": "Apps & Platforms",
+        "en": "Apps & Platforms"
+      },
+      "accent_hex": "#f472b6",
+      "status": "concept",
+      "status_label": {
+        "ge": "პროდუქტის კონცეფცია",
+        "en": "Product Concept"
+      },
+      "title": {
+        "ge": "Bakhmaro OS — კურორტის AI კონსიერჟი & უძრავი ქონება",
+        "en": "Bakhmaro OS — Alpine Concierge & Property Marketplace"
+      },
+      "summary": {
+        "ge": "მრავალფუნქციური პლატფორმა ბახმაროსთვის: ტურისტული მეგზური, AI ჩატი, სოკოს იდენტიფიკატორი, ცხენებით ტური და უძრავი ქონება.",
+        "en": "Multi-feature alpine OS for Bakhmaro combining travel guide, safety-disclaimed mushroom ID, AI concierge, horse tours, and property listings."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Alpine Guide",
+        "Mushroom AI",
+        "AI Concierge",
+        "Horse Tours",
+        "Property Market"
+      ],
+      "demo_path": "Demo/Apps-Platforms/24-bakhmaro-mountain-guide-local.html",
+      "demo_folder": "Demo/Apps-Platforms",
+      "demo_filename": "24-bakhmaro-mountain-guide-local.html",
+      "demo_exists": true,
+      "demo_size_bytes": 111,
+      "prompt_path": "prompts/24-bakhmaro-mountain-guide-local.prompt.md",
+      "prompt_filename": "24-bakhmaro-mountain-guide-local.prompt.md"
+    },
+    {
+      "id": "26",
+      "slug": "26-hydroponic-ai-farming-controller",
+      "cat": "agtech",
+      "category_meta": {
+        "icon": "🌱",
+        "ge": "AgTech",
+        "en": "AgTech"
+      },
+      "accent_hex": "#10b981",
+      "status": "rnd",
+      "status_label": {
+        "ge": "ექსპერიმენტული აგება",
+        "en": "Experimentation"
+      },
+      "title": {
+        "ge": "ჰიდროპონიკის ავტონომიური pH/EC კონტროლერი",
+        "en": "Closed-Loop Hydroponic Nutrient Autopilot"
+      },
+      "summary": {
+        "ge": "დახურული ციკლის აგრო-კონტროლერი საკვები ხსნარის (pH & EC), ტემპერატურისა და განათების ავტომატური რეგულირებისთვის.",
+        "en": "Closed-loop controlled-environment controller automating pH/EC sensing, peristaltic nutrient dosing, and lighting cycles."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Hydroponics",
+        "pH / EC Probes",
+        "Peristaltic Dosing",
+        "Closed-Loop",
+        "ESP32"
+      ],
+      "demo_path": "Demo/AgTech/26-hydroponic-ai-farming-controller.html",
+      "demo_folder": "Demo/AgTech",
+      "demo_filename": "26-hydroponic-ai-farming-controller.html",
+      "demo_exists": true,
+      "demo_size_bytes": 96,
+      "prompt_path": "prompts/26-hydroponic-ai-farming-controller.prompt.md",
+      "prompt_filename": "26-hydroponic-ai-farming-controller.prompt.md"
+    },
+    {
+      "id": "28",
+      "slug": "28-rc-aircraft-car-drone",
+      "cat": "robotics",
+      "category_meta": {
+        "icon": "⚙️",
+        "ge": "Robotics & Hardware",
+        "en": "Robotics & Hardware"
+      },
+      "accent_hex": "#fb923c",
+      "status": "rnd",
+      "status_label": {
+        "ge": "საინჟინრო ლაბორატორია",
+        "en": "Engineering Lab"
+      },
+      "title": {
+        "ge": "კასტომ დრონებისა და საფრენი აპარატების ინჟინერია",
+        "en": "Bespoke UAV Airframe & Flight Telemetry Engineering"
+      },
+      "summary": {
+        "ge": "აეროდინამიკური მოდელირება, კარბონის კონსტრუქცია, წევის გათვლა და Failsafe რადიოკონტროლი სპეც-დრონებისა და მოდელებისთვის.",
+        "en": "Aerodynamic modeling, carbon fabrication, thrust-curve tuning, and hardened RF telemetry for bespoke UAVs and vehicles."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Flight Controllers",
+        "Aerodynamics",
+        "BLDC / ESC",
+        "RF Telemetry",
+        "Carbon Chassis"
+      ],
+      "demo_path": "Demo/Robotics-Hardware/28-rc-aircraft-car-drone.html",
+      "demo_folder": "Demo/Robotics-Hardware",
+      "demo_filename": "28-rc-aircraft-car-drone.html",
+      "demo_exists": true,
+      "demo_size_bytes": 100,
+      "prompt_path": "prompts/28-rc-aircraft-car-drone.prompt.md",
+      "prompt_filename": "28-rc-aircraft-car-drone.prompt.md"
+    },
+    {
+      "id": "29",
+      "slug": "29-smart-sensor-product-kits",
+      "cat": "robotics",
+      "category_meta": {
+        "icon": "⚙️",
+        "ge": "Robotics & Hardware",
+        "en": "Robotics & Hardware"
+      },
+      "accent_hex": "#fb923c",
+      "status": "rnd",
+      "status_label": {
+        "ge": "პროდუქტის ხაზის R&D",
+        "en": "Product Line R&D"
+      },
+      "title": {
+        "ge": "ჭკვიანი სენსორული ნაკრებები — Pro-Grade STEM ეკოსისტემა",
+        "en": "Smart Sensor Kits — Aerospace-Grade STEM Ecosystem"
+      },
+      "summary": {
+        "ge": "სტანდარტიზებული მოდულური სენსორული პლატები I2C ჰედერებით, გამძლე კორპუსებითა და ბრაუზერიდან კოდის გაშვებით.",
+        "en": "Standardized modular sensor PCBs with universal I2C headers, ruggedized enclosures, and instant browser-based code execution."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Modular PCB",
+        "Plug & Play",
+        "STEM Kits",
+        "Browser Runner",
+        "Custom Enclosures"
+      ],
+      "demo_path": "Demo/Robotics-Hardware/29-smart-sensor-product-kits.html",
+      "demo_folder": "Demo/Robotics-Hardware",
+      "demo_filename": "29-smart-sensor-product-kits.html",
+      "demo_exists": true,
+      "demo_size_bytes": 101839,
+      "prompt_path": "prompts/29-smart-sensor-product-kits.prompt.md",
+      "prompt_filename": "29-smart-sensor-product-kits.prompt.md"
+    },
+    {
+      "id": "30",
+      "slug": "30-eeg-brain-computer-interface-bci",
+      "cat": "neuro",
+      "category_meta": {
+        "icon": "🧠",
+        "ge": "NeuroTech",
+        "en": "NeuroTech"
+      },
+      "accent_hex": "#2dd4bf",
+      "status": "rnd",
+      "status_label": {
+        "ge": "ნეიროტექნოლოგიური კვლევა",
+        "en": "NeuroTech Frontier"
+      },
+      "title": {
+        "ge": "EEG & BCI — კოგნიტური ტელემეტრიის ინტერფეისი",
+        "en": "EEG & Brain-Computer Interface — Cognitive Telemetry"
+      },
+      "summary": {
+        "ge": "EEG სიგნალის მიღება, FFT სპექტრული ანალიზი, არტეფაქტების გაწმენდა და მენტალური მდგომარეობის ML კლასიფიკაცია.",
+        "en": "Real-time EEG acquisition, FFT spectral analysis, artifact filtering, and ML classification of raw brainwaves."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "EEG Telemetry",
+        "FFT Spectrum",
+        "Alpha/Theta",
+        "Neuro-AI",
+        "Signal Filtering"
+      ],
+      "demo_path": "Demo/NeuroTech/30-eeg-brain-computer-interface-bci.html",
+      "demo_folder": "Demo/NeuroTech",
+      "demo_filename": "30-eeg-brain-computer-interface-bci.html",
+      "demo_exists": true,
+      "demo_size_bytes": 91871,
+      "prompt_path": "prompts/30-eeg-brain-computer-interface-bci.prompt.md",
+      "prompt_filename": "30-eeg-brain-computer-interface-bci.prompt.md"
+    },
+    {
+      "id": "31",
+      "slug": "31-neuro-ai-cognitive-systems-architecture",
+      "cat": "neuro",
+      "category_meta": {
+        "icon": "🧠",
+        "ge": "NeuroTech",
+        "en": "NeuroTech"
+      },
+      "accent_hex": "#2dd4bf",
+      "status": "rnd",
+      "status_label": {
+        "ge": "ფუნდამენტური კვლევა",
+        "en": "Frontier Research"
+      },
+      "title": {
+        "ge": "ნეირო-AI — პოსტ-ტრანსფორმერული კოგნიტური არქიტექტურა",
+        "en": "Neuro-AI — Post-Transformer Cognitive Architecture"
+      },
+      "summary": {
+        "ge": "ფუნდამენტური კვლევა ბიოლოგიური ნეიროდინამიკის, პროგნოზული კოდირებისა და ემბოდიდ კოგნიტური არქიტექტურების გარშემო.",
+        "en": "Theoretical research uniting biological neural dynamics, predictive coding, and spike-timing physics into embodied AI."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Embodied AI",
+        "Predictive Coding",
+        "Cognitive Models",
+        "Biological AI",
+        "Spike Timing"
+      ],
+      "demo_path": "Demo/NeuroTech/31-neuro-ai-cognitive-systems-architecture.html",
+      "demo_folder": "Demo/NeuroTech",
+      "demo_filename": "31-neuro-ai-cognitive-systems-architecture.html",
+      "demo_exists": true,
+      "demo_size_bytes": 105,
+      "prompt_path": "prompts/31-neuro-ai-cognitive-systems-architecture.prompt.md",
+      "prompt_filename": "31-neuro-ai-cognitive-systems-architecture.prompt.md"
+    },
+    {
+      "id": "32",
+      "slug": "32-ai-generated-mathematics-theorem-discovery",
+      "cat": "science",
+      "category_meta": {
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science & Math"
+      },
+      "accent_hex": "#a78bfa",
+      "status": "rnd",
+      "status_label": {
+        "ge": "მათემატიკური კვლევა",
+        "en": "Math Frontier"
+      },
+      "title": {
+        "ge": "AI თეორემების აღმომჩენი — დისკრეტული მათემატიკის ძრავა",
+        "en": "AI Theorem Discovery & Counterexample Hunter"
+      },
+      "summary": {
+        "ge": "მათემატიკური ჰიპოთეზების ავტომატური ფორმულირება, სიმბოლური ძიება და კონტრმაგალითების პოვნა დისკრეტულ სტრუქტურებში.",
+        "en": "Automated mathematical conjecture formulation, symbolic search, and counterexample hunting in graph theory and algebra."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Hypothesis Gen",
+        "Symbolic Math",
+        "Formal Verification",
+        "Combinatorics",
+        "Graph Invariants"
+      ],
+      "demo_path": "Demo/Science-Math/32-ai-generated-mathematics-theorem-discovery.html",
+      "demo_folder": "Demo/Science-Math",
+      "demo_filename": "32-ai-generated-mathematics-theorem-discovery.html",
+      "demo_exists": true,
+      "demo_size_bytes": 105667,
+      "prompt_path": "prompts/32-ai-generated-mathematics-theorem-discovery.prompt.md",
+      "prompt_filename": "32-ai-generated-mathematics-theorem-discovery.prompt.md"
+    },
+    {
+      "id": "33",
+      "slug": "33-ai-reels-factory-viral",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია / ზრდა",
+        "en": "Concept / Growth"
+      },
+      "title": {
+        "ge": "AI Reels Factory — ალგორითმული ყურადღების მანქანა",
+        "en": "AI Reels Factory — Algorithmic Attention Monopoly"
+      },
+      "summary": {
+        "ge": "ფსიქოლოგიასა და სტატისტიკურ A/B ტესტირებაზე დაფუძნებული სვარმი, რომელიც მართავს მრავალ არხს ვირუსული მასშტაბირებისთვის.",
+        "en": "System grounded in attention math and behavioral psychology orchestrating channel swarms for repeatable viral video reach."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Content Swarm",
+        "Attention Models",
+        "A/B Hook Science",
+        "LLM Scripts",
+        "Psychology"
+      ],
+      "demo_path": "Demo/AI-Automation/33-ai-reels-factory-viral.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "33-ai-reels-factory-viral.html",
+      "demo_exists": true,
+      "demo_size_bytes": 107,
+      "prompt_path": "prompts/33-ai-reels-factory-viral.prompt.md",
+      "prompt_filename": "33-ai-reels-factory-viral.prompt.md"
+    },
+    {
+      "id": "46",
+      "slug": "46-autonomous-ai-company-agent",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "rnd",
+      "status_label": {
+        "ge": "DeepTech R&D",
+        "en": "DeepTech R&D"
+      },
+      "title": {
+        "ge": "ავტონომიური AI კომპანია — Agent Swarm ვენჩურული იმპერია",
+        "en": "Autonomous AI Company — Executive Agent Swarm"
+      },
+      "summary": {
+        "ge": "სრული ციკლის ავტონომიური აგენტების გუნდი, რომელიც პოულობს დეფიციტს, წერს კოდს და მართავს გაყიდვებს ადამიანის ფინანსურ კარიბჭეებამდე.",
+        "en": "Full-cycle multi-agent venture engine where Scout, Researcher, Builder, and Verifier agents validate ideas, ship code, and run sales under human financial locks."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Multi-Agent",
+        "LangGraph",
+        "Human-in-the-Loop",
+        "Worker/Verifier",
+        "Approval Gates"
+      ],
+      "demo_path": "Demo/AI-Automation/46-autonomous-ai-company-agent.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "46-autonomous-ai-company-agent.html",
+      "demo_exists": true,
+      "demo_size_bytes": 99,
+      "prompt_path": "prompts/46-autonomous-ai-company-agent.prompt.md",
+      "prompt_filename": "46-autonomous-ai-company-agent.prompt.md"
+    },
+    {
+      "id": "47",
+      "slug": "47-self-evolving-agent-swarm",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "rnd",
+      "status_label": {
+        "ge": "Frontier Research",
+        "en": "Frontier Research"
+      },
+      "title": {
+        "ge": "თვითგანვითარებადი AI სვარმი — მეტა-ევოლუციური ძრავა",
+        "en": "Self-Evolving Agent Swarm — Meta-Learning Core"
+      },
+      "summary": {
+        "ge": "მეტა-აგენტები აკვირდებიან შეცდომებს, ცვლიან საკუთარ პრომპტებს, ამატებენ ხელსაწყოებს და დროთა განმავლობაში ძლიერდებიან.",
+        "en": "Meta-learning agent swarm auditing its own failure logs, evolving system prompts, and synthesizing new tools autonomously."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Self-Improvement",
+        "Meta-Learning",
+        "Prompt Evolution",
+        "Tool Creation",
+        "Reflection"
+      ],
+      "demo_path": "Demo/AI-Automation/47-self-evolving-agent-swarm.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "47-self-evolving-agent-swarm.html",
+      "demo_exists": true,
+      "demo_size_bytes": 89,
+      "prompt_path": "prompts/47-self-evolving-agent-swarm.prompt.md",
+      "prompt_filename": "47-self-evolving-agent-swarm.prompt.md"
+    },
+    {
+      "id": "48",
+      "slug": "48-ai-agent-factory-smbs",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "prototype",
+      "status_label": {
+        "ge": "პროტოტიპი",
+        "en": "Prototype"
+      },
+      "title": {
+        "ge": "AI აგენტების ქარხანა — 1-კლიკიანი ოფისი SMB-ებისთვის",
+        "en": "AI Agent Factory — One-Click Back-Office for SMBs"
+      },
+      "summary": {
+        "ge": "პლატფორმა, რომელიც კლინიკების, იურიდიული, ტურიზმისა და ვენახებისთვის ერთ კლიკზე აწყობს მზა აგენტების გუნდს.",
+        "en": "Rapid vertical assembly engine configuring tailored multi-agent squads for clinics, legal, tourism, and wineries in minutes."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Agent Factory",
+        "Vertical Agents",
+        "n8n + LangGraph",
+        "SMB Automation",
+        "One-Click Deploy"
+      ],
+      "demo_path": "Demo/AI-Automation/48-ai-agent-factory-smbs.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "48-ai-agent-factory-smbs.html",
+      "demo_exists": true,
+      "demo_size_bytes": 89,
+      "prompt_path": "prompts/48-ai-agent-factory-smbs.prompt.md",
+      "prompt_filename": "48-ai-agent-factory-smbs.prompt.md"
+    },
+    {
+      "id": "49",
+      "slug": "49-long-horizon-research-agent",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "rnd",
+      "status_label": {
+        "ge": "სამეცნიერო R&D",
+        "en": "Scientific R&D"
+      },
+      "title": {
+        "ge": "გრძელვადიანი სამეცნიერო კვლევის ავტონომიური აგენტი",
+        "en": "Long-Horizon Scientific & R&D Discovery Agent"
+      },
+      "summary": {
+        "ge": "აგენტი, რომელიც თვეების განმავლობაში აწარმოებს კვლევას: აყალიბებს ჰიპოთეზებს, გეგმავს ექსპერიმენტებს და ეძებს კონტრმაგალითებს.",
+        "en": "Long-horizon research agent sustaining multi-month memory across literature RAG, experiment trees, and symbolic checks."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Long-Horizon",
+        "Scientific Agent",
+        "Hypothesis Gen",
+        "Literature RAG",
+        "Wolfram / Symbolic"
+      ],
+      "demo_path": "Demo/AI-Automation/49-long-horizon-research-agent.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "49-long-horizon-research-agent.html",
+      "demo_exists": true,
+      "demo_size_bytes": 91,
+      "prompt_path": "prompts/49-long-horizon-research-agent.prompt.md",
+      "prompt_filename": "49-long-horizon-research-agent.prompt.md"
+    },
+    {
+      "id": "50",
+      "slug": "50-multi-agent-debate-verification-system",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია",
+        "en": "Concept"
+      },
+      "title": {
+        "ge": "მრავალაგენტიანი დებატებისა და რისკ-ვერიფიკაციის ფარი",
+        "en": "Adversarial Multi-Agent Debate & Risk Firewall"
+      },
+      "summary": {
+        "ge": "პროპონენტი, ოპონენტი, რედაქტორი და ვერიფიკატორი ეკამათებიან ერთმანეთს კონსენსუსამდე ან ადამიანის საბოლოო დამტკიცებამდე.",
+        "en": "Red-teaming verification architecture pitting proponent, opponent, editor, and verifier agents against high-stakes decisions."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Adversarial Debate",
+        "Red Teaming",
+        "Verification",
+        "High-Stakes Compliance",
+        "Consensus"
+      ],
+      "demo_path": "Demo/AI-Automation/50-multi-agent-debate-verification-system.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "50-multi-agent-debate-verification-system.html",
+      "demo_exists": true,
+      "demo_size_bytes": 104,
+      "prompt_path": "prompts/50-multi-agent-debate-verification-system.prompt.md",
+      "prompt_filename": "50-multi-agent-debate-verification-system.prompt.md"
+    },
+    {
+      "id": "51",
+      "slug": "51-agent-to-agent-economy-marketplace",
+      "cat": "ai",
+      "category_meta": {
+        "icon": "🤖",
+        "ge": "AI & Automation",
+        "en": "AI & Automation"
+      },
+      "accent_hex": "#38bdf8",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია / ჰორიზონტი",
+        "en": "Concept / Horizon"
+      },
+      "title": {
+        "ge": "აგენტთაშორისი ეკონომიკა & ავტონომიური ბაზარი",
+        "en": "Agent-to-Agent Economy & Settlement Rails"
+      },
+      "summary": {
+        "ge": "ეკონომიკური ინფრასტრუქტურა, სადაც აგენტები უხდიან ერთმანეთს, ქირაობენ სპეციალისტ აგენტებს და ასრულებენ ჯაჭვურ ამოცანებს.",
+        "en": "Autonomous commerce clearinghouse where specialized agents discover, escrow, verify, and settle micro-contracts autonomously."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Agent Economy",
+        "Marketplace",
+        "x402 Payments",
+        "Orchestration",
+        "Autonomous Commerce"
+      ],
+      "demo_path": "Demo/AI-Automation/51-agent-to-agent-economy-marketplace.html",
+      "demo_folder": "Demo/AI-Automation",
+      "demo_filename": "51-agent-to-agent-economy-marketplace.html",
+      "demo_exists": true,
+      "demo_size_bytes": 100,
+      "prompt_path": "prompts/51-agent-to-agent-economy-marketplace.prompt.md",
+      "prompt_filename": "51-agent-to-agent-economy-marketplace.prompt.md"
+    },
+    {
+      "id": "35",
+      "slug": "35-traffic-parking-3d-analytics",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "prototype",
+      "status_label": {
+        "ge": "პროტოტიპის მიმართულება",
+        "en": "Prototype Direction"
+      },
+      "title": {
+        "ge": "ტრაფიკის & პარკირების 3D Smart-City ტყუპი",
+        "en": "Traffic & Parking 3D Smart-City Command Twin"
+      },
+      "summary": {
+        "ge": "რეალურ დროში ტრაფიკისა და პარკირების ანალიტიკა YOLO + 3D სცენით, Unity/Unreal ვიზუალიზაციითა და VR პრევიუთი.",
+        "en": "Real-time traffic and parking intelligence fusing YOLO streams into live Unity/Unreal 3D twins and municipal APIs."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "YOLOv8/v11",
+        "3D Scene",
+        "Unity / Unreal",
+        "RTSP",
+        "Municipal API"
+      ],
+      "demo_path": "Demo/Computer-Vision/35-traffic-parking-3d-analytics.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "35-traffic-parking-3d-analytics.html",
+      "demo_exists": true,
+      "demo_size_bytes": 94,
+      "prompt_path": "prompts/35-traffic-parking-3d-analytics.prompt.md",
+      "prompt_filename": "35-traffic-parking-3d-analytics.prompt.md"
+    },
+    {
+      "id": "37",
+      "slug": "37-new-sense-assistive-computer",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია / სოციალური",
+        "en": "Concept / Social Impact"
+      },
+      "title": {
+        "ge": "ახალი სენსი — ოფლაინ ასისტიური ხედვის სათვალე",
+        "en": "New Sense — Sovereign Offline Assistive Vision"
+      },
+      "summary": {
+        "ge": "მხედველობადაქვეითებულთათვის შექმნილი ოფლაინ ასისტიური ხედვა: ობიექტების ამოცნობა, დაბრკოლებების არიდება და ხმოვანი გიდი.",
+        "en": "Privacy-first on-device assistive vision providing real-time object awareness, obstacle cues, and voice guidance offline."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "YOLOv8",
+        "MediaPipe",
+        "Edge Device",
+        "Voice Feedback",
+        "On-Device AI"
+      ],
+      "demo_path": "Demo/Computer-Vision/37-new-sense-assistive-computer.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "37-new-sense-assistive-computer.html",
+      "demo_exists": true,
+      "demo_size_bytes": 39988,
+      "prompt_path": "prompts/37-new-sense-assistive-computer.prompt.md",
+      "prompt_filename": "37-new-sense-assistive-computer.prompt.md"
+    },
+    {
+      "id": "52",
+      "slug": "52-contextual-patient-guardian",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "rnd",
+      "status_label": {
+        "ge": "DeepTech R&D",
+        "en": "DeepTech R&D"
+      },
+      "title": {
+        "ge": "კონტექსტუალური პაციენტის Guardian — ნულოვანი ცრუ განგაში",
+        "en": "Contextual Patient Guardian — Zero-False-Alarm Ward AI"
+      },
+      "summary": {
+        "ge": "YOLOv8/v11 + პოზისა და დროითი მოძრაობის ანალიზი განასხვავებს მარტო პაციენტს, პერსონალის დახმარებას და უსაფრთხო აქტივობას.",
+        "en": "Temporal pose and context intelligence distinguishing assisted patient movement from real solo collapse—alerting only on genuine risk."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "YOLOv8/v11",
+        "Pose Estimation",
+        "Temporal Context",
+        "Zero False Alarms",
+        "Hospital Edge"
+      ],
+      "demo_path": "Demo/Computer-Vision/52-contextual-patient-guardian.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "52-contextual-patient-guardian.html",
+      "demo_exists": true,
+      "demo_size_bytes": 91,
+      "prompt_path": "prompts/52-contextual-patient-guardian.prompt.md",
+      "prompt_filename": "52-contextual-patient-guardian.prompt.md"
+    },
+    {
+      "id": "53",
+      "slug": "53-privacy-first-fall-detection",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "rnd",
+      "status_label": {
+        "ge": "Ethical CV R&D",
+        "en": "Ethical CV R&D"
+      },
+      "title": {
+        "ge": "Privacy-First დაცემის დეტექცია — ჩონჩხი ვიდეოს გარეშე",
+        "en": "Privacy-First Fall Detection — Skeleton-Only Edge"
+      },
+      "summary": {
+        "ge": "კამერა ამუშავებს მხოლოდ კონტურებსა და ჩონჩხს Edge მოწყობილობაზე. ნედლი ვიდეო არასდროს ინახება და არ იგზავნება.",
+        "en": "Processes strictly abstract contours and skeletal joints on Edge silicon—raw video is never stored or transmitted."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Privacy-First",
+        "Silhouette / Skeleton",
+        "Edge AI",
+        "Fall Detection",
+        "No Raw Video"
+      ],
+      "demo_path": "Demo/Computer-Vision/53-privacy-first-fall-detection.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "53-privacy-first-fall-detection.html",
+      "demo_exists": true,
+      "demo_size_bytes": 92,
+      "prompt_path": "prompts/53-privacy-first-fall-detection.prompt.md",
+      "prompt_filename": "53-privacy-first-fall-detection.prompt.md"
+    },
+    {
+      "id": "54",
+      "slug": "54-contactless-multi-vital-monitoring",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "rnd",
+      "status_label": {
+        "ge": "R&D მიმართულება",
+        "en": "R&D Direction"
+      },
+      "title": {
+        "ge": "კონტაქტის გარეშე ვიტალების მონიტორინგი — უკაბელო rPPG",
+        "en": "Contactless Multi-Vital Telemetry — Wire-Free ICU Vision"
+      },
+      "summary": {
+        "ge": "ერთი კამერიდან იზომება სუნთქვის სიხშირე, გულისცემის პროქსი (rPPG), პოზა და სტრესის ინდიკატორები კონტაქტის გარეშე.",
+        "en": "Simultaneously extracts breathing cadence, rPPG pulse proxy, posture, and distress cues from a single camera without contact."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "rPPG",
+        "Breathing Rate",
+        "Pose & Pain",
+        "Contactless Vitals",
+        "ICU / Ward"
+      ],
+      "demo_path": "Demo/Computer-Vision/54-contactless-multi-vital-monitoring.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "54-contactless-multi-vital-monitoring.html",
+      "demo_exists": true,
+      "demo_size_bytes": 98,
+      "prompt_path": "prompts/54-contactless-multi-vital-monitoring.prompt.md",
+      "prompt_filename": "54-contactless-multi-vital-monitoring.prompt.md"
+    },
+    {
+      "id": "55",
+      "slug": "55-hospital-motion-digital-twin",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია",
+        "en": "Concept"
+      },
+      "title": {
+        "ge": "საავადმყოფოს ციფრული ტყუპი — განყოფილების ნაკადის AI",
+        "en": "Hospital Motion Digital Twin — Ward Flow Command"
+      },
+      "summary": {
+        "ge": "რამდენიმე კამერიდან ანონიმური პოზები ქმნის მთელი განყოფილების ციფრულ ტყუპს: აჩვენებს გადატვირთვას და პერსონალის მარშრუტებს.",
+        "en": "Multi-camera pose streams constructing an anonymous ward digital twin that surfaces overload, solo patients, and staff paths."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Digital Twin",
+        "Multi-Camera",
+        "Pose Streams",
+        "Hospital Operations",
+        "Analytics"
+      ],
+      "demo_path": "Demo/Computer-Vision/55-hospital-motion-digital-twin.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "55-hospital-motion-digital-twin.html",
+      "demo_exists": true,
+      "demo_size_bytes": 92,
+      "prompt_path": "prompts/55-hospital-motion-digital-twin.prompt.md",
+      "prompt_filename": "55-hospital-motion-digital-twin.prompt.md"
+    },
+    {
+      "id": "56",
+      "slug": "56-surgical-instrument-staff-behavior",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია",
+        "en": "Concept"
+      },
+      "title": {
+        "ge": "ქირურგიული ინსტრუმენტების & სტერილობის OR აუდიტორი",
+        "en": "Surgical Instrument & Sterility Black-Box AI"
+      },
+      "summary": {
+        "ge": "ოპერაციულ ოთახში ითვლის ინსტრუმენტებს, აფიქსირებს სტერილური ზონის დარღვევას და აანალიზებს პერსონალის პროტოკოლს.",
+        "en": "Detects and counts surgical instruments, flags sterility-zone violations, and tracks operating-room workflow compliance."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Instrument Count",
+        "OR Analytics",
+        "Sterility Breach",
+        "Workflow",
+        "Computer Vision"
+      ],
+      "demo_path": "Demo/Computer-Vision/56-surgical-instrument-staff-behavior.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "56-surgical-instrument-staff-behavior.html",
+      "demo_exists": true,
+      "demo_size_bytes": 109,
+      "prompt_path": "prompts/56-surgical-instrument-staff-behavior.prompt.md",
+      "prompt_filename": "56-surgical-instrument-staff-behavior.prompt.md"
+    },
+    {
+      "id": "57",
+      "slug": "57-smartplay-ai-privacy-first-playground",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "concept",
+      "status_label": {
+        "ge": "სოციალური DeepTech",
+        "en": "Social DeepTech"
+      },
+      "title": {
+        "ge": "SmartPlay AI — სკოლებისა და მოედნების ეთიკური უსაფრთხოება",
+        "en": "SmartPlay AI — Privacy-First Playground & School Safety"
+      },
+      "summary": {
+        "ge": "Edge AI პლატფორმა სკოლებისა და მოედნებისთვის: ამოიცნობს აგრესიას, იზოლაციასა და სახიფათო ზონაში შესვლას — ნედლი ვიდეო არ ტოვებს მოწყობილობას.",
+        "en": "Edge AI appliance flagging bullying altercations, falls, isolation, and danger-zone exits without capturing faces or streaming video."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Privacy-First",
+        "Edge AI",
+        "YOLOv8/v11",
+        "Pose Estimation",
+        "Geofencing",
+        "No Face ID"
+      ],
+      "demo_path": "Demo/Computer-Vision/57-smartplay-ai-privacy-first-playground.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "57-smartplay-ai-privacy-first-playground.html",
+      "demo_exists": true,
+      "demo_size_bytes": 124,
+      "prompt_path": "prompts/57-smartplay-ai-privacy-first-playground.prompt.md",
+      "prompt_filename": "57-smartplay-ai-privacy-first-playground.prompt.md"
+    },
+    {
+      "id": "59",
+      "slug": "59-intelligent-sports-motion-analysis",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "rnd",
+      "status_label": {
+        "ge": "R&D მიმართულება",
+        "en": "R&D Direction"
+      },
+      "title": {
+        "ge": "სპორტული ბიომექანიკა — Pro vs Athlete 3D ანალიზი",
+        "en": "Elite Sports Biomechanics — Pro-Overlay Motion Lab"
+      },
+      "summary": {
+        "ge": "რეალურ დროში აკონტროლებს მოთამაშის ტექნიკას, პოულობს არასწორ მოძრაობას და ადარებს პროფესიონალურ მოდელს.",
+        "en": "Real-time pose kinematics comparing athlete mechanics against elite pro reference models across football, tennis, and MMA."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Pose Estimation",
+        "Sports",
+        "Pro Overlay",
+        "Technique Analysis",
+        "Coaching"
+      ],
+      "demo_path": "Demo/Computer-Vision/59-intelligent-sports-motion-analysis.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "59-intelligent-sports-motion-analysis.html",
+      "demo_exists": true,
+      "demo_size_bytes": 98,
+      "prompt_path": "prompts/59-intelligent-sports-motion-analysis.prompt.md",
+      "prompt_filename": "59-intelligent-sports-motion-analysis.prompt.md"
+    },
+    {
+      "id": "60",
+      "slug": "60-real-time-sports-injury-prevention",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია",
+        "en": "Concept"
+      },
+      "title": {
+        "ge": "ტრავმების პრევენციის რადარი — ACL & გადაღლის დეტექტორი",
+        "en": "Real-Time Sports Injury Shield — Fatigue & ACL Radar"
+      },
+      "summary": {
+        "ge": "კამერები და პოზის შეფასება აღმოაჩენს გადაღლილობას, არასიმეტრიასა და საშიშ მოძრაობას ტრავმამდე.",
+        "en": "Cameras plus pose analytics detecting muscle fatigue, landing asymmetry, and dangerous kinetic compensations before injury occurs."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Injury Prevention",
+        "Fatigue Detection",
+        "Asymmetry",
+        "Sports Science",
+        "Real-Time"
+      ],
+      "demo_path": "Demo/Computer-Vision/60-real-time-sports-injury-prevention.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "60-real-time-sports-injury-prevention.html",
+      "demo_exists": true,
+      "demo_size_bytes": 98,
+      "prompt_path": "prompts/60-real-time-sports-injury-prevention.prompt.md",
+      "prompt_filename": "60-real-time-sports-injury-prevention.prompt.md"
+    },
+    {
+      "id": "61",
+      "slug": "61-personal-fitness-rehab-form",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია",
+        "en": "Concept"
+      },
+      "title": {
+        "ge": "პირადი AI რეაბილიტაციისა და ფორმის სარკე",
+        "en": "Private AI Fitness & Post-Op Rehab Mirror"
+      },
+      "summary": {
+        "ge": "სახლში ან დარბაზში კამერა ამოწმებს ფორმას, ითვლის გამეორებებს და იძლევა რეალურ დროში ხმოვან უკუკავშირს.",
+        "en": "Wearable-free camera coaching verifying exercise form, counting reps, and delivering instant voice corrections at home."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Form Check",
+        "Rep Counting",
+        "Rehab",
+        "Fitness",
+        "Real-Time Feedback"
+      ],
+      "demo_path": "Demo/Computer-Vision/61-personal-fitness-rehab-form.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "61-personal-fitness-rehab-form.html",
+      "demo_exists": true,
+      "demo_size_bytes": 99,
+      "prompt_path": "prompts/61-personal-fitness-rehab-form.prompt.md",
+      "prompt_filename": "61-personal-fitness-rehab-form.prompt.md"
+    },
+    {
+      "id": "62",
+      "slug": "62-sports-crowd-analytics-safety",
+      "cat": "vision",
+      "category_meta": {
+        "icon": "👁️",
+        "ge": "Computer Vision",
+        "en": "Computer Vision"
+      },
+      "accent_hex": "#22d3ee",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია",
+        "en": "Concept"
+      },
+      "title": {
+        "ge": "სტადიონის ბრბოს უსაფრთხოება & პანიკის პრევენცია",
+        "en": "Stadium Crowd Dynamics & Crush Prevention AI"
+      },
+      "summary": {
+        "ge": "სტადიონსა და დარბაზში აანალიზებს ბრბოს სიმკვრივეს, ნაკადს და პანიკის/აგრესიის ნიშნებს ნაკადების ოპტიმიზაციისთვის.",
+        "en": "Large-venue vision estimating crowd density, detecting counter-flow panic or aggression waves, and optimizing exits."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Crowd Analytics",
+        "Density",
+        "Safety",
+        "Stadium",
+        "Anomaly Detection"
+      ],
+      "demo_path": "Demo/Computer-Vision/62-sports-crowd-analytics-safety.html",
+      "demo_folder": "Demo/Computer-Vision",
+      "demo_filename": "62-sports-crowd-analytics-safety.html",
+      "demo_exists": true,
+      "demo_size_bytes": 95,
+      "prompt_path": "prompts/62-sports-crowd-analytics-safety.prompt.md",
+      "prompt_filename": "62-sports-crowd-analytics-safety.prompt.md"
+    },
+    {
+      "id": "39",
+      "slug": "39-autonomous-farming-auto-steering",
+      "cat": "agtech",
+      "category_meta": {
+        "icon": "🌱",
+        "ge": "AgTech",
+        "en": "AgTech"
+      },
+      "accent_hex": "#10b981",
+      "status": "rnd",
+      "status_label": {
+        "ge": "R&D მიმართულება",
+        "en": "R&D Direction"
+      },
+      "title": {
+        "ge": "ავტონომიური მეურნეობა — RTK ავტო-სტირინგის რეტროფიტი",
+        "en": "Autonomous Farming — Sovereign RTK Auto-Steer Retrofit"
+      },
+      "summary": {
+        "ge": "ავტონომიური ტრაქტორებისა და მინი-როვერების ავტო-სტირინგი: RTK GPS, ვიზუალური რიგების მიყოლა და PID კონტროლი.",
+        "en": "Affordable auto-steering retrofit combining centimeter RTK GPS, visual row following, and ROS2 PID steering control."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Auto-Steer",
+        "RTK GPS",
+        "Computer Vision",
+        "ROS2",
+        "Agri Robotics"
+      ],
+      "demo_path": "Demo/AgTech/39-autonomous-farming-auto-steering.html",
+      "demo_folder": "Demo/AgTech",
+      "demo_filename": "39-autonomous-farming-auto-steering.html",
+      "demo_exists": true,
+      "demo_size_bytes": 39722,
+      "prompt_path": "prompts/39-autonomous-farming-auto-steering.prompt.md",
+      "prompt_filename": "39-autonomous-farming-auto-steering.prompt.md"
+    },
+    {
+      "id": "41",
+      "slug": "41-strawberry-multi-method-living-lab",
+      "cat": "agtech",
+      "category_meta": {
+        "icon": "🌱",
+        "ge": "AgTech",
+        "en": "AgTech"
+      },
+      "accent_hex": "#10b981",
+      "status": "rnd",
+      "status_label": {
+        "ge": "სამეცნიერო R&D",
+        "en": "Scientific R&D"
+      },
+      "title": {
+        "ge": "მარწყვის 4-მეთოდიანი ცოცხალი ლაბი — სამეცნიერო სტანდარტი",
+        "en": "Strawberry Multi-Method Living Lab — Crop Benchmark"
+      },
+      "summary": {
+        "ge": "ნიადაგი, ჰიდროპონიკა, აეროპონიკა და აკვაპონიკა ერთ პლატფორმაზე: თითოეული მცენარის ციფრული ID და სენსორული აუდიტი.",
+        "en": "Soil, hydroponics, aeroponics, and aquaponics on one bench—every plant holds a digital ID tracking root O2, EC, pH, and flavor."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Strawberry",
+        "Multi-Method",
+        "Digital Twin",
+        "ESP32 / LoRa",
+        "Open Data"
+      ],
+      "demo_path": "Demo/AgTech/41-strawberry-multi-method-living-lab.html",
+      "demo_folder": "Demo/AgTech",
+      "demo_filename": "41-strawberry-multi-method-living-lab.html",
+      "demo_exists": true,
+      "demo_size_bytes": 105509,
+      "prompt_path": "prompts/41-strawberry-multi-method-living-lab.prompt.md",
+      "prompt_filename": "41-strawberry-multi-method-living-lab.prompt.md"
+    },
+    {
+      "id": "42",
+      "slug": "42-spectral-ripeness-selective-harvest",
+      "cat": "agtech",
+      "category_meta": {
+        "icon": "🌱",
+        "ge": "AgTech",
+        "en": "AgTech"
+      },
+      "accent_hex": "#10b981",
+      "status": "prototype",
+      "status_label": {
+        "ge": "პროტოტიპი",
+        "en": "Prototype"
+      },
+      "title": {
+        "ge": "სპექტრული მწიფობა & სელექტიური რობო-მოსავალი",
+        "en": "Spectral Ripeness & Precision Robotic Harvest"
+      },
+      "summary": {
+        "ge": "ჰიპერსპექტრული კამერები + Edge AI განსაზღვრავს ნაყოფის შაქრის პროქსის და რობოტი იღებს მხოლოდ მწიფე კენკრას.",
+        "en": "Spectral cameras + Edge AI classify exact berry ripeness and sugar proxy so a micro-robot harvests only peak fruit."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Hyperspectral",
+        "YOLOv8/v11",
+        "Edge AI",
+        "Selective Harvest",
+        "Strawberry"
+      ],
+      "demo_path": "Demo/AgTech/42-spectral-ripeness-selective-harvest.html",
+      "demo_folder": "Demo/AgTech",
+      "demo_filename": "42-spectral-ripeness-selective-harvest.html",
+      "demo_exists": true,
+      "demo_size_bytes": 101,
+      "prompt_path": "prompts/42-spectral-ripeness-selective-harvest.prompt.md",
+      "prompt_filename": "42-spectral-ripeness-selective-harvest.prompt.md"
+    },
+    {
+      "id": "43",
+      "slug": "43-plant-level-physiology-early-disease",
+      "cat": "agtech",
+      "category_meta": {
+        "icon": "🌱",
+        "ge": "AgTech",
+        "en": "AgTech"
+      },
+      "accent_hex": "#10b981",
+      "status": "rnd",
+      "status_label": {
+        "ge": "R&D მიმართულება",
+        "en": "R&D Direction"
+      },
+      "title": {
+        "ge": "მცენარის ფიზიოლოგია & Botrytis-ის 72სთ ადრეული პროგნოზი",
+        "en": "Plant Physiology & 72h Early Botrytis Radar"
+      },
+      "summary": {
+        "ge": "ფოთლის ტენიანობა, ტემპერატურა, სტომატალური პროქსი და ხედვა პროგნოზირებს Botrytis-სა და ნაცარს სიმპტომებამდე დღეებით ადრე.",
+        "en": "Fuses leaf wetness, temperature, stomatal stress proxies, and optical vision to forecast Botrytis and mildew days early."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Leaf Wetness",
+        "Microclimate",
+        "Computer Vision",
+        "Early Warning",
+        "Botrytis"
+      ],
+      "demo_path": "Demo/AgTech/43-plant-level-physiology-early-disease.html",
+      "demo_folder": "Demo/AgTech",
+      "demo_filename": "43-plant-level-physiology-early-disease.html",
+      "demo_exists": true,
+      "demo_size_bytes": 72562,
+      "prompt_path": "prompts/43-plant-level-physiology-early-disease.prompt.md",
+      "prompt_filename": "43-plant-level-physiology-early-disease.prompt.md"
+    },
+    {
+      "id": "44",
+      "slug": "44-autonomous-micro-rover-protected-crops",
+      "cat": "agtech",
+      "category_meta": {
+        "icon": "🌱",
+        "ge": "AgTech",
+        "en": "AgTech"
+      },
+      "accent_hex": "#10b981",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია",
+        "en": "Concept"
+      },
+      "title": {
+        "ge": "ავტონომიური მიკროროვერი — ღამის სათბურის სკაუტი",
+        "en": "Autonomous Micro-Rover — 3 AM Greenhouse Scout"
+      },
+      "summary": {
+        "ge": "მსუბუქი ROS2/SLAM როვერი მუდმივად მოძრაობს დაბალი კულტურების რიგებში, იღებს მაკრო-ფოტოებს და ავსებს ციფრულ ტყუპს.",
+        "en": "Lightweight Nav2/SLAM rover autonomously patrolling narrow low-height crop rows to capture close-up data for the digital twin."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Micro-Rover",
+        "Nav2 / SLAM",
+        "Edge Vision",
+        "Digital Twin",
+        "ROS2"
+      ],
+      "demo_path": "Demo/AgTech/44-autonomous-micro-rover-protected-crops.html",
+      "demo_folder": "Demo/AgTech",
+      "demo_filename": "44-autonomous-micro-rover-protected-crops.html",
+      "demo_exists": true,
+      "demo_size_bytes": 106532,
+      "prompt_path": "prompts/44-autonomous-micro-rover-protected-crops.prompt.md",
+      "prompt_filename": "44-autonomous-micro-rover-protected-crops.prompt.md"
+    },
+    {
+      "id": "45",
+      "slug": "45-closed-loop-regenerative-strawberry-system",
+      "cat": "agtech",
+      "category_meta": {
+        "icon": "🌱",
+        "ge": "AgTech",
+        "en": "AgTech"
+      },
+      "accent_hex": "#10b981",
+      "status": "rnd",
+      "status_label": {
+        "ge": "DeepTech R&D",
+        "en": "DeepTech R&D"
+      },
+      "title": {
+        "ge": "დახურული ციკლის რეგენერაციული მარწყვის სისტემა",
+        "en": "Closed-Loop Regenerative Pod — ESG Luxury AgTech"
+      },
+      "summary": {
+        "ge": "წყლის სრული რეციკლირება, ნუტრიენტების აღდგენა, ნახშირბადის აღრიცხვა და AI ოპტიმიზაცია მოსავალზე, გემოსა და კვალზე.",
+        "en": "Zero-runoff regenerative system uniting water/nutrient recovery, carbon ledgers, and multi-objective AI balancing yield and flavor."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "Regenerative",
+        "Closed-Loop",
+        "Carbon Ledger",
+        "Water Recycling",
+        "Multi-Objective AI"
+      ],
+      "demo_path": "Demo/AgTech/45-closed-loop-regenerative-strawberry-system.html",
+      "demo_folder": "Demo/AgTech",
+      "demo_filename": "45-closed-loop-regenerative-strawberry-system.html",
+      "demo_exists": true,
+      "demo_size_bytes": 106,
+      "prompt_path": "prompts/45-closed-loop-regenerative-strawberry-system.prompt.md",
+      "prompt_filename": "45-closed-loop-regenerative-strawberry-system.prompt.md"
+    },
+    {
+      "id": "40",
+      "slug": "40-smart-home-automation",
+      "cat": "robotics",
+      "category_meta": {
+        "icon": "⚙️",
+        "ge": "Robotics & Hardware",
+        "en": "Robotics & Hardware"
+      },
+      "accent_hex": "#fb923c",
+      "status": "concept",
+      "status_label": {
+        "ge": "კონცეფცია / პროდუქტი",
+        "en": "Concept / Product"
+      },
+      "title": {
+        "ge": "სუვერენული ჭკვიანი სახლი — 100% ოფლაინ AI რეზიდენცია",
+        "en": "Sovereign Smart Estate — Air-Gapped Local LLM Home"
+      },
+      "summary": {
+        "ge": "სრულად ლოკალური, პრივატული ჭკვიანი სახლის სისტემა ESP32/LoRa კვანძებით, ენერგომონიტორინგითა და ლოკალური LLM ასისტენტით.",
+        "en": "Zero-cloud privacy-first home OS combining ESP32/LoRa nodes, energy telemetry, and an on-premise LLM assistant."
+      },
+      "detail_html": {
+        "ge": "",
+        "en": ""
+      },
+      "detail_clean": {
+        "ge": "",
+        "en": ""
+      },
+      "tags": [
+        "ESP32 / LoRa",
+        "Home Assistant",
+        "Local LLM",
+        "Energy Monitoring",
+        "Privacy-First"
+      ],
+      "demo_path": "Demo/Robotics-Hardware/40-smart-home-automation.html",
+      "demo_folder": "Demo/Robotics-Hardware",
+      "demo_filename": "40-smart-home-automation.html",
+      "demo_exists": true,
+      "demo_size_bytes": 102678,
+      "prompt_path": "prompts/40-smart-home-automation.prompt.md",
+      "prompt_filename": "40-smart-home-automation.prompt.md"
+    }
+  ]
+}

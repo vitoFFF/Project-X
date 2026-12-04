@@ -1,0 +1,1377 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 rx=%228%22 fill=%22%23D4AF37%22/><text x=%2216%22 y=%2222%22 font-size=%2218%22 font-weight=%22bold%22 text-anchor=%22middle%22 fill=%22%230B0C0E%22>S</text></svg>" />
+  <title>Smart View — Spatial Hospitality Intelligence (Interactive Portfolio Demo)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root, [data-theme="light"] {
+      --bg: #F5F2EA;
+      --surface: #FFFFFF;
+      --surface-elevated: #FAF8F3;
+      --surface-glass: rgba(255, 253, 248, 0.94);
+      --border: rgba(24, 24, 27, 0.09);
+      --border-strong: rgba(24, 24, 27, 0.17);
+      --shadow: 0 12px 32px -12px rgba(24, 24, 27, 0.11);
+      --text: #18181B;
+      --text-muted: #64646D;
+      --text-faint: #92929C;
+      --gold: #9A7B2C;
+      --gold-bright: #D4AF37;
+      --gold-soft: rgba(212, 175, 55, 0.14);
+      --sage: #059669;
+      --sage-soft: rgba(16, 185, 129, 0.13);
+      --amber: #D97706;
+      --amber-soft: rgba(245, 158, 11, 0.14);
+      --rose: #E11D48;
+      --rose-soft: rgba(244, 63, 94, 0.13);
+      --copper: #EA580C;
+      --copper-soft: rgba(234, 88, 12, 0.13);
+      --violet: #7C3AED;
+      --violet-soft: rgba(124, 58, 237, 0.13);
+    }
+    [data-theme="dark"] {
+      --bg: #0B0C0E;
+      --surface: #12141A;
+      --surface-elevated: #171A22;
+      --surface-glass: rgba(18, 20, 26, 0.92);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.17);
+      --shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.72);
+      --text: #F4F1EA;
+      --text-muted: #A1A1AA;
+      --text-faint: #71717A;
+      --gold: #D4AF37;
+      --gold-bright: #F3D06B;
+      --gold-soft: rgba(212, 175, 55, 0.15);
+      --sage: #34D399;
+      --sage-soft: rgba(52, 211, 153, 0.14);
+      --amber: #F59E0B;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --rose: #FB7185;
+      --rose-soft: rgba(251, 113, 133, 0.15);
+      --copper: #FB923C;
+      --copper-soft: rgba(251, 146, 60, 0.15);
+      --violet: #A78BFA;
+      --violet-soft: rgba(167, 139, 250, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Plus Jakarta Sans", "Noto Sans Georgian", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-mono-lux { font-family: "JetBrains Mono", "Noto Sans Georgian", ui-monospace, monospace; }
+    .hidden { display: none !important; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .lux-ambient {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background: radial-gradient(900px 500px at 20% -5%, rgba(212, 175, 55, 0.08), transparent 65%),
+                  radial-gradient(700px 420px at 90% 10%, rgba(16, 185, 129, 0.05), transparent 60%);
+    }
+    .lux-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+    .lux-card-elevated {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+    }
+    .lux-btn-gold {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #0B0C0E;
+      font-weight: 700;
+      border: 0;
+      cursor: pointer;
+      transition: transform 0.15s ease, filter 0.15s ease;
+    }
+    .lux-btn-gold:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .lux-btn-ghost {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .lux-btn-ghost:hover { border-color: var(--border-strong); }
+    .lux-input {
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+      outline: none;
+      font-family: inherit;
+    }
+    .lux-input:focus { border-color: var(--gold); }
+    .lux-seg {
+      display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px;
+      background: var(--bg); border: 1px solid var(--border);
+    }
+    .lux-seg-btn {
+      padding: 5px 10px; border-radius: 7px; border: 0; background: transparent;
+      color: var(--text-muted); font-size: 11px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease; white-space: nowrap;
+    }
+    .lux-seg-btn.active {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      color: #0B0C0E;
+    }
+    .pulse-soft { animation: pulseSoft 2s infinite; }
+    @keyframes pulseSoft { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+    @keyframes luxIn { from { opacity: 0; transform: translateY(6px) scale(0.985); } to { opacity: 1; transform: none; } }
+    .animate-lux-in { animation: luxIn 0.2s ease-out; }
+
+    .side-rail {
+      position: fixed; left: 0; top: 0; bottom: 0; width: 72px; z-index: 40;
+      background: var(--surface); border-right: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; padding: 12px 8px; gap: 10px;
+    }
+    .side-brand {
+      width: 38px; height: 38px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 15px; background: linear-gradient(135deg, var(--gold), var(--gold-bright)); color: #0B0C0E;
+      flex-shrink: 0;
+    }
+    .side-group { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 100%; }
+    .side-nav-item {
+      width: 100%; padding: 8px 4px; border-radius: 12px; border: 1px solid transparent; background: transparent;
+      color: var(--text-muted); display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer;
+      transition: all 0.15s ease; font-family: inherit;
+    }
+    .side-nav-item svg { width: 18px; height: 18px; }
+    .side-nav-item:hover { color: var(--text); background: var(--surface-elevated); }
+    .side-nav-item.active {
+      background: var(--gold-soft); border-color: rgba(212, 175, 55, 0.35); color: var(--gold);
+    }
+    .side-nav-label { font-size: 10px; font-weight: 700; text-align: center; line-height: 1.1; }
+    .side-divider { width: 32px; height: 1px; background: var(--border); margin: 2px 0; }
+    .side-status { display: flex; align-items: center; gap: 5px; font-size: 9px; font-family: "JetBrains Mono", monospace; color: var(--text-muted); }
+    .side-tools { display: flex; gap: 4px; }
+    .side-tool {
+      width: 28px; height: 28px; border-radius: 8px; border: 1px solid var(--border); background: var(--surface-elevated);
+      color: var(--text); font-size: 10px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+
+    .app-main {
+      position: relative; z-index: 10; margin-left: 72px; padding: 14px; max-width: 1920px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+    .kpi-card {
+      border-radius: 16px; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .kpi-lbl { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .kpi-val { font-size: 24px; font-weight: 800; margin-top: 2px; line-height: 1.15; }
+    .kpi-sub { font-size: 11px; color: var(--text-faint); margin-top: 2px; }
+    .kpi-ico { width: 36px; height: 36px; border-radius: 11px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .main-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 14px; align-items: stretch; }
+    .floor-panel {
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+      height: calc(100vh - 148px); min-height: 520px;
+    }
+    .tables-panel {
+      border-radius: 18px; padding: 16px; display: flex; flex-direction: column;
+      height: calc(100vh - 148px); min-height: 520px;
+    }
+    .rs-bar {
+      padding: 10px 14px; border-bottom: 1px solid var(--border); background: var(--surface-elevated);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .viewport {
+      flex: 1; position: relative; display: flex; align-items: center; justify-content: center;
+      padding: 10px; min-height: 0; overflow: hidden; background: var(--bg);
+    }
+    .stage {
+      position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
+      background: #07080B; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35); user-select: none;
+    }
+    .stage canvas, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .stage video { object-fit: fill; }
+
+    .matrix-wrap { width: 100%; height: 100%; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-right: 4px; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+
+    .scroll-col { flex: 1; overflow-y: auto; padding-right: 4px; margin-top: 12px; }
+    .custom-scrollbar::-webkit-scrollbar { width: 5px; height: 5px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 99px; }
+
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-shell {
+      width: 100%; max-height: 90vh; overflow-y: auto; border-radius: 22px;
+      background: var(--surface); border: 1px solid var(--border-strong); box-shadow: var(--shadow);
+    }
+
+    .an-kpis { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+    .an-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+    .an-bars { display: flex; align-items: flex-end; gap: 4px; height: 110px; padding-top: 8px; }
+    .an-bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .an-bar { width: 100%; min-height: 3px; border-radius: 4px 4px 0 0; background: linear-gradient(180deg, var(--gold-bright), var(--gold)); transition: opacity 0.15s; }
+    .an-bar:hover { opacity: 0.75; }
+    .an-heat { display: grid; grid-template-columns: 36px repeat(24, minmax(0, 1fr)); gap: 2px; align-items: center; }
+    .an-heat i { display: block; height: 14px; border-radius: 3px; background: rgba(212, 175, 55, var(--a, 0.08)); border: 1px solid var(--border); }
+
+    .tier-featured {
+      border: 1.5px solid rgba(212, 175, 55, 0.58) !important;
+      background: linear-gradient(180deg, rgba(212, 175, 55, 0.09) 0%, var(--surface) 45%) !important;
+    }
+    .gold-txt {
+      background: linear-gradient(135deg, var(--gold), var(--gold-bright));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+
+    @media (max-width: 1200px) {
+      .kpi-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .main-grid { grid-template-columns: 1fr; }
+      .floor-panel, .tables-panel { height: auto; min-height: 440px; }
+      .matrix-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .an-kpis { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .side-rail {
+        top: auto; right: 0; width: 100%; height: 60px; flex-direction: row;
+        border-right: 0; border-top: 1px solid var(--border); padding: 4px 10px; justify-content: space-between;
+      }
+      .side-group { flex-direction: row; width: auto; gap: 4px; }
+      .side-brand, .side-divider, .side-status { display: none; }
+      .side-nav-item { padding: 6px 8px; }
+      .app-main { margin-left: 0; margin-bottom: 64px; padding: 10px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .matrix-grid, .an-grid { grid-template-columns: 1fr; }
+      .an-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+  </style>
+</head>
+<body>
+  <div class="lux-ambient"></div>
+
+  <aside class="side-rail">
+    <div class="side-brand">S</div>
+    <nav class="side-group">
+      <button type="button" onclick="setTab('dashboard')" id="side-dash" class="side-nav-item active">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M4 5a1 1 0 011-1h4a1 1 0 011 1v5a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM14 5a1 1 0 011-1h4a1 1 0 011 1v2a1 1 0 01-1 1h-4a1 1 0 01-1-1V5zM4 16a1 1 0 011-1h4a1 1 0 011 1v3a1 1 0 01-1 1H5a1 1 0 01-1-1v-3zM14 13a1 1 0 011-1h4a1 1 0 011 1v6a1 1 0 01-1 1h-4a1 1 0 01-1-1v-6z"/></svg>
+        <span class="side-nav-label" data-i18n="rail_live"></span>
+      </button>
+      <button type="button" onclick="setTab('calibration')" id="side-calib" class="side-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M5 7l9-3 5 8-4 8-10-3V7z"/><circle cx="5" cy="7" r="1.6"/><circle cx="14" cy="4" r="1.6"/><circle cx="19" cy="12" r="1.6"/><circle cx="15" cy="20" r="1.6"/><circle cx="5" cy="17" r="1.6"/></svg>
+        <span class="side-nav-label" data-i18n="rail_zones"></span>
+      </button>
+      <button type="button" onclick="openModal('analytics-modal')" id="side-analytics" class="side-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M4 20h16M7 16v-5M12 16V5M17 16v-8"/></svg>
+        <span class="side-nav-label" data-i18n="rail_reports"></span>
+      </button>
+      <button type="button" onclick="openModal('waiter-modal')" id="side-waiter" class="side-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg>
+        <span class="side-nav-label" data-i18n="rail_waiter"></span>
+      </button>
+    </nav>
+
+    <div class="side-group" style="margin-top:auto;">
+      <button type="button" onclick="openModal('settings-modal')" id="side-settings" class="side-nav-item">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+        <span class="side-nav-label" data-i18n="rail_settings"></span>
+      </button>
+      <div class="side-divider"></div>
+      <div class="side-status"><span class="pulse-soft" style="width:7px;height:7px;border-radius:99px;background:var(--sage);"></span><span data-i18n="rail_link"></span></div>
+      <div class="side-tools">
+        <button type="button" onclick="toggleLang()" id="lang-toggle" class="side-tool font-mono-lux">EN</button>
+        <button type="button" onclick="toggleTheme()" id="theme-toggle" class="side-tool" aria-label="Theme"></button>
+      </div>
+    </div>
+  </aside>
+
+  <main class="app-main">
+    <div id="view-dashboard" style="display:flex;flex-direction:column;gap:12px;">
+      <div class="kpi-grid">
+        <div class="lux-card kpi-card">
+          <div>
+            <div class="kpi-lbl font-mono-lux" data-i18n="kpi_occupancy"></div>
+            <div class="kpi-val font-mono-lux" id="kpi-occupancy">33%</div>
+            <div class="kpi-sub" id="kpi-occupancy-sub">2 / 6</div>
+          </div>
+          <div class="kpi-ico" style="background:var(--gold-soft); color:var(--gold);">
+            <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5"/></svg>
+          </div>
+        </div>
+        <div class="lux-card kpi-card">
+          <div>
+            <div class="kpi-lbl font-mono-lux" data-i18n="kpi_guests"></div>
+            <div class="kpi-val font-mono-lux" id="kpi-guests">5</div>
+            <div class="kpi-sub" style="color:var(--sage);" id="kpi-guests-sub">● 5 / 26</div>
+          </div>
+          <div class="kpi-ico" style="background:var(--sage-soft); color:var(--sage);">
+            <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </div>
+        </div>
+        <div class="lux-card kpi-card">
+          <div>
+            <div class="kpi-lbl font-mono-lux" data-i18n="kpi_alerts"></div>
+            <div class="kpi-val font-mono-lux" id="kpi-alerts">0</div>
+            <div class="kpi-sub" style="color:var(--rose);" data-i18n="kpi_alerts_sub"></div>
+          </div>
+          <div class="kpi-ico" style="background:var(--rose-soft); color:var(--rose);">
+            <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+          </div>
+        </div>
+        <div class="lux-card kpi-card">
+          <div>
+            <div class="kpi-lbl font-mono-lux" data-i18n="kpi_clean"></div>
+            <div class="kpi-val font-mono-lux" id="kpi-clean">0</div>
+            <div class="kpi-sub" style="color:var(--copper);" data-i18n="kpi_clean_sub"></div>
+          </div>
+          <div class="kpi-ico" style="background:var(--copper-soft); color:var(--copper);">
+            <svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+          </div>
+        </div>
+        <div class="lux-card kpi-card" style="border-color:rgba(212,175,55,0.34);">
+          <div style="min-width:0;">
+            <div class="kpi-lbl font-mono-lux" style="color:var(--gold);display:flex;align-items:center;gap:5px;">
+              <span class="pulse-soft" style="width:6px;height:6px;border-radius:99px;background:var(--gold);"></span>
+              <span data-i18n="kpi_next_table"></span>
+            </div>
+            <div class="kpi-val font-mono-lux truncate" style="font-size:18px;" id="kpi-next-table">—</div>
+            <div class="kpi-sub" data-i18n="kpi_next_sub"></div>
+          </div>
+          <div class="font-mono-lux" style="font-size:14px;font-weight:800;color:var(--gold);" id="kpi-next-timer">--:--</div>
+        </div>
+      </div>
+
+      <div class="main-grid">
+        <div class="lux-card floor-panel">
+          <div class="rs-bar">
+            <div style="position:relative;display:flex;align-items:center;gap:8px;min-width:0;" id="camPickerWrap">
+              <span class="pulse-soft" style="width:8px;height:8px;border-radius:99px;background:var(--sage);flex-shrink:0;"></span>
+              <button type="button" onclick="toggleCamMenu(event)" class="lux-btn-ghost" style="padding:5px 10px;border-radius:9px;font-size:12px;font-weight:700;display:flex;align-items:center;gap:6px;max-width:250px;">
+                <span class="truncate" id="camPickerLabel">Main Hall • test_video.mp4</span>
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <span id="preset-pill" class="font-mono-lux" style="padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;background:var(--gold-soft);color:var(--gold);">BISTRO</span>
+              <span id="mode-pill" class="font-mono-lux" style="padding:3px 9px;border-radius:99px;font-size:10px;font-weight:700;background:var(--sage-soft);color:var(--sage);">7 CH · MULTI</span>
+
+              <div id="camMenu" class="hidden animate-lux-in" style="position:absolute;left:0;top:100%;margin-top:8px;width:300px;border-radius:14px;padding:10px;z-index:45;background:var(--surface-glass);backdrop-filter:blur(16px);border:1px solid var(--border-strong);box-shadow:var(--shadow);">
+                <div class="font-mono-lux" style="font-size:10px;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;" data-i18n="cam_switcher_label"></div>
+                <div id="camMenuList" class="custom-scrollbar" style="max-height:210px;overflow-y:auto;display:flex;flex-direction:column;gap:3px;padding-bottom:8px;border-bottom:1px solid var(--border);"></div>
+                <div style="padding-top:8px;display:flex;flex-direction:column;gap:6px;">
+                  <label class="lux-btn-gold" style="padding:7px 10px;border-radius:9px;font-size:11px;text-align:center;display:block;cursor:pointer;">
+                    <span data-i18n="upload_mp4"></span>
+                    <input type="file" accept="video/*" onchange="loadLocalVideo(this.files[0])" style="display:none;" />
+                  </label>
+                  <button type="button" onclick="useSimulatedFeed()" class="lux-btn-ghost" style="padding:6px 10px;border-radius:9px;font-size:11px;font-weight:600;" data-i18n="use_sim_feed"></button>
+                  <button type="button" onclick="simulateSummon()" class="lux-btn-ghost" style="padding:6px 10px;border-radius:9px;font-size:11px;font-weight:600;color:var(--amber);" data-i18n="sim_summon_btn"></button>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+              <button type="button" onclick="openModal('pricing-modal')" style="display:inline-flex;align-items:center;gap:5px;padding:5px 11px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer;background:linear-gradient(135deg, rgba(212,175,55,0.22), rgba(212,175,55,0.08));border:1px solid rgba(212,175,55,0.48);color:var(--gold);">
+                <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                <span data-i18n="pricing_btn"></span>
+              </button>
+
+              <div class="lux-seg">
+                <button type="button" onclick="setFloorView('matrix')" id="btn-view-matrix" class="lux-seg-btn" data-i18n="view_matrix"></button>
+                <button type="button" onclick="setFloorView('live')" id="btn-view-live" class="lux-seg-btn active" data-i18n="view_live"></button>
+                <button type="button" onclick="setFloorView('floorplan')" id="btn-view-floor" class="lux-seg-btn" data-i18n="view_floorplan"></button>
+              </div>
+
+              <button type="button" onclick="toggleTrackers()" id="btn-trackers" class="lux-btn-ghost" style="padding:6px;border-radius:8px;" title="Trackers">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3"/></svg>
+              </button>
+              <button type="button" onclick="togglePrivacy()" id="btn-privacy" class="lux-btn-ghost" style="padding:6px;border-radius:8px;" title="Privacy Blur">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M3 3l18 18"/></svg>
+              </button>
+              <button type="button" onclick="toggleFullscreen()" class="lux-btn-ghost" style="padding:6px;border-radius:8px;" title="Fullscreen">
+                <svg width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="viewport" id="videoViewport">
+            <div id="matrixContainer" class="matrix-wrap hidden custom-scrollbar">
+              <div id="matrixStationFilters" style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+              <div id="matrixGrid" class="matrix-grid"></div>
+            </div>
+
+            <div id="videoStage" class="stage">
+              <canvas id="simCctvCanvas"></canvas>
+              <video id="demoVideo" loop muted playsinline class="hidden"></video>
+              <canvas id="vectorOverlay" style="cursor:pointer;"></canvas>
+              <canvas id="floorplanCanvas" class="hidden" style="cursor:pointer;"></canvas>
+
+              <div id="tablePopover" class="hidden animate-lux-in" style="position:absolute;z-index:30;width:255px;padding:13px;border-radius:14px;background:var(--surface-glass);backdrop-filter:blur(16px);border:1px solid var(--border-strong);box-shadow:var(--shadow);">
+                <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
+                  <div>
+                    <div style="font-weight:800;font-size:14px;" id="pop-name"></div>
+                    <div class="font-mono-lux" style="font-size:11px;color:var(--text-muted);margin-top:2px;" id="pop-meta"></div>
+                  </div>
+                  <button type="button" onclick="closePopover()" style="border:0;background:transparent;color:var(--text-muted);font-size:18px;cursor:pointer;line-height:1;">&times;</button>
+                </div>
+                <div style="font-size:12px;margin-top:8px;font-weight:600;" id="pop-status"></div>
+                <div style="display:flex;gap:6px;margin-top:10px;" id="pop-actions"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lux-card tables-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--border);">
+            <div class="lux-seg">
+              <button type="button" onclick="setSideTab('tables')" id="sidetab-tables" class="lux-seg-btn active" data-i18n="sidetab_tables"></button>
+              <button type="button" onclick="setSideTab('events')" id="sidetab-events" class="lux-seg-btn" data-i18n="sidetab_events"></button>
+            </div>
+            <span class="font-mono-lux" style="font-size:10px;color:var(--gold);font-weight:700;">LIVE DEMO</span>
+          </div>
+
+          <div id="sidecontent-tables" class="scroll-col custom-scrollbar">
+            <div id="table-filter-chips" style="display:flex;gap:6px;flex-wrap:wrap;padding-bottom:10px;"></div>
+            <div id="table-cards" style="display:flex;flex-direction:column;gap:9px;"></div>
+          </div>
+
+          <div id="sidecontent-events" class="hidden scroll-col custom-scrollbar" style="display:flex;flex-direction:column;gap:8px;">
+            <div class="lux-card-elevated" style="padding:10px;border-radius:12px;display:flex;justify-content:space-between;font-size:11px;">
+              <span style="color:var(--sage);font-weight:700;" data-i18n="act_waiter_synced"></span>
+              <span class="font-mono-lux" style="font-weight:700;color:var(--gold);" id="act-stats">✋ 0 · ⚠ 0 · 🧹 0</span>
+            </div>
+            <div id="event-log-container" style="display:flex;flex-direction:column;gap:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="view-calibration" class="hidden main-grid">
+      <div class="lux-card floor-panel" style="height:calc(100vh - 36px);">
+        <div class="rs-bar">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <span style="font-weight:800;font-size:13px;" data-i18n="calib_title"></span>
+            <select id="calibCameraSelect" onchange="onCalibCameraChange(this.value)" class="lux-input" style="padding:5px 9px;border-radius:8px;font-size:12px;"></select>
+            <div class="lux-seg">
+              <button type="button" onclick="setEditLayer('surface')" id="layer-surface" class="lux-seg-btn active" data-i18n="ring_surface"></button>
+              <button type="button" onclick="setEditLayer('detection')" id="layer-detection" class="lux-seg-btn" data-i18n="ring_seating"></button>
+              <button type="button" onclick="setEditLayer('waiter')" id="layer-waiter" class="lux-seg-btn" data-i18n="ring_waiter"></button>
+            </div>
+          </div>
+          <span class="font-mono-lux" style="font-size:11px;color:var(--gold);" data-i18n="calib_click_hint"></span>
+        </div>
+        <div class="viewport" id="calibViewport">
+          <div id="calibStage" class="stage" style="width:100%;height:100%;max-width:100%;aspect-ratio:16/9;">
+            <canvas id="calibCanvas" style="cursor:crosshair;"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="lux-card tables-panel" style="height:calc(100vh - 36px);gap:11px;overflow-y:auto;">
+        <p style="font-size:12px;line-height:1.5;color:var(--text-muted);" data-i18n="calib_hint"></p>
+
+        <div class="lux-card-elevated" style="padding:9px 12px;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;">
+          <span class="font-mono-lux" style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;" data-i18n="calib_cam_station"></span>
+          <select id="calibCameraStation" onchange="onCalibCamStation(this.value)" class="lux-input" style="padding:5px 8px;border-radius:8px;font-size:12px;font-weight:600;">
+            <option value="Main Hall">Main Hall</option><option value="Terrace">Terrace</option><option value="VIP">VIP</option><option value="Bar">Bar</option>
+          </select>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+          <div style="grid-column:span 2;">
+            <label style="font-size:10px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;" data-i18n="table_name_label"></label>
+            <input id="newTableName" class="lux-input" style="width:100%;padding:8px 10px;border-radius:10px;font-size:13px;" placeholder="Table 7" />
+          </div>
+          <div>
+            <label style="font-size:10px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;" data-i18n="station_label"></label>
+            <select id="newTableStation" class="lux-input" style="width:100%;padding:8px 10px;border-radius:10px;font-size:12px;font-weight:600;">
+              <option value="Main Hall">Main Hall</option><option value="Terrace">Terrace</option><option value="VIP">VIP</option><option value="Bar">Bar</option>
+            </select>
+          </div>
+          <div>
+            <label style="font-size:10px;font-weight:700;color:var(--text-muted);display:block;margin-bottom:4px;" data-i18n="capacity_label"></label>
+            <input id="newTableCapacity" type="number" min="1" max="24" value="4" class="lux-input font-mono-lux" style="width:100%;padding:8px 10px;border-radius:10px;font-size:12px;" />
+          </div>
+        </div>
+
+        <div class="lux-card-elevated" style="padding:10px 12px;border-radius:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+          <div>
+            <div class="font-mono-lux" style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px;">
+              <span data-i18n="seating_pad"></span><span id="seat-pad-v" style="color:var(--sage);">0.06</span>
+            </div>
+            <input type="range" id="seatPadSlider" min="0.02" max="0.14" step="0.01" value="0.06" oninput="updateCalibSliders()" style="width:100%;accent-color:var(--sage);" />
+          </div>
+          <div>
+            <div class="font-mono-lux" style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px;">
+              <span data-i18n="waiter_pad"></span><span id="wait-pad-v" style="color:var(--violet);">0.12</span>
+            </div>
+            <input type="range" id="waitPadSlider" min="0.06" max="0.22" step="0.01" value="0.12" oninput="updateCalibSliders()" style="width:100%;accent-color:var(--violet);" />
+          </div>
+        </div>
+
+        <div style="display:flex;gap:8px;" id="calibPalette"></div>
+
+        <div style="display:flex;gap:8px;">
+          <button type="button" onclick="saveCalibTable()" class="lux-btn-gold" style="flex:1;padding:9px;border-radius:10px;font-size:12px;" data-i18n="save_table"></button>
+          <button type="button" onclick="undoCalibPt()" class="lux-btn-ghost" style="padding:9px 12px;border-radius:10px;font-size:12px;" data-i18n="undo_point"></button>
+          <button type="button" onclick="clearCalibPts()" class="lux-btn-ghost" style="padding:9px 12px;border-radius:10px;font-size:12px;color:var(--rose);" data-i18n="clear"></button>
+        </div>
+
+        <div style="flex:1;min-height:110px;overflow-y:auto;" class="custom-scrollbar">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <span style="font-size:12px;font-weight:700;" data-i18n="configured_tables"></span>
+            <span class="font-mono-lux" style="font-size:10px;color:var(--text-muted);" id="calibCountChip">0</span>
+          </div>
+          <div id="calibTableList" style="display:flex;flex-direction:column;gap:6px;"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="analytics-modal" class="modal-backdrop hidden">
+    <div class="modal-shell animate-lux-in" style="max-width:1060px;padding:22px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);flex-wrap:wrap;">
+        <div>
+          <h3 style="font-size:17px;font-weight:800;" data-i18n="analytics_title"></h3>
+          <p style="font-size:11px;color:var(--text-muted);" data-i18n="analytics_sub"></p>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <button type="button" onclick="exportDemoCsv()" class="lux-btn-gold" style="padding:7px 12px;border-radius:9px;font-size:11px;" data-i18n="export_csv"></button>
+          <button type="button" onclick="closeModal('analytics-modal')" class="lux-btn-ghost" style="padding:6px 11px;border-radius:9px;font-size:14px;">&times;</button>
+        </div>
+      </div>
+      <div class="an-kpis" id="an-kpis"></div>
+      <div class="an-grid">
+        <div class="lux-card-elevated" style="padding:14px;border-radius:14px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;" data-i18n="hourly_title"></div>
+          <div class="an-bars" id="an-hourly-bars"></div>
+        </div>
+        <div class="lux-card-elevated" style="padding:14px;border-radius:14px;">
+          <div style="font-size:12px;font-weight:700;margin-bottom:8px;" data-i18n="heat_title"></div>
+          <div id="an-heatmap"></div>
+        </div>
+      </div>
+      <div class="lux-card-elevated" style="padding:14px;border-radius:14px;overflow-x:auto;">
+        <div style="font-size:12px;font-weight:700;margin-bottom:8px;" data-i18n="table_comp_title"></div>
+        <table style="width:100%;border-collapse:collapse;font-size:12px;" id="an-table-comp"></table>
+      </div>
+    </div>
+  </div>
+
+  <div id="waiter-modal" class="modal-backdrop hidden">
+    <div class="modal-shell animate-lux-in" style="max-width:420px;overflow:hidden;">
+      <div style="padding:14px 18px;background:var(--surface-elevated);border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <div style="display:flex;align-items:center;gap:9px;">
+          <div class="side-brand" style="width:32px;height:32px;border-radius:10px;font-size:13px;">S</div>
+          <div>
+            <div style="font-size:13px;font-weight:800;">SMART <span style="color:var(--gold);">VIEW</span></div>
+            <div class="font-mono-lux" style="font-size:10px;color:var(--text-muted);" data-i18n="waiter_sub"></div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span class="font-mono-lux" style="font-size:10px;font-weight:700;color:var(--sage);">● LIVE SYNC</span>
+          <button type="button" onclick="closeModal('waiter-modal')" class="lux-btn-ghost" style="padding:4px 10px;border-radius:8px;font-size:14px;">&times;</button>
+        </div>
+      </div>
+      <div style="padding:16px;display:flex;flex-direction:column;gap:12px;max-height:74vh;overflow-y:auto;" class="custom-scrollbar">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span style="font-size:11px;font-weight:700;color:var(--gold);" data-i18n="station_label"></span>
+          <select id="waiterStationFilter" onchange="renderWaiterModal()" class="lux-input" style="flex:1;padding:7px 10px;border-radius:10px;font-size:12px;font-weight:600;">
+            <option value="all">All Stations</option><option value="Main Hall">Main Hall</option><option value="Terrace">Terrace</option><option value="VIP">VIP</option><option value="Bar">Bar</option>
+          </select>
+        </div>
+        <div id="waiterFeedList" style="display:flex;flex-direction:column;gap:10px;"></div>
+        <div style="font-size:11px;font-weight:700;color:var(--text-muted);text-transform:uppercase;" data-i18n="waiter_overview"></div>
+        <div id="waiterOverviewGrid" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="settings-modal" class="modal-backdrop hidden">
+    <div class="modal-shell animate-lux-in" style="max-width:620px;padding:22px;display:flex;flex-direction:column;gap:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--border);">
+        <div>
+          <h3 style="font-size:16px;font-weight:800;" data-i18n="settings_title"></h3>
+          <p style="font-size:11px;color:var(--text-muted);" data-i18n="settings_sub"></p>
+        </div>
+        <button type="button" onclick="closeModal('settings-modal')" class="lux-btn-ghost" style="padding:5px 10px;border-radius:8px;font-size:15px;">&times;</button>
+      </div>
+      <div class="lux-card-elevated" style="padding:14px;border-radius:14px;display:flex;flex-direction:column;gap:12px;font-size:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-weight:700;" data-i18n="venue_profile"></span>
+          <div class="lux-seg">
+            <button type="button" onclick="setVenuePreset('FINE DINING')" id="vp-fine" class="lux-seg-btn">Fine Dining</button>
+            <button type="button" onclick="setVenuePreset('BISTRO')" id="vp-bistro" class="lux-seg-btn active">Bistro</button>
+            <button type="button" onclick="setVenuePreset('FAST CASUAL')" id="vp-fast" class="lux-seg-btn">Fast Turn</button>
+          </div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:4px;">
+            <span style="font-weight:700;" data-i18n="sla_limit"></span>
+            <span class="font-mono-lux" style="font-weight:800;color:var(--gold);" id="sla-val-lbl">90s</span>
+          </div>
+          <input type="range" id="slaSlider" min="30" max="240" step="10" value="90" oninput="setSla(this.value)" style="width:100%;accent-color:var(--gold);" />
+        </div>
+        <div class="font-mono-lux" style="font-size:11px;color:var(--sage);padding-top:6px;border-top:1px solid var(--border);">
+          GPU: NVIDIA GTX 1660 Ti · FP16 Micro-Batch (7 CH) · 13 AI fps · 1,840 / 6,144 MB VRAM
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;">
+        <button type="button" onclick="closeModal('settings-modal')" class="lux-btn-gold" style="padding:9px 18px;border-radius:10px;font-size:12px;" data-i18n="save_close"></button>
+      </div>
+    </div>
+  </div>
+
+  <div id="pricing-modal" class="modal-backdrop hidden">
+    <div class="modal-shell animate-lux-in" style="max-width:1020px;padding:24px;display:flex;flex-direction:column;gap:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1px solid var(--border);flex-wrap:wrap;">
+        <div>
+          <div class="font-mono-lux" style="font-size:10px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.08em;" data-i18n="pricing_kicker"></div>
+          <h3 style="font-size:20px;font-weight:800;" data-i18n="pricing_title"></h3>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+          <div class="lux-seg">
+            <button type="button" onclick="setPriceCur('usd')" id="pc-usd" class="lux-seg-btn active">USD $</button>
+            <button type="button" onclick="setPriceCur('gel')" id="pc-gel" class="lux-seg-btn">GEL ₾</button>
+          </div>
+          <div class="lux-seg">
+            <button type="button" onclick="setPriceBill('m')" id="pb-m" class="lux-seg-btn" data-i18n="monthly"></button>
+            <button type="button" onclick="setPriceBill('a')" id="pb-a" class="lux-seg-btn active" data-i18n="annual"></button>
+          </div>
+          <button type="button" onclick="closeModal('pricing-modal')" class="lux-btn-ghost" style="padding:6px 11px;border-radius:9px;font-size:15px;">&times;</button>
+        </div>
+      </div>
+      <div id="pricingCards" style="display:grid;grid-template-columns:repeat(auto-fit, minmax(250px, 1fr));gap:14px;"></div>
+    </div>
+  </div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    var I18N = {
+      en: {
+        rail_live: 'Live', rail_zones: 'Zones', rail_reports: 'Reports', rail_waiter: 'Waiter', rail_settings: 'Settings', rail_link: 'Link',
+        kpi_occupancy: 'Occupancy', kpi_guests: 'Seated Guests', kpi_alerts: 'Attention Needed', kpi_alerts_sub: 'Summon or SLA',
+        kpi_clean: 'Pending Reset', kpi_clean_sub: 'Awaiting busboy', kpi_next_table: 'Next Available', kpi_next_sub: 'Longest dining',
+        cam_switcher_label: 'Cameras & Demo Media', upload_mp4: '📁 Play Local .MP4 Video', use_sim_feed: '🎥 Use Built-in Bistro Simulation',
+        sim_summon_btn: '✋ Simulate Guest Summon', pricing_btn: 'Pricing',
+        view_matrix: '🌐 All Rooms', view_live: 'Live Feed', view_floorplan: '2D Floorplan',
+        sidetab_tables: 'Tables', sidetab_events: 'Activity', act_waiter_synced: 'Waiter App Synced',
+        filter_all: 'All', filter_cam: '🎯 This Room', filter_att: '⚠ Attention',
+        free: 'Vacant', occ: 'Occupied', seat: 'Seating...', call: '✋ Summon', sla: 'Overdue SLA', clean: 'Needs Reset',
+        desc_free: 'Ready for incoming guests', desc_seat: 'Confirming seated guests', desc_call: 'Patron requesting server assistance',
+        desc_sla: 'No waiter arrival (> {sec}s)', desc_occ_w: 'Waiter attended • Dining active', desc_occ_wait: 'Awaiting greeting',
+        desc_clean: 'Vacated • Awaiting table reset', ack: 'Acknowledge ✓', mark_clean: 'Mark Clean ✓', edit: 'Edit Zone',
+        waiter_ok: 'Service confirmed', calib_title: '1-Step Smart Calibration', calib_click_hint: 'Click frame to draw tabletop',
+        ring_surface: 'Tabletop', ring_seating: 'Seating', ring_waiter: 'Waiter',
+        calib_hint: 'Outline only the tabletop (min 3 points) — Seating & Waiter rings auto-generate. Switch camera or Station / Section below.',
+        calib_cam_station: 'Camera Station / Section', table_name_label: 'Table Name', station_label: 'Station / Section',
+        capacity_label: 'Seat Capacity', seating_pad: 'Seating Ring', waiter_pad: 'Waiter Halo',
+        save_table: 'Save Table ✓', undo_point: 'Undo', clear: 'Clear', configured_tables: 'Configured Tables',
+        analytics_title: 'Executive Floor Analytics', analytics_sub: 'Simulated multi-shift hospitality session telemetry', export_csv: 'Export CSV',
+        hourly_title: 'Visits by Hour of Day', heat_title: 'Arrival Density (Weekday × Hour)', table_comp_title: 'Table Performance Comparison',
+        waiter_sub: 'Waiter Companion Simulator', waiter_overview: 'Floor Overview',
+        settings_title: 'Venue & AI Settings', settings_sub: 'Hospitality SLA presets & GPU performance tuning',
+        venue_profile: 'Venue Profile', sla_limit: 'First Greeting SLA Limit', save_close: 'Save & Close',
+        pricing_kicker: 'Hospitality SaaS Plans', pricing_title: 'Quiet Spatial Luxury for Every Dining Room',
+        monthly: 'Monthly', annual: 'Annual · -20%', seats: 'seats', tables_cnt: '{n} tables', none: 'None'
+      },
+      ge: {
+        rail_live: 'დარბაზი', rail_zones: 'ზონები', rail_reports: 'ანგარიში', rail_waiter: 'მიმტანი', rail_settings: 'პარამეტრი', rail_link: 'კავშირი',
+        kpi_occupancy: 'დაკავებულობა', kpi_guests: 'დამჯდარი სტუმრები', kpi_alerts: 'სერვისის ყურადღება', kpi_alerts_sub: 'გამოძახება ან SLA',
+        kpi_clean: 'დასასუფთავებელი', kpi_clean_sub: 'ელოდება მომზადებას', kpi_next_table: 'შემდეგი თავისუფალი', kpi_next_sub: 'უგრძელესი ვიზიტი',
+        cam_switcher_label: 'კამერები და დემო ვიდეო', upload_mp4: '📁 ლოკალური .MP4 ვიდეოს ჩართვა', use_sim_feed: '🎥 ჩაშენებული ბისტრო სიმულაცია',
+        sim_summon_btn: '✋ ხელის აწევის სიმულაცია', pricing_btn: 'ტარიფები',
+        view_matrix: '🌐 მთელი დარბაზი', view_live: 'ცოცხალი ხედი', view_floorplan: '2D გეგმა',
+        sidetab_tables: 'მაგიდები', sidetab_events: 'აქტივობა', act_waiter_synced: 'Waiter App სინქრონიზებულია',
+        filter_all: 'ყველა', filter_cam: '🎯 ამ კამერის', filter_att: '⚠ ყურადღება',
+        free: 'თავისუფალი', occ: 'დაკავებული', seat: 'ჯდება...', call: '✋ იძახებს მიმტანს', sla: 'SLA გადაცილება', clean: 'დასასუფთავებელი',
+        desc_free: 'მაგიდა მზადაა სტუმრებისთვის', desc_seat: 'სტუმრები თავსდებიან მაგიდასთან', desc_call: 'სტუმარი ითხოვს მომსახურებას',
+        desc_sla: 'მიმტანი არ მოსულა (> {sec} წმ)', desc_occ_w: 'მიმტანი მოემსახურა • სადილი', desc_occ_wait: 'ელოდება მიმტანის მისალმებას',
+        desc_clean: 'სტუმრები წავიდნენ • დასუფთავება', ack: 'მიღება ✓', mark_clean: 'მზადაა ✓', edit: 'რედაქტირება',
+        waiter_ok: 'მომსახურება დადასტურდა', calib_title: '1-ნაბიჯიანი სმარტ კალიბრაცია', calib_click_hint: 'დააკლიკეთ კადრზე ზედაპირის მოსანიშნად',
+        ring_surface: 'ზედაპირი', ring_seating: 'დასაჯდომი', ring_waiter: 'მიმტანი',
+        calib_hint: 'მონიშნეთ მხოლოდ მაგიდის ზედაპირი (მინ. 3 წერტილი) — სტუმრისა და მიმტანის ზონები ავტომატურად შეიქმნება.',
+        calib_cam_station: 'კამერის სექცია / ზონა', table_name_label: 'მაგიდის სახელი', station_label: 'სექცია / ზონა',
+        capacity_label: 'ადგილები', seating_pad: 'დასაჯდომი', waiter_pad: 'მიმტანი',
+        save_table: 'მაგიდის შენახვა ✓', undo_point: 'უკან', clear: 'გასუფთავება', configured_tables: 'კონფიგურირებული მაგიდები',
+        analytics_title: 'დარბაზის ეფექტურობა და ანალიტიკა', analytics_sub: 'სიმულირებული ისტორიული სესიების მონაცემები', export_csv: 'CSV ექსპორტი',
+        hourly_title: 'ვიზიტები საათების მიხედვით', heat_title: 'დატვირთვა (დღე × საათი)', table_comp_title: 'მაგიდების შედარება',
+        waiter_sub: 'მიმტანის აპის სიმულატორი', waiter_overview: 'დარბაზის მიმოხილვა',
+        settings_title: 'რესტორნისა და AI პარამეტრები', settings_sub: 'SLA მიზნები და GPU ოპტიმიზაცია',
+        venue_profile: 'დარბაზის პროფილი', sla_limit: 'მისალმების SLA ლიმიტი', save_close: 'შენახვა და დახურვა',
+        pricing_kicker: 'SaaS პაკეტები რესტორნებისთვის', pricing_title: 'ინტელექტუალური მართვა ყველა დარბაზისთვის',
+        monthly: 'თვიური', annual: 'წლიური · -20%', seats: 'ადგილი', tables_cnt: '{n} მაგიდა', none: 'არცერთი'
+      }
+    };
+
+    var STATIONS = ['Main Hall', 'Terrace', 'VIP', 'Bar'];
+    var PALETTE = ['#D4AF37', '#10B981', '#38BDF8', '#8B5CF6', '#FB7185', '#FB923C'];
+
+    var state = {
+      lang: 'en', theme: 'light', tab: 'dashboard', floorView: 'live', sideTab: 'tables',
+      activeCameraId: 'default', calibCameraId: 'default', matrixFilter: 'all', tableFilter: 'all',
+      showTrackers: true, privacyBlur: false, slaThreshold: 90, venuePreset: 'BISTRO',
+      hasRealVideo: false, priceCur: 'usd', priceBill: 'a', calibLayer: 'surface', calibColor: '#D4AF37', calibPts: [],
+      cameras: [
+        { id: 'default', name: 'Main Hall', station: 'Main Hall', source: 'test_video.mp4', fps: 13 },
+        { id: 'cam_2', name: 'Camera 2 (Dining South)', station: 'Main Hall', source: 'test_video_0.mp4', fps: 13 },
+        { id: 'cam_3', name: 'Camera 3 (Patio East)', station: 'Terrace', source: 'test_video_1.mp4', fps: 12 },
+        { id: 'cam_4', name: 'Camera 4 (VIP Salon)', station: 'VIP', source: 'test_video_2.mp4', fps: 13 },
+        { id: 'cam_5', name: 'Camera 5 (Cocktail Bar)', station: 'Bar', source: 'test_video_3.mp4', fps: 12 },
+        { id: 'cam_6', name: 'Camera 6 (Patio West)', station: 'Terrace', source: 'test_video_4.mp4', fps: 11 }
+      ],
+      tables: [
+        { id: 'T1', name: 'Table 1', color: '#8b5cf6', camera_id: 'default', station: 'Main Hall', capacity: 4, status: 'OCCUPIED', people_count: 2, elapsed: 135, waiter_visited: true, alert: false, call_server: false, debouncing: false, surface: [[0.84,0.70],[0.76,0.67],[0.70,0.89],[0.80,0.93]], guests: [[0.67,0.79],[0.87,0.82]] },
+        { id: 'T2', name: 'Table 2', color: '#10b981', camera_id: 'default', station: 'Main Hall', capacity: 8, status: 'OCCUPIED', people_count: 3, elapsed: 18, waiter_visited: false, alert: false, call_server: false, debouncing: false, surface: [[0.39,0.69],[0.46,0.63],[0.52,0.71],[0.46,0.83],[0.37,0.80]], guests: [[0.33,0.75],[0.44,0.87],[0.54,0.74]] },
+        { id: 'T3', name: 'Table 3', color: '#D4AF37', camera_id: 'default', station: 'Main Hall', capacity: 2, status: 'FREE', people_count: 0, elapsed: 0, waiter_visited: false, alert: false, call_server: false, debouncing: false, surface: [[0.80,0.50],[0.84,0.48],[0.86,0.53],[0.83,0.57],[0.79,0.54]], guests: [] },
+        { id: 'T4', name: 'Table 4', color: '#FB923C', camera_id: 'default', station: 'Main Hall', capacity: 4, status: 'FREE', people_count: 0, elapsed: 0, waiter_visited: false, alert: false, call_server: false, debouncing: true, surface: [[0.59,0.42],[0.64,0.34],[0.69,0.34],[0.65,0.43]], guests: [[0.56,0.39]] },
+        { id: 'T5', name: 'Table 5', color: '#FB7185', camera_id: 'default', station: 'Main Hall', capacity: 4, status: 'FREE', people_count: 0, elapsed: 0, waiter_visited: false, alert: false, call_server: false, debouncing: false, surface: [[0.65,0.31],[0.70,0.31],[0.73,0.25],[0.68,0.24]], guests: [] },
+        { id: 'T6', name: 'Table 6', color: '#38BDF8', camera_id: 'default', station: 'Main Hall', capacity: 4, status: 'FREE', people_count: 0, elapsed: 0, waiter_visited: false, alert: false, call_server: false, debouncing: false, surface: [[0.70,0.22],[0.72,0.18],[0.76,0.18],[0.74,0.22]], guests: [] },
+        { id: 'T7', name: 'Terrace 1', color: '#10b981', camera_id: 'cam_3', station: 'Terrace', capacity: 4, status: 'OCCUPIED', people_count: 4, elapsed: 640, waiter_visited: true, alert: false, call_server: false, debouncing: false, surface: [[0.28,0.44],[0.41,0.44],[0.41,0.62],[0.28,0.62]], guests: [[0.24,0.52],[0.45,0.52],[0.34,0.39],[0.35,0.67]] },
+        { id: 'T8', name: 'VIP Imperial', color: '#D4AF37', camera_id: 'cam_4', station: 'VIP', capacity: 10, status: 'OCCUPIED', people_count: 6, elapsed: 96, waiter_visited: false, alert: true, call_server: false, debouncing: false, surface: [[0.34,0.35],[0.66,0.35],[0.66,0.64],[0.34,0.64]], guests: [[0.38,0.30],[0.50,0.30],[0.62,0.30],[0.38,0.69],[0.50,0.69],[0.62,0.69]] },
+        { id: 'T9', name: 'Bar Lounge 2', color: '#FB7185', camera_id: 'cam_5', station: 'Bar', capacity: 4, status: 'NEEDS_CLEANING', people_count: 0, elapsed: 0, waiter_visited: false, alert: false, call_server: false, debouncing: false, surface: [[0.52,0.48],[0.72,0.48],[0.72,0.70],[0.52,0.70]], guests: [] }
+      ],
+      events: [
+        { time: '00:17:42', icon: '🪑', color: 'var(--sage)', bg: 'var(--sage-soft)', titleEn: 'Guests Seated', titleGe: 'სტუმრები დასხდნენ', target: 'Table 2 · 3P' },
+        { time: '00:16:15', icon: '🤵', color: 'var(--violet)', bg: 'var(--violet-soft)', titleEn: 'Waiter Attended', titleGe: 'მიმტანი მოემსახურა', target: 'Table 1 · 24s' },
+        { time: '00:15:50', icon: '⚠', color: 'var(--rose)', bg: 'var(--rose-soft)', titleEn: 'SLA Threshold Reached', titleGe: 'SLA ლიმიტი ამოიწურა', target: 'VIP Imperial' },
+        { time: '00:14:20', icon: '🧹', color: 'var(--copper)', bg: 'var(--copper-soft)', titleEn: 'Table Needs Reset', titleGe: 'საჭიროებს დასუფთავებას', target: 'Bar Lounge 2' }
+      ],
+      statsCounts: { summon: 0, overdue: 1, clean: 1 }
+    };
+
+    var videoEl = document.getElementById('demoVideo');
+    var simCanvas = document.getElementById('simCctvCanvas');
+    var vecCanvas = document.getElementById('vectorOverlay');
+    var floorCanvas = document.getElementById('floorplanCanvas');
+    var flagHits = [];
+
+    function t(k, p) {
+      var s = (I18N[state.lang] && I18N[state.lang][k]) || I18N.en[k] || k;
+      if (p) Object.keys(p).forEach(function (x) { s = s.split('{' + x + '}').join(String(p[x])); });
+      return s;
+    }
+    function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]; }); }
+    function fmt(sec) { var s = Math.max(0, Math.floor(sec || 0)), m = Math.floor(s / 60), r = s % 60; return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0'); }
+    function rrect(ctx, x, y, w, h, r) { ctx.beginPath(); if (ctx.roundRect) ctx.roundRect(x, y, w, h, r); else ctx.rect(x, y, w, h); }
+    function polyCenter(pts, w, h) { var sx = 0, sy = 0; pts.forEach(function (p) { sx += p[0] * w; sy += p[1] * h; }); return { x: sx / pts.length, y: sy / pts.length }; }
+    function expandPoly(pts, pad) {
+      var c = polyCenter(pts, 1, 1);
+      return pts.map(function (p) {
+        var dx = p[0] - c.x, dy = p[1] - c.y, len = Math.hypot(dx, dy) || 0.01;
+        return [Math.max(0.02, Math.min(0.98, p[0] + (dx / len) * pad)), Math.max(0.02, Math.min(0.98, p[1] + (dy / len) * pad))];
+      });
+    }
+    function applyI18n() {
+      document.documentElement.lang = state.lang === 'ge' ? 'ka' : 'en';
+      document.querySelectorAll('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
+      document.getElementById('lang-toggle').textContent = state.lang.toUpperCase();
+    }
+
+    var SUN = '<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2"/></svg>';
+    var MOON = '<svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+
+    window.toggleTheme = function () {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('theme-toggle').innerHTML = state.theme === 'dark' ? SUN : MOON;
+      drawFloorplan();
+    };
+    window.toggleLang = function () { state.lang = state.lang === 'en' ? 'ge' : 'en'; applyI18n(); renderAll(); };
+
+    function fitStage() {
+      var vp = document.getElementById('videoViewport'), stage = document.getElementById('videoStage');
+      if (!vp || !stage || state.floorView === 'matrix') return;
+      var aw = Math.max(220, vp.clientWidth - 20), ah = Math.max(150, vp.clientHeight - 20);
+      var ar = (state.hasRealVideo && videoEl.videoWidth) ? (videoEl.videoWidth / videoEl.videoHeight) : (16 / 9);
+      var w = aw, h = w / ar;
+      if (h > ah) { h = ah; w = h * ar; }
+      w = Math.floor(w); h = Math.floor(h);
+      stage.style.width = w + 'px'; stage.style.height = h + 'px';
+      var dpr = window.devicePixelRatio || 1;
+      [simCanvas, vecCanvas, floorCanvas].forEach(function (c) { c.width = Math.max(1, Math.floor(w * dpr)); c.height = Math.max(1, Math.floor(h * dpr)); });
+      drawFloorplan();
+    }
+    window.addEventListener('resize', fitStage);
+
+    function drawBistroScene(ctx, w, h, camId, timeSec) {
+      var seed = camId === 'default' ? 0 : camId.charCodeAt(camId.length - 1);
+      var g = ctx.createLinearGradient(0, 0, w, h);
+      if (camId === 'cam_3' || camId === 'cam_6') { g.addColorStop(0, '#1e2724'); g.addColorStop(1, '#121715'); }
+      else if (camId === 'cam_4') { g.addColorStop(0, '#231b2b'); g.addColorStop(1, '#120e17'); }
+      else if (camId === 'cam_5') { g.addColorStop(0, '#22201b'); g.addColorStop(1, '#13110e'); }
+      else { g.addColorStop(0, '#2d1e1c'); g.addColorStop(0.5, '#1d1715'); g.addColorStop(1, '#120f0d'); }
+      ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(255, 224, 180, 0.05)'; ctx.lineWidth = 1.5;
+      for (var i = 0; i < 12; i++) { ctx.beginPath(); ctx.moveTo(w * (i / 11), h); ctx.lineTo(w * (0.28 + i * 0.045), h * 0.14); ctx.stroke(); }
+      if (camId === 'default' || camId === 'cam_2') {
+        ctx.strokeStyle = 'rgba(210, 145, 110, 0.14)'; ctx.lineWidth = 10;
+        ctx.beginPath(); ctx.arc(w * 0.22, h * 0.72, w * 0.16, Math.PI, 0); ctx.stroke();
+        ctx.beginPath(); ctx.arc(w * 0.43, h * 0.48, w * 0.12, Math.PI, 0); ctx.stroke();
+      }
+      ctx.restore();
+
+      [[0.44, 0.68, 0.24], [0.76, 0.78, 0.25], [0.68, 0.34, 0.19]].forEach(function (l, idx) {
+        var lg = ctx.createRadialGradient(w * l[0], h * l[1], 4, w * l[0], h * l[1], w * l[2]);
+        lg.addColorStop(0, idx === 1 ? 'rgba(255, 210, 140, 0.18)' : 'rgba(255, 225, 175, 0.12)');
+        lg.addColorStop(1, 'transparent');
+        ctx.fillStyle = lg; ctx.fillRect(0, 0, w, h);
+      });
+
+      state.tables.filter(function (tb) { return tb.camera_id === camId; }).forEach(function (tb) {
+        ctx.save();
+        ctx.beginPath();
+        tb.surface.forEach(function (p, idx) { idx === 0 ? ctx.moveTo(p[0] * w, p[1] * h) : ctx.lineTo(p[0] * w, p[1] * h); });
+        ctx.closePath();
+        ctx.fillStyle = '#D8D3C8'; ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.35)'; ctx.lineWidth = 2; ctx.stroke();
+        var c = polyCenter(tb.surface, w, h);
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.beginPath(); ctx.arc(c.x - 10, c.y - 4, 4, 0, Math.PI * 2); ctx.arc(c.x + 10, c.y + 5, 4, 0, Math.PI * 2); ctx.fill();
+        (tb.guests || []).forEach(function (gp, gi) {
+          var sway = Math.sin(timeSec * 1.4 + gi + seed) * 2.2;
+          var px = gp[0] * w + sway, py = gp[1] * h;
+          ctx.fillStyle = 'rgba(15,15,20,0.5)'; ctx.beginPath(); ctx.ellipse(px, py + 8, 13, 8, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = gi % 2 === 0 ? '#3E2F2C' : '#262C38'; ctx.beginPath(); ctx.ellipse(px, py + 3, 12, 9, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#D9B69E'; ctx.beginPath(); ctx.arc(px, py - 4, 5.5, 0, Math.PI * 2); ctx.fill();
+          if (state.privacyBlur) { ctx.fillStyle = 'rgba(220, 210, 195, 0.85)'; ctx.beginPath(); ctx.arc(px, py - 4, 8, 0, Math.PI * 2); ctx.fill(); }
+        });
+        ctx.restore();
+      });
+
+      var wx = (0.44 + Math.sin(timeSec * 0.6 + seed) * 0.14) * w, wy = (0.50 + Math.cos(timeSec * 0.45 + seed) * 0.12) * h;
+      ctx.save();
+      ctx.fillStyle = '#18181B'; ctx.beginPath(); ctx.ellipse(wx, wy + 10, 9, 15, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#F4F1EA'; ctx.fillRect(wx - 5, wy - 1, 10, 10);
+      ctx.fillStyle = '#DFBEA6'; ctx.beginPath(); ctx.arc(wx, wy - 7, 5, 0, Math.PI * 2); ctx.fill();
+      if (state.privacyBlur) { ctx.fillStyle = 'rgba(220, 210, 195, 0.85)'; ctx.beginPath(); ctx.arc(wx, wy - 7, 7, 0, Math.PI * 2); ctx.fill(); }
+      ctx.restore();
+
+      var vig = ctx.createRadialGradient(w * 0.5, h * 0.5, w * 0.28, w * 0.5, h * 0.5, w * 0.72);
+      vig.addColorStop(0, 'transparent'); vig.addColorStop(1, 'rgba(0,0,0,0.52)');
+      ctx.fillStyle = vig; ctx.fillRect(0, 0, w, h);
+
+      var dt = new Date();
+      ctx.font = '700 ' + Math.max(10, Math.round(w * 0.017)) + 'px "JetBrains Mono", monospace';
+      ctx.fillStyle = 'rgba(255,255,255,0.78)';
+      ctx.fillText('2026-10-30 ' + dt.toTimeString().slice(0, 8), w * 0.62, Math.max(18, h * 0.06));
+      return { wx: wx / w, wy: wy / h };
+    }
+
+    function statusPalette(tb) {
+      if (tb.call_server) return { stroke: '#F59E0B', fill: 'rgba(245,158,11,0.28)', txt: t('call') };
+      if (tb.alert) return { stroke: '#FB7185', fill: 'rgba(251,113,133,0.28)', txt: t('sla') };
+      if (tb.status === 'NEEDS_CLEANING') return { stroke: '#FB923C', fill: 'rgba(251,146,60,0.22)', txt: t('clean') };
+      if (tb.debouncing) return { stroke: '#F59E0B', fill: 'rgba(245,158,11,0.18)', txt: t('seat') };
+      if (tb.status === 'OCCUPIED') return { stroke: tb.waiter_visited ? '#A78BFA' : '#D4AF37', fill: tb.waiter_visited ? 'rgba(167,139,250,0.20)' : 'rgba(212,175,55,0.20)', txt: t('occ') };
+      return { stroke: '#34D399', fill: 'rgba(52,211,153,0.12)', txt: t('free') };
+    }
+
+    function drawBracket(ctx, x1, y1, x2, y2, color, tag, dotColor) {
+      var bw = x2 - x1, bh = y2 - y1, c = Math.max(6, Math.min(14, bw * 0.25, bh * 0.25));
+      ctx.save();
+      ctx.strokeStyle = 'rgba(8,10,14,0.8)'; ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(x1, y1 + c); ctx.lineTo(x1, y1); ctx.lineTo(x1 + c, y1);
+      ctx.moveTo(x2 - c, y1); ctx.lineTo(x2, y1); ctx.lineTo(x2, y1 + c);
+      ctx.moveTo(x1, y2 - c); ctx.lineTo(x1, y2); ctx.lineTo(x1 + c, y2);
+      ctx.moveTo(x2 - c, y2); ctx.lineTo(x2, y2); ctx.lineTo(x2, y2 - c);
+      ctx.stroke();
+      ctx.strokeStyle = color; ctx.lineWidth = 2; ctx.stroke();
+
+      ctx.font = '700 10px "JetBrains Mono", monospace';
+      var tw = ctx.measureText(tag).width + 16, bx = x1, by = Math.max(4, y1 - 20);
+      ctx.fillStyle = 'rgba(10,12,16,0.90)'; rrect(ctx, bx, by, tw, 17, 5); ctx.fill();
+      ctx.strokeStyle = color; ctx.lineWidth = 1; ctx.stroke();
+      ctx.fillStyle = dotColor; ctx.beginPath(); ctx.arc(bx + 7, by + 8.5, 2.3, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#FAF8F5'; ctx.textBaseline = 'middle'; ctx.fillText(tag, bx + 12, by + 9);
+      ctx.restore();
+    }
+
+    function drawLiveFrame(nowMs) {
+      if (state.tab !== 'dashboard' || state.floorView !== 'live') return;
+      var dpr = window.devicePixelRatio || 1;
+      var w = vecCanvas.width / dpr, h = vecCanvas.height / dpr;
+      var timeSec = nowMs / 1000;
+
+      var sctx = simCanvas.getContext('2d');
+      sctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var waiterPos = { wx: 0.44, wy: 0.50 };
+      if (!state.hasRealVideo) waiterPos = drawBistroScene(sctx, w, h, state.activeCameraId, timeSec);
+      else { sctx.clearRect(0, 0, w, h); waiterPos = { wx: 0.44 + Math.sin(timeSec * 0.6) * 0.14, wy: 0.50 + Math.cos(timeSec * 0.45) * 0.12 }; }
+
+      var ctx = vecCanvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      var camTbls = state.tables.filter(function (tb) { return tb.camera_id === state.activeCameraId; });
+      camTbls.forEach(function (tb) {
+        var sp = statusPalette(tb);
+        ctx.save();
+        ctx.beginPath();
+        tb.surface.forEach(function (p, i) { i === 0 ? ctx.moveTo(p[0] * w, p[1] * h) : ctx.lineTo(p[0] * w, p[1] * h); });
+        ctx.closePath();
+        ctx.fillStyle = sp.fill; ctx.fill();
+        ctx.strokeStyle = 'rgba(8,10,14,0.75)'; ctx.lineWidth = 4.5; ctx.stroke();
+        ctx.strokeStyle = (tb.alert || tb.call_server) ? sp.stroke : tb.color; ctx.lineWidth = 2.6; ctx.stroke();
+        ctx.restore();
+
+        if (state.showTrackers) {
+          (tb.guests || []).forEach(function (gp, gi) {
+            var gx = gp[0] * w, gy = gp[1] * h;
+            var tag = tb.call_server ? ('✋ P0' + (gi + 1)) : ('P0' + (gi + 1));
+            drawBracket(ctx, gx - 22, gy - 26, gx + 22, gy + 24, tb.call_server ? '#FBBF24' : '#FBF8F1', tag, tb.call_server ? '#F59E0B' : '#34D399');
+          });
+        }
+      });
+
+      if (state.showTrackers) drawBracket(ctx, waiterPos.wx * w - 22, waiterPos.wy * h - 30, waiterPos.wx * w + 22, waiterPos.wy * h + 30, '#F3D06B', 'W01', '#D4AF37');
+
+      flagHits = [];
+      camTbls.forEach(function (tb, idx) {
+        var sp = statusPalette(tb), c = polyCenter(tb.surface, w, h);
+        var sub = tb.call_server ? t('call') : tb.debouncing ? t('seat') : tb.alert ? (t('sla') + ' · ' + fmt(tb.elapsed)) :
+                  tb.status === 'NEEDS_CLEANING' ? t('clean') : tb.status === 'OCCUPIED' ? (tb.people_count + '/' + tb.capacity + ' · ' + fmt(tb.elapsed)) :
+                  (t('free') + ' · ' + tb.capacity + ' ' + t('seats'));
+        ctx.font = '800 12px "Plus Jakarta Sans", "Noto Sans Georgian", sans-serif';
+        var tw = ctx.measureText(tb.name).width;
+        ctx.font = '600 9.5px "JetBrains Mono", "Noto Sans Georgian", sans-serif';
+        tw = Math.max(tw, ctx.measureText(sub).width + 10);
+        var bw = 26, fw = bw + tw + 24, fh = 34, notch = 8;
+        var fx = Math.max(6, Math.min(w - fw - 6, c.x - bw * 0.4));
+        var fy = Math.max(6, Math.min(h - fh - 6, c.y - fh - 24));
+
+        ctx.save();
+        ctx.beginPath(); ctx.moveTo(c.x, c.y); ctx.lineTo(fx + bw * 0.5, fy + fh);
+        ctx.strokeStyle = '#F4F1EA'; ctx.lineWidth = 1.6; ctx.stroke();
+        ctx.beginPath(); ctx.arc(c.x, c.y, 3.2, 0, Math.PI * 2); ctx.fillStyle = tb.color; ctx.fill();
+
+        ctx.beginPath();
+        ctx.moveTo(fx + 6, fy); ctx.lineTo(fx + fw, fy); ctx.lineTo(fx + fw - notch, fy + fh / 2); ctx.lineTo(fx + fw, fy + fh);
+        ctx.lineTo(fx + 6, fy + fh); ctx.arcTo(fx, fy + fh, fx, fy + fh - 6, 6); ctx.lineTo(fx, fy + 6); ctx.arcTo(fx, fy, fx + 6, fy, 6);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(14,16,22,0.93)'; ctx.fill();
+        ctx.strokeStyle = (tb.alert || tb.call_server) ? sp.stroke : 'rgba(255,255,255,0.22)'; ctx.lineWidth = (tb.alert || tb.call_server) ? 2 : 1; ctx.stroke();
+
+        ctx.save(); ctx.clip();
+        ctx.fillStyle = tb.color; ctx.fillRect(fx, fy, bw, fh);
+        ctx.fillStyle = sp.stroke; ctx.fillRect(fx, fy + fh - 3, fw, 3);
+        ctx.restore();
+
+        ctx.font = '800 13px "JetBrains Mono", monospace'; ctx.fillStyle = '#0B0C0E'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        var num = (tb.name.match(/\d+/) || [String(idx + 1)])[0];
+        ctx.fillText(num, fx + bw / 2, fy + fh / 2);
+
+        ctx.textAlign = 'left';
+        ctx.font = '800 12px "Plus Jakarta Sans", "Noto Sans Georgian", sans-serif'; ctx.fillStyle = '#FAF8F5';
+        ctx.fillText(tb.name, fx + bw + 7, fy + 11);
+        ctx.fillStyle = sp.stroke; ctx.beginPath(); ctx.arc(fx + bw + 10, fy + 24, 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.font = '600 9.5px "JetBrains Mono", "Noto Sans Georgian", sans-serif'; ctx.fillStyle = '#C9CCD3';
+        ctx.fillText(sub, fx + bw + 16, fy + 24);
+        ctx.restore();
+
+        flagHits.push({ x: fx, y: fy, w: fw, h: fh, tb: tb });
+      });
+    }
+
+    function drawFloorplan() {
+      if (state.floorView !== 'floorplan') return;
+      var ctx = floorCanvas.getContext('2d'), dpr = window.devicePixelRatio || 1;
+      var w = floorCanvas.width / dpr, h = floorCanvas.height / dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var light = state.theme === 'light';
+      ctx.fillStyle = light ? '#F3F0E8' : '#0B0C0E'; ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = light ? 'rgba(24,24,27,0.12)' : 'rgba(255,255,255,0.09)';
+      for (var x = 18; x < w; x += 28) for (var y = 18; y < h; y += 28) ctx.fillRect(x, y, 1.3, 1.3);
+      ctx.strokeStyle = light ? 'rgba(154,123,44,0.28)' : 'rgba(212,175,55,0.22)'; ctx.strokeRect(14, 14, w - 28, h - 28);
+      ctx.font = '700 10px "JetBrains Mono", monospace'; ctx.fillStyle = light ? '#9A7B2C' : '#D4AF37';
+      var cam = state.cameras.find(function (c) { return c.id === state.activeCameraId; });
+      ctx.fillText('ARCHITECTURAL FLOORPLAN // ' + (cam ? cam.name.toUpperCase() : 'MAIN HALL'), 26, 32);
+
+      state.tables.filter(function (tb) { return tb.camera_id === state.activeCameraId; }).forEach(function (tb) {
+        var sp = statusPalette(tb), ring = expandPoly(tb.surface, 0.05);
+        ctx.save();
+        ctx.beginPath(); ring.forEach(function (p, i) { i === 0 ? ctx.moveTo(p[0] * w, p[1] * h) : ctx.lineTo(p[0] * w, p[1] * h); }); ctx.closePath();
+        ctx.setLineDash([4, 4]); ctx.strokeStyle = light ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.16)'; ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); tb.surface.forEach(function (p, i) { i === 0 ? ctx.moveTo(p[0] * w, p[1] * h) : ctx.lineTo(p[0] * w, p[1] * h); }); ctx.closePath();
+        ctx.fillStyle = light ? '#FFFFFF' : '#161920'; ctx.fill(); ctx.fillStyle = sp.fill; ctx.fill();
+        ctx.strokeStyle = tb.color; ctx.lineWidth = 2.5; ctx.stroke();
+        var c = polyCenter(tb.surface, w, h);
+        ctx.font = '700 11px "Plus Jakarta Sans", sans-serif'; ctx.textAlign = 'center';
+        ctx.fillStyle = light ? '#18181B' : '#F4F1EA'; ctx.fillText(tb.name, c.x, c.y - 4);
+        ctx.font = '600 10px "JetBrains Mono", monospace'; ctx.fillStyle = sp.stroke;
+        ctx.fillText(tb.status === 'OCCUPIED' ? (tb.people_count + '/' + tb.capacity + ' · ' + fmt(tb.elapsed)) : sp.txt, c.x, c.y + 11);
+        ctx.restore();
+      });
+    }
+
+    function renderMatrix() {
+      if (state.floorView !== 'matrix') return;
+      var bar = document.getElementById('matrixStationFilters');
+      var counts = {}; STATIONS.forEach(function (s) { counts[s] = 0; });
+      state.cameras.forEach(function (c) { counts[c.station] = (counts[c.station] || 0) + 1; });
+      var chips = [{ k: 'all', l: t('filter_all') + ' (' + state.cameras.length + ')' }].concat(STATIONS.map(function (s) { return { k: s, l: s + ' (' + counts[s] + ')' }; }));
+      bar.innerHTML = chips.map(function (ch) {
+        var act = state.matrixFilter === ch.k;
+        return '<button type="button" onclick="setMatrixFilter(\'' + ch.k + '\')" style="padding:5px 11px;border-radius:99px;font-size:10px;font-weight:700;cursor:pointer;background:' + (act ? 'var(--gold-soft)' : 'var(--surface-elevated)') + ';color:' + (act ? 'var(--gold)' : 'var(--text-muted)') + ';border:1px solid ' + (act ? 'var(--gold)' : 'var(--border)') + ';">' + esc(ch.l) + '</button>';
+      }).join('');
+
+      var cams = state.matrixFilter === 'all' ? state.cameras : state.cameras.filter(function (c) { return c.station === state.matrixFilter; });
+      var grid = document.getElementById('matrixGrid');
+      grid.innerHTML = cams.map(function (c) {
+        var ct = state.tables.filter(function (tb) { return tb.camera_id === c.id; });
+        var occ = ct.filter(function (tb) { return tb.status === 'OCCUPIED'; }).length;
+        var gp = ct.reduce(function (a, tb) { return a + tb.people_count; }, 0);
+        var al = ct.some(function (tb) { return tb.alert || tb.call_server; });
+        return (
+          '<div onclick="pickCamera(\'' + c.id + '\', true)" class="lux-card-elevated" style="border-radius:14px;overflow:hidden;cursor:pointer;border:1.5px solid ' + (al ? 'var(--rose)' : (c.id === state.activeCameraId ? 'var(--gold)' : 'var(--border)')) + ';">' +
+            '<div style="position:relative;aspect-ratio:16/9;background:#090B0E;">' +
+              '<canvas data-mx-cvs="' + c.id + '" width="320" height="180" style="width:100%;height:100%;display:block;"></canvas>' +
+              '<div class="font-mono-lux" style="position:absolute;top:8px;left:8px;padding:2px 8px;border-radius:99px;font-size:10px;background:rgba(11,12,14,0.82);color:#F4F1EA;">● LIVE</div>' +
+              (al ? '<div class="font-mono-lux" style="position:absolute;top:8px;right:8px;padding:2px 8px;border-radius:99px;font-size:10px;font-weight:700;background:var(--rose);color:#fff;">! ALERT</div>' : '') +
+            '</div>' +
+            '<div style="padding:9px 12px;display:flex;justify-content:space-between;align-items:center;">' +
+              '<div style="min-width:0;"><div style="font-size:12px;font-weight:800;" class="truncate">' + esc(c.name) + '</div><div class="font-mono-lux" style="font-size:10px;color:var(--text-muted);">' + esc(c.station) + '</div></div>' +
+              '<div class="font-mono-lux" style="text-align:right;font-size:10px;"><div style="font-weight:700;">' + occ + '/' + ct.length + ' · ' + gp + 'P</div><div style="color:var(--text-faint);">' + c.fps + ' AI fps</div></div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+      cams.forEach(function (c) {
+        var cvs = grid.querySelector('[data-mx-cvs="' + c.id + '"]');
+        if (cvs) drawBistroScene(cvs.getContext('2d'), 320, 180, c.id, performance.now() / 1000);
+      });
+    }
+
+    function renderDashboard() {
+      var tbls = state.tables;
+      var occ = tbls.filter(function (tb) { return tb.status === 'OCCUPIED'; }).length;
+      var guests = tbls.reduce(function (a, tb) { return a + (tb.people_count || 0); }, 0);
+      var cap = tbls.reduce(function (a, tb) { return a + tb.capacity; }, 0);
+      var alerts = tbls.filter(function (tb) { return tb.alert || tb.call_server; }).length;
+      var clean = tbls.filter(function (tb) { return tb.status === 'NEEDS_CLEANING'; }).length;
+      var longest = tbls.filter(function (tb) { return tb.status === 'OCCUPIED'; }).sort(function (a, b) { return b.elapsed - a.elapsed; })[0];
+
+      document.getElementById('kpi-occupancy').textContent = Math.round((occ / Math.max(1, tbls.length)) * 100) + '%';
+      document.getElementById('kpi-occupancy-sub').textContent = occ + ' / ' + tbls.length;
+      document.getElementById('kpi-guests').textContent = String(guests);
+      document.getElementById('kpi-guests-sub').textContent = '● ' + guests + ' / ' + cap + ' ' + t('seats');
+      document.getElementById('kpi-alerts').textContent = String(alerts);
+      document.getElementById('kpi-clean').textContent = String(clean);
+      document.getElementById('kpi-next-table').textContent = longest ? longest.name : t('none');
+      document.getElementById('kpi-next-timer').textContent = longest ? fmt(longest.elapsed) : '--:--';
+
+      var stCounts = {}; STATIONS.forEach(function (s) { stCounts[s] = 0; });
+      tbls.forEach(function (tb) { stCounts[tb.station] = (stCounts[tb.station] || 0) + 1; });
+      var camCnt = tbls.filter(function (tb) { return tb.camera_id === state.activeCameraId; }).length;
+      var chips = [
+        { k: 'all', l: t('filter_all') + ' (' + tbls.length + ')' },
+        { k: '__cam__', l: t('filter_cam') + ' (' + camCnt + ')' },
+        { k: 'att', l: t('filter_att') + ((alerts + clean) ? ' (' + (alerts + clean) + ')' : ''), warn: (alerts + clean) > 0 }
+      ].concat(STATIONS.map(function (s) { return { k: s, l: s + ' (' + stCounts[s] + ')' }; }));
+
+      document.getElementById('table-filter-chips').innerHTML = chips.map(function (c) {
+        var act = state.tableFilter === c.k;
+        return '<button type="button" onclick="setTableFilter(\'' + c.k + '\')" style="padding:4px 10px;border-radius:99px;font-size:10px;font-weight:700;cursor:pointer;background:' + (act ? 'var(--gold-soft)' : 'var(--surface-elevated)') + ';color:' + (act ? 'var(--gold)' : (c.warn ? 'var(--amber)' : 'var(--text-muted)')) + ';border:1px solid ' + (act ? 'var(--gold)' : 'var(--border)') + ';">' + esc(c.l) + '</button>';
+      }).join('');
+
+      var list = tbls.filter(function (tb) {
+        if (state.tableFilter === 'all') return true;
+        if (state.tableFilter === '__cam__') return tb.camera_id === state.activeCameraId;
+        if (state.tableFilter === 'att') return tb.alert || tb.call_server || tb.status === 'NEEDS_CLEANING';
+        return tb.station === state.tableFilter;
+      });
+      var prio = function (tb) { return tb.call_server ? 0 : tb.alert ? 1 : tb.status === 'NEEDS_CLEANING' ? 2 : tb.debouncing ? 3 : tb.status === 'OCCUPIED' ? 4 : 5; };
+      list.sort(function (a, b) { return prio(a) - prio(b); });
+
+      document.getElementById('table-cards').innerHTML = list.map(function (tb) {
+        var sp = statusPalette(tb);
+        var pct = Math.min(100, Math.round((tb.elapsed / Math.max(1, state.slaThreshold)) * 100));
+        var desc = tb.call_server ? t('desc_call') : tb.debouncing ? t('desc_seat') : tb.alert ? t('desc_sla', { sec: state.slaThreshold }) :
+                   tb.status === 'NEEDS_CLEANING' ? t('desc_clean') : tb.status === 'OCCUPIED' ? (tb.waiter_visited ? t('desc_occ_w') : t('desc_occ_wait')) : t('desc_free');
+        return (
+          '<div onclick="if(!event.target.closest(\'button\')) pickCamera(\'' + tb.camera_id + '\', true)" class="lux-card-elevated" style="padding:12px 13px;border-radius:13px;border-left:3.5px solid ' + sp.stroke + ';cursor:pointer;">' +
+            '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">' +
+              '<div>' +
+                '<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:800;font-size:13px;">' +
+                  '<span style="width:9px;height:9px;border-radius:99px;background:' + tb.color + ';"></span>' +
+                  '<span>' + esc(tb.name) + '</span>' +
+                  '<span class="font-mono-lux" style="font-size:10px;padding:1px 7px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--text-muted);">' + esc(tb.station) + '</span>' +
+                  '<span class="font-mono-lux" style="font-size:10px;padding:1px 7px;border-radius:99px;background:var(--surface);border:1px solid var(--border);color:var(--text-muted);">' + tb.people_count + ' / ' + tb.capacity + '</span>' +
+                '</div>' +
+                '<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">' + esc(desc) + '</div>' +
+              '</div>' +
+              '<div style="display:flex;flex-direction:column;align-items:flex-end;gap:5px;flex-shrink:0;">' +
+                '<span class="font-mono-lux" style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--surface);border:1px solid ' + sp.stroke + ';color:' + sp.stroke + ';">' + esc(sp.txt) + '</span>' +
+                ((tb.alert || tb.call_server) ? '<button type="button" onclick="ackTable(\'' + tb.id + '\')" class="lux-btn-gold" style="padding:4px 9px;border-radius:7px;font-size:10px;">' + esc(t('ack')) + '</button>' : '') +
+                (tb.status === 'NEEDS_CLEANING' ? '<button type="button" onclick="cleanTable(\'' + tb.id + '\')" class="lux-btn-ghost" style="padding:4px 9px;border-radius:7px;font-size:10px;font-weight:700;">' + esc(t('mark_clean')) + '</button>' : '') +
+              '</div>' +
+            '</div>' +
+            (tb.status === 'OCCUPIED' ? (
+              '<div style="margin-top:9px;padding-top:7px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:5px;">' +
+                '<div class="font-mono-lux" style="display:flex;justify-content:space-between;font-size:11px;">' +
+                  '<span style="color:var(--text-muted);">' + fmt(tb.elapsed) + '</span>' +
+                  (tb.waiter_visited ? '<span style="color:var(--sage);">✓ ' + esc(t('waiter_ok')) + '</span>' : '<span style="color:' + (tb.alert ? 'var(--rose)' : 'var(--text-muted)') + ';">' + pct + '% · ' + state.slaThreshold + 's SLA</span>') +
+                '</div>' +
+                (!tb.waiter_visited ? '<div style="height:5px;border-radius:99px;background:var(--surface);overflow:hidden;"><div style="height:100%;width:' + pct + '%;background:' + (tb.alert ? 'var(--rose)' : 'var(--gold-bright)') + ';"></div></div>' : '') +
+              '</div>'
+            ) : '') +
+          '</div>'
+        );
+      }).join('');
+
+      document.getElementById('act-stats').textContent = '✋ ' + state.statsCounts.summon + ' · ⚠ ' + state.statsCounts.overdue + ' · 🧹 ' + state.statsCounts.clean;
+      document.getElementById('event-log-container').innerHTML = state.events.map(function (ev) {
+        return (
+          '<div class="lux-card-elevated" style="padding:10px;border-radius:12px;border-left:3px solid ' + ev.color + ';display:flex;gap:9px;align-items:center;">' +
+            '<div style="width:28px;height:28px;border-radius:8px;background:' + ev.bg + ';color:' + ev.color + ';display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0;">' + ev.icon + '</div>' +
+            '<div style="flex:1;min-width:0;">' +
+              '<div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;"><span>' + esc(state.lang === 'ge' ? ev.titleGe : ev.titleEn) + '</span><span class="font-mono-lux" style="font-size:10px;color:var(--text-faint);">' + ev.time + '</span></div>' +
+              '<div style="font-size:10px;color:var(--text-muted);margin-top:2px;">' + esc(ev.target) + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+    }
+
+    function renderCamMenu() {
+      var cam = state.cameras.find(function (c) { return c.id === state.activeCameraId; }) || state.cameras[0];
+      document.getElementById('camPickerLabel').textContent = cam.name + ' • ' + (state.hasRealVideo ? 'Local MP4' : cam.source);
+      document.getElementById('camMenuList').innerHTML = state.cameras.map(function (c) {
+        var act = c.id === state.activeCameraId;
+        return '<button type="button" onclick="pickCamera(\'' + c.id + '\', true)" style="width:100%;text-align:left;padding:6px 9px;border-radius:8px;border:0;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-size:12px;background:' + (act ? 'var(--gold-soft)' : 'transparent') + ';color:' + (act ? 'var(--gold)' : 'var(--text)') + ';"><span style="font-weight:700;" class="truncate">● ' + esc(c.name) + '</span><span class="font-mono-lux" style="font-size:10px;opacity:.75;">' + esc(c.station) + '</span></button>';
+      }).join('');
+    }
+
+    window.setTab = function (tab) {
+      state.tab = tab;
+      document.getElementById('view-dashboard').classList.toggle('hidden', tab !== 'dashboard');
+      document.getElementById('view-calibration').classList.toggle('hidden', tab !== 'calibration');
+      document.getElementById('side-dash').classList.toggle('active', tab === 'dashboard');
+      document.getElementById('side-calib').classList.toggle('active', tab === 'calibration');
+      if (tab === 'calibration') renderCalibView();
+      else setTimeout(fitStage, 20);
+    };
+    window.setFloorView = function (m) {
+      state.floorView = m;
+      ['matrix', 'live', 'floor'].forEach(function (k) { document.getElementById('btn-view-' + k).classList.toggle('active', (k === 'floor' ? 'floorplan' : k) === m); });
+      document.getElementById('matrixContainer').classList.toggle('hidden', m !== 'matrix');
+      document.getElementById('videoStage').classList.toggle('hidden', m === 'matrix');
+      floorCanvas.classList.toggle('hidden', m !== 'floorplan');
+      vecCanvas.classList.toggle('hidden', m !== 'live');
+      simCanvas.classList.toggle('hidden', m !== 'live');
+      if (m === 'matrix') renderMatrix(); else setTimeout(fitStage, 20);
+    };
+    window.setSideTab = function (s) {
+      state.sideTab = s;
+      document.getElementById('sidetab-tables').classList.toggle('active', s === 'tables');
+      document.getElementById('sidetab-events').classList.toggle('active', s === 'events');
+      document.getElementById('sidecontent-tables').classList.toggle('hidden', s !== 'tables');
+      document.getElementById('sidecontent-events').classList.toggle('hidden', s !== 'events');
+    };
+    window.setMatrixFilter = function (k) { state.matrixFilter = k; renderMatrix(); };
+    window.setTableFilter = function (k) { state.tableFilter = k; renderDashboard(); };
+    window.toggleCamMenu = function (ev) { if (ev) ev.stopPropagation(); renderCamMenu(); document.getElementById('camMenu').classList.toggle('hidden'); };
+    window.pickCamera = function (cid, openLive) { state.activeCameraId = cid; document.getElementById('camMenu').classList.add('hidden'); closePopover(); renderCamMenu(); if (openLive && state.floorView !== 'live') setFloorView('live'); renderDashboard(); drawFloorplan(); };
+    window.toggleTrackers = function () { state.showTrackers = !state.showTrackers; document.getElementById('btn-trackers').style.borderColor = state.showTrackers ? 'var(--gold)' : ''; };
+    window.togglePrivacy = function () { state.privacyBlur = !state.privacyBlur; document.getElementById('btn-privacy').style.borderColor = state.privacyBlur ? 'var(--gold)' : ''; };
+    window.toggleFullscreen = function () { var s = document.getElementById('videoStage'); if (!document.fullscreenElement) s.requestFullscreen().catch(function(){}); else document.exitFullscreen(); };
+
+    window.loadLocalVideo = function (file) {
+      if (!file) return;
+      document.getElementById('camMenu').classList.add('hidden');
+      videoEl.src = URL.createObjectURL(file);
+      videoEl.onloadedmetadata = function () { state.hasRealVideo = true; videoEl.classList.remove('hidden'); videoEl.play().catch(function(){}); renderCamMenu(); fitStage(); };
+    };
+    window.useSimulatedFeed = function () { state.hasRealVideo = false; videoEl.pause(); videoEl.classList.add('hidden'); document.getElementById('camMenu').classList.add('hidden'); renderCamMenu(); fitStage(); };
+
+    function logEvent(icon, color, bg, en, ge, target) { state.events.unshift({ time: new Date().toTimeString().slice(0, 8), icon: icon, color: color, bg: bg, titleEn: en, titleGe: ge, target: target }); if (state.events.length > 30) state.events.length = 30; }
+
+    window.simulateSummon = function () {
+      document.getElementById('camMenu').classList.add('hidden');
+      var tb = state.tables.find(function (x) { return x.camera_id === state.activeCameraId && x.status === 'OCCUPIED'; }) || state.tables[0];
+      tb.call_server = true; state.statsCounts.summon += 1;
+      logEvent('✋', 'var(--amber)', 'var(--amber-soft)', 'Patron Summoned Waiter', 'სტუმარი იძახებს მიმტანს', tb.name);
+      renderAll();
+    };
+    window.ackTable = function (id) {
+      var tb = state.tables.find(function (x) { return x.id === id; }); if (!tb) return;
+      tb.call_server = false; tb.alert = false; tb.waiter_visited = true;
+      logEvent('✓', 'var(--gold)', 'var(--gold-soft)', 'Alert Acknowledged', 'შეტყობინება მიღებულია', tb.name);
+      closePopover(); renderAll();
+    };
+    window.cleanTable = function (id) {
+      var tb = state.tables.find(function (x) { return x.id === id; }); if (!tb) return;
+      tb.status = 'FREE'; tb.people_count = 0; tb.elapsed = 0; tb.alert = false; tb.call_server = false; tb.waiter_visited = false;
+      logEvent('✨', 'var(--sage)', 'var(--sage-soft)', 'Table Marked Clean', 'მაგიდა მზადაა', tb.name);
+      closePopover(); renderAll();
+    };
+
+    vecCanvas.addEventListener('click', function (ev) {
+      var r = vecCanvas.getBoundingClientRect(), x = ev.clientX - r.left, y = ev.clientY - r.top, hit = null;
+      for (var i = flagHits.length - 1; i >= 0; i--) { var f = flagHits[i]; if (x >= f.x && x <= f.x + f.w && y >= f.y && y <= f.y + f.h) { hit = f.tb; break; } }
+      if (!hit) { closePopover(); return; }
+      var pop = document.getElementById('tablePopover');
+      document.getElementById('pop-name').textContent = hit.name;
+      document.getElementById('pop-meta').textContent = hit.station + ' · ' + hit.people_count + '/' + hit.capacity + ' ' + t('seats');
+      document.getElementById('pop-status').textContent = fmt(hit.elapsed) + ' — ' + statusPalette(hit).txt;
+      var acts = [];
+      if (hit.call_server || hit.alert) acts.push('<button type="button" onclick="ackTable(\'' + hit.id + '\')" class="lux-btn-gold" style="flex:1;padding:6px;border-radius:8px;font-size:11px;">' + esc(t('ack')) + '</button>');
+      if (hit.status === 'NEEDS_CLEANING' || hit.status === 'OCCUPIED') acts.push('<button type="button" onclick="cleanTable(\'' + hit.id + '\')" class="lux-btn-ghost" style="flex:1;padding:6px;border-radius:8px;font-size:11px;font-weight:700;">' + esc(t('mark_clean')) + '</button>');
+      acts.push('<button type="button" onclick="closePopover(); setTab(\'calibration\');" class="lux-btn-ghost" style="padding:6px 9px;border-radius:8px;font-size:11px;">' + esc(t('edit')) + '</button>');
+      document.getElementById('pop-actions').innerHTML = acts.join('');
+      pop.style.left = Math.max(8, Math.min(r.width - 265, x - 110)) + 'px';
+      pop.style.top = Math.max(8, Math.min(r.height - 130, y + 10)) + 'px';
+      pop.classList.remove('hidden');
+    });
+    window.closePopover = function () { document.getElementById('tablePopover').classList.add('hidden'); };
+
+    var stageEl = document.getElementById('videoStage');
+    stageEl.addEventListener('dragover', function (e) { e.preventDefault(); });
+    stageEl.addEventListener('drop', function (e) { e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; if (f && f.type.indexOf('video') === 0) loadLocalVideo(f); });
+
+    function renderCalibView() {
+      var sel = document.getElementById('calibCameraSelect');
+      sel.innerHTML = state.cameras.map(function (c) { return '<option value="' + c.id + '">' + esc(c.name + ' · ' + c.station) + '</option>'; }).join('');
+      sel.value = state.calibCameraId;
+      var cam = state.cameras.find(function (c) { return c.id === state.calibCameraId; });
+      if (cam) { document.getElementById('calibCameraStation').value = cam.station; document.getElementById('newTableStation').value = cam.station; }
+      document.getElementById('calibPalette').innerHTML = PALETTE.map(function (col) { return '<button type="button" onclick="stateCalibColor(\'' + col + '\')" style="width:22px;height:22px;border-radius:99px;background:' + col + ';cursor:pointer;border:2px solid ' + (col === state.calibColor ? 'var(--text)' : 'transparent') + ';"></button>'; }).join('');
+      var tbls = state.tables.filter(function (tb) { return tb.camera_id === state.calibCameraId; });
+      document.getElementById('calibCountChip').textContent = t('tables_cnt', { n: tbls.length });
+      document.getElementById('calibTableList').innerHTML = tbls.map(function (tb) {
+        return '<div class="lux-card-elevated" style="padding:8px 10px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;font-size:12px;"><div style="display:flex;align-items:center;gap:8px;"><span style="width:10px;height:10px;border-radius:99px;background:' + tb.color + ';"></span><div><b>' + esc(tb.name) + '</b><div class="font-mono-lux" style="font-size:10px;color:var(--text-muted);">' + esc(tb.station) + ' · ' + tb.capacity + ' ' + esc(t('seats')) + '</div></div></div><button type="button" onclick="deleteCalibTable(\'' + tb.id + '\')" class="lux-btn-ghost" style="padding:3px 7px;border-radius:6px;font-size:10px;color:var(--rose);">✕</button></div>';
+      }).join('');
+      drawCalibCanvas();
+    }
+    function drawCalibCanvas() {
+      var cvs = document.getElementById('calibCanvas'), st = document.getElementById('calibStage'); if (!cvs || !st) return;
+      cvs.width = 960; cvs.height = 540; var ctx = cvs.getContext('2d');
+      drawBistroScene(ctx, 960, 540, state.calibCameraId, 1.2);
+      var sp = parseFloat(document.getElementById('seatPadSlider').value), wp = parseFloat(document.getElementById('waitPadSlider').value);
+      function drawPoly(pts, col, fill, dash) {
+        if (!pts || !pts.length) return;
+        ctx.save(); ctx.beginPath(); pts.forEach(function (p, i) { i === 0 ? ctx.moveTo(p[0] * 960, p[1] * 540) : ctx.lineTo(p[0] * 960, p[1] * 540); });
+        if (pts.length >= 3) ctx.closePath();
+        if (fill && pts.length >= 3) { ctx.fillStyle = fill; ctx.fill(); }
+        if (dash) ctx.setLineDash([6, 4]);
+        ctx.strokeStyle = col; ctx.lineWidth = 2.2; ctx.stroke(); ctx.restore();
+      }
+      state.tables.filter(function (tb) { return tb.camera_id === state.calibCameraId; }).forEach(function (tb) {
+        drawPoly(expandPoly(tb.surface, wp), 'rgba(167,139,250,0.45)', null, true);
+        drawPoly(expandPoly(tb.surface, sp), 'rgba(52,211,153,0.55)', null, true);
+        drawPoly(tb.surface, tb.color, tb.color + '33', false);
+      });
+      if (state.calibPts.length >= 3) { drawPoly(expandPoly(state.calibPts, wp), '#A78BFA', null, true); drawPoly(expandPoly(state.calibPts, sp), '#34D399', null, true); }
+      drawPoly(state.calibPts, state.calibColor, state.calibColor + '44', false);
+      state.calibPts.forEach(function (p) { ctx.beginPath(); ctx.arc(p[0] * 960, p[1] * 540, 5, 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.strokeStyle = state.calibColor; ctx.lineWidth = 2; ctx.stroke(); });
+    }
+    document.getElementById('calibCanvas').addEventListener('click', function (e) { var r = this.getBoundingClientRect(); state.calibPts.push([(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]); drawCalibCanvas(); });
+    window.stateCalibColor = function (c) { state.calibColor = c; renderCalibView(); };
+    window.onCalibCameraChange = function (cid) { state.calibCameraId = cid; state.calibPts = []; renderCalibView(); };
+    window.onCalibCamStation = function (st) { var cam = state.cameras.find(function (c) { return c.id === state.calibCameraId; }); if (cam) cam.station = st; document.getElementById('newTableStation').value = st; renderCalibView(); renderCamMenu(); };
+    window.setEditLayer = function (l) { state.calibLayer = l; ['surface', 'detection', 'waiter'].forEach(function (x) { document.getElementById('layer-' + x).classList.toggle('active', x === l); }); };
+    window.updateCalibSliders = function () { document.getElementById('seat-pad-v').textContent = parseFloat(document.getElementById('seatPadSlider').value).toFixed(2); document.getElementById('wait-pad-v').textContent = parseFloat(document.getElementById('waitPadSlider').value).toFixed(2); drawCalibCanvas(); };
+    window.undoCalibPt = function () { state.calibPts.pop(); drawCalibCanvas(); };
+    window.clearCalibPts = function () { state.calibPts = []; drawCalibCanvas(); };
+    window.saveCalibTable = function () {
+      if (state.calibPts.length < 3) { alert('Click at least 3 corners on the frame.'); return; }
+      var name = document.getElementById('newTableName').value.trim() || ('Table ' + (state.tables.length + 1));
+      var st = document.getElementById('newTableStation').value, cap = Math.max(1, parseInt(document.getElementById('newTableCapacity').value || '4', 10));
+      state.tables.push({ id: 'T' + Date.now(), name: name, color: state.calibColor, camera_id: state.calibCameraId, station: st, capacity: cap, status: 'FREE', people_count: 0, elapsed: 0, waiter_visited: false, alert: false, call_server: false, debouncing: false, surface: state.calibPts.slice(), guests: [] });
+      state.calibPts = []; document.getElementById('newTableName').value = ''; renderCalibView(); renderDashboard();
+    };
+    window.deleteCalibTable = function (id) { state.tables = state.tables.filter(function (tb) { return tb.id !== id; }); renderCalibView(); renderDashboard(); };
+
+    function renderAnalytics() {
+      var kpis = [['Visits', '342'], ['Median Stay', '44.5 min'], ['Median Greeting', '38 s'], ['Table Reset', '4.2 min'], ['SLA Compliance', '91%'], ['Seat Utilization', '74%']];
+      document.getElementById('an-kpis').innerHTML = kpis.map(function (k) { return '<div class="lux-card-elevated" style="padding:12px;border-radius:12px;"><div class="font-mono-lux" style="font-size:10px;color:var(--text-muted);text-transform:uppercase;">' + k[0] + '</div><div class="font-mono-lux" style="font-size:20px;font-weight:800;margin-top:4px;">' + k[1] + '</div></div>'; }).join('');
+      var hrs = [0,0,0,0,0,0,0,0,4,9,15,24,38,44,32,19,21,29,48,62,58,41,22,8], maxH = 62;
+      document.getElementById('an-hourly-bars').innerHTML = hrs.map(function (v, h) { return '<div class="an-bar-col" title="' + h + ':00 — ' + v + ' visits"><div class="an-bar" style="height:' + Math.round((v / maxH) * 100) + '%;"></div><span class="font-mono-lux" style="font-size:8px;color:var(--text-faint);">' + (h % 4 === 0 ? h : '') + '</span></div>'; }).join('');
+      var days = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'], html = '<span></span>';
+      for (var h = 0; h < 24; h++) html += '<small class="font-mono-lux" style="font-size:8px;color:var(--text-faint);text-align:center;">' + (h % 3 === 0 ? h : '') + '</small>';
+      days.forEach(function (d, di) { html += '<small class="font-mono-lux" style="font-size:9px;color:var(--text-muted);">' + d + '</small>'; for (var hh = 0; hh < 24; hh++) { var alpha = hh < 9 ? 0.04 : Math.min(0.95, ((hrs[hh] / 62) * (di >= 4 ? 1.0 : 0.65))).toFixed(2); html += '<i style="--a:' + alpha + ';" title="' + d + ' ' + hh + ':00"></i>'; } });
+      document.getElementById('an-heatmap').innerHTML = '<div class="an-heat">' + html + '</div>';
+      document.getElementById('an-table-comp').innerHTML = '<thead><tr style="text-align:left;color:var(--text-muted);border-bottom:1px solid var(--border);"><th style="padding:6px;">Table</th><th>Station</th><th>Visits</th><th>Median Stay</th><th>Greeting</th><th>SLA</th></tr></thead><tbody>' +
+        state.tables.slice(0, 6).map(function (tb, i) { return '<tr style="border-bottom:1px solid var(--border);"><td style="padding:7px 6px;font-weight:700;">' + esc(tb.name) + '</td><td>' + esc(tb.station) + '</td><td class="font-mono-lux">' + (52 - i * 5) + '</td><td class="font-mono-lux">' + (39 + i * 3) + ' min</td><td class="font-mono-lux">' + (31 + i * 7) + ' s</td><td class="font-mono-lux" style="color:var(--sage);">' + (96 - i * 2) + '%</td></tr>'; }).join('') + '</tbody>';
+    }
+    window.exportDemoCsv = function () {
+      var csv = 'table,station,visits,median_stay_min,greeting_sec,sla_pct\n' + state.tables.map(function (tb, i) { return [tb.name, tb.station, 50 - i * 4, 42 + i * 2, 34 + i * 6, 95 - i * 2].join(','); }).join('\n');
+      var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' })); a.download = 'smart_view_analytics_demo.csv'; a.click();
+    };
+
+    window.renderWaiterModal = function () {
+      var st = document.getElementById('waiterStationFilter').value;
+      var tbls = state.tables.filter(function (tb) { return st === 'all' || tb.station === st; });
+      var feed = tbls.filter(function (tb) { return tb.call_server || tb.alert || tb.status === 'NEEDS_CLEANING'; });
+      document.getElementById('waiterFeedList').innerHTML = feed.length ? feed.map(function (tb) {
+        var isCall = tb.call_server, isSla = tb.alert && !isCall, col = isCall ? 'var(--amber)' : isSla ? 'var(--rose)' : 'var(--copper)';
+        return '<div class="lux-card-elevated" style="padding:12px;border-radius:14px;border:1.5px solid ' + col + ';"><div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px;color:' + col + ';"><span>' + (isCall ? '✋ ' + esc(t('call')) : isSla ? '⚠ ' + esc(t('sla')) : '🧹 ' + esc(t('clean'))) + '</span><span class="font-mono-lux">' + fmt(tb.elapsed) + '</span></div><div style="font-size:11px;color:var(--text-muted);margin:4px 0 9px;">' + esc(tb.name + ' · ' + tb.station + ' · ' + tb.people_count + '/' + tb.capacity) + '</div>' +
+          (tb.status === 'NEEDS_CLEANING' ? '<button type="button" onclick="cleanTable(\'' + tb.id + '\'); renderWaiterModal();" style="width:100%;padding:9px;border-radius:10px;border:0;font-weight:800;font-size:12px;background:var(--copper);color:#0B0C0E;cursor:pointer;">' + esc(t('mark_clean')) + '</button>' : '<button type="button" onclick="ackTable(\'' + tb.id + '\'); renderWaiterModal();" class="lux-btn-gold" style="width:100%;padding:9px;border-radius:10px;font-size:12px;">' + esc(t('ack')) + '</button>') + '</div>';
+      }).join('') : '<div class="lux-card-elevated" style="padding:16px;border-radius:12px;text-align:center;font-size:12px;color:var(--sage);">✓ All clear in this section</div>';
+      document.getElementById('waiterOverviewGrid').innerHTML = tbls.slice(0, 6).map(function (tb) {
+        var sp = statusPalette(tb);
+        return '<div class="lux-card-elevated" style="padding:9px;border-radius:11px;font-size:11px;"><div style="display:flex;justify-content:space-between;font-weight:700;"><span>' + esc(tb.name) + '</span><span style="color:' + sp.stroke + ';">' + esc(sp.txt) + '</span></div><div class="font-mono-lux" style="color:var(--text-muted);font-size:10px;margin-top:4px;">' + tb.people_count + '/' + tb.capacity + ' · ' + fmt(tb.elapsed) + '</div></div>';
+      }).join('');
+    };
+
+    window.setVenuePreset = function (name) { state.venuePreset = name; document.getElementById('preset-pill').textContent = name; document.getElementById('vp-fine').classList.toggle('active', name === 'FINE DINING'); document.getElementById('vp-bistro').classList.toggle('active', name === 'BISTRO'); document.getElementById('vp-fast').classList.toggle('active', name === 'FAST CASUAL'); };
+    window.setSla = function (v) { state.slaThreshold = Number(v); document.getElementById('sla-val-lbl').textContent = v + 's'; renderDashboard(); };
+    window.setPriceCur = function (c) { state.priceCur = c; document.getElementById('pc-usd').classList.toggle('active', c === 'usd'); document.getElementById('pc-gel').classList.toggle('active', c === 'gel'); renderPricing(); };
+    window.setPriceBill = function (b) { state.priceBill = b; document.getElementById('pb-m').classList.toggle('active', b === 'm'); document.getElementById('pb-a').classList.toggle('active', b === 'a'); renderPricing(); };
+
+    function renderPricing() {
+      var gel = state.priceCur === 'gel', ann = state.priceBill === 'a';
+      var tiers = [
+        { name: 'Starter', badge: 'ATELIER', p: gel ? (ann ? '95 ₾' : '119 ₾') : (ann ? '$69' : '$89'), cap: '3 Cameras · 12 Tables', feats: ['Live Occupancy & Guest Counter', '4 Stations / Sections', 'SLA Timer & Waiter App', '14-Day Analytics & CSV'] },
+        { name: 'Pro', badge: 'MAISON · POPULAR', feat: true, p: gel ? (ann ? '215 ₾' : '269 ₾') : (ann ? '$149' : '$189'), cap: '8 Cameras · Unlimited Tables', feats: ['All-Rooms Multi-Cam Matrix', '2D Floorplan & 1-Step Calibration', 'Executive P90 & Heatmap Analytics', 'Telegram / n8n Alerts + Privacy Blur'] },
+        { name: 'Enterprise', badge: 'GRAND CRU', p: gel ? 'Custom' : (ann ? '$149' : '$179') + '/loc', cap: '16+ Cameras / Venue · Multi-Branch', feats: ['Cross-Branch Cloud Benchmarking', 'POS Sync (Toast, Square, Poster)', 'GDPR On-Premise & TensorRT', '24/7 Priority Engineering SLA'] }
+      ];
+      document.getElementById('pricingCards').innerHTML = tiers.map(function (tr) {
+        return '<div class="lux-card-elevated ' + (tr.feat ? 'tier-featured' : '') + '" style="padding:18px;border-radius:18px;display:flex;flex-direction:column;justify-content:space-between;gap:14px;"><div><div class="font-mono-lux" style="font-size:10px;font-weight:700;color:' + (tr.feat ? 'var(--gold)' : 'var(--text-muted)') + ';">' + tr.badge + '</div><h4 style="font-size:20px;font-weight:800;margin-top:4px;">' + tr.name + '</h4><div class="font-mono-lux ' + (tr.feat ? 'gold-txt' : '') + '" style="font-size:28px;font-weight:800;margin-top:8px;">' + tr.p + '<span style="font-size:11px;color:var(--text-muted);"> / mo</span></div><div class="font-mono-lux" style="font-size:11px;color:var(--gold);margin:6px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--border);">' + tr.cap + '</div><ul style="list-style:none;display:flex;flex-direction:column;gap:7px;font-size:12px;">' + tr.feats.map(function (f) { return '<li><span style="color:var(--sage);font-weight:800;">✓ </span>' + f + '</li>'; }).join('') + '</ul></div><button type="button" onclick="closeModal(\'pricing-modal\')" class="' + (tr.feat ? 'lux-btn-gold' : 'lux-btn-ghost') + '" style="padding:9px;border-radius:10px;font-size:12px;font-weight:700;">14-Day Free Pilot</button></div>';
+      }).join('');
+    }
+
+    window.openModal = function (id) { document.getElementById(id).classList.remove('hidden'); if (id === 'analytics-modal') renderAnalytics(); if (id === 'waiter-modal') renderWaiterModal(); if (id === 'pricing-modal') renderPricing(); };
+    window.closeModal = function (id) { document.getElementById(id).classList.add('hidden'); };
+
+    document.addEventListener('click', function (e) { var w = document.getElementById('camPickerWrap'), m = document.getElementById('camMenu'); if (m && w && !w.contains(e.target)) m.classList.add('hidden'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') ['analytics-modal', 'waiter-modal', 'settings-modal', 'pricing-modal'].forEach(closeModal); });
+
+    function renderAll() { renderCamMenu(); renderDashboard(); if (state.floorView === 'matrix') renderMatrix(); drawFloorplan(); }
+
+    setInterval(function () {
+      state.tables.forEach(function (tb) {
+        if (tb.status === 'OCCUPIED') {
+          tb.elapsed += 1;
+          if (!tb.waiter_visited && tb.elapsed >= state.slaThreshold && !tb.alert) { tb.alert = true; state.statsCounts.overdue += 1; logEvent('⚠', 'var(--rose)', 'var(--rose-soft)', 'SLA Threshold Reached', 'SLA ლიმიტი ამოიწურა', tb.name); }
+        }
+      });
+      var t4 = state.tables.find(function (x) { return x.id === 'T4'; });
+      if (t4 && t4.debouncing && (performance.now() > 7000)) { t4.debouncing = false; t4.status = 'OCCUPIED'; t4.people_count = 2; t4.elapsed = 1; t4.guests = [[0.56, 0.39], [0.71, 0.37]]; logEvent('🪑', 'var(--sage)', 'var(--sage-soft)', 'Guests Seated', 'სტუმრები დასხდნენ', t4.name + ' · 2P'); }
+      renderDashboard();
+      if (!document.getElementById('waiter-modal').classList.contains('hidden')) renderWaiterModal();
+    }, 1000);
+
+    function loop(now) {
+      drawLiveFrame(now);
+      if (state.floorView === 'matrix' && state.tab === 'dashboard') {
+        document.querySelectorAll('[data-mx-cvs]').forEach(function (cvs) { drawBistroScene(cvs.getContext('2d'), 320, 180, cvs.getAttribute('data-mx-cvs'), now / 1000); });
+      }
+      requestAnimationFrame(loop);
+    }
+
+    document.getElementById('theme-toggle').innerHTML = MOON;
+    applyI18n(); fitStage(); renderAll(); requestAnimationFrame(loop);
+  })();
+  </script>
+</body>
+</html>

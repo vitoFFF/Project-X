@@ -1,0 +1,307 @@
+{
+  "name": "π × ARCHITECT // Clean 3D Shell Workflow",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "336afda6-6f6d-4e63-872f-c8f6b3b613cf",
+      "name": "When clicking 'Execute workflow'",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -672,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"venture\": {\n    \"id\": \"41\",\n    \"cat\": \"agtech\",\n    \"accent_hex\": \"#10b981\",\n    \"category_meta\": {\n      \"icon\": \"🌱\",\n      \"ge\": \"AgTech\",\n      \"en\": \"AgTech\"\n    },\n    \"status_label\": {\n      \"ge\": \"სამეცნიერო R&D\",\n      \"en\": \"Scientific R&D\"\n    },\n    \"title\": {\n      \"ge\": \"მარწყვის მრავალმეთოდიანი ცოცხალი ლაბორატორია\",\n      \"en\": \"Strawberry Multi-Method Living Lab\"\n    },\n    \"summary\": {\n      \"ge\": \"ნიადაგი, ჰიდროპონიკა, აეროპონიკა და აკვაპონიკა ერთ პლატფორმაზე.\",\n      \"en\": \"Soil, hydroponics, aeroponics and aquaponics on one platform.\"\n    },\n    \"detail_clean\": {\n      \"ge\": \"იზომება ფესვის ჟანგბადი, EC, pH, ფოთლის ტენიანობა და ზრდის სიჩქარე.\",\n      \"en\": \"Measures root-zone oxygen, EC, pH, leaf wetness and growth rate.\"\n    },\n    \"tags\": [\n      \"Strawberry\",\n      \"Multi-Method\",\n      \"Digital Twin\",\n      \"ESP32 / LoRa\"\n    ],\n    \"demo_path\": \"Demo/AgTech/41-strawberry-multi-method-living-lab.html\"\n  }\n}",
+        "options": {}
+      },
+      "id": "b97ceae8-1e8f-4968-84be-86accf44a02d",
+      "name": "Manual Sample (#41)",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        -448,
+        -208
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "architect/build",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "*"
+        }
+      },
+      "id": "90c9286c-0ceb-42c3-bea0-03ae2e01648f",
+      "name": "Webhook (Architect Build)",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -672,
+        0
+      ],
+      "webhookId": "0507cc2f-98d3-414d-b9c0-c4bf9b18d67a"
+    },
+    {
+      "parameters": {
+        "jsCode": "const raw = $input.first().json || {};\nconst isWebhook = Boolean(raw.headers && raw.body !== undefined);\nlet body = isWebhook ? raw.body : raw;\nif (typeof body === 'string') {\n  try { body = JSON.parse(body); } catch (_) { body = {}; }\n}\nbody = body || {};\n\nconst venture = body.venture || body;\nif (!venture || !venture.id || !venture.title) {\n  throw new Error('Missing venture payload.');\n}\n\nreturn [{\n  json: {\n    trigger_source: isWebhook ? 'webhook' : 'manual',\n    mode: String(body.mode || 'all'),\n    style_hint: String(body.style_hint || 'auto'),\n    id: String(venture.id),\n    cat: String(venture.cat || 'general'),\n    accent_hex: String(venture.accent_hex || '#d4a024'),\n    category_meta: venture.category_meta || { icon: '◇', ge: 'Venture', en: 'Venture' },\n    status_label: venture.status_label || { ge: 'აქტიური', en: 'Active' },\n    title: venture.title,\n    summary: venture.summary || { ge: '', en: '' },\n    detail_clean: venture.detail_clean || venture.summary || { ge: '', en: '' },\n    tags: Array.isArray(venture.tags) ? venture.tags : [],\n    demo_path: String(venture.demo_path || '')\n  }\n}];"
+      },
+      "id": "39b92a3a-3f29-478f-ab4e-1b6b916d5d26",
+      "name": "Normalize Input",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -192,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mode === 'website' ? 'STRICT MODE = WEBSITE_ONLY. Return ONLY the <WEBSITE_JSON> block (concise: 3 items per array, 1-2 crisp sentences each). Do NOT output <METADATA_JSON> or <SCENE_JS>.' : ($json.mode === 'scene' ? 'STRICT MODE = SCENE_ONLY. Return ONLY <METADATA_JSON> and <SCENE_JS> (75-120 lines of rich, domain-accurate 3D code). Do NOT output <WEBSITE_JSON>.' : 'Return <METADATA_JSON>, <WEBSITE_JSON>, and <SCENE_JS>.') }}\n\nBuild for THIS exact venture:\n- ID: #{{ $json.id }}\n- Category: {{ $json.cat }} ({{ $json.category_meta.en }} / {{ $json.category_meta.ge }})\n- Status: {{ $json.status_label.en }} / {{ $json.status_label.ge }}\n- Accent Color: {{ $json.accent_hex }}\n- Style Preference: {{ $json.style_hint }}\n- Title (EN): {{ $json.title.en }}\n- Title (KA): {{ $json.title.ge }}\n- Summary (EN): {{ $json.summary.en }}\n- Summary (KA): {{ $json.summary.ge }}\n- Technical Details (EN): {{ $json.detail_clean.en }}\n- Technical Details (KA): {{ $json.detail_clean.ge }}\n- Tags: {{ ($json.tags || []).join(', ') }}\n\nMANDATORY RULES:\n1. Everything MUST strictly reflect \"{{ $json.title.en }}\" / \"{{ $json.title.ge }}\".\n2. NEVER generate CCTV cameras unless this venture is Computer Vision / Video Analytics.\n3. Use clean UTF-8 Mkhedruli Georgian (მხედრული) and English. Never wrap output in markdown ``` fences.",
+        "options": {
+          "systemMessage": "You are Principal Creative-Coding Architect & Luxury Product Designer for π × ARCHITECT.\nFollow the active STRICT MODE from the user message and return ONLY the requested XML-tagged block(s) (NO markdown fences ``` , NO extra prose):\n\n<METADATA_JSON>\n{\n  \"archetype\": \"spatial-atlas\",\n  \"stageFloor\": \"minimal\",\n  \"tickerLines\": [\"NODE-01 SYNC OK\", \"TELEMETRY NOMINAL\", \"MODEL CALIBRATED\"],\n  \"i18n\": {\n    \"ge\": {\n      \"title\": \"...\",\n      \"subtitle\": \"...\",\n      \"status\": \"...\",\n      \"inspectHint\": \"...\",\n      \"kpis\": [\"...\", \"...\", \"...\", \"...\"],\n      \"controls\": [\"...\", \"...\", \"...\"],\n      \"sliders\": [\"...\", \"...\", \"...\"],\n      \"cameras\": [\"ხედი 1\", \"ხედი 2\", \"ხედი 3\"]\n    },\n    \"en\": {\n      \"title\": \"...\",\n      \"subtitle\": \"...\",\n      \"status\": \"...\",\n      \"inspectHint\": \"...\",\n      \"kpis\": [\"...\", \"...\", \"...\", \"...\"],\n      \"controls\": [\"...\", \"...\", \"...\"],\n      \"sliders\": [\"...\", \"...\", \"...\"],\n      \"cameras\": [\"Overview\", \"Inspect\", \"Top View\"]\n    }\n  },\n  \"controls\": [\n    { \"type\": \"slider\", \"key\": \"param1\", \"min\": 0, \"max\": 100, \"step\": 1, \"val\": 60, \"unit\": \"%\" },\n    { \"type\": \"segmented\", \"key\": \"param2\", \"options\": [\"Mode A\", \"Mode B\", \"Mode C\"], \"val\": 0 },\n    { \"type\": \"toggle\", \"key\": \"param3\", \"val\": 1 }\n  ],\n  \"sliders\": [\n    { \"key\": \"param1\", \"min\": 0, \"max\": 100, \"step\": 1, \"val\": 60, \"unit\": \"%\" },\n    { \"key\": \"param2\", \"min\": 0, \"max\": 2, \"step\": 1, \"val\": 0, \"unit\": \"\" },\n    { \"key\": \"param3\", \"min\": 0, \"max\": 1, \"step\": 1, \"val\": 1, \"unit\": \"\" }\n  ],\n  \"cameraPresets\": [\n    { \"pos\": [9, 5.5, 10], \"target\": [0, 1.0, 0] },\n    { \"pos\": [4.5, 3.0, 4.8], \"target\": [0, 1.0, 0] },\n    { \"pos\": [0, 15.5, 0.3], \"target\": [0, 0, 0] }\n  ]\n}\n</METADATA_JSON>\n<WEBSITE_JSON>\n{\n  \"ge\": {\n    \"heroMetrics\": [ { \"label\": \"...\", \"value\": \"...\" }, { \"label\": \"...\", \"value\": \"...\" }, { \"label\": \"...\", \"value\": \"...\" }, { \"label\": \"...\", \"value\": \"...\" } ],\n    \"visionTitle\": \"...\",\n    \"executiveSummary\": \"...\",\n    \"pillars\": [ { \"metric\": \"...\", \"title\": \"...\", \"desc\": \"...\" }, { \"metric\": \"...\", \"title\": \"...\", \"desc\": \"...\" }, { \"metric\": \"...\", \"title\": \"...\", \"desc\": \"...\" } ],\n    \"vision\": { \"title\": \"...\", \"desc\": \"...\" },\n    \"positioning\": { \"title\": \"...\", \"desc\": \"...\" },\n    \"challengesTitle\": \"...\",\n    \"challengesSubtitle\": \"...\",\n    \"challenges\": [ { \"code\": \"01 // ...\", \"title\": \"...\", \"desc\": \"...\" }, { \"code\": \"02 // ...\", \"title\": \"...\", \"desc\": \"...\" }, { \"code\": \"03 // ...\", \"title\": \"...\", \"desc\": \"...\" } ],\n    \"guardrail\": \"...\",\n    \"architectureTitle\": \"...\",\n    \"architecture\": [ { \"code\": \"LAYER 01\", \"title\": \"...\", \"desc\": \"...\", \"tags\": [\"...\", \"...\"] }, { \"code\": \"LAYER 02\", \"title\": \"...\", \"desc\": \"...\", \"tags\": [\"...\", \"...\"] }, { \"code\": \"LAYER 03\", \"title\": \"...\", \"desc\": \"...\", \"tags\": [\"...\", \"...\"] }, { \"code\": \"LAYER 04\", \"title\": \"...\", \"desc\": \"...\", \"tags\": [\"...\", \"...\"] } ],\n    \"tabsTitle\": \"...\",\n    \"tabs\": [ { \"label\": \"...\", \"items\": [\"...\", \"...\", \"...\", \"...\"] }, { \"label\": \"...\", \"items\": [\"...\", \"...\", \"...\", \"...\"] }, { \"label\": \"...\", \"items\": [\"...\", \"...\", \"...\", \"...\"] } ],\n    \"roadmapTitle\": \"...\",\n    \"roadmap\": [ { \"phase\": \"PHASE 01\", \"title\": \"...\", \"desc\": \"...\" }, { \"phase\": \"PHASE 02\", \"title\": \"...\", \"desc\": \"...\" }, { \"phase\": \"PHASE 03\", \"title\": \"...\", \"desc\": \"...\" } ],\n    \"principles\": [\"01 // ...\", \"02 // ...\", \"03 // ...\"]\n  },\n  \"en\": {\n    \"heroMetrics\": [ { \"label\": \"...\", \"value\": \"...\" }, { \"label\": \"...\", \"value\": \"...\" }, { \"label\": \"...\", \"value\": \"...\" }, { \"label\": \"...\", \"value\": \"...\" } ],\n    \"visionTitle\": \"...\",\n    \"executiveSummary\": \"...\",\n    \"pillars\": [ { \"metric\": \"...\", \"title\": \"...\", \"desc\": \"...\" }, { \"metric\": \"...\", \"title\": \"...\", \"desc\": \"...\" }, { \"metric\": \"...\", \"title\": \"...\", \"desc\": \"...\" } ],\n    \"vision\": { \"title\": \"...\", \"desc\": \"...\" },\n    \"positioning\": { \"title\": \"...\", \"desc\": \"...\" },\n    \"challengesTitle\": \"...\",\n    \"challengesSubtitle\": \"...\",\n    \"challenges\": [ { \"code\": \"01 // ...\", \"title\": \"...\", \"desc\": \"...\" }, { \"code\": \"02 // ...\", \"title\": \"...\", \"desc\": \"...\" }, { \"code\": \"03 // ...\", \"title\": \"...\", \"desc\": \"...\" } ],\n    \"guardrail\": \"...\",\n    \"architectureTitle\": \"...\",\n    \"architecture\": [ { \"code\": \"LAYER 01\", \"title\": \"...\", \"desc\": \"...\", \"tags\": [\"...\", \"...\"] }, { \"code\": \"LAYER 02\", \"title\": \"...\", \"desc\": \"...\", \"tags\": [\"...\", \"...\"] }, { \"code\": \"LAYER 03\", \"title\": \"...\", \"desc\": \"...\", \"tags\": [\"...\", \"...\"] }, { \"code\": \"LAYER 04\", \"title\": \"...\", \"desc\": \"...\", \"tags\": [\"...\", \"...\"] } ],\n    \"tabsTitle\": \"...\",\n    \"tabs\": [ { \"label\": \"...\", \"items\": [\"...\", \"...\", \"...\", \"...\"] }, { \"label\": \"...\", \"items\": [\"...\", \"...\", \"...\", \"...\"] }, { \"label\": \"...\", \"items\": [\"...\", \"...\", \"...\", \"...\"] } ],\n    \"roadmapTitle\": \"...\",\n    \"roadmap\": [ { \"phase\": \"PHASE 01\", \"title\": \"...\", \"desc\": \"...\" }, { \"phase\": \"PHASE 02\", \"title\": \"...\", \"desc\": \"...\" }, { \"phase\": \"PHASE 03\", \"title\": \"...\", \"desc\": \"...\" } ],\n    \"principles\": [\"01 // ...\", \"02 // ...\", \"03 // ...\"]\n  }\n}\n</WEBSITE_JSON>\n<SCENE_JS>\nfunction buildWorld(ctx) {\n  // 75-120 lines sculpting a domain-accurate, luxury multi-part 3D scene\n}\nfunction updateWorld(ctx, dt) {\n  // Animate smoothly using ctx.state.param1..3 & update ctx.setKpi(0..3, ...)\n}\nfunction drawOverlay(ctx, c2d, w, h) {\n  // Optional live 2D oscilloscope, risk curve, or signal plot synced to ctx.state\n}\n</SCENE_JS>\n\nSTRICT TECHNICAL RULES:\n1. <METADATA_JSON> and <WEBSITE_JSON> MUST be strict valid JSON with clean UTF-8 Mkhedruli Georgian (მხედრული), zero mojibake.\n2. <SCENE_JS> MUST be pure valid ES5/ES6 JS defining buildWorld(ctx) and updateWorld(ctx, dt). Never wrap in ``` fences.\n3. NEVER use fetch(), import, external URLs, CapsuleGeometry, or post-r147 APIs (such as outputColorSpace).\n4. Pick archetype from: \"tactical-cv\" | \"spatial-atlas\" | \"cad-horology\" | \"swarm-nexus\" | \"science-monograph\" | \"neuro-oscilloscope\" | \"product-stage\".\n5. Pick stageFloor from: \"radar\" | \"grid\" | \"minimal\" | \"none\".\n\nAVAILABLE ON ctx:\n- ctx.THREE (Three.js r147), ctx.world, ctx.accent, ctx.gold, ctx.goldBright\n- ctx.state ({ param1, param2, param3, elapsed, paused })\n- ctx.makeInspectable(obj, { geTitle, enTitle, geDesc, enDesc })\n- ctx.setKpi(0..3, stringOrFormattedValue)\n- ctx.setFloor(mode)\n- ctx.kit.mat.metal(hex, m, r), .obsidian(), .gold(), .glass(hex, op), .glow(hex, intensity), .wire(hex, op)\n- ctx.kit.pedestal(r, h), .beacon(x, y, z, color, info), .conduit(p1, p2, arcH, color, r), .flow(curve, count, color, size)\n- ctx.kit.bbox(w, h, d, color), .frustum(fov, range, color), .terrain(size, segs, heightFn, color), .orbitRing(r, tube, color)\n- ctx.kit.label(text, [x,y,z], opts), .screenCanvas(w, h, drawFn), .explodeRegister(obj, [dx,dy,dz]), .setExplode(f)\n\nDOMAIN SCULPTING GUIDE:\n- AgTech / Viticulture / Hydroponics: terrain(), plant/vine rows or hydroponic towers, solar LoRa beacon() masts, curved conduit()+flow() telemetry, overhead survey drone, risk rings.\n- AI / Multi-Agent Swarms: floating modular agent cores with label(), orbital nexus rings, high-speed flow() message conduits, central verifier monolith.\n- Computer Vision: spatial zone grid, calibrated frustum() camera towers, moving tracked targets inside bbox() frames, drawOverlay() confidence plot.\n- Robotics / Hardware: precision pedestal(), concentric orbitRing() cycloidal gears, articulated robotic arm joints, explodeRegister() CAD separation.\n- Science / Math / Physics: phase-space attractors, harmonic epicycles, undulating terrain() wave manifolds, drawOverlay() phase portrait.\n- Apps / Platforms: interactive 3D terrain/city map, hub beacons, live routing flow() arcs, spatial dashboard screens.\n- NeuroTech / BCI: 3D cortical lattice, oscillating EEG concentric wave rings, electrode beacons, live drawOverlay() EEG waveform."
+        }
+      },
+      "id": "2f25e0f5-87ba-4090-9564-e2622c399081",
+      "name": "Agent: 3D Scene Builder",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        96,
+        -112
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "value": "gpt-6.1-terra",
+          "mode": "list",
+          "cachedResultName": "gpt-6.1-terra"
+        },
+        "builtInTools": {},
+        "options": {
+          "maxTokens": 8192
+        }
+      },
+      "id": "77181870-40c0-4b62-8b03-0dc96fc3418e",
+      "name": "AI Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        96,
+        112
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": null,
+          "name": "",
+          "__aiGatewayManaged": true
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsCode": "const v = $('Normalize Input').first().json;\nconst mode = v.mode || 'all';\nconst res = $input.first().json;\nif (res.error) {\n  const errMsg = String(res.error?.message || res.error || 'Agent execution error');\n  return [{ json: { ok: false, error: errMsg, trigger_source: v.trigger_source, id: v.id, mode, qa_passed: false, qa_errors: [errMsg] } }];\n}\n\nconst raw = String(res.output || res.text || '').trim();\nconst errors = [];\n\nconst cleanJsonBlock = (str) => {\n  let s = str.trim().replace(/^```(?:json)?\\s*/i, '').replace(/```\\s*$/, '').trim();\n  const b1 = s.indexOf('{'), b2 = s.lastIndexOf('}');\n  return (b1 !== -1 && b2 > b1) ? s.slice(b1, b2 + 1) : s;\n};\n\nif (/(\\uFFFD|áƒ|Ã[\\u0080-\\u00BF]|Ð[\\u0080-\\u00BF])/.test(raw)) {\n  errors.push('Mojibake detected');\n}\n\nlet meta = null;\nlet website = null;\nlet sceneCode = '';\n\nif (mode === 'scene' || mode === 'all') {\n  const metaMatch = raw.match(/<METADATA_JSON>\\s*([\\s\\S]*?)\\s*<\\/METADATA_JSON>/i);\n  const jsMatch = raw.match(/<SCENE_JS>\\s*([\\s\\S]*?)\\s*<\\/SCENE_JS>/i);\n\n  if (!metaMatch) {\n    errors.push('Missing <METADATA_JSON> block');\n  } else {\n    try { meta = JSON.parse(cleanJsonBlock(metaMatch[1])); }\n    catch (e) { errors.push('Metadata JSON error: ' + e.message); }\n  }\n\n  if (!jsMatch) {\n    errors.push('Missing <SCENE_JS> block');\n  } else {\n    sceneCode = jsMatch[1].trim().replace(/^```(?:js|javascript)?\\s*/i, '').replace(/```\\s*$/, '').trim();\n    if (!/function\\s+buildWorld\\b/.test(sceneCode)) errors.push('Missing buildWorld(ctx)');\n    if (!/function\\s+updateWorld\\b/.test(sceneCode)) errors.push('Missing updateWorld(ctx, dt)');\n    const cleanCode = sceneCode.replace(/\\/\\*[\\s\\S]*?\\*\\/|\\/\\/.*$/gm, '');\n    if (/\\bfetch\\s*\\(|\\bXMLHttpRequest\\b|\\bWebSocket\\b/i.test(cleanCode)) {\n      errors.push('Forbidden network call (fetch/xhr/websocket) in sceneCode');\n    }\n    try { new Function('ctx', sceneCode); }\n    catch (e) { errors.push('JS syntax error: ' + e.message); }\n  }\n\n  if (meta) {\n    if (!meta.i18n?.ge?.title || !meta.i18n?.en?.title) errors.push('Missing i18n titles');\n    if (!/[\\u10A0-\\u10FF]/.test(JSON.stringify(meta.i18n?.ge || {}))) errors.push('Missing Georgian UTF-8 in metadata');\n    if (!Array.isArray(meta.sliders) && Array.isArray(meta.controls)) {\n      meta.sliders = meta.controls.map((c, idx) => ({\n        key: c.key || ('param' + (idx + 1)),\n        min: c.min !== undefined ? c.min : 0,\n        max: c.max !== undefined ? c.max : (Array.isArray(c.options) ? Math.max(1, c.options.length - 1) : 1),\n        step: c.step || 1,\n        val: c.val !== undefined ? c.val : 0,\n        unit: c.unit || ''\n      }));\n    }\n    const ctrlCount = Math.max(Array.isArray(meta.sliders) ? meta.sliders.length : 0, Array.isArray(meta.controls) ? meta.controls.length : 0);\n    if (ctrlCount < 2) errors.push('Need >=2 controls or sliders');\n  }\n}\n\nif (mode === 'website' || mode === 'all') {\n  const webMatch = raw.match(/<WEBSITE_JSON>\\s*([\\s\\S]*?)\\s*<\\/WEBSITE_JSON>/i);\n  if (!webMatch) {\n    errors.push('Missing <WEBSITE_JSON> block');\n  } else {\n    try {\n      website = JSON.parse(cleanJsonBlock(webMatch[1]));\n      if (!/[\\u10A0-\\u10FF]/.test(JSON.stringify(website?.ge || {}))) errors.push('Missing Georgian UTF-8 in website');\n    } catch (e) {\n      errors.push('Website JSON error: ' + e.message);\n    }\n  }\n}\n\nconst sceneModule = (meta && sceneCode) ? { ...meta, website: website || {}, sceneCode } : null;\n\nreturn [{\n  json: {\n    ok: errors.length === 0,\n    error: errors.length ? errors.join('; ') : undefined,\n    trigger_source: v.trigger_source,\n    id: v.id,\n    mode,\n    title_ge: v.title.ge,\n    title_en: v.title.en,\n    demo_path: v.demo_path,\n    scene_module: sceneModule,\n    website,\n    qa_passed: errors.length === 0,\n    qa_errors: errors,\n    qa_stats: { chars: raw.length, has_website: Boolean(website), has_georgian: /[\\u10A0-\\u10FF]/.test(raw) }\n  }\n}];"
+      },
+      "id": "cad3bae2-d00f-4d87-b181-5a120de730d9",
+      "name": "QA & Validate Scene JS",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        384,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "cl-c-wh",
+              "leftValue": "={{ $json.trigger_source }}",
+              "rightValue": "webhook",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "b325809a-f62a-4c8e-ac4a-2b0ae1dc874f",
+      "name": "Is Webhook?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        624,
+        -112
+      ]
+    },
+    {
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ JSON.stringify($json) }}",
+        "options": {
+          "responseCode": 200,
+          "responseHeaders": {
+            "entries": [
+              {
+                "name": "Content-Type",
+                "value": "application/json; charset=utf-8"
+              },
+              {
+                "name": "Access-Control-Allow-Origin",
+                "value": "*"
+              }
+            ]
+          }
+        }
+      },
+      "id": "b05b048d-5624-4edf-96b7-e81253045506",
+      "name": "Respond to Webhook",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        864,
+        -192
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "697914b7-3afa-4321-a942-aa80b4f6f041",
+      "name": "Done",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        864,
+        -32
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking 'Execute workflow'": {
+      "main": [
+        [
+          {
+            "node": "Manual Sample (#41)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Manual Sample (#41)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook (Architect Build)": {
+      "main": [
+        [
+          {
+            "node": "Normalize Input",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize Input": {
+      "main": [
+        [
+          {
+            "node": "Agent: 3D Scene Builder",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Agent: 3D Scene Builder",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agent: 3D Scene Builder": {
+      "main": [
+        [
+          {
+            "node": "QA & Validate Scene JS",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "QA & Validate Scene JS": {
+      "main": [
+        [
+          {
+            "node": "Is Webhook?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Webhook?": {
+      "main": [
+        [
+          {
+            "node": "Respond to Webhook",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Done",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "bb3e4d0b-de9c-47e3-b455-fe630fed75d0",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ecc0db8ae43e3d41310b403c1007a1bd5b0f6fdf57cf893206814a168a3a87d1"
+  },
+  "nodeGroups": [],
+  "id": "aZpqJo006h1q9CCj",
+  "tags": []
+}

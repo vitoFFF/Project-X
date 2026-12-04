@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="ka" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" id="metaThemeColor" content="#06080e" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2306080e'/><text x='50' y='70' font-family='serif' font-size='68' font-weight='bold' fill='%23d4a024' text-anchor='middle'>%CF%80</text></svg>" />
+  <title>π × ARCHITECT // DeepTech Founder Portfolio — Physical AI, Mathematics &amp; Venture IP</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Georgian:wght@300;400;500;600;700;800&family=Noto+Serif+Georgian:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Procedural Volumetric God-Light, Illuminated Motes & Cosmic Orbital Canvas -->
+  <canvas id="bgCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
+
+  <!-- Silky Atmospheric God-Light Bloom & Optical Rim Balance -->
+  <div class="god-light-overlay" aria-hidden="true">
+    <div class="god-light-source"></div>
+    <div class="god-light-haze"></div>
+    <div class="god-light-rim-right"></div>
+  </div>
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap header-inner">
+      <a href="#/" class="brand-link" data-route="home" aria-label="π × ARCHITECT Home">
+        <div class="brand-mark">π</div>
+        <div class="brand-meta">
+          <span class="brand-title">Infinity</span>
+        </div>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#/" class="nav-link active" data-route="home">
+          <span data-i18n="nav_home">თეზისი</span>
+        </a>
+        <a href="#/capabilities" class="nav-link" data-route="capabilities">
+          <span data-i18n="nav_cap">არსენალი</span>
+        </a>
+        <a href="#/projects" class="nav-link" data-route="projects">
+          <span data-i18n="nav_proj">პროექტები &amp; IP</span>
+        </a>
+        <a href="#/engineering" class="nav-link" data-route="engineering">
+          <span data-i18n="nav_eng">ხედვა &amp; კაპიტალი</span>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="langToggle" class="icon-btn" type="button" aria-label="Switch language">
+          <span id="langEmoji">🇬🇪</span>
+        </button>
+
+        <!-- THEME_DROPDOWN_START -->
+        <div class="theme-dropdown-wrap" id="themeDropdown">
+          <button id="themeToggle" class="icon-btn theme-trigger" type="button" aria-label="Theme &amp; Style Selector" aria-expanded="false" aria-haspopup="true">
+            <i id="themeIcon" class="fa-solid fa-sun"></i>
+            <span id="themeCurrentLabel" class="theme-trigger-label">Obsidian</span>
+            <i class="fa-solid fa-chevron-down theme-chevron" aria-hidden="true"></i>
+          </button>
+
+          <div class="theme-menu" id="themeMenu" role="menu">
+            <div class="tm-group-label">
+              <span data-tm-i18n="tm_light_lbl">ნათელი თემები · LIGHT</span>
+              <span>3</span>
+            </div>
+            <div class="tm-preset-list">
+              <button type="button" class="tm-preset-btn" data-set-theme="botanical" data-default-style="left-bleed">
+                <div class="tm-preset-info">
+                  <span class="tm-preset-title">01 · Royal Botanical Emerald</span>
+                  <span class="tm-preset-sub" data-tm-i18n="tm_botanical_sub">ალპური ზურმუხტი &amp; ოქრო</span>
+                </div>
+                <div class="tm-swatches">
+                  <span class="tm-dot" style="background:#eaefe9"></span>
+                  <span class="tm-dot" style="background:#113d2e"></span>
+                  <span class="tm-dot" style="background:#d8b25d"></span>
+                </div>
+              </button>
+
+              <button type="button" class="tm-preset-btn" data-set-theme="champagne" data-default-style="corner-inset">
+                <div class="tm-preset-info">
+                  <span class="tm-preset-title">02 · Champagne Haute Couture</span>
+                  <span class="tm-preset-sub" data-tm-i18n="tm_champagne_sub">აბრეშუმის ბრინჯაო &amp; კრემი</span>
+                </div>
+                <div class="tm-swatches">
+                  <span class="tm-dot" style="background:#f8efe4"></span>
+                  <span class="tm-dot" style="background:#c98b55"></span>
+                  <span class="tm-dot" style="background:#2c1d13"></span>
+                </div>
+              </button>
+
+              <button type="button" class="tm-preset-btn" data-set-theme="glacier" data-default-style="right-inset">
+                <div class="tm-preset-info">
+                  <span class="tm-preset-title">03 · Arctic Frosted Glass</span>
+                  <span class="tm-preset-sub" data-tm-i18n="tm_glacier_sub">მინისებრი პრემიუმი &amp; ციანი</span>
+                </div>
+                <div class="tm-swatches">
+                  <span class="tm-dot" style="background:#edf3f8"></span>
+                  <span class="tm-dot" style="background:#0ea5e9"></span>
+                  <span class="tm-dot" style="background:#0d9488"></span>
+                </div>
+              </button>
+            </div>
+
+            <div class="tm-divider"></div>
+
+            <div class="tm-group-label">
+              <span data-tm-i18n="tm_dark_lbl">მუქი თემები · DARK</span>
+              <span>3</span>
+            </div>
+            <div class="tm-preset-list">
+              <button type="button" class="tm-preset-btn" data-set-theme="obsidian" data-default-style="left-bleed">
+                <div class="tm-preset-info">
+                  <span class="tm-preset-title">04 · Obsidian Sovereign</span>
+                  <span class="tm-preset-sub" data-tm-i18n="tm_obsidian_sub">ორიგინალი ლაქშერი ოქრო</span>
+                </div>
+                <div class="tm-swatches">
+                  <span class="tm-dot" style="background:#06080e"></span>
+                  <span class="tm-dot" style="background:#d4a024"></span>
+                  <span class="tm-dot" style="background:#38bdf8"></span>
+                </div>
+              </button>
+
+              <button type="button" class="tm-preset-btn" data-set-theme="emerald-noir" data-default-style="left-bleed">
+                <div class="tm-preset-info">
+                  <span class="tm-preset-title">05 · Emerald Sovereign Noir</span>
+                  <span class="tm-preset-sub" data-tm-i18n="tm_emnoir_sub">24K ღამის ზურმუხტი</span>
+                </div>
+                <div class="tm-swatches">
+                  <span class="tm-dot" style="background:#070b09"></span>
+                  <span class="tm-dot" style="background:#ebd07e"></span>
+                  <span class="tm-dot" style="background:#34d399"></span>
+                </div>
+              </button>
+
+              <button type="button" class="tm-preset-btn" data-set-theme="arctic-noir" data-default-style="right-inset">
+                <div class="tm-preset-info">
+                  <span class="tm-preset-title">06 · Arctic Midnight Glass</span>
+                  <span class="tm-preset-sub" data-tm-i18n="tm_arcnoir_sub">მუქი კრიო-მინა &amp; ფირუზი</span>
+                </div>
+                <div class="tm-swatches">
+                  <span class="tm-dot" style="background:#050b14"></span>
+                  <span class="tm-dot" style="background:#38bdf8"></span>
+                  <span class="tm-dot" style="background:#2dd4bf"></span>
+                </div>
+              </button>
+            </div>
+
+            <div class="tm-divider"></div>
+
+            <div class="tm-group-label">
+              <span data-tm-i18n="tm_style_lbl">ბარათების სტილი · STYLE MODE</span>
+              <span>3 MODES</span>
+            </div>
+            <div class="tm-style-pills" id="styleModePills">
+              <button type="button" class="tm-style-pill" data-set-style="left-bleed" data-tm-i18n="tm_st_left">მარცხნივ · Bleed</button>
+              <button type="button" class="tm-style-pill" data-set-style="right-inset" data-tm-i18n="tm_st_right">მარჯვნივ · Inset</button>
+              <button type="button" class="tm-style-pill" data-set-style="corner-inset" data-tm-i18n="tm_st_corner">კუთხე · Grand</button>
+            </div>
+          </div>
+        </div>
+        <!-- THEME_DROPDOWN_END -->
+
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" type="button" aria-label="Open menu" aria-expanded="false">
+          <i id="mobileMenuIcon" class="fa-solid fa-bars"></i>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
+      <div class="mobile-nav-list">
+        <a href="#/" class="mobile-nav-link active" data-route="home">
+          <span data-i18n="nav_home">თეზისი</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#/capabilities" class="mobile-nav-link" data-route="capabilities">
+          <span data-i18n="nav_cap">არსენალი</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#/projects" class="mobile-nav-link" data-route="projects">
+          <span data-i18n="nav_proj">პროექტები &amp; IP</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#/engineering" class="mobile-nav-link" data-route="engineering">
+          <span data-i18n="nav_eng">ხედვა &amp; კაპიტალი</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <div class="mobile-sub-list">
+          <a href="#practical" class="mobile-sub-link" data-eng-anchor="practical">
+            <span data-i18n="nav_deliv">სწრაფი დანერგვა</span>
+            <i class="fa-solid fa-arrow-turn-down"></i>
+          </a>
+          <a href="#deeptech" class="mobile-sub-link" data-eng-anchor="deeptech">
+            <span data-i18n="nav_deep">DeepTech მონოპოლია</span>
+            <i class="fa-solid fa-arrow-turn-down"></i>
+          </a>
+          <a href="#opportunities" class="mobile-sub-link" data-eng-anchor="opportunities">
+            <span data-i18n="nav_opp">კაპიტალი &amp; ROI</span>
+            <i class="fa-solid fa-arrow-turn-down"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ================= VIEW 1: HOME / INVESTOR THESIS ================= -->
+    <div id="view-home" class="page-view active-view" data-view="home">
+      <section class="hero-section">
+        <div class="wrap hero-grid">
+          <div class="hero-copy">
+            <div class="hero-eyebrow">
+              <span class="pulse-dot"></span>
+              <span data-i18n="hero_eyebrow">FOUNDER SHOWCASE • DEEP-TECH IP • საინვესტიციო პორტფოლიო</span>
+            </div>
+
+            <h1 class="hero-title" data-i18n="hero_title">
+              <span>ერთი მცირე ნაბიჯი საკმარისია</span>
+              <span>რომ მთელი გზა შეიცვალოს:</span>
+              <span class="gold-gradient hero-line-accent">მათემატიკა,</span>
+              <span class="gold-gradient">ფიზიკა და AI.</span>
+            </h1>
+
+            <p class="hero-desc" data-i18n="hero_desc">
+              ჩემი პერსონალური R&amp;D ეკოსისტემა, 54 ინტელექტუალური პროექტი და გარღვევითი იდეა — თეორიული საზღვრების დასარღვევად, რეალური სამყაროს ავტომატიზაციისთვის და ექსპონენციალური კაპიტალის შესაქმნელად.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#/projects" class="btn-primary" data-route="projects">
+                <i class="fa-solid fa-microchip"></i>
+                <span data-i18n="hero_btn_proj">ვენჩურები &amp; პროექტები (54)</span>
+              </a>
+              <a href="#/capabilities" class="btn-secondary" data-route="capabilities">
+                <i class="fa-solid fa-layer-group"></i>
+                <span data-i18n="hero_btn_caps">არსენალი (18)</span>
+              </a>
+              <button type="button" id="heroInvestorBtn" class="btn-secondary btn-subtle-cta">
+                <i class="fa-solid fa-rocket"></i>
+                <span data-i18n="hero_btn_contact">საინვესტიციო ბრიფი</span>
+              </button>
+            </div>
+
+            <div class="hero-metrics">
+              <button type="button" class="hero-metric clickable" onclick="navigateTo('capabilities')">
+                <span class="hero-metric-val">18</span>
+                <span class="hero-metric-lbl" data-i18n="m1_lbl">სამეცნიერო &amp; AI დომენი</span>
+              </button>
+              <button type="button" class="hero-metric clickable" onclick="navigateTo('projects')">
+                <span class="hero-metric-val" id="metricProjectCount">54</span>
+                <span class="hero-metric-lbl" data-i18n="m2_lbl">პროექტი, იდეა &amp; IP</span>
+              </button>
+              <div class="hero-metric">
+                <span class="hero-metric-val">4,000+</span>
+                <span class="hero-metric-lbl" data-i18n="m3_lbl">მათემატიკური კორპუსი</span>
+              </div>
+              <button type="button" class="hero-metric clickable" onclick="navigateTo('engineering')">
+                <span class="hero-metric-val">0→1</span>
+                <span class="hero-metric-lbl" data-i18n="m4_lbl">ვენჩურული მასშტაბის თეზისი</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pure Minimalistic 3D Double Pendulum Simulation (Zero Overlay Text) -->
+          <div class="surface-card chaos-stage" aria-label="3D Double Pendulum Visual">
+            <div class="chaos-visual" id="chaosContainer">
+              <canvas id="chaosCanvas"></canvas>
+              <div class="chaos-controls-float">
+                <button type="button" id="simCamBtn" class="sim-icon-btn" aria-label="3D ხედის გასწორება" title="3D ხედის გასწორება">
+                  <i class="fa-solid fa-cube"></i>
+                </button>
+                <button type="button" id="simToggleBtn" class="sim-icon-btn" aria-pressed="false" aria-label="პაუზა" title="პაუზა">
+                  <i id="simToggleIcon" class="fa-solid fa-pause"></i>
+                </button>
+                <button type="button" id="simResetBtn" class="sim-icon-btn" aria-label="თავიდან" title="თავიდან">
+                  <i class="fa-solid fa-rotate-left"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architectural Pillars: Founder Unfair Advantage -->
+      <section class="section pillars-section">
+        <div class="wrap">
+          <div class="section-header">
+            <div class="kicker reveal" data-i18n="pil_kicker">00 // FOUNDER MANIFESTO &amp; UNFAIR MOAT</div>
+            <h2 class="section-title reveal" data-i18n="pil_title">ქაოსიდან მონოპოლიამდე: 0.01 სიზუსტე ქმნის ახალ რეალობას.</h2>
+            <p class="section-desc reveal" data-i18n="pil_desc">დააკვირდით სიმულაციას: 0.01 რადიანის სხვაობა საწყის პირობებში ბადებს სრულიად ახალ ტრაექტორიას. სწორედ ასე გარდაიქმნება ფუნდამენტური მათემატიკა შეუდარებელ კაპიტალად.</p>
+          </div>
+
+          <div class="grid-4">
+            <article class="surface-card interactive pillar-card reveal">
+              <div class="pillar-top">
+                <span class="pillar-index">01 // MATH MOAT</span>
+                <span class="pillar-symbol">∑</span>
+              </div>
+              <h3 class="pillar-title" data-i18n="pil1_t">ჩაუქრობელი მათემატიკური ბარიერი</h3>
+              <p class="pillar-desc" data-i18n="pil1_d">ლის ალგებრა, ლაგრანჟის მექანიკა, არაწრფივი დინამიკა და 4,000+ ტექსტიანი კორპუსი — ინტელექტუალური ბირთვი, რომლის კოპირებაც შეუძლებელია.</p>
+            </article>
+
+            <article class="surface-card interactive pillar-card reveal">
+              <div class="pillar-top">
+                <span class="pillar-index">02 // AGENT SWARMS</span>
+                <span class="pillar-symbol">✳</span>
+              </div>
+              <h3 class="pillar-title" data-i18n="pil2_t">ავტონომიური AI &amp; ხედვა</h3>
+              <p class="pillar-desc" data-i18n="pil2_d">თვითგანვითარებადი მრავალაგენტიანი გუნდები (LangGraph / Hermes / Agent Zero) და Edge YOLOv8/v11 ხედვა რეალური ეკონომიკური ღირებულების გენერაციისთვის.</p>
+            </article>
+
+            <article class="surface-card interactive pillar-card reveal">
+              <div class="pillar-top">
+                <span class="pillar-index">03 // PHYSICAL AI</span>
+                <span class="pillar-symbol">⚙</span>
+              </div>
+              <h3 class="pillar-title" data-i18n="pil3_t">ინტელექტი, რომელიც მართავს მატერიას</h3>
+              <p class="pillar-desc" data-i18n="pil3_d">ESP32/STM32 სილიკონი, LoRa საველე ქსელები, ციკლოიდური რედუქტორები, PX4 დრონები და ტვინი-კომპიუტერის (BCI) აპარატურული სისტემები.</p>
+            </article>
+
+            <article class="surface-card interactive pillar-card reveal">
+              <div class="pillar-top">
+                <span class="pillar-index">04 // VENTURE ROI</span>
+                <span class="pillar-symbol">⬡</span>
+              </div>
+              <h3 class="pillar-title" data-i18n="pil4_t">ექსპონენციალური კაპიტალის გეგმა</h3>
+              <p class="pillar-desc" data-i18n="pil4_d">თითოეული R&amp;D გარღვევა — 4D ციფრული ტყუპებიდან ავტონომიურ მეურნეობამდე — აგებულია მაღალმარჟიან B2B ლიცენზირებასა და ვენჩურულ მასშტაბზე.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Flagship Venture Spotlights (Direct Interactive Modal Preview) -->
+      <section class="section flagship-section">
+        <div class="wrap">
+          <div class="section-header">
+            <div class="kicker reveal" data-i18n="fl_kicker">00 // FLAGSHIP VENTURE THESES</div>
+            <h2 class="section-title reveal" data-i18n="fl_title">ფლაგმანი ინიციატივები — მზად საინვესტიციო მასშტაბირებისთვის.</h2>
+            <p class="section-desc reveal" data-i18n="fl_desc">შერჩეული გარღვევითი პროექტები ჩემი 54-პროექტიანი პორტფოლიოდან. დააჭირეთ სრული არქიტექტურული დოსიეს გასახსნელად.</p>
+          </div>
+
+          <div class="grid-4">
+            <button type="button" class="surface-card interactive flagship-card reveal" onclick="openModal('06')">
+              <div class="project-card-top">
+                <span class="status-pill active" data-i18n="fl1_badge">აქტიური ფლაგმანი</span>
+                <span class="project-id">#06</span>
+              </div>
+              <h3 class="project-title" data-i18n="fl1_t">VINE MIND — ჩხავერის 4D ტერუარის იმპერია</h3>
+              <p class="project-desc" data-i18n="fl1_d">72 საათით ადრე დანახული უხილავი საფრთხე: 20-წლიანი ჩხავერი (ბახვი, ~10,000 ძირი) × 4D ნერვული სისტემა &amp; NFC ბოთლის პასპორტი.</p>
+              <div class="project-card-foot" style="color: var(--emerald);">
+                <span data-i18n="fl_open">დოსიეს ნახვა</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </button>
+
+            <button type="button" class="surface-card interactive flagship-card reveal" onclick="openModal('46')">
+              <div class="project-card-top">
+                <span class="status-pill rnd" data-i18n="fl2_badge">DeepTech R&amp;D</span>
+                <span class="project-id">#46</span>
+              </div>
+              <h3 class="project-title" data-i18n="fl2_t">ავტონომიური AI კომპანია (Agent Swarm)</h3>
+              <p class="project-desc" data-i18n="fl2_d">Scout, Scientist, Builder, Verifier აგენტების სინთეზი, რომელიც პოულობს ბაზრის ნიშებს, აგებს პროტოტიპს და აწარმოებს გაყიდვებს.</p>
+              <div class="project-card-foot" style="color: var(--blue);">
+                <span data-i18n="fl_open">დოსიეს ნახვა</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </button>
+
+            <button type="button" class="surface-card interactive flagship-card reveal" onclick="openModal('03')">
+              <div class="project-card-top">
+                <span class="status-pill concept" data-i18n="fl3_badge">სამეცნიერო ბირთვი</span>
+                <span class="project-id">#03</span>
+              </div>
+              <h3 class="project-title" data-i18n="fl3_t">მათემატიკური AI კვლევის ლაბორატორია</h3>
+              <p class="project-desc" data-i18n="fl3_d">~4,000 წიგნისა და ნაშრომის სიმბოლურ-ვექტორული კორპუსი ღია სამეცნიერო თეორემებისა და ალგორითმების აღმოსაჩენად.</p>
+              <div class="project-card-foot" style="color: var(--violet);">
+                <span data-i18n="fl_open">დოსიეს ნახვა</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </button>
+
+            <button type="button" class="surface-card interactive flagship-card reveal" onclick="openModal('57')">
+              <div class="project-card-top">
+                <span class="status-pill concept" data-i18n="fl4_badge">სოციალური Impact</span>
+                <span class="project-id">#57</span>
+              </div>
+              <h3 class="project-title" data-i18n="fl4_t">SmartPlay AI — Privacy-First უსაფრთხოება</h3>
+              <p class="project-desc" data-i18n="fl4_d">Edge AI პლატფორმა სკოლებისა და ბაღებისთვის: კონფლიქტებისა და საფრთხეების პრევენცია ნედლი ვიდეოს გარეშე.</p>
+              <div class="project-card-foot" style="color: var(--cyan);">
+                <span data-i18n="fl_open">დოსიეს &amp; დემოს ნახვა</span>
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architecture Navigation Portals -->
+      <section class="section portal-section">
+        <div class="wrap">
+          <div class="section-header">
+            <div class="kicker reveal" data-i18n="pt_kicker">00 // არქიტექტურული ნავიგაცია</div>
+            <h2 class="section-title reveal" data-i18n="pt_title">სრული პორტფოლიოს სტრუქტურული ბლოკები.</h2>
+          </div>
+
+          <div class="grid-3">
+            <a href="#/capabilities" class="surface-card interactive portal-card reveal" data-route="capabilities">
+              <div class="portal-top">
+                <span class="kicker" style="margin-bottom: 0;" data-i18n="pt_cap_k">01 // დამფუძნებლის არსენალი</span>
+                <span class="portal-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </div>
+              <h3 class="portal-title" data-i18n="pt_cap_t">18 მულტიდისციპლინური დომენი</h3>
+              <p class="skill-desc" data-i18n="pt_cap_d">წმინდა მათემატიკა, თეორიული ფიზიკა, AI/ML აგენტები, კომპიუტერული ხედვა, ჩაშენებული სილიკონი, რობოტიკა და აპარატურა — გახსენით ცალკე გვერდზე.</p>
+              <div class="portal-foot">
+                <span data-i18n="pt_cap_cta">არსენალის გახსნა</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </a>
+
+            <a href="#/projects" class="surface-card interactive portal-card reveal" data-route="projects">
+              <div class="portal-top">
+                <span class="kicker" style="margin-bottom: 0;" data-i18n="pt_proj_k">02 // ვენჩურების &amp; IP კატალოგი</span>
+                <span class="portal-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </div>
+              <h3 class="portal-title" data-i18n="pt_proj_t">54 პროექტი, იდეა &amp; პროტოტიპი</h3>
+              <p class="skill-desc" data-i18n="pt_proj_d">AgTech, AI ავტომატიზაცია, კომპიუტერული ხედვა, რობოტიკა, მეცნიერება, პლატფორმები და ნეიროტექნოლოგია — გახსენით ცალკე გვერდზე.</p>
+              <div class="portal-foot">
+                <span data-i18n="pt_proj_cta">პროექტების გახსნა</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </a>
+
+            <a href="#/engineering" class="surface-card interactive portal-card reveal" data-route="engineering">
+              <div class="portal-top">
+                <span class="kicker" style="margin-bottom: 0;" data-i18n="pt_eng_k">03–05 // აღსრულება &amp; კაპიტალი</span>
+                <span class="portal-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
+              </div>
+              <h3 class="portal-title" data-i18n="pt_eng_t">მონეტიზაცია, DeepTech &amp; გზამკვლევი</h3>
+              <p class="skill-desc" data-i18n="pt_eng_d">სწრაფი კომერციული დანერგვები, ფუნდამენტური R&amp;D მონოპოლიები, საინვესტიციო ჰიპოთეზები და 4-ფაზიანი კაპიტალის გზამკვლევი.</p>
+              <div class="portal-foot">
+                <span data-i18n="pt_eng_cta">გზამკვლევზე გადასვლა</span>
+                <i class="fa-solid fa-arrow-right"></i>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 2: CAPABILITIES PAGE (SEPARATE) ================= -->
+    <div id="view-capabilities" class="page-view" data-view="capabilities">
+      <section class="section page-section">
+        <div class="wrap">
+          <div class="section-header compact-header">
+            <div class="kicker" data-i18n="cap_kicker">01 // FOUNDER ARSENAL</div>
+            <h1 class="section-title" data-i18n="cap_title">18-განზომილებიანი ტექნოლოგიური არსენალი.</h1>
+            <p class="section-desc" data-i18n="cap_desc">ყოვლისმომცველი ინჟინერიული მატრიცა 18 სპეციალიზებულ დომენში: წმინდა მათემატიკა, თეორიული ფიზიკა, LLM აგენტები, ჩაშენებული სილიკონი, კომპიუტერული ხედვა და მეხატრონიკა.</p>
+          </div>
+
+          <div class="surface-card cap-banner">
+            <div>
+              <strong style="font-family: var(--font-display); font-size: 16.5px; color: var(--text-main);" data-i18n="cap_banner_title">აბსტრაქტული მათემატიკური ფორმულირებიდან საველე სილიკონამდე და კომერციულ IP-მდე.</strong>
+              <p style="font-size: 13px; color: var(--text-muted); margin-top: 3px;" data-i18n="cap_banner_sub">რეალური საწარმოო პროდუქტების, აქტიური კვლევებისა და სამომავლო მონოპოლიური ჰორიზონტების სინთეზი.</p>
+            </div>
+            <span class="tag-chip" style="border-color: var(--border-accent); color: var(--gold); font-weight: 700;" data-i18n="cap_banner_tag">18 ძირითადი დომენი · უწყვეტი კომპაუნდინგი</span>
+          </div>
+
+          <div class="surface-card proj-control-dock cap-control-dock">
+            <div class="toolbar-top">
+              <div class="filter-strip wrap-strip" id="capFilterStrip">
+                <button class="filter-pill active" type="button" data-cap-track="all"><span data-i18n="cap_trk_all">ყველა დომენი</span> <span class="count-badge">18</span></button>
+                <button class="filter-pill" type="button" data-cap-track="foundation"><span data-i18n="cap_trk_found">∑ მათემატიკა &amp; კვლევა</span> <span class="count-badge">3</span></button>
+                <button class="filter-pill" type="button" data-cap-track="software"><span data-i18n="cap_trk_soft">✳ AI, ხედვა &amp; პროგრამირება</span> <span class="count-badge">6</span></button>
+                <button class="filter-pill" type="button" data-cap-track="hardware"><span data-i18n="cap_trk_hard">⚙ სილიკონი, IoT &amp; რობოტიკა</span> <span class="count-badge">5</span></button>
+                <button class="filter-pill" type="button" data-cap-track="applied"><span data-i18n="cap_trk_app">⬡ 3D, AgriTech &amp; არქიტექტურა</span> <span class="count-badge">4</span></button>
+              </div>
+
+              <div class="search-box proj-search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="skillSearch" class="search-input" data-i18n-ph="cap_search_ph" placeholder="მოძებნეთ უნარები (მაგ. YOLO, Lie, ESP32, C++)..." />
+                <button type="button" id="skillSearchClear" class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3" id="skillsGrid"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 3: PROJECTS PAGE (SEPARATE) ================= -->
+    <div id="view-projects" class="page-view" data-view="projects">
+      <section class="section page-section">
+        <div class="wrap">
+          <div class="section-header proj-header compact-header">
+            <div class="kicker" data-i18n="pr_kicker">02 // VENTURE &amp; IP PORTFOLIO</div>
+            <h1 class="section-title proj-page-title" data-i18n="pr_title">პროტოტიპები &amp; 54 იდეა.</h1>
+            <p class="section-desc" data-i18n="pr_desc">საინვესტიციოდ სტრუქტურირებული პროექტები, მოქმედი პროტოტიპები და DeepTech კონცეფციები ზუსტი აგროტექნოლოგიიდან და კომპიუტერული ხედვიდან ავტონომიურ AI კომპანიებამდე.</p>
+          </div>
+
+          <div class="surface-card proj-control-dock">
+            <div class="filter-strip cat-wrap-strip" id="projCatStrip" role="tablist" aria-label="Project categories"></div>
+
+            <div class="proj-subbar">
+              <div class="filter-strip wrap-strip" id="projStatusStrip">
+                <button class="filter-pill active" type="button" data-status="all" data-i18n="btn_all_status">ყველა სტატუსი</button>
+                <button class="filter-pill" type="button" data-status="flagship" data-i18n="btn_flagship">★ ფლაგმანები</button>
+                <button class="filter-pill" type="button" data-status="active" data-i18n="btn_act">აქტიური</button>
+                <button class="filter-pill" type="button" data-status="prototype" data-i18n="btn_pro">პროტოტიპი</button>
+                <button class="filter-pill" type="button" data-status="concept" data-i18n="btn_con">კონცეფცია</button>
+                <button class="filter-pill" type="button" data-status="rnd" data-i18n="btn_rnd">R&amp;D მიმართულება</button>
+              </div>
+
+              <div class="search-box proj-search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="projSearch" class="search-input" data-i18n-ph="pr_search_ph" placeholder="მოძებნეთ პროექტი, ტეგი, ტექნოლოგია..." />
+                <button type="button" id="projSearchClear" class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="projectGrid" class="project-categories-stack"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 4: ENGINEERING, CAPITAL ROADMAP & OPPORTUNITIES ================= -->
+    <div id="view-engineering" class="page-view" data-view="engineering">
+      <section class="section page-section page-section-header-only">
+        <div class="wrap">
+          <div class="section-header compact-header" style="margin-bottom: 18px;">
+            <div class="kicker" data-i18n="eng_kicker">03–05 // EXECUTION &amp; CAPITAL ARCHITECTURE</div>
+            <h1 class="section-title" data-i18n="eng_title">აღსრულების ძრავა, DeepTech მონოპოლია &amp; კაპიტალის გეგმა.</h1>
+            <p class="section-desc" data-i18n="eng_desc">პირადი საინჟინრო შესაძლებლობების ტრანსფორმაცია სწრაფ ფულად ნაკადებად, გრძელვადიან ტექნოლოგიურ ბარიერებად და ვენჩურულ მასშტაბად.</p>
+          </div>
+
+          <!-- Founder Brief & Investor Pitch Card -->
+          <div class="surface-card founder-brief-card" style="margin-bottom: 22px;">
+            <div class="founder-brief-copy">
+              <div class="modal-badges" style="margin-bottom: 8px;">
+                <span class="status-pill active" data-i18n="fb_badge">FOUNDER &amp; PRINCIPAL ARCHITECT</span>
+                <span class="tag-chip" data-i18n="fb_loc">TBILISI &amp; GURIA • GLOBAL DEEP-TECH</span>
+              </div>
+              <h2 class="pillar-title" style="font-size: 21px; margin-bottom: 6px;" data-i18n="fb_title">დამფუძნებლის ხედვა, მიზნები და საინვესტიციო პარტნიორობა</h2>
+              <p class="skill-desc" style="max-width: 780px;" data-i18n="fb_desc">
+                მე ვქმნი სისტემებს იქ, სადაც ფუნდამენტური მათემატიკა ხვდება Physical AI-სა და რეალურ ეკონომიკურ ძალას. ეს პლატფორმა აერთიანებს ჩემს 54 კონცეფციასა და პროტოტიპს — სრულად მზად ინვესტორებთან, პილოტურ პარტნიორებთან და სტრატეგიულ კაპიტალთან სამუშაოდ.
+              </p>
+            </div>
+            <button type="button" id="engInvestorBtn" class="btn-primary" style="flex-shrink: 0;">
+              <i class="fa-solid fa-paper-plane"></i>
+              <span data-i18n="fb_cta">ინვესტორის ბრიფი &amp; დემო</span>
+            </button>
+          </div>
+
+          <div class="eng-dock-wrap">
+            <div class="filter-strip eng-jumpbar" id="engJumpBar" aria-label="Engineering & Research sections">
+              <a href="#practical" class="filter-pill active" data-eng-anchor="practical">
+                <span data-i18n="eng_jump_deliv">სწრაფი დანერგვა</span>
+              </a>
+              <a href="#deeptech" class="filter-pill" data-eng-anchor="deeptech">
+                <span data-i18n="eng_jump_deep">DeepTech მონოპოლია</span>
+              </a>
+              <a href="#opportunities" class="filter-pill" data-eng-anchor="opportunities">
+                <span data-i18n="eng_jump_opp">კომერცია &amp; გზამკვლევი</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. Practical Delivery & Immediate Cashflow -->
+      <section class="section" id="practical">
+        <div class="wrap">
+          <div class="section-header">
+            <div class="kicker reveal" data-i18n="dl_kicker">03 // სწრაფი მონეტიზაცია &amp; დანერგვა</div>
+            <h2 class="section-title reveal" data-i18n="dl_title">რისი აგება და კომერციალიზაციაა შესაძლებელი დღესვე.</h2>
+            <p class="section-desc reveal" data-i18n="dl_desc">კომერციული და საინჟინრო გადაწყვეტები, რომლებიც მზად არის საპილოტე დანერგვისთვის, B2B კონტრაქტებისთვის ან MVP პროდუქტის შესაქმნელად.</p>
+          </div>
+
+          <div class="grid-3">
+            <article class="surface-card interactive delivery-card accent-emerald reveal">
+              <div class="delivery-icon"><i class="fa-solid fa-network-wired"></i></div>
+              <h3 class="skill-title" data-i18n="dl1_t">AI პროცესების ავტომატიზაცია</h3>
+              <p class="skill-desc" data-i18n="dl1_d">მორგებული n8n და LangGraph მილსადენები მომხმარებელთა მართვის, ვიზიტების ორგანიზების, დოკუმენტების კლასიფიკაციისა და CRM ინტეგრაციისთვის.</p>
+            </article>
+            <article class="surface-card interactive delivery-card accent-blue reveal">
+              <div class="delivery-icon"><i class="fa-solid fa-camera"></i></div>
+              <h3 class="skill-title" data-i18n="dl2_t">კომპიუტერული ხედვის ანალიტიკა</h3>
+              <p class="skill-desc" data-i18n="dl2_d">YOLOv8/v11 რეალურ დროში ხედვა პარკირების მონიტორინგისთვის, ვიზიტორთა ნაკადის აღრიცხვისთვის, მოძრაობის ანალიზისა და ვიდეონაკადიდან ხარისხის კონტროლისთვის.</p>
+            </article>
+            <article class="surface-card interactive delivery-card reveal">
+              <div class="delivery-icon"><i class="fa-solid fa-microchip"></i></div>
+              <h3 class="skill-title" data-i18n="dl3_t">ჩაშენებული IoT მონიტორინგი</h3>
+              <p class="skill-desc" data-i18n="dl3_d">ESP32 და STM32 სენსორული აპარატურა, ადგილობრივი Wi-Fi მართვის პანელები, LoRaWAN უსადენო ტელემეტრია, მზის კვება და ინდუსტრიული შეტყობინების კონტროლერები.</p>
+            </article>
+            <article class="surface-card interactive delivery-card accent-violet reveal">
+              <div class="delivery-icon"><i class="fa-solid fa-display"></i></div>
+              <h3 class="skill-title" data-i18n="dl4_t">Full-Stack მართვის პანელები</h3>
+              <p class="skill-desc" data-i18n="dl4_d">სწრაფი და რესპონსიული Next.js, React და Node.js ბიზნეს პორტალები, ტელემეტრიის ვიზუალიზაციის კონსოლები, Supabase მონაცემთა ბაზები, Docker და PWA აპლიკაციები.</p>
+            </article>
+            <article class="surface-card interactive delivery-card reveal">
+              <div class="delivery-icon"><i class="fa-solid fa-calculator"></i></div>
+              <h3 class="skill-title" data-i18n="dl5_t">სამეცნიერო გამოთვლები</h3>
+              <p class="skill-desc" data-i18n="dl5_d">რიცხვითი მოდელირება, რუნგე-კუტას მეთოდით ODE/PDE სიმულაციები, ტრაექტორიების გათვლა, ოპტიმიზაციის ალგორითმები და ინტერაქტიული ფიზიკური ვიზუალიზაციები.</p>
+            </article>
+            <article class="surface-card interactive delivery-card accent-emerald reveal">
+              <div class="delivery-icon"><i class="fa-solid fa-screwdriver-wrench"></i></div>
+              <h3 class="skill-title" data-i18n="dl6_t">პროტოტიპების ინჟინერია</h3>
+              <p class="skill-desc" data-i18n="dl6_d">პროდუქტის იდეის გარდაქმნა ფიზიკურ პროტოტიპად: კომპონენტების სპეციფიკაცია (BOM), CAD მოდელირება, 3D ბეჭდვა, სენსორ-აქტუატორების ინტეგრაცია და GITA საგრანტო დოსიეები.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. DeepTech Moats -->
+      <section class="section" id="deeptech">
+        <div class="wrap">
+          <div class="section-header">
+            <div class="kicker reveal" data-i18n="dp_kicker">04 // ინტელექტუალური მონოპოლია &amp; ჰორიზონტები</div>
+            <h2 class="section-title reveal" data-i18n="dp_title">DeepTech საინჟინრო ბარიერები (Moats).</h2>
+            <p class="section-desc reveal" data-i18n="dp_desc">კომპლექსური საინჟინრო მიმართულებები, რომლებიც ქმნიან მაღალბარიერიან, ინტელექტუალურ საკუთრებაზე დაფუძნებულ მონოპოლიებს.</p>
+          </div>
+
+          <div class="grid-4">
+            <div class="surface-card interactive deeptech-card reveal"><span class="deeptech-code">01 // MECHATRONICS</span><h4 class="skill-title" style="font-size: 16px;" data-i18n="dp1_t">ციკლოიდური &amp; ჰარმონიული რედუქტორები</h4><p class="skill-desc" style="font-size: 12.5px;" data-i18n="dp1_d">უკუდარტყმის გარეშე მომუშავე რობოტული რედუქტორები, სიმძლავრის სიმკვრივის ოპტიმიზაცია, შექცეული კინემატიკა და ძრავების ზუსტი მართვა.</p></div>
+            <div class="surface-card interactive deeptech-card reveal"><span class="deeptech-code" style="color: var(--blue);">02 // AUTONOMY</span><h4 class="skill-title" style="font-size: 16px;">ROS2, Nav2 &amp; SLAM</h4><p class="skill-desc" style="font-size: 12.5px;" data-i18n="dp2_d">ვიზუალური SLAM, LiDAR რუკები, კალმანის გაფართოებული ფილტრაცია (EKF) და აგრარულ რიგებში ავტონომიური ნავიგაცია.</p></div>
+            <div class="surface-card interactive deeptech-card reveal"><span class="deeptech-code" style="color: var(--emerald);">03 // AERIAL</span><h4 class="skill-title" style="font-size: 16px;" data-i18n="dp3_t">ავტონომიური დრონების გუნდი (Swarm)</h4><p class="skill-desc" style="font-size: 12.5px;" data-i18n="dp3_d">PX4/ArduPilot ინტეგრაცია, დაბრკოლებების ვიზუალური არიდება, რელიეფის ავტონომიური მიყოლა და მულტისპექტრული გადაღება.</p></div>
+            <div class="surface-card interactive deeptech-card reveal"><span class="deeptech-code" style="color: var(--violet);">04 // HARDWARE</span><h4 class="skill-title" style="font-size: 16px;" data-i18n="dp4_t">მიკროსქემები &amp; BMS კვების მართვა</h4><p class="skill-desc" style="font-size: 12.5px;" data-i18n="dp4_d">საკუთარი PCB პროექტირება, მზის MPPT ბატარეის მართვა, ენერგიის ულტრადაბალი მოხმარება და ინდუსტრიული EMC დაცვა.</p></div>
+            <div class="surface-card interactive deeptech-card reveal"><span class="deeptech-code">05 // SPATIAL</span><h4 class="skill-title" style="font-size: 16px;" data-i18n="dp5_t">Gaussian Splatting &amp; 4D ტყუპები</h4><p class="skill-desc" style="font-size: 12.5px;" data-i18n="dp5_d">Structure from Motion, 3D Gaussian Splatting, წერტილოვანი ღრუბლების დამუშავება და სასოფლო-სამეურნეო 4D დროითი მოდელირება.</p></div>
+            <div class="surface-card interactive deeptech-card reveal"><span class="deeptech-code" style="color: var(--blue);">06 // NEUROTECH</span><h4 class="skill-title" style="font-size: 16px;" data-i18n="dp6_t">EEG სიგნალების დამუშავება &amp; BCI</h4><p class="skill-desc" style="font-size: 12.5px;" data-i18n="dp6_d">ტვინის ტალღების ტელემეტრიის FFT სპექტრული ანალიზი, ყურადღების კონცენტრაციის კლასიფიკაცია და ნეირო-აპარატურული უკუკავშირი.</p></div>
+            <div class="surface-card interactive deeptech-card reveal"><span class="deeptech-code" style="color: var(--emerald);">07 // WIRELESS</span><h4 class="skill-title" style="font-size: 16px;" data-i18n="dp7_t">ინდუსტრიული LoRaWAN Mesh ქსელები</h4><p class="skill-desc" style="font-size: 12.5px;" data-i18n="dp7_d">პროგრამული უზრუნველყოფის დისტანციური განახლება (OTA), დეცენტრალიზებული რადიოქსელები და მონაცემთა უდანაკარგო ტელემეტრია.</p></div>
+            <div class="surface-card interactive deeptech-card reveal"><span class="deeptech-code" style="color: var(--violet);">08 // THEORETICAL</span><h4 class="skill-title" style="font-size: 16px;" data-i18n="dp8_t">თეორიული ფიზიკა &amp; მათემატიკა</h4><p class="skill-desc" style="font-size: 12.5px;" data-i18n="dp8_d">ლის ჯგუფების წარმოდგენები, ერგოდიული თეორია, ტენზორული აღრიცხვა, არაწრფივი ფაზური სივრცე და კვანტური გამოთვლითი ლოგიკა.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. Opportunities & Capital Roadmap -->
+      <section class="section" id="opportunities">
+        <div class="wrap">
+          <div class="section-header">
+            <div class="kicker reveal" data-i18n="op_kicker">05 // ვენჩურული შესაძლებლობები &amp; კაპიტალის გეგმა</div>
+            <h2 class="section-title reveal" data-i18n="op_title">კომერციული მიმართულებები &amp; ზრდის ტრაექტორია.</h2>
+            <p class="section-desc reveal" data-i18n="op_desc">ფოკუსირება მაღალი უკუგების B2B ამოცანებზე, რომელთაც ჰყავთ მკაფიო შემკვეთი, განმეორებადი SaaS/აპარატურული შემოსავალი და გლობალური მასშტაბის პოტენციალი.</p>
+          </div>
+
+          <div class="grid-3" style="margin-bottom: 28px;">
+            <div class="surface-card interactive opp-card reveal"><span class="opp-num">01</span><h3 class="skill-title" data-i18n="op1_t">ვერტიკალური AI ავტომატიზაცია</h3><p class="skill-desc" data-i18n="op1_d">კონკრეტულ სფეროზე მორგებული AI აგენტები სამედიცინო კლინიკებისა და იურიდიული კომპანიებისთვის: ჯავშნები, პირველადი ტრიაჟი და გაუქმებული ვიზიტების აღდგენა.</p><div class="chips-wrap"><span class="tag-chip">n8n + LLM</span><span class="tag-chip" data-i18n="op_tag_ret">ყოველთვიური მომსახურება</span></div></div>
+            <div class="surface-card interactive opp-card reveal"><span class="opp-num" style="color: var(--blue);">02</span><h3 class="skill-title" data-i18n="op2_t">ჭკვიანი ობიექტების მონიტორინგი</h3><p class="skill-desc" data-i18n="op2_d">სენსორებისა და კამერების პაკეტი დარბაზებისთვის, საწყობებისა და საწარმოებისთვის: გარემო პარამეტრების ზღვრული კონტროლი და დატვირთვის მონიტორინგი.</p><div class="chips-wrap"><span class="tag-chip">IoT + CV</span><span class="tag-chip" data-i18n="op_tag_pilot">B2B პილოტი</span></div></div>
+            <div class="surface-card interactive opp-card reveal"><span class="opp-num" style="color: var(--emerald);">03</span><h3 class="skill-title" data-i18n="op3_t">ზუსტი მევენახეობის პილოტები</h3><p class="skill-desc" data-i18n="op3_d">მაღალი ღირებულების სერვისი ვენახებისთვის: ფოთლის ტენიანობის აღრიცხვა და დაავადებათა რისკის პროგნოზირება ქიმიური შეწამვლის ხარჯების შესამცირებად.</p><div class="chips-wrap"><span class="tag-chip">LoRa IoT</span><span class="tag-chip">AgriTech</span></div></div>
+            <div class="surface-card interactive opp-card reveal"><span class="opp-num" style="color: var(--violet);">04</span><h3 class="skill-title" data-i18n="op4_t">საინჟინრო ამოცანების გადაჭრა</h3><p class="skill-desc" data-i18n="op4_d">კონკრეტული ტექნიკური ბლოკერების სწრაფი აღმოფხვრა კონტრაქტით: Python ავტომატიზაცია, აპარატურული პროტოტიპების გამართვა და სამეცნიერო სკრიპტები.</p><div class="chips-wrap"><span class="tag-chip" data-i18n="op_tag_fixed">ფიქსირებული მოცულობა</span><span class="tag-chip" data-i18n="op_tag_rapid">სწრაფი შესრულება</span></div></div>
+            <div class="surface-card interactive opp-card reveal"><span class="opp-num">05</span><h3 class="skill-title" data-i18n="op5_t">პრემიუმ ფიტნეს ინტელექტი</h3><p class="skill-desc" data-i18n="op5_d">დარბაზის დაკავებულობის ანალიზი კომპიუტერული ხედვით, ვარჯიშის ტექნიკის შეფასება და ტრენაჟორების ცვეთის მონიტორინგი პრემიუმ კლუბებისთვის.</p><div class="chips-wrap"><span class="tag-chip">YOLOv8</span><span class="tag-chip">MediaPipe</span></div></div>
+            <div class="surface-card interactive opp-card reveal"><span class="opp-num" style="color: var(--blue);">06</span><h3 class="skill-title" data-i18n="op6_t">მათემატიკური კვლევის ხელსაწყოები</h3><p class="skill-desc" data-i18n="op6_d">AI კვლევითი ასისტენტი, რომელიც აინდექსებს 4,000+ სამეცნიერო ნაშრომს, გამოყოფს ღია პრობლემებს და ეხმარება სიმბოლურ ვერიფიკაციაში მათემატიკოსთან ერთად.</p><div class="chips-wrap"><span class="tag-chip">RAG Math</span><span class="tag-chip" data-i18n="op_tag_sym">სიმბოლური ვერიფიკაცია</span></div></div>
+          </div>
+
+          <!-- 4-Phase Capital & Venture Trajectory -->
+          <div class="surface-card roadmap-panel reveal">
+            <div class="roadmap-head">
+              <span class="deeptech-code" data-i18n="rm_kicker">CAPITAL TRAJECTORY // PHASE 01 → PHASE 04</span>
+              <h3 class="pillar-title" style="font-size: 20px;" data-i18n="rm_title">ვენჩურული აღსრულების გზამკვლევი</h3>
+            </div>
+            <div class="roadmap-grid">
+              <div class="roadmap-step">
+                <span class="status-pill active" data-i18n="rm1_st">შესრულებული</span>
+                <h4 class="roadmap-phase" data-i18n="rm1_t">01 // ბირთვი &amp; პროტოტიპები</h4>
+                <p class="skill-desc" style="font-size: 12.5px;" data-i18n="rm1_d">18 დომენის ინტეგრაცია, 4,000+ მათემატიკური კორპუსი და 54 პროექტის ტექნიკური არქიტექტურა.</p>
+              </div>
+              <div class="roadmap-step">
+                <span class="status-pill rnd" data-i18n="rm2_st">აქტიური ფაზა</span>
+                <h4 class="roadmap-phase" data-i18n="rm2_t">02 // Pre-Seed &amp; პილოტები</h4>
+                <p class="skill-desc" style="font-size: 12.5px;" data-i18n="rm2_d">VINE MIND, SmartPlay AI და ვერტიკალური AI აგენტების კომერციული პილოტები + პირველი B2B შემოსავლები.</p>
+              </div>
+              <div class="roadmap-step">
+                <span class="status-pill prototype" data-i18n="rm3_st">2027 H1</span>
+                <h4 class="roadmap-phase" data-i18n="rm3_t">03 // აპარატურული &amp; SaaS მასშტაბი</h4>
+                <p class="skill-desc" style="font-size: 12.5px;" data-i18n="rm3_d">საპატენტო IP-ის დაცვა, Edge სილიკონის სერიული წარმოება და საერთაშორისო ლიცენზირება.</p>
+              </div>
+              <div class="roadmap-step">
+                <span class="status-pill concept" data-i18n="rm4_st">HORIZON</span>
+                <h4 class="roadmap-phase" data-i18n="rm4_t">04 // კატეგორიის დომინაცია</h4>
+                <p class="skill-desc" style="font-size: 12.5px;" data-i18n="rm4_d">ავტონომიური Physical AI ინფრასტრუქტურის სტანდარტი და ექსპონენციალური ვენჩურული კაპიტალიზაცია.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-status"><span class="pulse-dot"></span><span data-i18n="ft_loc">თბილისი &amp; გურია, საქართველო // მზად ვართ საინვესტიციო &amp; ტექნიკური პარტნიორობისთვის</span></div>
+      <div data-i18n="ft_copy">© 2026 π × ARCHITECT // ფიზიკური AI • ჩაშენებული სილიკონი • გამოყენებითი მათემატიკა</div>
+      <button type="button" id="scrollTopBtn" class="top-btn" aria-label="Back to Top"><i class="fa-solid fa-arrow-up"></i></button>
+    </div>
+  </footer>
+
+  <!-- PROJECT DOSSIER MODAL -->
+  <div class="modal-overlay" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <div style="min-width: 0;">
+          <div class="modal-badges">
+            <span id="modalKicker" class="status-pill active">Active</span>
+            <span id="modalCategoryChip" class="tag-chip">AgTech</span>
+            <span id="modalIdChip" class="tag-chip">#01</span>
+          </div>
+          <h3 id="modalTitle" class="modal-title">Project Brief</h3>
+        </div>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="modalSummary" class="modal-summary-box"></div>
+        <div>
+          <div id="modalDetailLabel" class="modal-detail-label">დეტალური აღწერა</div>
+          <div id="modalDetailText" class="modal-detail-text"></div>
+        </div>
+        <div>
+          <div class="modal-detail-label" data-i18n="mod_stack_lbl">ტექნოლოგიური სტეკი &amp; საკვანძო სიტყვები:</div>
+          <div id="modalChips" class="chips-wrap"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="modalPrevBtn" class="btn-secondary modal-btn"><i class="fa-solid fa-arrow-left"></i><span data-i18n="mod_prev">წინა</span></button>
+          <button type="button" id="modalNextBtn" class="btn-secondary modal-btn"><span data-i18n="mod_next">შემდეგი</span><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="modal-nav-group">
+          <button type="button" id="modalCopyBriefBtn" class="btn-secondary modal-btn"><i class="fa-solid fa-copy"></i><span data-i18n="mod_copy_brief">ბრიფის კოპირება</span></button>
+          <button type="button" id="modalGenerateDemoBtn" class="btn-secondary modal-btn" title="Shift+Click to regenerate prompt too">
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+            <span data-i18n="mod_btn_gen_demo">AI დემოს გენერაცია</span>
+          </button>
+          <button type="button" id="modalRequestPilotBtn" class="btn-secondary modal-btn"><i class="fa-solid fa-handshake"></i><span data-i18n="mod_request_pilot">პილოტის მოთხოვნა</span></button>
+          <button type="button" id="modalDemoBtn" class="btn-primary modal-btn" style="display: none;"><i class="fa-solid fa-play"></i><span data-i18n="mod_btn_demo">დემოს ნახვა</span></button>
+        </div>
+        <div id="modalGenStatus" class="modal-gen-status" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INVESTOR BRIEF / PITCH MODAL -->
+  <div class="modal-overlay" id="investorModal" role="dialog" aria-modal="true" aria-labelledby="invModalTitle">
+    <div class="modal-box" style="width: min(560px, 100%);">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges">
+            <span class="status-pill rnd" data-i18n="inv_badge">INVESTOR BRIEF // DIRECT ACCESS</span>
+          </div>
+          <h3 id="invModalTitle" class="modal-title" data-i18n="inv_title">საინვესტიციო პრეზენტაცია &amp; პარტნიორობა</h3>
+        </div>
+        <button id="investorCloseBtn" class="modal-close" type="button" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div id="investorContextPill" class="inv-context-pill"></div>
+        <div class="modal-summary-box" data-i18n="inv_summary">
+          მზად არის პერსონალური დემონსტრაციისთვის, სრული Pitch Deck-ის განსახილველად და ადრეული სტადიის სტრატეგიული კაპიტალის მოსაზიდად.
+        </div>
+
+        <div class="inv-spec-grid">
+          <div class="inv-spec-row">
+            <span class="inv-spec-k" data-i18n="inv_r1_k">პორტფოლიოს მოცულობა</span>
+            <span class="inv-spec-v" data-i18n="inv_r1_v">54 პროექტი • 7 ვერტიკალი • 18 დომენი</span>
+          </div>
+          <div class="inv-spec-row">
+            <span class="inv-spec-k" data-i18n="inv_r2_k">საინვესტიციო ფოკუსი</span>
+            <span class="inv-spec-v" data-i18n="inv_r2_v">PRE-SEED / DEEP-TECH R&amp;D &amp; PILOTS</span>
+          </div>
+          <div class="inv-spec-row">
+            <span class="inv-spec-k" data-i18n="inv_r3_k">პირდაპირი კავშირი</span>
+            <span class="inv-spec-v" style="color: var(--gold);">founder@architect-ai.io</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" id="investorProjectsBtn" class="btn-secondary modal-btn">
+          <i class="fa-solid fa-layer-group"></i>
+          <span data-i18n="inv_btn_proj">პროექტების დათვალიერება</span>
+        </button>
+        <button type="button" id="investorCopyBtn" class="btn-primary modal-btn">
+          <i class="fa-solid fa-copy"></i>
+          <span data-i18n="inv_btn_copy">კონტაქტის კოპირება</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PIN_MODAL_START -->
+  <div class="modal-overlay pin-modal-overlay" id="pinModal" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+    <div class="modal-box pin-modal-box">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges">
+            <span class="status-pill rnd" data-pin-i18n="pin_badge">ADMIN VERIFICATION</span>
+          </div>
+          <h3 id="pinModalTitle" class="modal-title" data-pin-i18n="pin_title">შეიყვანეთ PIN კოდი</h3>
+        </div>
+        <button id="pinCloseBtn" class="modal-close" type="button" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <form id="pinForm" class="modal-body" style="gap: 14px;">
+        <p class="skill-desc" data-pin-i18n="pin_desc">
+          AI დემოს გენერაცია დაცულია ავტორის PIN კოდით. გთხოვთ დაადასტუროთ წვდომა.
+        </p>
+
+        <div class="pin-input-wrap">
+          <i class="fa-solid fa-lock pin-lock-ico" aria-hidden="true"></i>
+          <input
+            type="password"
+            id="pinInput"
+            class="search-input pin-input"
+            autocomplete="current-password"
+            inputmode="text"
+            placeholder="PIN / Password..."
+            required
+          />
+        </div>
+
+        <div id="pinErrorMsg" class="pin-error" aria-live="polite"></div>
+
+        <div class="modal-footer" style="padding: 14px 0 0; background: transparent; border-top: 1px solid var(--border-hairline);">
+          <button type="button" id="pinCancelBtn" class="btn-secondary modal-btn" data-pin-i18n="pin_cancel">გაუქმება</button>
+          <button type="submit" id="pinConfirmBtn" class="btn-primary modal-btn">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+            <span data-pin-i18n="pin_confirm">დადასტურება</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+  <!-- PIN_MODAL_END -->
+
+  <!-- Three.js r160.1 (UMD). For 100% offline/zero-CDN self-hosting, save locally to vendor/three.min.js and change src -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
