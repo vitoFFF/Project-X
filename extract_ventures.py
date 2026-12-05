@@ -384,6 +384,7 @@ def extract_design_dna(root: Path) -> dict[str, Any]:
         },
         "category_accent_map": {
             "agtech": "#10b981",
+            "astro": "#818cf8",
             "ai": "#38bdf8",
             "vision": "#22d3ee",
             "robotics": "#fb923c",
@@ -441,6 +442,17 @@ def main() -> int:
         detail_html_en = detail["en"].strip()
         detail_clean_ge = clean_html_to_text(detail_html_ge)
         detail_clean_en = clean_html_to_text(detail_html_en)
+        if not detail_clean_en and isinstance(item.get("dossier"), dict):
+            ds = item["dossier"]
+            tl = item.get("tagline") or {}
+            def _join_ds(lk: str) -> str:
+                parts = [tl[lk]] if tl.get(lk) else []
+                for k, lbl in (("hook", "Hook"), ("buyer", "Buyer"), ("ticket", "Ticket"), ("moat", "Moat"), ("mech", "Mechanism"), ("edge", "Edge"), ("guard", "Guardrail")):
+                    if isinstance(ds.get(k), dict) and ds[k].get(lk):
+                        parts.append(f"{lbl}: {ds[k][lk]}")
+                return "\n".join(parts)
+            detail_clean_ge = detail_clean_ge or _join_ds("ge")
+            detail_clean_en = detail_clean_en or _join_ds("en")
 
         status_label = item.get("statusLabel", {"ge": "", "en": ""})
         status_ge = status_label["ge"].strip()

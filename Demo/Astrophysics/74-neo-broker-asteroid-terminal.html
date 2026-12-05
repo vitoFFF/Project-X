@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>#74 NEO BROKER // Asteroid Spectral Gold-Rush & Impact Terminal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Georgian:wght@400;600&family=Noto+Serif+Georgian:wght@400;600&family=Space+Grotesk:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--void:#06070a;--panel:#0c0e13;--line:rgba(217,184,114,.18);--tx:#d8d2c3;--dim:#8d887c;--gold:#d9b872;--cryo:#86b6cc;--crim:#d2573f}
+*{box-sizing:border-box;margin:0}
+body{background:var(--void);color:var(--tx);font:15px/1.65 'Space Grotesk','Noto Sans Georgian',sans-serif;overflow-x:hidden}
+a{color:var(--tx);text-decoration:none;border-bottom:1px solid var(--line)}a:hover{color:var(--gold)}
+button{font:inherit;font-size:13px;color:var(--tx);background:none;border:1px solid var(--line);padding:6px 12px;border-radius:2px;cursor:pointer;transition:border-color .2s,color .2s}
+button:hover,button.on{border-color:var(--gold);color:var(--gold)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.mono,output,td.n,.kpis b{font-family:'JetBrains Mono','Noto Sans Georgian',monospace}
+header,footer{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 4vw;border-bottom:1px solid var(--line);font-size:13px}
+footer{border:0;border-top:1px solid var(--line);flex-wrap:wrap}
+header div{display:flex;gap:6px;align-items:center}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;gap:4vw;padding:7vh 4vw 5vh;align-items:end}
+h1{font:700 clamp(44px,8vw,112px)/.95 'Cinzel','Noto Serif Georgian',serif;letter-spacing:.03em;color:var(--gold)}
+h1 small{display:block;font:500 clamp(15px,1.7vw,24px)/1.4 'Cinzel','Noto Serif Georgian',serif;letter-spacing:0;color:var(--tx);margin-top:20px;max-width:30em}
+.hero p{font-family:'Noto Serif Georgian',Georgia,serif;font-size:16px;color:#bdb7a8;max-width:34em}
+.hero p+p{margin-top:12px;font-size:13px;color:var(--dim)}
+#stage{position:relative;height:min(82vh,800px);min-height:500px;border-block:1px solid var(--line);background:radial-gradient(ellipse at 50% 130%,#1b1810,#06070a 70%)}
+#c{width:100%;height:100%;display:block;touch-action:pan-y}
+.hud{position:absolute;left:12px;right:12px;bottom:12px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.hud button,.hud label{background:rgba(6,7,10,.72);backdrop-filter:blur(6px)}
+.hud label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);padding:5px 12px;font-size:13px;border-radius:2px}
+input[type=range]{accent-color:var(--gold);width:120px}
+#tele{position:absolute;top:12px;left:12px;font-size:12px;line-height:1.6;color:var(--tx);white-space:pre;background:rgba(8,9,13,.6);backdrop-filter:blur(8px);border:1px solid var(--line);padding:8px 12px;pointer-events:none}
+#insp{position:absolute;top:12px;right:12px;width:270px;max-width:calc(100% - 24px);background:rgba(8,9,13,.84);backdrop-filter:blur(10px);border:1px solid var(--line);padding:14px 16px;font-size:13px}
+#insp[hidden]{display:none}#insp .x{position:absolute;top:6px;right:6px;padding:0 8px;border:0}
+#insp b{color:var(--gold);font-size:15px}
+.term{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:32px;padding:6vh 4vw}
+h2{font:500 22px/1.3 'Cinzel','Noto Serif Georgian',serif;color:var(--gold);margin-bottom:14px}
+h3{font:500 13px/1.4 'Space Grotesk','Noto Sans Georgian',sans-serif;color:var(--dim);margin:20px 0 6px}
+.fl{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;min-width:430px}
+th{font-weight:500;color:var(--dim);text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+td{padding:10px 6px;border-bottom:1px solid var(--line)}tr.r{cursor:pointer}tr.r:hover,tr.sel{background:rgba(217,184,114,.09)}
+.sw{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.kpis div{background:var(--panel);padding:12px}.kpis span{display:block;font-size:12px;color:var(--dim)}.kpis b{font-weight:500;font-size:18px;color:var(--gold)}
+.cr{display:grid;grid-template-columns:1fr auto;gap:2px 10px;font-size:13px;margin-top:8px}.cr em{font:normal 12px 'JetBrains Mono',monospace}
+.bar{grid-column:1/3;height:4px;background:rgba(255,255,255,.07)}.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+label.sl{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:13px;margin-top:10px}label.sl input{grid-column:1/3;width:100%}
+.out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:14px}
+.out div{background:var(--panel);padding:10px 12px;font-size:12px;color:var(--dim)}.out b{display:block;font:500 16px 'JetBrains Mono',monospace;color:var(--tx)}
+canvas.plot{width:100%;height:210px;display:block;border:1px solid var(--line);background:var(--panel)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--line);border-block:1px solid var(--line)}
+.cards div{background:var(--void);padding:28px 4vw 28px 28px;font-size:14px;color:#bdb7a8}.cards b{display:block;font:500 16px 'Cinzel','Noto Serif Georgian',serif;color:var(--gold);margin-bottom:8px}
+.guard{padding:5vh 4vw;border-left:3px solid var(--crim);margin:5vh 4vw;font-family:'Noto Serif Georgian',Georgia,serif;color:#cfc8b8;max-width:64em}
+@media(max-width:960px){.hero,.term{grid-template-columns:1fr}#stage{height:74vh}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<header><a href="../../index.html#/projects" data-i="back">Portfolio</a><div id="lang"><span class="mono" style="color:var(--dim)">#74</span><button data-l="ka">KA</button><button data-l="en">EN</button></div></header>
+
+<section class="hero"><h1>NEO BROKER<small data-i="sub"></small></h1><div><p data-i="tag"></p><p data-i="lic"></p></div></section>
+
+<section id="stage"><canvas id="c" aria-label="3D orbital scene"></canvas>
+<div id="tele" class="mono"></div><div id="insp" hidden></div>
+<div class="hud"><button id="pv" data-i="ov"></button><button id="pt" data-i="tg"></button><button id="pp" data-i="ph"></button><button id="pu" data-i="tp"></button>
+<button id="bp"></button><button id="br" data-i="rs"></button><button id="bt" data-i="tr"></button><button id="bm"></button><button id="bs" data-i="sh"></button><button id="zi" aria-label="zoom in">+</button><button id="zo" aria-label="zoom out">−</button>
+<label><span data-i="hz"></span><input type="range" id="hr" min="10" max="100" value="100"><output id="ho"></output></label></div></section>
+
+<section class="term">
+<div><h2 data-i="h_w"></h2><div class="fl" id="fl"><button data-f="ALL" data-i="f_all"></button><button data-f="M" data-i="cls_M"></button><button data-f="C" data-i="cls_C"></button><button data-f="PHA" data-i="cls_PHA"></button></div>
+<div class="tw"><table><thead><tr><th data-i="th_o"></th><th data-i="th_c"></th><th data-i="th_v"></th><th data-i="th_d"></th><th data-i="th_r"></th></tr></thead><tbody id="tb"></tbody></table></div>
+<h3 data-i="sim_t"></h3>
+<label class="sl"><span data-i="s_p"></span><output id="o1"></output><input type="range" id="sp" min="50" max="2000" step="10" value="500"></label>
+<label class="sl"><span data-i="s_i"></span><output id="o2"></output><input type="range" id="si" min="300" max="460" value="380"></label>
+<label class="sl"><span data-i="s_k"></span><output id="o3"></output><input type="range" id="sk" min="200" max="3000" step="50" value="1500"></label>
+<div class="out"><div><span data-i="o_w"></span><b id="w1"></b></div><div><span data-i="o_c"></span><b id="w2"></b></div><div><span data-i="o_r"></span><b id="w3"></b></div><div><span data-i="o_roi"></span><b id="w4"></b></div><div><span data-i="o_win"></span><b id="w5"></b></div></div></div>
+<div><h2 id="an"></h2><div id="ad" style="color:var(--dim)"></div><div class="kpis" id="kp"></div>
+<h3 data-i="c_t"></h3><div id="cp"></div>
+<h3 data-i="ch_n"></h3><canvas class="plot" id="nir"></canvas>
+<h3 data-i="ch_l"></h3><canvas class="plot" id="lyp"></canvas></div>
+</section>
+
+<section class="cards"><div><b data-i="a1t"></b><span data-i="a1d"></span></div><div><b data-i="a2t"></b><span data-i="a2d"></span></div><div><b data-i="a3t"></b><span data-i="a3d"></span></div><div><b data-i="a4t"></b><span data-i="a4d"></span></div></section>
+<p class="guard" data-i="g"></p>
+<p class="guard" data-i="rd" style="margin-top:-2vh;border-color:var(--gold);font-size:14px"></p>
+<footer><a href="../../index.html#/projects" data-i="back">Portfolio</a><span class="mono" style="color:var(--dim)">#74 NEO BROKER</span></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/CopyShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/shaders/LuminosityHighPassShader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/EffectComposer.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/RenderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/ShaderPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/MaskPass.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let L='en';try{L=localStorage.getItem('neo_lang')||'en'}catch(e){}
+const T={
+back:['Portfolio','პორტფოლიო'],
+sub:['Asteroid Spectral Gold-Rush & Impact Terminal','ასტეროიდების „ოქროს ციებ-ცხელება“ & პლანეტარული დაცვის ტერმინალი'],
+tag:['Roman, Rubin, and NEO Surveyor will uncover 300,000+ new asteroids—one is a $10T platinum mine, another a city-killer. Score both in one Bloomberg terminal.','Roman, Rubin და NEO Surveyor 300,000+ ახალ ასტეროიდს აღმოაჩენენ — ერთი $10 ტრილიონიანი პლატინის მაღაროა, მეორე ქალაქის მკვლელი. NEO BROKER ორივეს ერთ Bloomberg ტერმინალში ითვლის.'],
+lic:['Institutional terminal licence, $4.5k–$25k per month, for space-mining VCs, resource companies, orbital logistics operators and planetary-defence agencies.','ინსტიტუციური ტერმინალის ლიცენზია, $4.5k–$25k თვეში: კოსმოსური მაღაროების ვენჩურული ფონდებისთვის, რესურსების კომპანიებისთვის, ორბიტალური ლოგისტიკის ოპერატორებისა და პლანეტარული დაცვის სააგენტოებისთვის.'],
+ov:['System overview','სისტემის მიმოხილვა'],tg:['Locked target','დაფიქსირებული სამიზნე'],ph:['PHA corridor','PHA დერეფანი'],tp:['Top ecliptic','ეკლიპტიკა ზემოდან'],
+pl:['Play','გაშვება'],pa:['Pause','პაუზა'],rs:['Reset view','საწყისი ხედი'],tr:['Auto-tour','ავტოტური'],pbr:['Render: PBR','რენდერი: PBR'],wf:['Render: wireframe','რენდერი: კარკასი'],sh:['Save PNG','PNG შენახვა'],hz:['Time horizon','დროის ჰორიზონტი'],yr:['yr','წ.'],
+h_w:['Watchlist','საყურადღებო სია'],f_all:['All','ყველა'],cls_M:['M-type','M ტიპი'],cls_C:['C-type','C ტიპი'],cls_PHA:['PHA (S-type)','PHA (S ტიპი)'],
+th_o:['Object','ობიექტი'],th_c:['Class','კლასი'],th_v:['Gross value','მთლიანი ღირებულება'],th_d:['Δv km/s','Δv კმ/წმ'],th_r:['Risk','რისკი'],
+d_xr4:['Platinum core','პლატინის ბირთვი'],d_kv9:['Water-ice fuel depot','წყლის ყინულის საწვავის საწყობი'],d_ap12:['Impact watch','დაჯახების მეთვალყურეობა'],d_bl3:['Cobalt-nickel core','კობალტ-ნიკელის ბირთვი'],d_psy:['Benchmark core','ეტალონური ბირთვი'],ref:['Benchmark','ეტალონი'],
+k_v:['Gross spectral value','სპექტრული ღირებულება'],k_d:['Lambert Δv','ლამბერტის Δv'],k_l:['Lyapunov rate','ლიაპუნოვის მაჩვენებელი'],k_i:['Impact probability','დაჯახების ალბათობა'],k_m:['Mission viability','მისიის მიზანშეწონილობა'],
+c_t:['NIR spectral composition','NIR სპექტრული შემადგენლობა'],c_pgm:['Platinum-group metals','პლატინის ჯგუფის ლითონები'],c_con:['Cobalt / nickel','კობალტი / ნიკელი'],c_ice:['Water ice','წყლის ყინული'],c_sil:['Silicates','სილიკატები'],
+sim_t:['Δv fuel and launch ROI simulator','Δv საწვავისა და გაშვების ROI სიმულატორი'],s_p:['Payload (t)','ტვირთი (ტ)'],s_i:['Isp (s)','კუთრი იმპულსი (წმ)'],s_k:['Launch cost ($/kg)','გაშვების ფასი ($/კგ)'],
+o_w:['Wet mass','სტარტული მასა'],o_c:['Mission cost','მისიის ღირებულება'],o_r:['Risk-adjusted revenue','რისკზე მორგებული შემოსავალი'],o_roi:['Return on investment','ინვესტიციის უკუგება'],o_win:['Synodic launch window','სინოდური გაშვების ფანჯარა'],
+ch_n:['NIR reflectance, 0.4–2.5 μm','NIR არეკვლადობა, 0.4–2.5 μმ'],ch_l:['Lyapunov divergence over 100 years, position uncertainty (km)','ლიაპუნოვის დივერგენცია 100 წელზე, პოზიციის განუსაზღვრელობა (კმ)'],
+e_t:['Earth, 1.00 AU','დედამიწა, 1.00 ა.ე.'],e_d:['The Roman/Rubin L2 relay is scanning the active target.','რომანის/რუბინის L2 რელე აქტიურ სამიზნეს სკანირებს.'],
+a1t:['Survey feeds','კვლევითი ნაკადები'],a1d:['Roman (~1.4 TB/day), Rubin Observatory and NEO Surveyor (300,000+ discoveries) stream into one ranked watchlist.','რომანი (~1.4 ტბ/დღე), რუბინის ობსერვატორია და NEO Surveyor (300,000+ აღმოჩენა) ერთ დახარისხებულ სიაში ერთიანდება.'],
+a2t:['Chaos engine','ქაოსის ძრავა'],a2d:['Symplectic N-body integration, Yarkovsky thermal drift and a 100-year Lyapunov impact tensor.','სიმპლექტური N-სხეულის ინტეგრირება, იარკოვსკის თერმული დრეიფი და 100-წლიანი ლიაპუნოვის დაჯახების ტენზორი.'],
+a3t:['Spectral valuation','სპექტრული შეფასება'],a3d:['NIR classification separates M-type metal cores, C-type volatile depots and S-type stony hazards.','NIR კლასიფიკაცია ერთმანეთისგან გამოყოფს M ტიპის ლითონურ ბირთვებს, C ტიპის აქროლადებით მდიდარ საწყობებსა და S ტიპის ქვიან საფრთხეებს.'],
+a4t:['Mission economics','მისიის ეკონომიკა'],a4d:['Lambert transfer optimisation returns Δv, launch windows and risk-adjusted ROI.','ლამბერტის გადასვლის ოპტიმიზაცია გვაძლევს Δv-ს, გაშვების ფანჯრებსა და რისკზე მორგებულ ROI-ს.'],
+rd:['Planet orbits use JPL J2000 Keplerian elements and the real current date; 16 Psyche uses its published orbital elements; the outer system is radially compressed and body sizes are exaggerated. Objects with 2026 designations are illustrative.','პლანეტების ორბიტები JPL-ის J2000 კეპლერის ელემენტებსა და რეალურ მიმდინარე თარიღს ეყრდნობა; 16 Psyche გამოქვეყნებულ ორბიტალურ ელემენტებს იყენებს; გარე სისტემა რადიალურად შეკუმშულია, სხეულების ზომები კი გაზვიადებულია. 2026-ის აღნიშვნის ობიექტები საილუსტრაციოა.'],g:['Resource valuations are probabilistic NIR spectral estimates that require close-range flyby validation. Impact risk cones are illustrative simulations aligned with NASA CNEOS uncertainty standards and are not official operational alerts.','რესურსების შეფასებები ალბათური NIR სპექტრული შეფასებებია და საჭიროებს ახლო მანძილიდან გადაფრენით დადასტურებას. დაჯახების რისკის კონუსები საილუსტრაციო სიმულაციებია, NASA CNEOS-ის განუსაზღვრელობის სტანდარტებთან შესაბამისი, და არ წარმოადგენს ოფიციალურ ოპერატიულ გაფრთხილებებს.']};
+const t=k=>T[k]?T[k][L==='ka'?1:0]:k;
+const D=[
+{id:'2026 XR4',c:'M',n:'d_xr4',a:1.42,el:[1.42,.23,5.8,52,110,250],col:'#d9b872',vn:'#ffe9a8',val:[910,1420],dv:4.8,lam:.031,p:0,via:86,comp:[46,22,2,30],rpt:24,sp:[.10,.05,.03],risk:'—'},
+{id:'2026 KV9',c:'C',n:'d_kv9',a:1.86,el:[1.86,.27,8.4,180,40,20],col:'#86b6cc',vn:'#bfe8ff',val:[380,520],dv:3.9,lam:.027,p:0,via:79,comp:[2,6,58,34],rpt:1.1,sp:[-.08,.01,.16],risk:'—'},
+{id:'2026 AP12',c:'PHA',n:'d_ap12',a:1.07,el:[1.07,.13,3.1,70,25,0],col:'#d2573f',vn:'#ff9a7a',val:[40,90],dv:6.1,lam:.084,p:.0021,via:31,comp:[1,4,3,92],rpt:.3,sp:[.18,.28,.22],risk:'Torino 1 / 0.0019 AU'},
+{id:'2026 BL3',c:'M',n:'d_bl3',a:2.05,el:[2.05,.31,12.2,300,200,140],col:'#c9c3b6',vn:'#e6e0d0',val:[640,880],dv:5.2,lam:.038,p:0,via:72,comp:[18,41,1,40],rpt:9,sp:[.09,.04,.05],risk:'—'},
+{id:'16 Psyche',c:'M',n:'d_psy',a:2.9217,el:[2.9217,.134,3.099,150.3,18.5,300],col:'#b8a38a',vn:'#f0d9b5',val:null,dv:7.4,lam:.012,p:0,via:64,comp:[28,30,0,42],rpt:14,sp:[.08,.03,.04],risk:'—'}];
+const fmt=b=>b>=1000?'$'+(b/1000).toFixed(2)+'T':'$'+b+'B',fm=m=>m>=1000?'$'+(m/1000).toFixed(2)+'B':'$'+m.toFixed(0)+'M';
+const vs=d=>d.val?fmt(d.val[0])+'–'+fmt(d.val[1]):t('ref');
+const spr=(d,h)=>(Math.exp(d.lam*h)-1)/(Math.exp(d.lam*100)-1);
+const prob=d=>d.c==='PHA'?(d.p*100*spr(d,H)).toFixed(3)+'%':'<0.0001%';
+let sel=0,H=100,flt='ALL',play=true,wire=false,tour=null,tw=null,tm=0,insI=0;
+
+/* ---------- 3D ---------- */
+const V=THREE.Vector3,mb=s=>()=>(s=(s*16807)%2147483647)/2147483647,rad=Math.PI/180,TS=5,NN=.98561,mm=a=>NN/Math.pow(a,1.5),T0=(Date.now()-Date.UTC(2000,0,1,12))/864e5,SC=r=>r<=3.5?14*r:49+(r-3.5)*9;
+const cvs=$('#c'),R=new THREE.WebGLRenderer({canvas:cvs,antialias:true,preserveDrawingBuffer:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+const S=new THREE.Scene();S.background=new THREE.Color(0x05060a);
+const cam=new THREE.PerspectiveCamera(45,1,.1,3000);cam.position.set(0,70,115);
+const ctl=new THREE.OrbitControls(cam,cvs);ctl.enableZoom=false;ctl.enableDamping=true;ctl.dampingFactor=.05;ctl.addEventListener('start',()=>{tw=null});
+let cmp=null;try{cmp=new THREE.EffectComposer(R);cmp.addPass(new THREE.RenderPass(S,cam));cmp.addPass(new THREE.UnrealBloomPass(new THREE.Vector2(512,512),.5,.6,.85))}catch(e){cmp=null}
+const draw=()=>cmp?cmp.render():R.render(S,cam);
+const mk=()=>document.createElement('canvas'),ct=c=>{const x=new THREE.CanvasTexture(c);x.anisotropy=8;return x};
+/* procedural noise painter */
+const hs=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+function vn(x,y,p){const xi=Math.floor(x),yi=Math.floor(y),xf=x-xi,yf=y-yi,u=xf*xf*(3-2*xf),v=yf*yf*(3-2*yf),a=hs(xi%p,yi),b=hs((xi+1)%p,yi),c=hs(xi%p,yi+1),d=hs((xi+1)%p,yi+1);return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+const fb=(x,y,p)=>{let s=0,a=.5;for(let i=0;i<5;i++){s+=a*vn(x,y,p);x*=2;y*=2;p*=2;a/=2}return s};
+const gr=(n,a,b)=>{n=Math.min(1,Math.max(0,n));return a.map((x,i)=>x+(b[i]-x)*n)};
+function paint(w,h,fn){const c=mk();c.width=w;c.height=h;const x=c.getContext('2d'),im=x.createImageData(w,h);for(let j=0;j<h;j++)for(let i=0;i<w;i++){const q=fn(i/w,j/h),k=(j*w+i)*4;im.data[k]=q[0];im.data[k+1]=q[1];im.data[k+2]=q[2];im.data[k+3]=q.length>3?q[3]:255}x.putImageData(im,0,0);return c}
+function glow(col,s){const c=mk();c.width=c.height=128;const x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,col);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const p=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));p.scale.set(s,s,1);return p}
+function label(s,col){const c=mk();c.width=256;c.height=48;const x=c.getContext('2d');x.font='500 22px "JetBrains Mono",monospace';x.fillStyle=col;x.textAlign='center';x.fillText(s,128,32);const p=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));p.scale.set(5,.94,1);return p}
+function line(n,col,op){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(n*3),3));const l=new THREE.Line(g,new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op}));l.frustumCulled=false;S.add(l);return l}
+/* real Keplerian ephemeris (JPL J2000 elements); outer system radially compressed for display */
+const TR=new V(),tv=new V();
+function kep(el,t,v){const[a,e,i,O,w,L]=el,M=((L-w+mm(a)*t)%360)*rad;let E=M;for(let k=0;k<6;k++)E-=(E-e*Math.sin(E)-M)/(1-e*Math.cos(E));
+const xo=a*(Math.cos(E)-e),yo=a*Math.sqrt(1-e*e)*Math.sin(E),o=(w-O)*rad,I=i*rad,N=O*rad,co=Math.cos(o),so=Math.sin(o),cN=Math.cos(N),sN=Math.sin(N),cI=Math.cos(I),sI=Math.sin(I);
+const x=(co*cN-so*sN*cI)*xo+(-so*cN-co*sN*cI)*yo,y=(co*sN+so*cN*cI)*xo+(-so*sN+co*cN*cI)*yo,z=so*sI*xo+co*sI*yo,r=Math.hypot(x,y,z),k=SC(r)/r;TR.set(x,z,-y);return v.set(x*k,z*k,-y*k)}
+function orbit(el,col,op){const p=[],e=[...el];for(let k=0;k<=240;k++){e[5]=el[5]+k*1.5;kep(e,0,tv);p.push(tv.clone())}S.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(p),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:op})))}
+/* stars and Milky Way band */
+for(const [n,sz,band] of [[1400,1.3,0],[400,2.4,0],[2600,1,1]]){const g=new THREE.BufferGeometry(),p=new Float32Array(n*3),c=new Float32Array(n*3);for(let i=0;i<n;i++){const u=Math.random()*6.283,v=band?Math.PI/2+(Math.random()-.5)*(.1+.3*Math.random()):Math.acos(2*Math.random()-1),r=700+Math.random()*300,w=Math.random(),d=band?.5:1;p.set([r*Math.sin(v)*Math.cos(u),r*Math.cos(v),r*Math.sin(v)*Math.sin(u)],i*3);c.set([(.8+.2*w)*d,(.8+.1*w)*d,(1-.3*w)*d],i*3)}g.setAttribute('position',new THREE.BufferAttribute(p,3));g.setAttribute('color',new THREE.BufferAttribute(c,3));const pt=new THREE.Points(g,new THREE.PointsMaterial({size:sz,vertexColors:true,sizeAttenuation:false}));if(band)pt.rotation.x=.9;S.add(pt)}
+const sun=new THREE.Mesh(new THREE.SphereGeometry(2.6,64,48),new THREE.MeshBasicMaterial({map:ct(paint(512,256,(u,v)=>gr((fb(u*8,v*4,8)-.2)*1.8,[255,120,30],[255,236,170])))}));
+S.add(sun,glow('rgba(255,200,120,.95)',14),glow('rgba(255,150,70,.4)',38),new THREE.PointLight(0xfff0d0,1.7,0),new THREE.AmbientLight(0x404858,.5));
+/* planets */
+const PT={me:(u,v)=>gr((fb(u*12,v*6,12)-.2)*1.8,[70,64,58],[170,160,148]),ve:(u,v)=>gr((fb(u*5,v*10,5)-.2)*1.8,[200,170,110],[240,225,185]),
+ma:(u,v)=>v<.06||v>.94?[240,240,245]:gr((fb(u*8,v*4,8)-.2)*1.8,[150,70,40],[205,120,70]),
+ju:(u,v)=>{const dx=(u-.3)*2.2,dy=(v-.66)*4.5;if(dx*dx+dy*dy<.04)return[190,80,50];return gr(Math.sin(v*34+fb(u*6,v*12,6)*5)*.5+.5,[168,120,86],[236,214,180])}};
+const PS=[['Mercury',.3871,.2056,7.005,48.33,77.46,252.25,.28,'me'],['Venus',.72333,.0068,3.395,76.68,131.53,181.98,.55,'ve'],['Mars',1.52371,.0934,1.85,49.56,336.04,355.45,.42,'ma'],['Jupiter',5.2029,.0484,1.304,100.46,14.75,34.4,1.7,'ju']].map(([nm,a,e,i,O,w,L0,r,k])=>{const el=[a,e,i,O,w,(L0+mm(a)*T0)%360],m=new THREE.Mesh(new THREE.SphereGeometry(r,48,32),new THREE.MeshStandardMaterial({map:ct(paint(256,128,PT[k])),roughness:.95})),lb=label(nm,'#8d887c');S.add(m,lb);orbit(el,0xd9b872,.14);return{el,m,lb,r}});
+/* Earth: day/night shader, clouds, Fresnel atmosphere, tilt */
+const EL=[1,.0167,0,0,102.94,(100.46+NN*T0)%360];orbit(EL,0xd9b872,.4);
+const EH=(u,v)=>fb(u*6,v*3,6);
+const dayC=paint(512,256,(u,v)=>{const h=EH(u,v),la=Math.abs(v-.5)*2;if(la>.88+fb(u*9,v*9,9)*.08)return[238,244,250];if(h<.5)return gr((h-.3)*5,[8,32,78],[26,96,150]);if(la>.72)return[200,210,214];return gr((h-.5)*5,la<.38&&fb(u*5,v*5,5)>.5?[190,160,100]:[48,96,56],[130,112,84])});
+const nightC=paint(512,256,(u,v)=>{if(EH(u,v)<.5||Math.abs(v-.5)>.4)return[0,0,0];const c=fb(u*48,v*24,48),k=Math.min(1,Math.max(0,(c-.5)*5));return[255*k,200*k,110*k]});
+const cloudC=paint(512,256,(u,v)=>[255,255,255,Math.min(255,Math.max(0,fb(u*7,v*3.5,7)-.42)*3.2*255)]);
+const eM=new THREE.ShaderMaterial({uniforms:{d:{value:ct(dayC)},n:{value:ct(nightC)},s:{value:new V(1,0,0)}},vertexShader:'varying vec2 u;varying vec3 w;void main(){u=uv;w=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform sampler2D d,n;uniform vec3 s;varying vec2 u;varying vec3 w;void main(){float l=dot(normalize(w),s);vec3 D=texture2D(d,u).rgb;gl_FragColor=vec4(mix(texture2D(n,u).rgb*1.7+D*.03,D*(.05+1.05*max(l,0.)),smoothstep(-.08,.18,l)),1.);}'});
+const earth=new THREE.Mesh(new THREE.SphereGeometry(.9,64,48),eM),clouds=new THREE.Mesh(new THREE.SphereGeometry(.915,48,32),new THREE.MeshLambertMaterial({map:ct(cloudC),transparent:true,depthWrite:false}));
+const atmo=new THREE.Mesh(new THREE.SphereGeometry(1.08,48,32),new THREE.ShaderMaterial({vertexShader:'varying vec3 v;void main(){v=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec3 v;void main(){float i=pow(.75-dot(v,vec3(0.,0.,1.)),3.);gl_FragColor=vec4(.35,.62,1.,1.)*i;}',side:THREE.BackSide,blending:THREE.AdditiveBlending,transparent:true,depthWrite:false}));
+const eg=new THREE.Group(),et=new THREE.Group();et.rotation.z=23.44*rad;et.add(earth,clouds,atmo);eg.add(et);S.add(eg);
+const eL=label(t('e_t'),'#86b6cc');S.add(eL);
+const epx=new THREE.Mesh(new THREE.SphereGeometry(2,8,6),new THREE.MeshBasicMaterial({visible:false}));epx.userData.i=-1;eg.add(epx);
+/* asteroids */
+function rockTex(d,seed){const k={M:[[60,52,44],[130,112,86]],C:[[30,34,40],[78,92,104]],PHA:[[52,42,36],[120,96,80]]}[d.c]||[[90,88,84],[190,186,178]],c=paint(256,256,(u,v)=>gr((fb(u*9+seed,v*5,9)-.2)*1.8,k[0],k[1])),x=c.getContext('2d'),r=mb(seed);
+for(let i=0;i<90;i++){const px=r()*256,py=r()*256,s=4+r()*18,g=x.createRadialGradient(px,py,0,px,py,s);g.addColorStop(0,'rgba(0,0,0,.5)');g.addColorStop(.8,'rgba(0,0,0,.15)');g.addColorStop(1,'rgba(255,255,255,.12)');x.fillStyle=g;x.beginPath();x.arc(px,py,s,0,7);x.fill()}
+x.strokeStyle=d.vn;x.lineWidth=d.c==='C'?1.6:1.2;x.globalAlpha=.8;for(let i=0;i<(d.c==='PHA'?10:22);i++){let px=r()*256,py=r()*256;x.beginPath();x.moveTo(px,py);for(let q=0;q<6;q++){px+=(r()-.5)*50;py+=(r()-.5)*50;x.lineTo(px,py)}x.stroke()}return ct(c)}
+function rockGeo(sd){const g=new THREE.IcosahedronGeometry(1,4),p=g.attributes.position,v=new V();for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);v.multiplyScalar(1+.26*Math.sin(v.x*3.1+sd)*Math.sin(v.y*2.7+sd*1.3)*Math.sin(v.z*3.3)+.07*Math.sin(v.x*9+sd)*Math.sin(v.z*8)+.03*Math.sin(v.y*19+v.x*11));p.setXYZ(i,v.x,v.y,v.z)}g.computeVertexNormals();return g}
+D[2].el[5]=(EL[5]+14)%360;
+const moon=new THREE.Mesh(new THREE.SphereGeometry(.25,32,24),new THREE.MeshStandardMaterial({map:ct(paint(256,128,(u,v)=>gr((fb(u*14,v*7,14)-.2)*1.8,[90,88,84],[190,186,178]))),roughness:1}));S.add(moon);
+const pr=new THREE.Group();pr.add(new THREE.Mesh(new THREE.BoxGeometry(.3,.3,.3),new THREE.MeshStandardMaterial({color:0xd9b872,metalness:.9,roughness:.3})));
+[-1,1].forEach(s=>{const w=new THREE.Mesh(new THREE.BoxGeometry(.7,.02,.3),new THREE.MeshStandardMaterial({color:0x234a7a,metalness:.5,roughness:.4}));w.position.x=s*.5;pr.add(w)});pr.add(glow('rgba(159,227,255,.8)',.9));pr.scale.setScalar(1.6);S.add(pr);
+const AM=D.map((d,i)=>{const t0=rockTex(d,i+11),m=new THREE.Mesh(rockGeo(i+3),new THREE.MeshStandardMaterial({map:t0,bumpMap:t0,bumpScale:2,roughness:.9,metalness:d.c==='M'?.5:.1,emissive:d.col,emissiveIntensity:.08})),b=i===4?.85:.6;m.scale.set(b*1.25,b*.8,b);orbit(d.el,d.col,.3);
+const px=new THREE.Mesh(new THREE.SphereGeometry(3,8,6),new THREE.MeshBasicMaterial({visible:false}));px.userData.i=i;m.add(px);m.userData.px=px;S.add(m);return m});
+const LB=D.map(d=>{const l=label(d.id,d.col);S.add(l);return l});
+/* main belt with Kirkwood gaps */
+const NB=1400,belt=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.08,0),new THREE.MeshStandardMaterial({roughness:.9}),NB),bq=[],dm=new THREE.Object3D(),kg=[2.5,2.82,2.95,3.27];
+for(let i=0;i<NB;i++){let a;do a=2.1+Math.random()*1.2;while(kg.some(g=>Math.abs(a-g)<.03));bq.push([SC(a),Math.random()*6.283,(Math.random()-.5)*.3,rad*mm(a),.5+Math.random()*1.1]);belt.setColorAt(i,new THREE.Color().setHSL(.08,.1,.2+.3*Math.random()))}
+belt.instanceColor.needsUpdate=true;S.add(belt);
+/* reticle, spectroscopy laser, Lambert arc, Lyapunov swarm */
+const ret=new THREE.Group(),rm=new THREE.MeshBasicMaterial({color:0xd9b872,side:THREE.DoubleSide,transparent:true,opacity:.9,depthTest:false});
+const r1=new THREE.Mesh(new THREE.RingGeometry(1,1.04,64),rm),r2=new THREE.Mesh(new THREE.RingGeometry(1.3,1.35,6,1),rm);ret.add(r1,r2);ret.renderOrder=9;S.add(ret);
+const laser=line(2,0x9fe3ff,.8),pulses=[0,1,2].map(()=>{const s=glow('rgba(190,240,255,1)',.7);S.add(s);return s});
+const arc=line(61,0xd9b872,.9),curve=new THREE.QuadraticBezierCurve3(new V(),new V(),new V()),pk=[0,1,2,3].map(()=>{const s=glow('rgba(255,215,140,1)',.8);S.add(s);return s});
+const NF=40,fil=[],fp=[];for(let i=0;i<NF;i++){fil.push(line(26,0xff7a5a,.35));fp.push([Math.random()*6.283,.25+Math.random()*.75,Math.random()*6])}
+const cg=new THREE.Group(),cgeo=new THREE.ConeGeometry(1,1,28,1,true);cgeo.translate(0,-.5,0);cgeo.rotateX(-Math.PI/2);
+const cone=new THREE.Mesh(cgeo,new THREE.MeshBasicMaterial({color:0xd2573f,transparent:true,opacity:.12,side:THREE.DoubleSide,depthWrite:false}));cg.add(cone);S.add(cg);
+const Ep=new V(),Et=new V(),At=new V(),e1=new V(),e2=new V(),dr=new V(),OFF=new V(3,1.8,3.4);let fc=0;
+function go(k){if(k==='ov')tw={p:new V(0,70,115),t:new V()};if(k==='top')tw={p:new V(0,150,.01),t:new V()};if(k==='tg')tw={f:sel,p:new V(),t:new V()};
+if(k==='ph'){select(2,1);const m=Ep.clone().add(AM[2].position).multiplyScalar(.5);tw={p:m.clone().add(new V(0,5,7)),t:m}}}
+function frame(){const dt=Math.min(clk.getDelta(),.05),now=clk.elapsedTime,pl=play?1:0;tm+=dt*TS*pl;
+kep(EL,tm,Ep);Et.copy(TR);eg.position.copy(Ep);earth.rotation.y+=dt*.5*pl;clouds.rotation.y+=dt*.58*pl;sun.rotation.y+=dt*.02*pl;eM.uniforms.s.value.copy(Ep).negate().normalize();
+eL.position.set(Ep.x,Ep.y+1.8,Ep.z);const ma=tm*2*Math.PI/27.32;moon.position.set(Ep.x+2.6*Math.cos(ma),Ep.y+.23*Math.sin(ma),Ep.z+2.6*Math.sin(ma));
+pr.position.copy(Ep).add(dr.copy(Ep).normalize().multiplyScalar(2.8));pr.position.y+=.6;
+PS.forEach(p=>{kep(p.el,tm,p.m.position);p.m.rotation.y+=dt*.3*pl;p.lb.position.set(p.m.position.x,p.m.position.y+p.r+1.1,p.m.position.z)});
+AM.forEach((m,i)=>{kep(D[i].el,tm,m.position);if(i===sel)At.copy(TR);m.rotation.y+=dt*.4*pl;m.rotation.x+=dt*.11*pl;LB[i].position.set(m.position.x,m.position.y+1.3,m.position.z)});
+for(let i=0;i<NB;i++){const q=bq[i],a=q[1]+q[3]*tm;dm.position.set(q[0]*Math.cos(a),q[0]*Math.sin(q[2])*Math.sin(a),q[0]*Math.sin(a));dm.scale.setScalar(q[4]);dm.updateMatrix();belt.setMatrixAt(i,dm.matrix)}belt.instanceMatrix.needsUpdate=true;
+const tp=AM[sel].position;pr.lookAt(tp);
+ret.position.copy(tp);ret.quaternion.copy(cam.quaternion);r1.rotation.z+=.02;r2.rotation.z-=.03;ret.scale.setScalar(Math.max(1.1,cam.position.distanceTo(tp)*.03));rm.color.set(D[sel].col);
+const lp=laser.geometry.attributes.position;lp.setXYZ(0,pr.position.x,pr.position.y,pr.position.z);lp.setXYZ(1,tp.x,tp.y,tp.z);lp.needsUpdate=true;pulses.forEach((s,i)=>s.position.lerpVectors(pr.position,tp,(now*.7+i/3)%1));
+curve.v0.copy(Ep);curve.v2.copy(tp);curve.v1.copy(Ep).add(tp).multiplyScalar(.5);const dd=Ep.distanceTo(tp);curve.v1.multiplyScalar(1.12);curve.v1.y+=dd*.35;
+const ap=arc.geometry.attributes.position;for(let i=0;i<=60;i++){curve.getPoint(i/60,tv);ap.setXYZ(i,tv.x,tv.y,tv.z)}ap.needsUpdate=true;pk.forEach((s,i)=>curve.getPoint((now*.22+i/4)%1,s.position));
+const pa=AM[2].position,sp=spr(D[2],H),len=dr.copy(Ep).sub(pa).length();dr.normalize();e1.set(0,1,0).cross(dr).normalize();e2.copy(dr).cross(e1);const hot=sel===2;
+fil.forEach((l,i)=>{const q=fp[i],a=l.geometry.attributes.position,c=Math.cos(q[0]),s=Math.sin(q[0]);for(let k=0;k<=25;k++){const u=k/25,o=q[1]*u*u*sp*3*(1+.35*Math.sin(u*12+q[2]));a.setXYZ(k,pa.x+dr.x*len*u+(e1.x*c+e2.x*s)*o,pa.y+dr.y*len*u+(e1.y*c+e2.y*s)*o,pa.z+dr.z*len*u+(e1.z*c+e2.z*s)*o)}a.needsUpdate=true;l.material.opacity=hot?.4:.1});
+cg.position.copy(pa);cg.lookAt(Ep);cg.scale.set(sp*3+.01,sp*3+.01,len);cone.material.opacity=hot?.18:.05;
+if(tw){if(tw.f!=null){const a=AM[tw.f].position;tw.t.copy(a);tw.p.copy(a).add(OFF)}const k=1-Math.exp(-dt*3.5);cam.position.lerp(tw.p,k);ctl.target.lerp(tw.t,k);if(tw.f==null&&cam.position.distanceTo(tw.p)<.1)tw=null}
+if(!(fc++%10)){const de=At.distanceTo(Et);$('#tele').textContent=new Date(Date.UTC(2000,0,1,12)+(T0+tm)*864e5).toISOString().slice(0,10)+' UTC  '+TS+' d/s\n'+D[sel].id+'  r☉ '+At.length().toFixed(2)+' AU  Δ⊕ '+de.toFixed(3)+' AU / '+(de/.00257).toFixed(0)+' LD'}
+ctl.update();draw();requestAnimationFrame(frame)}
+const clk=new THREE.Clock();
+function rs(){const s=$('#stage');R.setSize(s.clientWidth,s.clientHeight,false);if(cmp)cmp.setSize(s.clientWidth,s.clientHeight);cam.aspect=s.clientWidth/s.clientHeight;cam.updateProjectionMatrix()}
+new ResizeObserver(rs).observe($('#stage'));
+const rc=new THREE.Raycaster(),mp=new THREE.Vector2();let d0;
+cvs.addEventListener('pointerdown',e=>d0=[e.clientX,e.clientY]);
+cvs.addEventListener('pointerup',e=>{if(!d0||Math.hypot(e.clientX-d0[0],e.clientY-d0[1])>5)return;const b=cvs.getBoundingClientRect();mp.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);rc.setFromCamera(mp,cam);
+const h=rc.intersectObjects([...AM.map(m=>m.userData.px),epx])[0];if(!h)return;h.object.userData.i>=0?select(h.object.userData.i):earthInsp()});
+
+/* ---------- Terminal ---------- */
+function insp(i){const d=D[i],e=$('#insp');insI=i;e.hidden=false;e.innerHTML=`<button class="x" aria-label="close">×</button><b class="mono">${d.id}</b><br>${t('cls_'+d.c)}, ${t(d.n)}<br><span class="mono">${vs(d)} / Δv ${d.dv.toFixed(1)} km/s</span><br><span class="mono" style="color:var(--dim)">${d.risk}</span>`}
+function earthInsp(){const e=$('#insp');insI=-1;e.hidden=false;e.innerHTML=`<button class="x" aria-label="close">×</button><b>${t('e_t')}</b><br>${t('e_d')}`}
+$('#insp').addEventListener('click',e=>{if(e.target.classList.contains('x'))$('#insp').hidden=true});
+function select(i,nc){sel=i;if(!nc)go('tg');rows();assay();insp(i)}
+function rows(){$('#tb').innerHTML=D.map((d,i)=>[d,i]).filter(([d])=>flt==='ALL'||d.c===flt).map(([d,i])=>`<tr class="r${i===sel?' sel':''}" data-i="${i}" tabindex="0"><td><span class="sw" style="background:${d.col}"></span><span class="mono">${d.id}</span></td><td>${t('cls_'+d.c)}</td><td class="n">${vs(d)}</td><td class="n">${d.dv.toFixed(1)}</td><td class="n">${d.risk}</td></tr>`).join('');
+$$('#tb tr').forEach(r=>{r.onclick=()=>select(+r.dataset.i);r.onkeydown=e=>{if(e.key==='Enter')select(+r.dataset.i)}})}
+$('#cp').innerHTML=['c_pgm','c_con','c_ice','c_sil'].map(k=>`<div class="cr"><span data-i="${k}"></span><em></em><div class="bar"><i></i></div></div>`).join('');
+function assay(){const d=D[sel];$('#an').textContent=d.id;$('#ad').textContent=t('cls_'+d.c)+', '+t(d.n);
+$('#kp').innerHTML=[['k_v',vs(d)],['k_d',d.dv.toFixed(1)+' km/s'],['k_l','+'+d.lam.toFixed(3)+'/'+t('yr')],['k_i',prob(d)],['k_m',d.via+'/100']].map(([k,v])=>`<div><span>${t(k)}</span><b>${v}</b></div>`).join('');
+$$('#cp .cr').forEach((r,i)=>{r.querySelector('em').textContent=d.comp[i]+'%';r.querySelector('i').style.width=d.comp[i]+'%'});sim();charts()}
+function sim(){const d=D[sel],Pl=+$('#sp').value,I=+$('#si').value,K=+$('#sk').value,mr=Math.exp(d.dv*1000/(I*9.80665)),wet=(12+Pl*.2)*mr,cost=wet*K/1000+60,rev=Pl*d.rpt*d.via/100,au=d.a,syn=1/Math.abs(1-1/Math.pow(au,1.5));
+$('#o1').textContent=Pl;$('#o2').textContent=I;$('#o3').textContent=K;$('#w1').textContent=wet.toFixed(0)+' t';$('#w2').textContent=fm(cost);$('#w3').textContent=fm(rev);
+const roi=(rev-cost)/cost;$('#w4').textContent=(roi>=0?'+':'')+(roi*100).toFixed(0)+'%';$('#w4').style.color=roi>=0?'var(--gold)':'var(--crim)';$('#w5').textContent='~'+syn.toFixed(1)+' '+t('yr')}
+function pc(id){const c=$(id),b=c.getBoundingClientRect(),k=devicePixelRatio||1;c.width=b.width*k;c.height=b.height*k;const x=c.getContext('2d');x.setTransform(k,0,0,k,0,0);x.font='11px "JetBrains Mono",monospace';x.lineWidth=1;return[x,b.width,b.height]}
+function nir(){const d=D[sel],[x,w,h]=pc('#nir'),m=34,X=l=>m+(l-.4)/2.1*(w-m-10),Y=r=>h-22-r/.8*(h-36);x.strokeStyle='rgba(217,184,114,.14)';x.fillStyle='#8d887c';
+for(let l=.5;l<=2.5;l+=.5){x.beginPath();x.moveTo(X(l),8);x.lineTo(X(l),h-22);x.stroke();x.fillText(l.toFixed(1),X(l)-8,h-8)}
+for(let r=0;r<=.8;r+=.2)x.fillText(r.toFixed(1),4,Y(r)+4);x.setLineDash([3,4]);x.strokeStyle='rgba(217,184,114,.4)';
+[[.95,'0.95 μm Fe²⁺'],[1.95,'1.95 μm H₂O/Pyroxene']].forEach(([l,s])=>{x.beginPath();x.moveTo(X(l),8);x.lineTo(X(l),h-22);x.stroke();x.fillText(s,Math.min(X(l)+4,w-x.measureText(s).width-2),18)});x.setLineDash([]);
+x.beginPath();for(let i=0;i<=210;i++){const l=.4+i*.01,r=Math.max(.02,.32+d.sp[0]*(l-1)*.5-d.sp[1]*Math.exp(-Math.pow((l-.95)/.09,2))-d.sp[2]*Math.exp(-Math.pow((l-1.95)/.14,2)));i?x.lineTo(X(l),Y(r)):x.moveTo(X(l),Y(r))}x.strokeStyle=d.col;x.lineWidth=2;x.stroke()}
+function lyap(){const d=D[sel],[x,w,h]=pc('#lyp'),m=44,X=y=>m+y/100*(w-m-10),Y=v=>h-22-Math.log10(Math.min(Math.max(v,1),1e5))/5*(h-34),f=y=>2*Math.exp(d.lam*y);x.fillStyle='#8d887c';x.strokeStyle='rgba(217,184,114,.14)';
+['1','10','10²','10³','10⁴','10⁵'].forEach((s,i)=>{const y=h-22-i/5*(h-34);x.beginPath();x.moveTo(m,y);x.lineTo(w-10,y);x.stroke();x.fillText(s,4,y+4)});
+for(let y=0;y<=100;y+=25)x.fillText(y,X(y)-6,h-8);
+x.setLineDash([4,4]);x.strokeStyle='#d2573f';x.beginPath();x.moveTo(m,Y(6371));x.lineTo(w-10,Y(6371));x.stroke();x.setLineDash([]);x.fillStyle='#d2573f';x.fillText('R⊕ 6,371 km',m+6,Y(6371)-5);
+const cv=(a,b,c)=>{x.beginPath();for(let y=a;y<=b;y++)y===a?x.moveTo(X(y),Y(f(y))):x.lineTo(X(y),Y(f(y)));x.strokeStyle=c;x.lineWidth=2;x.stroke()};cv(0,100,'rgba(141,136,124,.5)');cv(0,H,d.col);
+x.strokeStyle='#d9b872';x.lineWidth=1;x.beginPath();x.moveTo(X(H),8);x.lineTo(X(H),h-22);x.stroke();x.fillStyle='#d9b872';x.fillText(H+' '+t('yr')+': '+f(H).toFixed(0)+' km',Math.min(X(H)+6,w-130),18)}
+function charts(){nir();lyap()}
+$('#hr').oninput=e=>{H=+e.target.value;$('#ho').textContent=H+' '+t('yr');assay()};
+['sp','si','sk'].forEach(i=>$('#'+i).oninput=sim);
+$$('#fl button').forEach(b=>b.onclick=()=>{flt=b.dataset.f;$$('#fl button').forEach(x=>x.classList.toggle('on',x===b));rows()});
+$('#pv').onclick=()=>go('ov');$('#pt').onclick=()=>go('tg');$('#pp').onclick=()=>go('ph');$('#pu').onclick=()=>go('top');$('#br').onclick=()=>go('ov');
+$('#bp').onclick=()=>{play=!play;apply()};
+$('#bm').onclick=()=>{wire=!wire;AM.forEach(m=>m.material.wireframe=wire);apply()};
+$('#bt').onclick=()=>{if(tour){clearInterval(tour);tour=null}else{tour=setInterval(()=>select((sel+1)%D.length),6000);select((sel+1)%D.length)}$('#bt').classList.toggle('on',!!tour)};
+$('#bs').onclick=()=>{draw();const a=document.createElement('a');a.download='neo-broker-74.png';a.href=cvs.toDataURL('image/png');a.click()};
+const zm=f=>{tw=null;cam.position.sub(ctl.target).multiplyScalar(f).add(ctl.target)};$('#zi').onclick=()=>zm(.82);$('#zo').onclick=()=>zm(1.22);
+$$('#lang button').forEach(b=>b.onclick=()=>{L=b.dataset.l;try{localStorage.setItem('neo_lang',L)}catch(e){}apply()});
+function apply(){document.documentElement.lang=L;$$('[data-i]').forEach(e=>{if(e.tagName!=='TR')e.textContent=t(e.dataset.i)});
+$('#bp').textContent=t(play?'pa':'pl');$('#bm').textContent=t(wire?'wf':'pbr');$('#ho').textContent=H+' '+t('yr');$$('#lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===L));
+$$('#fl button').forEach(b=>b.classList.toggle('on',b.dataset.f===flt));const hid=$('#insp').hidden;rows();assay();insI<0?earthInsp():insp(insI);$('#insp').hidden=hid;eL.material.map=label(t('e_t'),'#86b6cc').material.map}
+addEventListener('resize',charts);
+rs();apply();$('#insp').hidden=true;requestAnimationFrame(frame);
+})();
+</script></body></html>

@@ -5408,7 +5408,7 @@ const allProjects = [
         "en": "Assay values represent probabilistic spectral estimates pending close-range flyby validation; impact alerts mirror official uncertainty cones."
       }
     },
-    "demoLive": false
+    "demoLive": true
   },
   {
     "id": "75",
@@ -10643,6 +10643,8 @@ function renderToyCatalog() {
     const safeName = escapeHtmlAttr(p.name);
     const safeCat = escapeHtmlAttr(p.category);
     const safeImg = escapeHtmlAttr(p.imageUrl);
+    const isMagLev = p.rank === 26 || p.name === "Magnetic Levitation";
+    const magLevBtn = isMagLev ? `<button type="button" class="toy-maglev-btn" onclick="event.stopPropagation(); window.open('Demo/MagLev/index.html', '_blank', 'noopener')" onkeydown="event.stopPropagation();"><i class="fa-solid fa-magnet"></i> MagLev Demo</button>` : "";
     return `
       <article role="button" tabindex="0" class="surface-card interactive toy-card ${isTierS ? "is-tier-s" : ""}" onclick="openToyModal(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openToyModal(${idx});}">
         <div class="toy-card-media">
@@ -10664,6 +10666,7 @@ function renderToyCatalog() {
           </div>
           <div class="toy-card-foot">
             <span class="toy-highlight-hint">${escapeHtmlAttr(p.highlight)}</span>
+            ${magLevBtn}
             <span class="foot-brief"><span>${lblInspect}</span><i class="fa-solid fa-arrow-right"></i></span>
           </div>
         </div>
@@ -10753,6 +10756,22 @@ function openToyModal(idx) {
   }
 
   const inquireBtn = document.getElementById("toyModalInquireBtn");
+  let magLevModalBtn = document.getElementById("toyModalMagLevBtn");
+  if (!magLevModalBtn && inquireBtn && inquireBtn.parentElement) {
+    magLevModalBtn = document.createElement("button");
+    magLevModalBtn.type = "button";
+    magLevModalBtn.id = "toyModalMagLevBtn";
+    magLevModalBtn.className = "btn-secondary modal-btn";
+    magLevModalBtn.style.borderColor = "var(--border-accent)";
+    magLevModalBtn.style.color = "var(--gold)";
+    magLevModalBtn.innerHTML = '<i class="fa-solid fa-magnet"></i><span>MagLev Demo</span>';
+    inquireBtn.parentElement.insertBefore(magLevModalBtn, inquireBtn);
+  }
+  if (magLevModalBtn) {
+    const isMagLev = p.rank === 26 || p.name === "Magnetic Levitation";
+    magLevModalBtn.style.display = isMagLev ? "inline-flex" : "none";
+    magLevModalBtn.onclick = isMagLev ? () => window.open("Demo/MagLev/index.html", "_blank") : null;
+  }
   if (inquireBtn) {
     inquireBtn.onclick = () => {
       closeToyModal();
