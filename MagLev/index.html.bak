@@ -1,0 +1,1563 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Nº 26 — Magnetic Levitation: Literary &amp; Mythic Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&family=Noto+Serif+Georgian:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--p:#F7F1E5;--p2:#ECE2D0;--p3:#E3D6BF;--cr:#7A1C1C;--ink:#1E1B18;--mut:#6b6258;--gold:#C9A24B;--line:rgba(122,28,28,.22)}
+@media(prefers-color-scheme:dark){:root{--p:#26211d;--p2:#1d1916;--p3:#161310;--ink:#F7F1E5;--cr:#e0877f;--mut:#b5aa9b;--line:rgba(224,135,127,.24)}}
+*{box-sizing:border-box}html,body{height:100%;margin:0;overflow:hidden;font:14px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:#14110f}
+#stage{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 40%,#4a3b2e,#241c16 48%,#0f0c0a)}
+#c{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+#c:active{cursor:grabbing}
+h2,h3,.brand,.k b{font-family:"Cormorant Garamond",serif;font-weight:700;margin:0}
+.hud{position:fixed;z-index:5;transition:opacity .3s}
+body.nohud .hud,body.nohud #drawer,body.nohud #leaders,body.nohud #pills{opacity:0;pointer-events:none}
+.top{left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.brand{background:var(--p);padding:4px 16px;border-radius:999px;font-size:21px;border:1px solid var(--cr);display:inline-flex;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.22)}
+.brand span{font:500 12px Inter;color:var(--mut);margin-left:8px}
+@media(max-width:639px){.brand{font-size:18px;padding:4px 12px}.brand span{display:none}}
+.b{font:500 12px Inter;padding:7px 13px;border-radius:999px;border:1px solid var(--cr);background:var(--p);color:var(--ink);cursor:pointer;transition:background .18s,color .18s,transform .12s,box-shadow .18s;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.b:hover{transform:translateY(-1px)}
+.b.on,.b.pri{background:var(--cr);color:var(--p)}
+.b:focus-visible,.in:focus-visible,.dd-item:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+body.nohud #hb{opacity:1!important;pointer-events:auto!important;position:fixed;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:40}
+
+/* Header Book Selector Dropdown */
+.dd{position:relative}
+.dd-btn{display:inline-flex;align-items:center;gap:7px;max-width:250px;padding-right:11px}
+.dd-btn .dd-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;border:1px solid rgba(0,0,0,.25)}
+.dd-btn .dd-lbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-btn svg{width:13px;height:13px;flex-shrink:0;transition:transform .2s;opacity:.75}
+.dd.open .dd-btn svg{transform:rotate(180deg)}
+@media(max-width:639px){.dd-btn{max-width:146px;padding:6px 10px;font-size:11.5px}}
+.dd-menu{position:absolute;top:calc(100% + 8px);right:0;width:min(340px,calc(100vw - 24px));max-height:min(70vh,480px);overflow:auto;background:var(--p);border:1px solid var(--cr);border-radius:16px;padding:8px;box-shadow:0 22px 54px rgba(0,0,0,.52);opacity:0;pointer-events:none;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .2s,transform .2s;z-index:25}
+.dd.open .dd-menu{opacity:1;pointer-events:auto;transform:translateY(0) scale(1)}
+@media(max-width:639px){.dd-menu{left:0;right:auto;transform-origin:top left}}
+.dd-sec{font:600 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:8px 10px 4px;display:flex;align-items:center;gap:8px}
+.dd-sec::after{content:"";flex:1;height:1px;background:var(--line)}
+.dd-item{width:100%;display:flex;align-items:center;gap:9px;text-align:left;padding:7px 10px;border:0;border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;font:500 12.5px/1.25 Inter,sans-serif;transition:background .14s,color .14s}
+.dd-item:hover{background:var(--p2)}
+.dd-item.on{background:var(--cr);color:var(--p)}
+.dd-item .sw{width:10px;height:10px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 1px rgba(0,0,0,.22)}
+.dd-item .meta{min-width:0;flex:1}
+.dd-item .meta b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-item .meta small{display:block;font-size:10.5px;color:var(--mut);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dd-item.on .meta small{color:var(--p);opacity:.85}
+.dd-item .tag{font-size:10px;padding:2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--mut);flex-shrink:0}
+.dd-item.on .tag{border-color:rgba(255,255,255,.35);color:var(--p)}
+
+/* Improved Dossier Drawer */
+#drawer{position:fixed;z-index:6;top:calc(env(safe-area-inset-top,0px) + 56px);bottom:calc(env(safe-area-inset-bottom,0px) + 14px);right:12px;width:min(396px,calc(100vw - 24px));background:var(--p);border:1px solid rgba(201,162,75,.48);border-radius:18px;overflow:auto;padding:20px;box-shadow:0 26px 64px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.22);transform:translateX(calc(100% + 26px));transition:transform .4s cubic-bezier(.22,1,.36,1),opacity .3s}
+#drawer.open{transform:none}
+#drawer::-webkit-scrollbar,.dd-menu::-webkit-scrollbar{width:6px}
+#drawer::-webkit-scrollbar-thumb,.dd-menu::-webkit-scrollbar-thumb{background:rgba(122,28,28,.28);border-radius:999px}
+#drawer::-webkit-scrollbar-track,.dd-menu::-webkit-scrollbar-track{background:transparent}
+.dr-top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.dr-close{width:30px;height:30px;padding:0;display:grid;place-items:center;font-size:13px;border-radius:50%;box-shadow:none}
+#drawer h2{font-size:32px;line-height:1.05;margin-top:12px;letter-spacing:-.01em}
+#drawer h3{font-size:19px;margin:20px 0 10px;color:var(--cr);display:flex;align-items:center;gap:8px}
+#drawer h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.sub{color:var(--mut);margin:3px 0 10px;font-size:13px}
+.dr-note{margin:0;padding:10px 12px;border-left:2px solid var(--gold);background:var(--p2);border-radius:0 10px 10px 0;font-size:12.5px;line-height:1.52;color:var(--ink)}
+.bd{border:1px solid var(--cr);color:var(--cr);border-radius:999px;padding:2px 9px;font-weight:600;font-size:10.5px;white-space:nowrap;letter-spacing:.02em}
+.bd.gold{border-color:var(--gold);color:#926a19;background:rgba(201,162,75,.14)}
+@media(prefers-color-scheme:dark){.bd.gold{color:#ebd08d}}
+.bd.era{border-color:var(--line);color:var(--mut);font-weight:500;background:var(--p2)}
+
+/* Dossier Grouped Settings Cards */
+.dsec{background:var(--p2);border:1px solid rgba(201,162,75,.28);border-radius:14px;padding:12px;display:grid;gap:9px;margin-bottom:10px}
+.dsec-t{font:600 10px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--cr);display:flex;align-items:center;justify-content:space-between}
+.dgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.dgrid .span2{grid-column:span 2}
+label{display:block;font-size:11px;font-weight:500;color:var(--mut);letter-spacing:.01em}
+.in{width:100%;padding:7.5px 10px;border:1px solid rgba(107,98,88,.34);border-radius:9px;background:var(--p);color:var(--ink);font:12.5px/1.35 Inter,sans-serif;margin-top:3px;transition:border-color .16s,box-shadow .16s}
+.in:hover{border-color:var(--gold)}
+.in:focus{border-color:var(--gold);box-shadow:0 0 0 2px rgba(201,162,75,.18);outline:none}
+select.in{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237A1C1C' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 9px center;padding-right:26px;cursor:pointer}
+.color-row{display:flex;align-items:center;gap:8px;margin-top:3px;background:var(--p);border:1px solid rgba(107,98,88,.34);border-radius:9px;padding:4px 10px 4px 5px}
+.color-row input[type=color]{padding:0;height:26px;width:36px;border:0;border-radius:6px;background:transparent;cursor:pointer;flex-shrink:0}
+.color-row span{font:600 11.5px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink);letter-spacing:.03em}
+
+.k{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.k div{background:var(--p2);border:1px solid rgba(201,162,75,.24);border-top:2px solid var(--gold);border-radius:11px;padding:10px 11px}
+.k b{font-size:26px;display:block;line-height:1.1;margin:2px 0}
+.k small{color:var(--mut);font-size:11px}
+.strat{background:var(--p2);border:1px solid rgba(122,28,28,.16);border-radius:12px;padding:12px 14px}
+ul{padding-left:16px;margin:0}li{margin-bottom:7px;font-size:12.5px;line-height:1.48}li:last-child{margin-bottom:0}
+.hw-card{background:var(--p2);border:1px solid rgba(201,162,75,.26);border-radius:12px;padding:12px;font-size:12.5px;line-height:1.52;margin:0}
+
+#leaders{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;transition:opacity .25s}
+#pills{position:fixed;inset:0;pointer-events:none;z-index:4;transition:opacity .25s}
+.pill{position:fixed;left:0;top:0;pointer-events:none;display:flex;align-items:center;gap:6px;background:var(--p);border:1px solid var(--cr);border-radius:999px;padding:3px 10px 3px 3px;font-size:11px;line-height:1.2;white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.pill i{font-style:normal;background:var(--cr);color:var(--p);border-radius:50%;width:21px;height:21px;display:grid;place-items:center;font-weight:600;font-size:10px;flex-shrink:0}
+.pill small{display:block;color:var(--mut);font-size:9.5px}
+@media(max-width:639px){.pill{font-size:10px;padding:2px 8px 2px 2px}.pill small{display:none}}
+#modal{position:fixed;inset:0;z-index:20;display:none;place-items:center;background:rgba(10,8,6,.65);padding:16px}#modal.open{display:grid}
+.card{background:var(--p);width:min(460px,100%);max-height:92vh;overflow:auto;border-radius:16px;padding:22px;display:grid;gap:10px;border:1px solid rgba(201,162,75,.45);box-shadow:0 24px 60px rgba(0,0,0,.55)}.card h2{font-size:32px}
+.opt{display:flex;gap:8px;align-items:center;border:1px solid var(--mut);border-radius:10px;padding:8px 10px;color:var(--ink);font-size:13px;cursor:pointer}.opt span{flex:1}
+#mr{color:var(--cr);font-weight:500}
+#toast{position:fixed;z-index:30;left:50%;top:70px;transform:translate(-50%,-20px);background:var(--ink);color:var(--p);padding:8px 16px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none}#toast.show{opacity:1;transform:translate(-50%,0)}
+#fb{position:fixed;z-index:9;inset:0;display:grid;place-items:center;padding:20px}#fb[hidden]{display:none}#fb div{background:var(--p);padding:28px;border-radius:16px;max-width:420px;text-align:center}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body class="dopen">
+<div id="stage"><canvas id="c"></canvas></div>
+<svg id="leaders"></svg>
+<div id="pills"></div>
+<div id="fb" hidden><div><h2>WebGL is unavailable</h2><p>This browser can’t draw the 3D stage. Open the page in a current Chrome, Safari, Edge or Firefox with hardware acceleration on. The dossier, builder and pilot form below still work.</p></div></div>
+
+<header class="hud top">
+  <div class="brand">Nº 26<span>Magnetic Levitation</span></div>
+  <div class="flex gap-2 flex-wrap items-center">
+    <div class="dd" id="bookDd">
+      <button class="b dd-btn" id="bookBtn" aria-expanded="false" aria-haspopup="true">
+        <span class="dd-dot" id="bookDot"></span>
+        <span class="dd-lbl" id="bookLbl">Books</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </button>
+      <div class="dd-menu" id="bar" role="menu" aria-label="Book editions"></div>
+    </div>
+    <button class="b" id="bx">Expand View</button>
+    <button class="b on" id="bd">Dossier</button>
+    <button class="b pri" id="bo">Order / Pilot</button>
+    <button class="b" id="hb" title="Hide or show the interface">HUD</button>
+  </div>
+</header>
+
+<aside id="drawer">
+  <div class="dr-top">
+    <div class="flex gap-1.5 flex-wrap items-center">
+      <span class="bd gold">Tier S · 9.5/10</span>
+      <span class="bd era" id="dg"></span>
+    </div>
+    <button class="b dr-close" id="dc" aria-label="Close dossier">✕</button>
+  </div>
+  <h2 id="dt"></h2>
+  <p class="sub" id="ds"></p>
+  <p id="dn" class="dr-note"></p>
+
+  <h3>Customize Book &amp; Object</h3>
+  <div class="dsec">
+    <div class="dsec-t"><span>Volume &amp; Binding</span><span>Foil Hardcover</span></div>
+    <div class="dgrid">
+      <label class="span2">Book title<input class="in" id="bt"></label>
+      <label class="span2">Author<input class="in" id="ba"></label>
+      <label class="span2">Era / Cover motif<select class="in" id="bv"></select></label>
+      <label>Color palette<select class="in" id="bm"></select></label>
+      <label>Underside NFC plate<select class="in" id="bnfc"><option value="plate">Recessed NFC Plate</option><option value="cutout">Open Coil Window</option></select></label>
+    </div>
+  </div>
+
+  <div class="dsec">
+    <div class="dsec-t"><span>Levitating Artifact</span><span>N52 Core</span></div>
+    <div class="dgrid">
+      <label>Object shape<select class="in" id="bs"></select></label>
+      <label>Object finish<select class="in" id="bf"></select></label>
+      <label class="span2">Motion behavior<select class="in" id="bmot"></select></label>
+      <label class="span2">Accent / foil color
+        <div class="color-row">
+          <input id="bc" type="color">
+          <span id="bcHex">#FFB03B</span>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <h3>Unit economics</h3>
+  <div class="k">
+    <div><small>Retail price</small><b>$189</b><small>Collector unit</small></div>
+    <div><small>Unit cost</small><b>$45</b><small>Integrated chassis</small></div>
+    <div><small>Gross margin</small><b>$144</b><small>76.2%</small></div>
+    <div><small>LTV expansion</small><b>+$58–$98</b><small>2 NFC plates</small></div>
+  </div>
+
+  <h3>Viral and LTV strategy</h3>
+  <div class="strat">
+    <ul>
+      <li><b>The pairing is the hook.</b> Owners film the lift-off and post their own book and symbolic object pairing.</li>
+      <li><b>NFC Book-Drop Cover Plates, $29–$49.</b> Tap to unlock audio readings and AR lore. Seasonal collector swaps bring owners back after the $189 sale.</li>
+      <li><b>Gift loop.</b> “Pick her favorite book” turns a single hardware unit into an unforgettable personal gift.</li>
+    </ul>
+  </div>
+
+  <h3>The object</h3>
+  <p class="hw-card">A luxury linen-and-brass hardcover tome serves directly as the precision electronics enclosure—no external puck required. Inside its hollowed CNC-milled brass cavity sit the wound copper coil, Hall-effect feedback PCB, and flush rear USB-C/DC power bezel, stabilizing an N52 neodymium core floating cleanly above the gilded cover target.</p>
+  <div class="flex mt-4">
+    <button class="b w-full" id="bc2">Copy Sales Brief</button>
+  </div>
+</aside>
+
+<div id="modal">
+  <div class="card">
+    <h2>Reserve Nº 26</h2>
+    <p id="mp" class="sub"></p>
+    <div id="mq" class="grid gap-2"></div>
+    <label>NFC Book-Drop pack
+      <select class="in" id="mn">
+        <option value="0">None</option>
+        <option value="29">Standard plate · +$29 per unit</option>
+        <option value="49">Premium audio and AR · +$49 per unit</option>
+      </select>
+    </label>
+    <label>Email<input class="in" id="me" type="email" placeholder="you@studio.com"></label>
+    <div id="mt"></div>
+    <small class="sub">Pilot prices are illustrative.</small>
+    <div id="mr"></div>
+    <div class="flex gap-2">
+      <button class="b pri" id="mc">Confirm reservation</button>
+      <button class="b" id="mx">Close</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<script>
+const $=s=>document.querySelector(s),cl=(v,a,b)=>Math.min(b,Math.max(a,v)),T=THREE;
+
+const MOOD={
+  'Royal Georgian crimson':['#5e121b','#1c0408','#F8ECD0','#2a070c'],
+  'Svetitskhoveli sandstone':['#4b231e','#180a08','#F5E9D3','#26110e'],
+  'Caucasus slate':['#26333a','#0c1114','#EFE6D5','#141b1f'],
+  'Khevsureti pine':['#1b3329','#08120e','#F0E8D6','#0f1f18'],
+  'Kakheti indigo':['#1d2d4f','#090f1c','#F7EED8','#10192e'],
+  'Colchis Black Sea':['#123642','#051217','#ECE5D3','#091d24'],
+  'Old Tbilisi burgundy':['#591928','#1c060c','#F6E9D2','#290b12'],
+  'Copper mine umber':['#3d281a','#140c07','#F3E6CE','#21150d'],
+  'Kazbegi glacier':['#273b47','#0d151b','#F4EFE4','#16222a'],
+  'Guria emerald':['#24422a','#0b170e','#F7EEDB','#142617'],
+  'Desert dune':['#c88435','#422209','#F8E8C8','#331906'],
+  'Crimson noir':['#4a0f12','#0e0506','#EFE5D4','#160809'],
+  'Ocean depth':['#0f4257','#04121a','#E2F4F7','#071b24'],
+  'Verdant myth':['#183c2b','#06140d','#F3E8C8','#0c2217'],
+  'Burgundy folio':['#681726','#21070d','#FAF0DC','#2b0a12'],
+  'Imperial porphyry':['#4f1927','#1e080f','#F4E8CF','#2b0d16'],
+  'Aegean slate':['#233c52','#0b1520','#EFE8D8','#12202d'],
+  'Baker Street umber':['#3c2b1e','#140d08','#F2E5CA','#1e140c'],
+  'Midnight deco':['#13233d','#060a14','#F5E8C7','#0a1221'],
+  'Starlight indigo':['#284685','#0d1838','#F8EFD2','#111f42'],
+  'St. Petersburg ash':['#36383b','#111214','#EAE1D0','#1a1b1d'],
+  'Esoteric violet':['#23113b','#080312','#F0E6D2','#130821']
+};
+
+const MOTIFS={
+  'georgian-sun':'Georgian Golden Age (c. 1200)',
+  'caucasus-arch':'Caucasus Stone Arch (1939)',
+  'colchis-fleece':'Colchis Mythic Foil (1973)',
+  'dune-sun':'Desert Geometric (1965)',
+  'noir-eye':'Constructivist Noir (1949)',
+  'ocean-wave':'Modernist Ocean Grid (1961)',
+  'mythic-ring':'Mythic Foil Crest (1954)',
+  'victorian-card':'Victorian Whimsy Foil (1865)',
+  'roman-laurel':'Imperial Roman Laurel (180 CE)',
+  'aegean-geo':'Classical Aegean Geometry',
+  'baker-street':'Victorian Mystery Folio (1892)',
+  'art-deco':'Art Deco Sunburst (1934)',
+  'starlight-fable':'Starlight Gouache (1943)',
+  'russian-woodcut':'19th-c. Woodcut Frame (1866)',
+  'esoteric-moon':'Esoteric Midnight (1967)'
+};
+
+const SH={
+  monolith:'Spice Monolith',
+  eye:'Surveillance Core',
+  wave:'Liquid Ocean Sphere',
+  sovereignRing:'Sovereign Golden Ring',
+  chronometer:'Pocket Chronometer',
+  armillary:'Stoic Armillary Sphere',
+  platonic:'Nested Platonic Crystal',
+  loupe:'Brass Optical Loupe',
+  cryptex:'Art Deco Cryptex & Key',
+  asteroid:'Asteroid B-612 & Rose',
+  blade:'Pendulum Blade',
+  crescent:'Lunar Crescent Totem',
+  knot:'Infinity Knot',
+  sphere:'Pure Sphere'
+};
+
+const MT={
+  amber:'Glowing amber',
+  obsidian:'Obsidian glass',
+  chrome:'Liquid chrome',
+  gold:'Brushed gold',
+  ivory:'Classical ivory'
+};
+
+const MOTIONS={
+  precession:'Slow axial precession',
+  scanSweep:'Panopticon scan sweep',
+  liquidPulse:'Organic ocean pulse',
+  tiltedPrecession:'Inclined ring orbit',
+  whimsicalTick:'Clockwork micro-tick',
+  calmGyro:'Counter-rotating gyro',
+  harmonicPulse:'Harmonic vertical breath',
+  microSpin:'Precision micro-spin',
+  pendulumPoise:'Poised cipher float',
+  celestialBob:'Dreamy orbital drift',
+  pendulumSway:'Tension pendulum arc',
+  moonDrift:'Nocturnal crescent sway'
+};
+
+const B=[
+  {g:'world',n:'Dune',t:'Dune',a:'Frank Herbert',genre:'Sci-Fi',era:'1965',pal:MOOD['Desert dune'],motif:'dune-sun',sh:'monolith',mat:'amber',col:'#ffb03b',motion:'precession',on:'Spice Monolith',s:'Spice-gold crystal caught in a Coriolis precession. Arrakis suspended in dry desert light.'},
+  {g:'world',n:'1984',t:'Nineteen Eighty-Four',a:'George Orwell',genre:'Sci-Fi',era:'1949',pal:MOOD['Crimson noir'],motif:'noir-eye',sh:'eye',mat:'obsidian',col:'#ff3838',motion:'scanSweep',on:'Surveillance Core',s:'A crimson iris inside a matte gimbal ring that sweeps deliberately across the room.'},
+  {g:'world',n:'Solaris',t:'Solaris',a:'Stanislaw Lem',genre:'Sci-Fi',era:'1961',pal:MOOD['Ocean depth'],motif:'ocean-wave',sh:'wave',mat:'chrome',col:'#7ce8ff',motion:'liquidPulse',on:'Liquid Ocean Sphere',s:'The living chrome ocean ripples and breathes in mid-air above an avant-garde chart.'},
+  {g:'world',n:'LOTR',t:'The Lord of the Rings',a:'J.R.R. Tolkien',genre:'Fantasy',era:'1954',pal:MOOD['Verdant myth'],motif:'mythic-ring',sh:'sovereignRing',mat:'gold',col:'#f2c14e',motion:'tiltedPrecession',on:'Sovereign Golden Ring',s:'A gleaming forged band with warm inner fire tilted in slow, mythic precession.'},
+  {g:'world',n:'Wonderland',t:"Alice's Adventures in Wonderland",a:'Lewis Carroll',genre:'Fantasy',era:'1865',pal:MOOD['Burgundy folio'],motif:'victorian-card',sh:'chronometer',mat:'gold',col:'#f0c45a',motion:'whimsicalTick',on:'Pocket Chronometer',s:'The White Rabbit’s Roman-dial pocket watch ticking playfully in weightless suspension.'},
+  {g:'world',n:'Meditations',t:'Meditations',a:'Marcus Aurelius',genre:'Philosophy',era:'180 CE',pal:MOOD['Imperial porphyry'],motif:'roman-laurel',sh:'armillary',mat:'gold',col:'#e0b556',motion:'calmGyro',on:'Stoic Armillary Sphere',s:'Concentric brass meridian rings turning calmly around an unshakeable obsidian core.'},
+  {g:'world',n:'The Republic',t:'The Republic',a:'Plato',genre:'Philosophy',era:'375 BCE',pal:MOOD['Aegean slate'],motif:'aegean-geo',sh:'platonic',mat:'amber',col:'#e6c373',motion:'harmonicPulse',on:'Nested Platonic Crystal',s:'An illuminated icosahedron suspended inside an open brass geometric cage.'},
+  {g:'world',n:'Sherlock Holmes',t:'The Hound of the Baskervilles',a:'Arthur Conan Doyle',genre:'Mystery',era:'1892',pal:MOOD['Baker Street umber'],motif:'baker-street',sh:'loupe',mat:'gold',col:'#d9a441',motion:'microSpin',on:'Brass Optical Loupe',s:'A Baker Street magnifier and focal crystal prism rotating smoothly for inspection.'},
+  {g:'world',n:'Orient Express',t:'Murder on the Orient Express',a:'Agatha Christie',genre:'Mystery',era:'1934',pal:MOOD['Midnight deco'],motif:'art-deco',sh:'cryptex',mat:'obsidian',col:'#eab94f',motion:'pendulumPoise',on:'Art Deco Cryptex & Key',s:'Faceted midnight enamel cipher rings locked along a poised golden dagger-key.'},
+  {g:'world',n:'Little Prince',t:'The Little Prince',a:'Antoine de Saint-Exupéry',genre:'Classic',era:'1943',pal:MOOD['Starlight indigo'],motif:'starlight-fable',sh:'asteroid',mat:'gold',col:'#f5c54c',motion:'celestialBob',on:'Asteroid B-612 & Rose',s:'B-612 and its single glass-cloched crimson rose drifting softly above starlight.'},
+  {g:'world',n:'Crime & Punishment',t:'Crime and Punishment',a:'Fyodor Dostoevsky',genre:'Classic',era:'1866',pal:MOOD['St. Petersburg ash'],motif:'russian-woodcut',sh:'blade',mat:'chrome',col:'#c9453d',motion:'pendulumSway',on:'Pendulum Blade',s:'A forged steel pendulum blade swaying in tense, weightless equilibrium over the spine.'},
+  {g:'world',n:'Master & Margarita',t:'The Master and Margarita',a:'Mikhail Bulgakov',genre:'Classic',era:'1967',pal:MOOD['Esoteric violet'],motif:'esoteric-moon',sh:'crescent',mat:'gold',col:'#ebd282',motion:'moonDrift',on:'Lunar Crescent Totem',s:'Woland’s midnight crescent cradling an obsidian star in slow nocturnal drift.'},
+
+  /* Well-Known Georgian Literature Editions */
+  {g:'georgian',n:'ვეფხისტყაოსანი',t:'ვეფხისტყაოსანი',a:'შოთა რუსთაველი',genre:'ქართული ეპოსი',era:'XII ს.',pal:MOOD['Royal Georgian crimson'],motif:'georgian-sun',sh:'sovereignRing',mat:'gold',col:'#e5b84b',motion:'tiltedPrecession',on:'Sovereign Golden Ring',s:'საქართველოს ოქროს ხანის ეროვნული ეპოსი — შოთა რუსთაველის „ვეფხისტყაოსანი“, მითური მოოქროვილი მზის ბეჭდის ლევიტაციით.'},
+  {g:'georgian',n:'დიდოსტატის მარჯვენა',t:'დიდოსტატის კონსტანტინეს მარჯვენა',a:'კონსტანტინე გამსახურდია',genre:'ისტორიული',era:'1939',pal:MOOD['Svetitskhoveli sandstone'],motif:'caucasus-arch',sh:'platonic',mat:'gold',col:'#e0b14f',motion:'harmonicPulse',on:'Nested Platonic Crystal',s:'სვეტიცხოვლის ხუროთმოძღვარ კონსტანტინე არსაკიძის ხსოვნა: საკრალური პლატონური გეომეტრია თითბრის ჩარჩოში.'},
+  {g:'georgian',n:'დათა თუთაშხია',t:'დათა თუთაშხია',a:'ჭაბუა ამირეჯიბი',genre:'რომანი',era:'1975',pal:MOOD['Caucasus slate'],motif:'caucasus-arch',sh:'blade',mat:'chrome',col:'#d9a441',motion:'pendulumSway',on:'Pendulum Blade',s:'კავკასიური ნაწრთობი ფოლადის ქანქარა სინდისსა და თავისუფლებას შორის წონასწორობაში.'},
+  {g:'georgian',n:'სტუმარ-მასპინძელი',t:'სტუმარ-მასპინძელი',a:'ვაჟა-ფშაველა',genre:'პოემა',era:'1893',pal:MOOD['Khevsureti pine'],motif:'georgian-sun',sh:'crescent',mat:'ivory',col:'#e6be6a',motion:'moonDrift',on:'Lunar Crescent Totem',s:'ხევსურული სტუმართმოყვარეობისა და ადამიანობის წმინდა კანონი მთვარის ნამგლის ქვეშ.'},
+  {g:'georgian',n:'სამოსელი პირველი',t:'სამოსელი პირველი',a:'გურამ დოჩანაშვილი',genre:'იგავ-რომანი',era:'1975',pal:MOOD['Kakheti indigo'],motif:'colchis-fleece',sh:'knot',mat:'gold',col:'#f2c14e',motion:'celestialBob',on:'Infinity Knot',s:'დომენიკოს ოდისეა და ლიტერატურის მარადიული სიყვარული ოქროს კვანძის ფორმით.'},
+  {g:'georgian',n:'გზაზე ერთი კაცი მიდიოდა',t:'გზაზე ერთი კაცი მიდიოდა',a:'ოთარ ჭილაძე',genre:'მითური რომანი',era:'1973',pal:MOOD['Colchis Black Sea'],motif:'colchis-fleece',sh:'wave',mat:'gold',col:'#e5b94c',motion:'liquidPulse',on:'Liquid Ocean Sphere',s:'ანტიკური კოლხეთისა და შავი ზღვის მისტიკა ოქროს საწმისის წყლის სფეროში.'},
+  {g:'georgian',n:'კვაჭი კვაჭანტირაძე',t:'კვაჭი კვაჭანტირაძე',a:'მიხეილ ჯავახიშვილი',genre:'სატირა',era:'1924',pal:MOOD['Old Tbilisi burgundy'],motif:'art-deco',sh:'loupe',mat:'gold',col:'#eab94f',motion:'microSpin',on:'Brass Optical Loupe',s:'თბილისის ავანტიურისტული სატირა მოტრიალე თითბრის ოპტიკური ლუპით.'},
+  {g:'georgian',n:'ანტონიო და დავითი',t:'ანტონიო და დავითი',a:'ჯემალ ქარჩხაძე',genre:'ფილოსოფიური',era:'1987',pal:MOOD['Copper mine umber'],motif:'georgian-sun',sh:'armillary',mat:'amber',col:'#df8e42',motion:'calmGyro',on:'Stoic Armillary Sphere',s:'XVII საუკუნის კოლხეთისა და რენესანსის შეხვედრა ქარვის არმილარულ სფეროში.'},
+  {g:'georgian',n:'განდეგილი',t:'განდეგილი',a:'ილია ჭავჭავაძე',genre:'პოემა',era:'1883',pal:MOOD['Kazbegi glacier'],motif:'caucasus-arch',sh:'monolith',mat:'ivory',col:'#ebd08d',motion:'precession',on:'Spice Monolith',s:'მყინვარწვერის თეთრი სიმშვიდე და განდეგილის სულიერი ბრძოლა სპილოსძვლის მონოლითში.'},
+  {g:'georgian',n:'მე, ბებია, ილიკო და ილარიონი',t:'მე, ბებია, ილიკო და ილარიონი',a:'ნოდარ დუმბაძე',genre:'კლასიკა',era:'1960',pal:MOOD['Guria emerald'],motif:'georgian-sun',sh:'chronometer',mat:'gold',col:'#f0c45a',motion:'whimsicalTick',on:'Pocket Chronometer',s:'მზიანი გურიის სიყვარული და იუმორი მექანიკური საათის მხიარულ წიკწიკში.'}
+];
+
+/* Persistent offscreen canvases for cover, foil emboss/roughness, and spine */
+const cv=document.createElement('canvas');cv.width=1024;cv.height=1408;const cx=cv.getContext('2d');
+const ebCv=document.createElement('canvas');ebCv.width=1024;ebCv.height=1408;const ebCx=ebCv.getContext('2d');
+const rgCv=document.createElement('canvas');rgCv.width=512;rgCv.height=704;const rgCx=rgCv.getContext('2d');
+const spCv=document.createElement('canvas');spCv.width=256;spCv.height=1024;const spCx=spCv.getContext('2d');
+
+let R,S,CAM,PL,RM,covTex,embTex,roughTex,spineTex,watchTex,toonGrad;
+let ok=false,expanded=false,expT=0,W=innerWidth,H=innerHeight;
+let styleMode='toon',nfcMode='plate';
+const G={};
+const ca={th:.58,ph:1.14,r:6.6,ty:.92},go={...ca};
+const P={
+  hero:{th:.58,ph:1.14,r:6.6,ty:.92},
+  exp:{th:.62,ph:1.16,r:10.8,ty:2.05}
+};
+
+/* 6 Exploded Layers (top to bottom — book itself IS the luxury electronics case) */
+const K=['art','flux','cover','coil','pcb','bookCase'];
+const OFF={art:2.62,flux:2.30,cover:1.86,coil:1.16,pcb:.54,bookCase:0};
+const LBL=[
+  ['Floating Hero Object','N52 magnet core & balance ring'],
+  ['Magnetic Field & Hall Flux','Closed-loop equilibrium zone'],
+  ['Top Cover & NFC Shield','Foil lid, brass corners & NFC'],
+  ['Copper Levitation Coil','Enameled copper & ferrite core'],
+  ['Control PCB & Hall Board','MOSFETs, MCU & Hall feedback'],
+  ['Luxury Book Chassis & Power','Hollowed folio, brass bay & USB-C']
+];
+const BASE_Y=[1.48,0.92,0.376,0.265,0.135,0.18];
+const ANCHOR_R=[0.46,0.68,1.08,0.57,0.68,1.12];
+
+/* Book & Hardware refs */
+const SREG={outlines:[],fluxArcs:[],fluxRings:[],halos:[],nfcPlate:null,nfcCutout:null,coverMat:null,spineMat:null,clothMat:null,pageMat:null,ground:null};
+
+/* Procedural Textures */
+function mkPageTex(){
+  const c=document.createElement('canvas');c.width=512;c.height=256;const x=c.getContext('2d');
+  x.fillStyle='#F5EFE1';x.fillRect(0,0,512,256);
+  for(let y=0;y<256;y+=2){
+    const v=Math.sin(y*.75)*.5+.5;
+    x.fillStyle=v>.5?'rgba(170,136,72,0.24)':'rgba(255,252,244,0.45)';
+    x.fillRect(0,y,512,1.2);
+  }
+  for(let i=0;i<1400;i++){
+    x.fillStyle=Math.random()>.5?'rgba(148,118,62,0.07)':'rgba(255,255,255,0.12)';
+    x.fillRect(Math.random()*512,Math.random()*256,10+Math.random()*38,1);
+  }
+  const g=x.createLinearGradient(0,0,0,256);
+  g.addColorStop(0,'rgba(78,56,28,0.28)');
+  g.addColorStop(0.11,'rgba(78,56,28,0)');
+  g.addColorStop(0.89,'rgba(78,56,28,0)');
+  g.addColorStop(1,'rgba(78,56,28,0.28)');
+  x.fillStyle=g;x.fillRect(0,0,512,256);
+  const t=new T.CanvasTexture(c);t.wrapS=T.RepeatWrapping;t.encoding=T.sRGBEncoding;return t;
+}
+
+function mkCopperTex(){
+  const c=document.createElement('canvas');c.width=512;c.height=128;const x=c.getContext('2d');
+  x.fillStyle='#b55b2a';x.fillRect(0,0,512,128);
+  for(let y=0;y<128;y+=4){
+    const g=x.createLinearGradient(0,y,0,y+4);
+    g.addColorStop(0,'#5e280d');g.addColorStop(0.4,'#e3874c');g.addColorStop(0.75,'#c76832');g.addColorStop(1,'#4a1d08');
+    x.fillStyle=g;x.fillRect(0,y,512,4);
+  }
+  const t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(3,2);t.encoding=T.sRGBEncoding;return t;
+}
+
+function mkPcbTex(){
+  const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');
+  x.fillStyle='#0d4a2e';x.fillRect(0,0,512,512);
+  x.strokeStyle='#1c7a4e';x.lineWidth=3;
+  for(let a=0;a<16;a++){
+    const ang=a/16*Math.PI*2;
+    x.beginPath();x.moveTo(256+Math.cos(ang)*44,256+Math.sin(ang)*44);
+    x.lineTo(256+Math.cos(ang)*140,256+Math.sin(ang)*140);
+    x.lineTo(256+Math.cos(ang+.15)*205,256+Math.sin(ang+.15)*205);x.stroke();
+  }
+  x.strokeStyle='#d9b252';x.lineWidth=2.5;
+  x.beginPath();x.arc(256,256,64,0,7);x.stroke();
+  x.beginPath();x.arc(256,256,162,0,7);x.stroke();
+  for(let i=0;i<24;i++){
+    const ang=i/24*Math.PI*2;
+    x.fillStyle='#e5c158';x.beginPath();x.arc(256+Math.cos(ang)*218,256+Math.sin(ang)*218,5,0,7);x.fill();
+    x.fillStyle='#0b2619';x.beginPath();x.arc(256+Math.cos(ang)*218,256+Math.sin(ang)*218,2.2,0,7);x.fill();
+  }
+  x.fillStyle='#e8efe9';x.font='600 14px Inter,sans-serif';x.textAlign='center';
+  x.fillText('Nº 26 LEV-DRV REV 4.2',256,92);
+  x.font='500 11px Inter,sans-serif';
+  x.fillText('HALL PID · COIL+',256,422);
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;
+}
+
+function mkNfcTex(){
+  const c=document.createElement('canvas');c.width=512;c.height=512;const x=c.getContext('2d');
+  x.fillStyle='#141518';x.fillRect(0,0,512,512);
+  x.strokeStyle='#c99b42';x.lineWidth=4;
+  for(let r=95;r<=215;r+=20){x.beginPath();x.arc(256,256,r,0.18,Math.PI*2-0.18);x.stroke();}
+  x.fillStyle='#d9ad54';x.fillRect(228,228,56,56);
+  x.fillStyle='#141518';x.fillRect(238,238,36,36);
+  x.fillStyle='#d9ad54';x.font='600 16px Inter,sans-serif';x.textAlign='center';
+  x.fillText('NFC BOOK-DROP · PASS-THROUGH',256,460);
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;
+}
+
+function mkWatchTex(){
+  const c=document.createElement('canvas');c.width=256;c.height=256;const x=c.getContext('2d');
+  x.fillStyle='#fbf4e4';x.beginPath();x.arc(128,128,124,0,7);x.fill();
+  x.strokeStyle='#221a14';x.lineWidth=4;x.stroke();
+  x.lineWidth=1.5;x.beginPath();x.arc(128,128,108,0,7);x.stroke();
+  const rn=['XII','I','II','III','IV','V','VI','VII','VIII','IX','X','XI'];
+  x.fillStyle='#1f1712';x.font='700 20px "Cormorant Garamond",serif';x.textAlign='center';x.textBaseline='middle';
+  rn.forEach((n,i)=>{const a=i/12*Math.PI*2-Math.PI/2;x.fillText(n,128+Math.cos(a)*88,128+Math.sin(a)*88)});
+  x.strokeStyle='#1f1712';x.lineWidth=5;x.beginPath();x.moveTo(128,128);x.lineTo(156,74);x.stroke();
+  x.lineWidth=3.5;x.beginPath();x.moveTo(128,128);x.lineTo(74,104);x.stroke();
+  x.fillStyle='#9c2222';x.beginPath();x.arc(128,128,6,0,7);x.fill();
+  const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t;
+}
+
+function mkToonGrad(){
+  const d=new Uint8Array([72,72,72,255, 138,138,138,255, 202,202,202,255, 255,255,255,255]);
+  const t=new T.DataTexture(d,4,1,T.RGBAFormat);
+  t.minFilter=T.NearestFilter;t.magFilter=T.NearestFilter;t.generateMipmaps=false;t.needsUpdate=true;
+  return t;
+}
+
+/* Custom beveled hardcover board with exact [0,1] planar UVs and 3 material groups */
+function buildBookBoardGeo(w,d,thick){
+  const hw=w/2,hd=d/2,r=0.025,sh=new T.Shape();
+  sh.moveTo(-hw+r,-hd);sh.lineTo(hw-r,-hd);sh.quadraticCurveTo(hw,-hd,hw,-hd+r);
+  sh.lineTo(hw,hd-r);sh.quadraticCurveTo(hw,hd,hw-r,hd);
+  sh.lineTo(-hw+r,hd);sh.quadraticCurveTo(-hw,hd,-hw,hd-r);
+  sh.lineTo(-hw,-hd+r);sh.quadraticCurveTo(-hw,-hd,-hw+r,-hd);
+  const raw=new T.ExtrudeGeometry(sh,{depth:thick-0.012,bevelEnabled:true,bevelThickness:0.006,bevelSize:0.010,bevelSegments:2,curveSegments:5});
+  raw.rotateX(-Math.PI/2);
+  raw.computeBoundingBox();
+  const bb=raw.boundingBox,cy=(bb.min.y+bb.max.y)/2;
+  raw.translate(0,-cy,0);
+  raw.computeBoundingBox();
+  const b2=raw.boundingBox,minX=b2.min.x,spanX=b2.max.x-b2.min.x,minZ=b2.min.z,spanZ=b2.max.z-b2.min.z;
+
+  const p=raw.attributes.position,n=raw.attributes.normal,uv=raw.attributes.uv;
+  const gPos=[[],[],[]],gNorm=[[],[],[]],gUv=[[],[],[]];
+  const a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),ab=new T.Vector3(),ac=new T.Vector3(),fn=new T.Vector3();
+
+  for(let i=0;i<p.count;i+=3){
+    a.fromBufferAttribute(p,i);b.fromBufferAttribute(p,i+1);c.fromBufferAttribute(p,i+2);
+    ab.subVectors(b,a);ac.subVectors(c,a);fn.crossVectors(ab,ac).normalize();
+    const gi=fn.y>0.985?0:(fn.y<-0.985?1:2);
+    for(let k=0;k<3;k++){
+      const idx=i+k,vx=p.getX(idx),vy=p.getY(idx),vz=p.getZ(idx);
+      gPos[gi].push(vx,vy,vz);
+      gNorm[gi].push(n.getX(idx),n.getY(idx),n.getZ(idx));
+      if(gi===0)gUv[gi].push((vx-minX)/spanX,1-(vz-minZ)/spanZ);
+      else if(gi===1)gUv[gi].push(1-(vx-minX)/spanX,1-(vz-minZ)/spanZ);
+      else gUv[gi].push(uv.getX(idx),uv.getY(idx));
+    }
+  }
+  raw.dispose();
+
+  const geo=new T.BufferGeometry();
+  const allP=new Float32Array([...gPos[0],...gPos[1],...gPos[2]]);
+  const allN=new Float32Array([...gNorm[0],...gNorm[1],...gNorm[2]]);
+  const allU=new Float32Array([...gUv[0],...gUv[1],...gUv[2]]);
+  geo.setAttribute('position',new T.BufferAttribute(allP,3));
+  geo.setAttribute('normal',new T.BufferAttribute(allN,3));
+  geo.setAttribute('uv',new T.BufferAttribute(allU,2));
+  const c0=gPos[0].length/3,c1=gPos[1].length/3,c2=gPos[2].length/3;
+  geo.clearGroups();
+  geo.addGroup(0,c0,0);
+  geo.addGroup(c0,c1,1);
+  geo.addGroup(c0+c1,c2,2);
+  return geo;
+}
+
+/* Hollowed luxury page-block geometry housing the internal CNC brass electronics cavity */
+function buildHollowPageGeo(){
+  const s=new T.Shape();
+  s.moveTo(-1.02,-1.445);s.lineTo(1.07,-1.445);s.lineTo(1.07,1.445);s.lineTo(-1.02,1.445);s.closePath();
+  const hole=new T.Path();
+  hole.absarc(0,0,0.78,0,Math.PI*2,true);
+  s.holes.push(hole);
+  const g=new T.ExtrudeGeometry(s,{depth:0.298,bevelEnabled:false,curveSegments:48});
+  g.rotateX(-Math.PI/2);
+  g.translate(0,0.056,0);
+  const pp=g.attributes.position,pn=g.attributes.normal,pu=g.attributes.uv;
+  for(let i=0;i<pp.count;i++){
+    const vx=pp.getX(i),vy=pp.getY(i),vz=pp.getZ(i);
+    if(Math.abs(pn.getY(i))<0.5)pu.setXY(i,(vx+vz)*0.45,(vy-0.056)/0.298);
+    else pu.setXY(i,0.5,0.5);
+  }
+  pu.needsUpdate=true;
+  return g;
+}
+
+/* Solid brushed-brass corner guard for luxury book covers */
+function buildBrassCornerGeo(thick){
+  const s=new T.Shape();
+  s.moveTo(0,0);
+  s.lineTo(-0.16,0);
+  s.quadraticCurveTo(-0.08,-0.035,-0.045,-0.045);
+  s.quadraticCurveTo(-0.035,-0.08,0,-0.16);
+  s.closePath();
+  const g=new T.ExtrudeGeometry(s,{depth:thick,bevelEnabled:true,bevelThickness:0.002,bevelSize:0.002,bevelSegments:1});
+  g.rotateX(Math.PI/2);
+  return g;
+}
+
+/* Curved D-profile hardcover spine + curved foil spine label */
+function buildSpineGeo(height,depth){
+  const hh=height/2,sh=new T.Shape();
+  sh.moveTo(0,hh);
+  sh.quadraticCurveTo(-0.155,0,0,-hh);
+  sh.lineTo(0.018,-hh+0.042);
+  sh.quadraticCurveTo(-0.088,0,0.018,hh-0.042);
+  sh.closePath();
+  const g=new T.ExtrudeGeometry(sh,{depth:depth,bevelEnabled:true,bevelThickness:0.005,bevelSize:0.004,bevelSegments:2,curveSegments:14});
+  g.translate(0,0,-depth/2);
+  return g;
+}
+
+function buildSpineLabelGeo(height,depth){
+  const segs=16,hh=height*0.36,hd=depth*0.46;
+  const pos=[],uvs=[],idx=[];
+  for(let i=0;i<=segs;i++){
+    const t=i/segs,y=hh*(1-2*t);
+    const x=-0.082*(1-Math.pow((t-0.5)*2,2))-0.004;
+    pos.push(x,y,-hd, x,y,hd);
+    uvs.push(t,1, t,0);
+  }
+  for(let i=0;i<segs;i++){
+    const a=i*2,b=a+1,c=a+2,d=a+3;
+    idx.push(a,b,c, b,d,c);
+  }
+  const g=new T.BufferGeometry();
+  g.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+  g.setAttribute('uv',new T.Float32BufferAttribute(uvs,2));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  return g;
+}
+
+/* Cutaway technical outlines */
+function addOutline(mesh,threshold=26){
+  const eg=new T.EdgesGeometry(mesh.geometry,threshold);
+  const line=new T.LineSegments(eg,new T.LineBasicMaterial({color:0x17120e,transparent:true,opacity:.84}));
+  mesh.add(line);SREG.outlines.push(line);
+  return line;
+}
+
+/* 1. Build 3D Scene & Integrated Luxury Book-Chassis Hardware */
+try{
+  const t0=document.createElement('canvas');
+  if(!(t0.getContext('webgl2')||t0.getContext('webgl')))throw 0;
+
+  R=new T.WebGLRenderer({canvas:$('#c'),antialias:true,alpha:true});
+  R.setPixelRatio(Math.min(devicePixelRatio,2));
+  R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;
+  R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.06;
+  R.outputEncoding=T.sRGBEncoding;
+
+  S=new T.Scene();
+  CAM=new T.PerspectiveCamera(40,W/H,.1,60);
+  K.forEach(k=>{G[k]=new T.Group();S.add(G[k])});
+
+  /* Studio environment map */
+  const es=new T.Scene();
+  es.add(new T.Mesh(new T.SphereGeometry(10,32,16),new T.MeshBasicMaterial({color:0x5b4a3b,side:T.BackSide})));
+  [[0,8,0,7,.3,7,0xffffff],[-8,3,4,.3,6,6,0xffe4be],[8,3,-4,.3,6,6,0xc5dcff],[0,-6,4,6,.3,6,0x594230]].forEach(([x,y,z,w,h,d,c])=>{
+    const m=new T.Mesh(new T.BoxGeometry(w,h,d),new T.MeshBasicMaterial({color:c}));
+    m.material.color.multiplyScalar(4.6);m.position.set(x,y,z);es.add(m);
+  });
+  S.environment=new T.PMREMGenerator(R).fromScene(es,.035).texture;
+
+  S.add(new T.HemisphereLight(0xfff2de,0x2a1d14,.52));
+  const key=new T.DirectionalLight(0xfff1dc,1.55);
+  key.position.set(4.5,8.5,5.5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);
+  const sc=key.shadow.camera;sc.left=sc.bottom=-4.5;sc.right=sc.top=4.5;sc.near=1;sc.far=24;
+  key.shadow.bias=-0.0004;key.shadow.normalBias=0.018;S.add(key);
+  const rim=new T.DirectionalLight(0xffbe8f,1.05);rim.position.set(-5.5,4,-5);S.add(rim);
+  PL=new T.PointLight(0xffffff,1.5,8);S.add(PL);
+
+  const gr=new T.Mesh(new T.PlaneGeometry(30,30),new T.ShadowMaterial({opacity:.42}));
+  gr.rotation.x=-Math.PI/2;gr.position.y=0;gr.receiveShadow=true;S.add(gr);SREG.ground=gr;
+
+  toonGrad=mkToonGrad();
+  const pageTex=mkPageTex(),copperTex=mkCopperTex(),pcbTex=mkPcbTex(),nfcTex=mkNfcTex();
+  watchTex=mkWatchTex();
+
+  covTex=new T.CanvasTexture(cv);covTex.encoding=T.sRGBEncoding;covTex.anisotropy=R.capabilities.getMaxAnisotropy();
+  embTex=new T.CanvasTexture(ebCv);embTex.anisotropy=4;
+  roughTex=new T.CanvasTexture(rgCv);
+  spineTex=new T.CanvasTexture(spCv);spineTex.encoding=T.sRGBEncoding;spineTex.anisotropy=4;
+
+  const brassMat=new T.MeshStandardMaterial({color:0xd8aa50,roughness:.22,metalness:.94});
+  const darkBrassMat=new T.MeshStandardMaterial({color:0x2b231b,roughness:.42,metalness:.78});
+  const velvetMat=new T.MeshStandardMaterial({color:0x1b1614,roughness:.88,metalness:.06});
+  const steelMat=new T.MeshStandardMaterial({color:0xc9d0d8,roughness:.28,metalness:.92});
+  const rubberMat=new T.MeshStandardMaterial({color:0x151517,roughness:.9,metalness:.05});
+
+  /* ---------- LAYER 6: LUXURY BOOK CHASSIS & INTEGRATED ELECTRONICS BAY ---------- */
+  const coverMat=new T.MeshPhysicalMaterial({map:covTex,bumpMap:embTex,bumpScale:0.012,roughnessMap:roughTex,roughness:0.85,metalness:0.16,clearcoat:0,clearcoatRoughness:0.35});
+  const endpaperMat=new T.MeshStandardMaterial({color:0xe8decb,roughness:.88,metalness:.0});
+  const clothMat=new T.MeshStandardMaterial({color:0x331906,roughness:.78,metalness:.06});
+  const pageMat=new T.MeshStandardMaterial({map:pageTex,bumpMap:pageTex,bumpScale:0.004,color:0xfff6e5,roughness:.88,metalness:.06});
+  const spineMat=new T.MeshStandardMaterial({color:0x331906,roughness:.72,metalness:.08});
+  const spineLabelMat=new T.MeshStandardMaterial({map:spineTex,roughness:.55,metalness:.25,transparent:true});
+  SREG.coverMat=coverMat;SREG.clothMat=clothMat;SREG.pageMat=pageMat;SREG.spineMat=spineMat;
+
+  /* 4 low-profile recessed brass + silicone desk pads under the book corners (y=0..0.014) */
+  [[-0.88,-1.28],[0.92,-1.28],[0.92,1.28],[-0.88,1.28]].forEach(([fx,fz])=>{
+    const pad=new T.Mesh(new T.CylinderGeometry(0.085,0.095,0.014,20),rubberMat);
+    pad.position.set(fx,0.007,fz);pad.castShadow=true;G.bookCase.add(pad);
+    const collar=new T.Mesh(new T.CylinderGeometry(0.105,0.105,0.006,20),brassMat);
+    collar.position.set(fx,0.012,fz);G.bookCase.add(collar);
+  });
+
+  /* Bottom Hardcover Board (y=0.014..0.056) */
+  const backGeo=buildBookBoardGeo(2.18,2.98,0.042);
+  const backBoard=new T.Mesh(backGeo,[velvetMat,clothMat,clothMat]);
+  backBoard.position.set(0.02,0.035,0);backBoard.castShadow=backBoard.receiveShadow=true;
+  G.bookCase.add(backBoard);addOutline(backBoard,32);
+
+  /* Hollowed Luxury Gilded Page Block (y=0.056..0.354) */
+  const pageBlock=new T.Mesh(buildHollowPageGeo(),pageMat);
+  pageBlock.castShadow=pageBlock.receiveShadow=true;
+  G.bookCase.add(pageBlock);addOutline(pageBlock,35);
+
+  /* CNC-Milled Champagne-Brass Electronics Chamber inside the Page Block */
+  const bayFloor=new T.Mesh(new T.CylinderGeometry(0.77,0.77,0.028,48),velvetMat);
+  bayFloor.position.y=0.070;bayFloor.receiveShadow=true;G.bookCase.add(bayFloor);addOutline(bayFloor,28);
+
+  const bayWall=new T.Mesh(new T.CylinderGeometry(0.778,0.778,0.294,48,1,true),new T.MeshStandardMaterial({color:0xd8aa50,roughness:.24,metalness:.92,side:T.BackSide}));
+  bayWall.position.y=0.205;G.bookCase.add(bayWall);
+
+  const bayInnerLip=new T.Mesh(new T.RingGeometry(0.735,0.805,48),brassMat);
+  bayInnerLip.rotation.x=-Math.PI/2;bayInnerLip.position.y=0.355;G.bookCase.add(bayInnerLip);addOutline(bayInnerLip,28);
+
+  const bayLowerRim=new T.Mesh(new T.TorusGeometry(0.755,0.012,10,48),brassMat);
+  bayLowerRim.rotation.x=Math.PI/2;bayLowerRim.position.y=0.086;G.bookCase.add(bayLowerRim);
+
+  /* 4 Machined Brass PCB Standoffs inside the book bay */
+  for(let i=0;i<4;i++){
+    const a=i/4*Math.PI*2+Math.PI/4;
+    const st=new T.Mesh(new T.CylinderGeometry(0.024,0.024,0.042,6),brassMat);
+    st.position.set(Math.cos(a)*0.56,0.105,Math.sin(a)*0.56);G.bookCase.add(st);addOutline(st,28);
+  }
+
+  /* Internal copper power bus leading from rear USB-C bezel to central PCB cavity */
+  const powerBus=new T.Mesh(new T.BoxGeometry(0.08,0.012,0.68),new T.MeshStandardMaterial({color:0xc96c35,roughness:.28,metalness:.9}));
+  powerBus.position.set(0,0.090,-1.09);G.bookCase.add(powerBus);
+
+  /* Flush Brushed-Brass Power & Diagnostics Escutcheon recessed into rear tail edge (-Z) */
+  const ioFrame=new T.Mesh(new T.BoxGeometry(0.54,0.135,0.032),brassMat);
+  ioFrame.position.set(0.02,0.205,-1.442);G.bookCase.add(ioFrame);addOutline(ioFrame,26);
+  const ioPlate=new T.Mesh(new T.BoxGeometry(0.47,0.095,0.022),darkBrassMat);
+  ioPlate.position.set(0.02,0.205,-1.452);G.bookCase.add(ioPlate);addOutline(ioPlate,26);
+  const usbcOuter=new T.Mesh(new T.BoxGeometry(0.135,0.048,0.022),steelMat);
+  usbcOuter.position.set(-0.075,0.205,-1.460);G.bookCase.add(usbcOuter);
+  const usbcHole=new T.Mesh(new T.BoxGeometry(0.108,0.026,0.014),new T.MeshStandardMaterial({color:0x070709,roughness:.8}));
+  usbcHole.position.set(-0.075,0.205,-1.468);G.bookCase.add(usbcHole);
+  const usbcTongue=new T.Mesh(new T.BoxGeometry(0.088,0.008,0.018),brassMat);
+  usbcTongue.position.set(-0.075,0.205,-1.467);G.bookCase.add(usbcTongue);
+
+  const dcOuter=new T.Mesh(new T.CylinderGeometry(0.040,0.040,0.026,20),rubberMat);
+  dcOuter.rotation.x=Math.PI/2;dcOuter.position.set(0.115,0.205,-1.459);G.bookCase.add(dcOuter);
+  const dcPin=new T.Mesh(new T.CylinderGeometry(0.011,0.011,0.030,12),brassMat);
+  dcPin.rotation.x=Math.PI/2;dcPin.position.set(0.115,0.205,-1.461);G.bookCase.add(dcPin);
+  const pwrLed=new T.Mesh(new T.SphereGeometry(0.013,10,8),new T.MeshStandardMaterial({color:0x36ff9f,emissive:0x1fe680,emissiveIntensity:2.2}));
+  pwrLed.position.set(0.195,0.205,-1.463);G.bookCase.add(pwrLed);
+
+  /* Solid Brushed-Brass Corner Guards on Bottom Board */
+  const cornerGeo=buildBrassCornerGeo(0.008);
+  const botC1=new T.Mesh(cornerGeo,brassMat);botC1.position.set(1.11,0.014,1.49);G.bookCase.add(botC1);addOutline(botC1,28);
+  const botC2=new T.Mesh(cornerGeo,brassMat);botC2.position.set(1.11,0.014,-1.49);botC2.scale.set(1,1,-1);G.bookCase.add(botC2);addOutline(botC2,28);
+
+  /* Curved Hardcover Spine + 4 Raised Ribs + Gold Foil Bands + Title Label + Ribbon Bookmark */
+  const spineGroup=new T.Group();spineGroup.position.set(-1.065,0.205,0);
+  const spineMesh=new T.Mesh(buildSpineGeo(0.383,2.97),spineMat);
+  spineMesh.castShadow=spineMesh.receiveShadow=true;spineGroup.add(spineMesh);addOutline(spineMesh,28);
+
+  const spineLabel=new T.Mesh(buildSpineLabelGeo(0.383,2.97),spineLabelMat);
+  spineGroup.add(spineLabel);
+
+  [-1.08,-0.62,0.62,1.08].forEach(rz=>{
+    const ribCurve=new T.QuadraticBezierCurve3(new T.Vector3(0.006,0.184,rz),new T.Vector3(-0.095,0,rz),new T.Vector3(0.006,-0.184,rz));
+    const rib=new T.Mesh(new T.TubeGeometry(ribCurve,10,0.013,8,false),spineMat);
+    spineGroup.add(rib);
+    const foilCurve=new T.QuadraticBezierCurve3(new T.Vector3(0.004,0.184,rz+0.022),new T.Vector3(-0.097,0,rz+0.022),new T.Vector3(0.004,-0.184,rz+0.022));
+    const foilBand=new T.Mesh(new T.TubeGeometry(foilCurve,10,0.005,6,false),brassMat);
+    spineGroup.add(foilBand);
+  });
+
+  /* Woven Headband & Tailband */
+  const hbMat=new T.MeshStandardMaterial({color:0x7A1C1C,roughness:.8});
+  [-1.445,1.445].forEach(hz=>{
+    const hb=new T.Mesh(new T.CylinderGeometry(0.018,0.018,0.28,8),hbMat);
+    hb.position.set(0.02,0,hz);spineGroup.add(hb);
+  });
+  G.bookCase.add(spineGroup);
+
+  /* Silk Ribbon Bookmark with Brushed-Brass Aglet */
+  const ribCurve=new T.CatmullRomCurve3([new T.Vector3(0.55,0.22,1.44),new T.Vector3(0.58,0.12,1.48),new T.Vector3(0.60,0.022,1.52)]);
+  const ribbon=new T.Mesh(new T.TubeGeometry(ribCurve,12,0.012,6,false),hbMat);
+  ribbon.scale.set(1.5,0.35,1);G.bookCase.add(ribbon);
+  const aglet=new T.Mesh(new T.CylinderGeometry(0.011,0.011,0.038,10),brassMat);
+  aglet.rotation.x=Math.PI/2.8;aglet.position.set(0.605,0.014,1.535);G.bookCase.add(aglet);
+
+  /* ---------- LAYER 5: CONTROL PCB & HALL-EFFECT FEEDBACK BOARD (Inside Book Bay) ---------- */
+  const pcbMat=new T.MeshStandardMaterial({map:pcbTex,roughness:.35,metalness:.22});
+  const pcbBoard=new T.Mesh(new T.CylinderGeometry(0.68,0.68,0.026,48),pcbMat);
+  pcbBoard.position.y=0.135;pcbBoard.castShadow=pcbBoard.receiveShadow=true;
+  G.pcb.add(pcbBoard);addOutline(pcbBoard,28);
+
+  const epoxyMat=new T.MeshStandardMaterial({color:0x181a1f,roughness:.4,metalness:.1});
+  const capBlueMat=new T.MeshStandardMaterial({color:0x1e60a8,roughness:.35,metalness:.25});
+  const smdTanMat=new T.MeshStandardMaterial({color:0xc9a875,roughness:.45,metalness:.1});
+
+  const hallCenter=new T.Mesh(new T.BoxGeometry(0.08,0.032,0.08),epoxyMat);
+  hallCenter.position.set(0,0.164,0);G.pcb.add(hallCenter);addOutline(hallCenter,25);
+  [[0.15,0],[0,0.15]].forEach(([hx,hz])=>{
+    const h=new T.Mesh(new T.BoxGeometry(0.052,0.022,0.038),epoxyMat);
+    h.position.set(hx,0.159,hz);G.pcb.add(h);
+  });
+
+  const mcu=new T.Mesh(new T.BoxGeometry(0.15,0.028,0.15),epoxyMat);
+  mcu.position.set(0.26,0.162,0.20);G.pcb.add(mcu);addOutline(mcu,25);
+  const mcuPins=new T.Mesh(new T.BoxGeometry(0.18,0.011,0.18),steelMat);
+  mcuPins.position.set(0.26,0.152,0.20);G.pcb.add(mcuPins);
+
+  for(let i=0;i<4;i++){
+    const a=i/4*Math.PI*2+Math.PI/8,r=0.43;
+    const mos=new T.Mesh(new T.BoxGeometry(0.09,0.032,0.08),epoxyMat);
+    mos.position.set(Math.cos(a)*r,0.164,Math.sin(a)*r);mos.rotation.y=-a;G.pcb.add(mos);addOutline(mos,25);
+    const tab=new T.Mesh(new T.BoxGeometry(0.10,0.012,0.038),brassMat);
+    tab.position.set(Math.cos(a)*(r+0.042),0.154,Math.sin(a)*(r+0.042));tab.rotation.y=-a;G.pcb.add(tab);
+  }
+
+  [[-0.34,0.25],[-0.42,0.13]].forEach(([cxp,czp])=>{
+    const cap=new T.Mesh(new T.CylinderGeometry(0.046,0.046,0.068,18),capBlueMat);
+    cap.position.set(cxp,0.182,czp);G.pcb.add(cap);addOutline(cap,28);
+    const top=new T.Mesh(new T.CylinderGeometry(0.040,0.040,0.007,18),steelMat);
+    top.position.set(cxp,0.217,czp);G.pcb.add(top);
+  });
+  const trimpot=new T.Mesh(new T.BoxGeometry(0.08,0.052,0.08),capBlueMat);
+  trimpot.position.set(-0.25,0.174,-0.32);G.pcb.add(trimpot);addOutline(trimpot,25);
+  const screw=new T.Mesh(new T.CylinderGeometry(0.016,0.016,0.012,12),brassMat);
+  screw.position.set(-0.25,0.204,-0.32);G.pcb.add(screw);
+
+  const choke=new T.Mesh(new T.BoxGeometry(0.10,0.05,0.10),new T.MeshStandardMaterial({color:0x2b2d33,roughness:.6,metalness:.3}));
+  choke.position.set(0.30,0.173,-0.26);G.pcb.add(choke);addOutline(choke,25);
+
+  for(let i=0;i<8;i++){
+    const a=i/8*Math.PI*2;
+    const smd=new T.Mesh(new T.BoxGeometry(0.038,0.014,0.020),smdTanMat);
+    smd.position.set(Math.cos(a)*0.25,0.155,Math.sin(a)*0.25);smd.rotation.y=-a;G.pcb.add(smd);
+  }
+  const jst=new T.Mesh(new T.BoxGeometry(0.095,0.038,0.05),new T.MeshStandardMaterial({color:0xede6d8,roughness:.5}));
+  jst.position.set(0,0.166,-0.50);G.pcb.add(jst);
+
+  /* ---------- LAYER 4: COPPER ELECTROMAGNETIC LEVITATION COIL (Inside Book Bay) ---------- */
+  const ferriteMat=new T.MeshStandardMaterial({color:0x26282d,roughness:.65,metalness:.45});
+  const fr4Mat=new T.MeshStandardMaterial({color:0xb58d4c,roughness:.45,metalness:.15});
+  const copperMat=new T.MeshStandardMaterial({map:copperTex,color:0xe07e45,roughness:.24,metalness:.92});
+
+  const bobbinBot=new T.Mesh(new T.CylinderGeometry(0.57,0.57,0.014,48,1,false),fr4Mat);
+  bobbinBot.position.y=0.222;G.coil.add(bobbinBot);addOutline(bobbinBot,28);
+  const bobbinTop=new T.Mesh(new T.CylinderGeometry(0.57,0.57,0.014,48,1,false),fr4Mat);
+  bobbinTop.position.y=0.308;G.coil.add(bobbinTop);addOutline(bobbinTop,28);
+
+  const ferritePole=new T.Mesh(new T.CylinderGeometry(0.22,0.22,0.096,32),ferriteMat);
+  ferritePole.position.y=0.265;ferritePole.castShadow=true;G.coil.add(ferritePole);addOutline(ferritePole,28);
+
+  const coilBody=new T.Mesh(new T.CylinderGeometry(0.54,0.54,0.072,48),copperMat);
+  coilBody.position.y=0.265;coilBody.castShadow=true;G.coil.add(coilBody);addOutline(coilBody,28);
+
+  for(let i=0;i<4;i++){
+    const turn=new T.Mesh(new T.TorusGeometry(0.538,0.010,10,64),copperMat);
+    turn.rotation.x=Math.PI/2;turn.position.y=0.238+i*0.018;G.coil.add(turn);
+  }
+  [-0.028,0.028].forEach(lx=>{
+    const curve=new T.CatmullRomCurve3([new T.Vector3(lx,0.225,-0.52),new T.Vector3(lx,0.19,-0.54),new T.Vector3(lx,0.155,-0.50)]);
+    const lead=new T.Mesh(new T.TubeGeometry(curve,12,0.008,8,false),copperMat);
+    G.coil.add(lead);
+  });
+
+  /* ---------- LAYER 3: TOP HARDCOVER LID, BRASS CORNERS & NFC SHIELD ---------- */
+  const frontGeo=buildBookBoardGeo(2.18,2.98,0.042);
+  const frontBoard=new T.Mesh(frontGeo,[coverMat,endpaperMat,clothMat]);
+  frontBoard.position.set(0.02,0.376,0);frontBoard.castShadow=frontBoard.receiveShadow=true;
+  G.cover.add(frontBoard);addOutline(frontBoard,32);
+
+  /* Solid Brushed-Brass Corner Guards on Top Board */
+  const topC1=new T.Mesh(cornerGeo,brassMat);topC1.position.set(1.11,0.399,1.49);G.cover.add(topC1);addOutline(topC1,28);
+  const topC2=new T.Mesh(cornerGeo,brassMat);topC2.position.set(1.11,0.399,-1.49);topC2.scale.set(1,1,-1);G.cover.add(topC2);addOutline(topC2,28);
+
+  /* Flush Top Cover Brass Alignment Ring */
+  const topTargetRing=new T.Mesh(new T.RingGeometry(0.18,0.20,40),brassMat);
+  topTargetRing.rotation.x=-Math.PI/2;topTargetRing.position.set(0.02,0.3985,0.08);
+  G.cover.add(topTargetRing);
+
+  /* Underside Recessed NFC Pass-Through Plate & Optional Coil-Window Cutout */
+  const nfcGroup=new T.Group();nfcGroup.position.set(0,0.354,0);
+  const nfcBezel=new T.Mesh(new T.RingGeometry(0.47,0.52,48),brassMat);
+  nfcBezel.rotation.x=Math.PI/2;nfcGroup.add(nfcBezel);
+  const nfcDisc=new T.Mesh(new T.CircleGeometry(0.47,48),new T.MeshStandardMaterial({map:nfcTex,roughness:.35,metalness:.35}));
+  nfcDisc.rotation.x=Math.PI/2;nfcDisc.position.y=-0.001;nfcGroup.add(nfcDisc);
+  SREG.nfcPlate=nfcDisc;
+
+  const coilWin=new T.Mesh(new T.RingGeometry(0.24,0.47,48),new T.MeshStandardMaterial({color:0x1b1c20,roughness:.3,transparent:true,opacity:.55,side:T.DoubleSide}));
+  coilWin.rotation.x=Math.PI/2;coilWin.position.y=-0.001;coilWin.visible=false;nfcGroup.add(coilWin);
+  SREG.nfcCutout=coilWin;
+  G.cover.add(nfcGroup);
+
+  /* ---------- LAYER 2: MAGNETIC FIELD & HALL-SENSOR FLUX ZONE ---------- */
+  RM=new T.MeshStandardMaterial({color:0x222222,emissive:0xffffff,emissiveIntensity:1.1,metalness:.7,roughness:.3,transparent:true,opacity:.22});
+  const eqRing=new T.Mesh(new T.TorusGeometry(0.60,0.012,12,72),RM);
+  eqRing.rotation.x=Math.PI/2;eqRing.position.y=0.92;G.flux.add(eqRing);SREG.halos.push(eqRing);
+
+  for(let i=0;i<3;i++){
+    const rMat=new T.MeshBasicMaterial({color:0x88d8ff,transparent:true,opacity:0});
+    const fr=new T.Mesh(new T.TorusGeometry(0.46+i*0.14,0.009,10,64),rMat);
+    fr.rotation.x=Math.PI/2;fr.position.y=0.77+i*0.15;
+    fr.userData.baseY=fr.position.y;fr.userData.idx=i;
+    G.flux.add(fr);SREG.fluxRings.push(fr);
+  }
+  for(let i=0;i<6;i++){
+    const a=i/6*Math.PI*2;
+    const pts=[
+      new T.Vector3(Math.cos(a)*0.22,0.59,Math.sin(a)*0.22),
+      new T.Vector3(Math.cos(a)*0.72,0.89,Math.sin(a)*0.72),
+      new T.Vector3(Math.cos(a)*0.30,1.22,Math.sin(a)*0.30)
+    ];
+    const fMat=new T.MeshBasicMaterial({color:0xffd578,transparent:true,opacity:0});
+    const arc=new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts),20,0.008,6,false),fMat);
+    G.flux.add(arc);SREG.fluxArcs.push(arc);
+  }
+
+  ok=true;
+}catch(e){$('#fb').hidden=false;}
+
+/* 2. State */
+let cur={...B[0],pal:[...B[0].pal]};
+
+/* Shared Internal Neodymium N52 Magnet Core & Brass Weight-Balance Ring */
+function addMagnetCore(g,yPos=-0.28){
+  const coreGrp=new T.Group();coreGrp.position.y=yPos;
+  const n52Mat=new T.MeshStandardMaterial({color:0xd8dde6,metalness:0.95,roughness:0.16});
+  const collarMat=new T.MeshStandardMaterial({color:0xd6a648,metalness:0.94,roughness:0.24});
+  const mag=new T.Mesh(new T.CylinderGeometry(0.145,0.145,0.055,28),n52Mat);
+  coreGrp.add(mag);
+  const ring=new T.Mesh(new T.TorusGeometry(0.17,0.022,12,32),collarMat);
+  ring.rotation.x=Math.PI/2;coreGrp.add(ring);
+  const poleMark=new T.Mesh(new T.RingGeometry(0.06,0.085,24),new T.MeshBasicMaterial({color:0x7A1C1C,side:T.DoubleSide}));
+  poleMark.rotation.x=Math.PI/2;poleMark.position.y=-0.029;coreGrp.add(poleMark);
+  g.add(coreGrp);
+}
+
+/* 3. Bespoke Symbolic Levitating Object Builder (Cutaway style) */
+function mkHeroObject(sh,mat,col){
+  const g=new T.Group(),c=new T.Color(col);
+  const Pm={
+    chrome:{color:0xe8edf4},
+    gold:{color:0xe2b14b},
+    obsidian:{color:0x14141c},
+    amber:{color:c},
+    ivory:{color:0xf3ebd8}
+  };
+  const mkM=(opts={})=>new T.MeshToonMaterial({
+    color:opts.color??Pm[mat].color,
+    gradientMap:toonGrad,
+    emissive:opts.emissive??c,
+    emissiveIntensity:0.18,
+    flatShading:!!opts.flatShading
+  });
+  const m=mkM({flatShading:['monolith','platonic','asteroid'].includes(sh)});
+  const mBrass=new T.MeshToonMaterial({color:0xe5b84b,gradientMap:toonGrad});
+  const mGlow=new T.MeshStandardMaterial({color:0x111111,emissive:c,emissiveIntensity:2.0});
+
+  const add=(geo,y=0,mm=m)=>{
+    const o=new T.Mesh(geo,mm);o.position.y=y;o.castShadow=true;g.add(o);
+    const ed=new T.LineSegments(new T.EdgesGeometry(geo,28),new T.LineBasicMaterial({color:0x15110e,transparent:true,opacity:.85}));
+    o.add(ed);
+    return o;
+  };
+
+  let magY=-0.34;
+  if(sh==='monolith'){
+    const mono=add(new T.OctahedronGeometry(0.42),0.04);mono.scale.set(0.68,1.55,0.68);
+    const colRing=add(new T.TorusGeometry(0.44,0.018,12,56),0,mBrass);colRing.rotation.x=Math.PI/2.5;
+    add(new T.CylinderGeometry(0.20,0.23,0.06,8),-0.42,mBrass);
+    magY=-0.45;
+  }else if(sh==='eye'){
+    add(new T.SphereGeometry(0.38,40,28),0);
+    const iris=add(new T.SphereGeometry(0.16,24,16),0,mGlow);iris.position.z=0.31;
+    const pup=add(new T.SphereGeometry(0.075,18,14),0,new T.MeshStandardMaterial({color:0x050506,roughness:.2}));pup.position.z=0.42;
+    const gimb=add(new T.TorusGeometry(0.49,0.022,14,64),0,mBrass);gimb.rotation.x=Math.PI/2;
+    const gimb2=add(new T.TorusGeometry(0.55,0.015,12,64),0,mBrass);gimb2.rotation.y=Math.PI/3;
+    magY=-0.39;
+  }else if(sh==='wave'){
+    const gm=new T.SphereGeometry(0.41,64,48),p=gm.attributes.position,v=new T.Vector3();
+    for(let i=0;i<p.count;i++){
+      v.fromBufferAttribute(p,i);
+      v.multiplyScalar(1+0.13*Math.sin(v.x*10+v.y*5)*Math.cos(v.z*9-v.y*4));
+      p.setXYZ(i,v.x,v.y,v.z);
+    }
+    gm.computeVertexNormals();add(gm,0);
+    const halo=add(new T.TorusGeometry(0.54,0.012,12,64),-0.05,mGlow);halo.rotation.x=Math.PI/2;
+    magY=-0.41;
+  }else if(sh==='sovereignRing'){
+    const band=add(new T.TorusGeometry(0.39,0.11,28,72),0);band.scale.set(1,1,1.35);band.rotation.x=Math.PI/2;
+    const rune=add(new T.TorusGeometry(0.39,0.022,12,72),0,mGlow);rune.rotation.x=Math.PI/2;
+    add(new T.OctahedronGeometry(0.11),0,mGlow);
+    magY=-0.20;
+  }else if(sh==='chronometer'){
+    const body=add(new T.CylinderGeometry(0.38,0.38,0.13,40),0);body.rotation.x=Math.PI/2;
+    const dial=add(new T.CircleGeometry(0.33,40),0,new T.MeshStandardMaterial({map:watchTex,roughness:.3}));dial.position.z=0.072;
+    add(new T.CylinderGeometry(0.05,0.05,0.12,14),0.41,mBrass);
+    const bow=add(new T.TorusGeometry(0.10,0.018,10,28),0.50,mBrass);bow.scale.z=0.6;
+    magY=-0.39;
+  }else if(sh==='armillary'){
+    add(new T.SphereGeometry(0.17,32,24),0,new T.MeshStandardMaterial({color:0x141316,metalness:.6,roughness:.15}));
+    const r1=add(new T.TorusGeometry(0.31,0.022,12,56),0,mBrass);r1.name='gyro1';
+    const r2=add(new T.TorusGeometry(0.40,0.020,12,56),0,m);r2.rotation.x=Math.PI/3;r2.name='gyro2';
+    const r3=add(new T.TorusGeometry(0.49,0.022,12,56),0,mBrass);r3.rotation.y=Math.PI/2;r3.name='gyro3';
+    magY=-0.49;
+  }else if(sh==='platonic'){
+    add(new T.IcosahedronGeometry(0.28,0),0);
+    const cageGeo=new T.EdgesGeometry(new T.DodecahedronGeometry(0.47,0));
+    const cage=new T.LineSegments(cageGeo,new T.LineBasicMaterial({color:0xe5b856}));g.add(cage);
+    const baseR=add(new T.TorusGeometry(0.34,0.016,10,48),-0.34,mBrass);baseR.rotation.x=Math.PI/2;
+    magY=-0.39;
+  }else if(sh==='loupe'){
+    add(new T.TorusGeometry(0.36,0.045,16,48),0.05,mBrass);
+    const lens=add(new T.SphereGeometry(0.33,32,24),0.05,new T.MeshPhysicalMaterial({color:0xfff6e5,roughness:.05,metalness:.05,transparent:true,opacity:.45,clearcoat:1}));
+    lens.scale.z=0.28;
+    add(new T.CylinderGeometry(0.04,0.055,0.40,16),-0.36,new T.MeshStandardMaterial({color:0x4b2a16,roughness:.45}));
+    add(new T.ConeGeometry(0.11,0.22,6),0.05,mGlow);
+    magY=-0.52;
+  }else if(sh==='cryptex'){
+    for(let k=-1;k<=1;k++){
+      const ring=add(new T.CylinderGeometry(0.26,0.26,0.13,12),k*0.145,k===0?mBrass:m);
+      ring.name='cring'+k;
+    }
+    const shaft=add(new T.CylinderGeometry(0.045,0.012,0.88,6),0,mBrass);shaft.rotation.z=Math.PI;
+    add(new T.BoxGeometry(0.34,0.035,0.05),0.36,mBrass);
+    magY=-0.45;
+  }else if(sh==='asteroid'){
+    const rockGeo=new T.DodecahedronGeometry(0.36,1),rp=rockGeo.attributes.position,rv=new T.Vector3();
+    for(let i=0;i<rp.count;i++){rv.fromBufferAttribute(rp,i);rv.multiplyScalar(1+0.09*Math.sin(rv.x*7+rv.z*5));rp.setXYZ(i,rv.x,rv.y,rv.z);}
+    rockGeo.computeVertexNormals();add(rockGeo,-0.06);
+    add(new T.CylinderGeometry(0.015,0.015,0.22,8),0.28,new T.MeshStandardMaterial({color:0x2b5c34,roughness:.6}));
+    add(new T.IcosahedronGeometry(0.085,1),0.41,new T.MeshStandardMaterial({color:0xc91d2b,emissive:0x600c12,roughness:.35}));
+    const cloche=add(new T.CylinderGeometry(0.13,0.14,0.28,24,1,true),0.35,new T.MeshPhysicalMaterial({color:0xffffff,transparent:true,opacity:.22,roughness:.05,clearcoat:1,side:T.DoubleSide}));
+    cloche.castShadow=false;
+    magY=-0.40;
+  }else if(sh==='blade'){
+    const bl=add(new T.ConeGeometry(0.24,0.72,4),0.04);bl.rotation.x=Math.PI;bl.scale.set(1.2,1,0.22);
+    add(new T.BoxGeometry(0.46,0.045,0.06),0.40,mBrass);
+    add(new T.CylinderGeometry(0.016,0.016,0.42,10),0.56,mBrass);
+    magY=-0.36;
+  }else if(sh==='crescent'){
+    const moon=add(new T.TorusGeometry(0.37,0.105,20,56,Math.PI*1.45),0);moon.rotation.z=Math.PI*0.28;
+    const star=add(new T.OctahedronGeometry(0.14,0),0.02,new T.MeshStandardMaterial({color:0x101016,emissive:c,emissiveIntensity:.65,metalness:.85,roughness:.12}));
+    star.position.x=0.10;
+    magY=-0.42;
+  }else if(sh==='knot'){
+    add(new T.TorusKnotGeometry(0.28,0.095,120,16,2,3),0);
+    magY=-0.38;
+  }else{
+    add(new T.SphereGeometry(0.40,48,32),0);
+    magY=-0.40;
+  }
+
+  addMagnetCore(g,magY);
+  return g;
+}
+
+function buildArt(){
+  if(!ok)return;
+  if(G.obj){
+    G.art.remove(G.obj);
+    G.obj.traverse(o=>{o.geometry&&o.geometry.dispose();if(o.material&&o.material.map!==watchTex)o.material.dispose&&o.material.dispose();});
+  }
+  G.obj=mkHeroObject(cur.sh,cur.mat,cur.col);
+  G.obj.position.y=1.48;
+  G.art.add(G.obj);
+  RM.emissive.set(cur.col);
+  PL.color.set(cur.col);
+}
+
+/* 4. Dynamic Bespoke Cover + Foil Emboss + Roughness + Spine Texture Generator */
+function drawMotif(x,w,h,motif,ac,fg,isFoil){
+  x.save();
+  const cxp=w/2,cyp=740;
+  const stroke=(col,lw)=>{x.strokeStyle=isFoil?'#ffffff':col;x.lineWidth=lw;};
+  const fill=(col)=>{x.fillStyle=isFoil?'#ffffff':col;};
+
+  if(motif==='georgian-sun'){
+    /* Borjgali-inspired Golden Age 7-wing solar geometry & vine rosette */
+    stroke(ac,4);x.beginPath();x.arc(cxp,cyp,212,0,7);x.stroke();
+    stroke(ac,2.5);x.beginPath();x.arc(cxp,cyp,190,0,7);x.stroke();
+    for(let i=0;i<7;i++){
+      const a=i/7*Math.PI*2-Math.PI/2;
+      x.save();x.translate(cxp,cyp);x.rotate(a);
+      stroke(ac,4.5);x.beginPath();x.moveTo(0,0);x.quadraticCurveTo(95,-55,172,-12);x.stroke();
+      fill(ac);x.beginPath();x.arc(176,-10,7,0,7);x.fill();
+      x.restore();
+    }
+  }else if(motif==='caucasus-arch'){
+    /* Svetitskhoveli stone-carved arch & Caucasian peaks */
+    stroke(ac,4);
+    x.beginPath();x.moveTo(150,900);x.lineTo(150,645);x.quadraticCurveTo(cxp,495,w-150,645);x.lineTo(w-150,900);x.stroke();
+    stroke(fg,2.5);
+    x.beginPath();x.moveTo(185,875);x.lineTo(185,660);x.quadraticCurveTo(cxp,530,w-185,660);x.lineTo(w-185,875);x.stroke();
+    stroke(ac,3);
+    x.beginPath();x.moveTo(190,855);x.lineTo(350,700);x.lineTo(445,785);x.lineTo(545,655);x.lineTo(665,775);x.lineTo(820,855);x.stroke();
+  }else if(motif==='colchis-fleece'){
+    /* Ancient Colchis Golden Fleece spiral & Black Sea waves */
+    stroke(ac,4);
+    for(let k=-3;k<=3;k++){
+      x.beginPath();
+      for(let px=140;px<=w-140;px+=12){
+        const py=cyp+k*30+Math.sin(px*.022+k*.5)*20;
+        px===140?x.moveTo(px,py):x.lineTo(px,py);
+      }
+      x.stroke();
+    }
+    stroke(ac,3.5);
+    for(let s=-1;s<=1;s+=2){
+      x.beginPath();x.arc(cxp+s*185,cyp-150,42,0,Math.PI*1.65);x.stroke();
+      x.beginPath();x.arc(cxp+s*185,cyp+150,42,Math.PI*.35,Math.PI*2);x.stroke();
+    }
+  }else if(motif==='dune-sun'){
+    for(let r=230;r>=110;r-=40){stroke(ac,4);x.beginPath();x.arc(cxp,cyp-20,r,0,7);x.stroke();}
+    stroke(ac,3);
+    [820,865,910].forEach((yy,i)=>{
+      x.beginPath();x.moveTo(100,yy);x.quadraticCurveTo(w*(0.3+i*.15),yy-45,w-100,yy+10);x.stroke();
+    });
+  }else if(motif==='noir-eye'){
+    if(!isFoil){x.fillStyle='rgba(255,40,40,0.18)';x.fillRect(90,560,w-180,360);}
+    stroke(ac,6);
+    x.beginPath();x.moveTo(220,cyp);x.quadraticCurveTo(cxp,cyp-150,w-220,cyp);x.quadraticCurveTo(cxp,cyp+150,220,cyp);x.stroke();
+    stroke(fg,3);x.strokeRect(140,560,w-280,360);
+  }else if(motif==='ocean-wave'){
+    stroke(ac,3);
+    for(let k=-4;k<=4;k++){
+      x.beginPath();
+      for(let px=120;px<=w-120;px+=12){
+        const py=cyp+k*26+Math.sin(px*.018+k*.6)*24;
+        px===120?x.moveTo(px,py):x.lineTo(px,py);
+      }
+      x.stroke();
+    }
+  }else if(motif==='mythic-ring'){
+    stroke(ac,8);x.beginPath();x.arc(cxp,cyp,175,0,7);x.stroke();
+    stroke(ac,2.5);x.beginPath();x.arc(cxp,cyp,205,0,7);x.stroke();
+    [0,Math.PI/2,Math.PI,Math.PI*1.5].forEach(a=>{
+      const px=cxp+Math.cos(a)*205,py=cyp+Math.sin(a)*205;
+      fill(ac);x.beginPath();x.arc(px,py,11,0,7);x.fill();
+    });
+  }else if(motif==='victorian-card'){
+    stroke(ac,3);
+    for(let i=0;i<16;i++){
+      const a=i/16*Math.PI*2;
+      x.beginPath();x.moveTo(cxp+Math.cos(a)*95,cyp+Math.sin(a)*95);x.lineTo(cxp+Math.cos(a)*225,cyp+Math.sin(a)*225);x.stroke();
+    }
+    [[140,560],[w-140,560],[140,920],[w-140,920]].forEach(([dx,dy])=>{
+      fill(ac);x.beginPath();x.moveTo(dx,dy-24);x.lineTo(dx+18,dy);x.lineTo(dx,dy+24);x.lineTo(dx-18,dy);x.fill();
+    });
+  }else if(motif==='roman-laurel'){
+    stroke(ac,4);
+    for(let s=-1;s<=1;s+=2){
+      for(let i=0;i<9;i++){
+        const a=-Math.PI*.42+i*0.18;
+        const lx=cxp+s*Math.cos(a)*190,ly=cyp+Math.sin(a)*190;
+        x.save();x.translate(lx,ly);x.rotate(s*(a+0.4));
+        x.beginPath();x.ellipse(0,0,22,9,0,0,7);x.stroke();x.restore();
+      }
+    }
+  }else if(motif==='aegean-geo'){
+    stroke(ac,3.5);
+    const pts=[];for(let i=0;i<6;i++){const a=i/6*Math.PI*2-Math.PI/2;pts.push([cxp+Math.cos(a)*195,cyp+Math.sin(a)*195]);}
+    x.beginPath();pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1]));x.closePath();x.stroke();
+    for(let i=0;i<6;i++)for(let j=i+1;j<6;j++){x.beginPath();x.moveTo(pts[i][0],pts[i][1]);x.lineTo(pts[j][0],pts[j][1]);x.stroke();}
+  }else if(motif==='baker-street'){
+    stroke(ac,3);x.setLineDash([8,10]);
+    for(let r=130;r<=230;r+=32){x.beginPath();x.arc(cxp,cyp,r,0,7);x.stroke();}
+    x.setLineDash([]);
+    stroke(ac,4);x.beginPath();x.moveTo(cxp+135,cyp+135);x.lineTo(cxp+230,cyp+230);x.stroke();
+  }else if(motif==='art-deco'){
+    stroke(ac,3);
+    for(let i=-4;i<=4;i++){
+      x.beginPath();x.moveTo(cxp,cyp+240);x.lineTo(cxp+i*62,cyp-210);x.stroke();
+    }
+    stroke(ac,5);x.strokeRect(160,550,w-320,380);
+  }else if(motif==='starlight-fable'){
+    fill(ac);
+    [[220,580,14],[790,590,12],[260,910,10],[770,880,15],[180,740,8],[840,730,9]].forEach(([sx,sy,sr])=>{
+      x.beginPath();x.moveTo(sx,sy-sr);x.lineTo(sx+sr*.3,sy-sr*.3);x.lineTo(sx+sr,sy);x.lineTo(sx+sr*.3,sy+sr*.3);
+      x.lineTo(sx,sy+sr);x.lineTo(sx-sr*.3,sy+sr*.3);x.lineTo(sx-sr,sy);x.lineTo(sx-sr*.3,sy-sr*.3);x.closePath();x.fill();
+    });
+  }else if(motif==='russian-woodcut'){
+    stroke(fg,5);x.strokeRect(110,545,w-220,390);
+    stroke(ac,4);x.beginPath();x.arc(cxp,cyp-150,260,Math.PI*.25,Math.PI*.75);x.stroke();
+  }else{
+    stroke(ac,4);x.beginPath();x.arc(cxp,cyp,190,Math.PI*.15,Math.PI*1.35);x.stroke();
+    for(let i=0;i<6;i++){const a=i/6*Math.PI*2;fill(ac);x.beginPath();x.arc(cxp+Math.cos(a)*210,cyp+Math.sin(a)*210,6,0,7);x.fill();}
+  }
+  x.restore();
+}
+
+function drawCover(){
+  const w=1024,h=1408,[c1,c2,fg,cloth]=cur.pal,ac=cur.col;
+  let g=cx.createLinearGradient(0,0,w,h);g.addColorStop(0,c1);g.addColorStop(1,c2);cx.fillStyle=g;cx.fillRect(0,0,w,h);
+  cx.fillStyle='rgba(255,255,255,0.018)';for(let y=0;y<h;y+=4)cx.fillRect(0,y,w,1);
+  cx.fillStyle='rgba(0,0,0,0.03)';for(let x=0;x<w;x+=4)cx.fillRect(x,0,1,h);
+  g=cx.createRadialGradient(w/2,740,40,w/2,740,500);g.addColorStop(0,ac+'48');g.addColorStop(1,'#0000');cx.fillStyle=g;cx.fillRect(0,0,w,h);
+
+  const f=cx.createLinearGradient(0,0,w,h);f.addColorStop(0,ac);f.addColorStop(.5,'#fff2c6');f.addColorStop(1,ac);
+  cx.strokeStyle=f;cx.fillStyle=f;
+  cx.lineWidth=11;cx.strokeRect(48,48,w-96,h-96);
+  cx.lineWidth=3;cx.strokeRect(72,72,w-144,h-144);
+  [[72,72],[w-72,72],[72,h-72],[w-72,h-72]].forEach(([a,b])=>{
+    cx.beginPath();cx.moveTo(a,b-18);cx.lineTo(a+18,b);cx.lineTo(a,b+18);cx.lineTo(a-18,b);cx.fill();
+  });
+
+  drawMotif(cx,w,h,cur.motif,ac,fg,false);
+
+  cx.strokeStyle=f;cx.lineWidth=4;
+  [168,128,88].forEach((r,i)=>{cx.setLineDash(i===1?[14,12]:[]);cx.beginPath();cx.arc(w/2,740,r,0,7);cx.stroke();});
+  cx.setLineDash([]);
+  cx.lineWidth=2;cx.beginPath();cx.moveTo(w/2-190,740);cx.lineTo(w/2+190,740);cx.moveTo(w/2,550);cx.lineTo(w/2,930);cx.stroke();
+  cx.beginPath();cx.arc(w/2,740,22,0,7);cx.fill();
+
+  cx.textAlign='center';cx.fillStyle=fg;cx.font='600 24px Inter,sans-serif';
+  cx.fillText((cur.genre?cur.genre.toUpperCase()+' · ':'')+(cur.era?cur.era+' · ':'')+'LITERARY EDITION',w/2,138);
+
+  const wrap=(t,mx)=>{const L=[];let l='';t.split(' ').forEach(s=>{const n=l?l+' '+s:s;if(cx.measureText(n).width>mx&&l){L.push(l);l=s}else l=n});L.push(l);return L};
+  let fs=114,L;
+  for(;fs>46;fs-=6){
+    cx.font=`700 ${fs}px "Cormorant Garamond",Georgia,serif`;
+    L=wrap(cur.t,w-210);
+    if(L.length*fs*1.04<=260&&Math.max(...L.map(s=>cx.measureText(s).width))<w-190)break;
+  }
+  L.forEach((s,i)=>cx.fillText(s,w/2,235+i*fs*1.04));
+
+  cx.fillStyle=f;cx.fillRect(w/2-90,486,180,3);
+  cx.fillStyle=fg;cx.font='500 20px Inter,sans-serif';cx.fillText('MAGNETIC LEVITATION TARGET',w/2,975);
+
+  let as=68;do{cx.font=`italic 600 ${as}px "Cormorant Garamond",Georgia,serif`;as-=4}while(cx.measureText(cur.a).width>w-200&&as>30);
+  cx.fillText(cur.a,w/2,1115);
+
+  cx.font='500 21px Inter,sans-serif';cx.fillText('Nº 26 · INTEGRATED LUXURY FOLIO',w/2,h-115);
+
+  /* Emboss Bump Map */
+  ebCx.fillStyle='#242424';ebCx.fillRect(0,0,w,h);
+  ebCx.strokeStyle='#ffffff';ebCx.fillStyle='#ffffff';
+  ebCx.lineWidth=11;ebCx.strokeRect(48,48,w-96,h-96);
+  ebCx.lineWidth=3;ebCx.strokeRect(72,72,w-144,h-144);
+  drawMotif(ebCx,w,h,cur.motif,'#ffffff','#ffffff',true);
+  ebCx.lineWidth=4;[168,128,88].forEach((r,i)=>{ebCx.setLineDash(i===1?[14,12]:[]);ebCx.beginPath();ebCx.arc(w/2,740,r,0,7);ebCx.stroke();});
+  ebCx.setLineDash([]);ebCx.beginPath();ebCx.arc(w/2,740,22,0,7);ebCx.fill();
+  ebCx.textAlign='center';ebCx.font=`700 ${fs}px "Cormorant Garamond",Georgia,serif`;
+  L.forEach((s,i)=>ebCx.fillText(s,w/2,235+i*fs*1.04));
+  ebCx.font=`italic 600 ${as}px "Cormorant Garamond",Georgia,serif`;ebCx.fillText(cur.a,w/2,1115);
+
+  /* Roughness Map */
+  rgCx.fillStyle='#dedede';rgCx.fillRect(0,0,512,704);
+  rgCx.save();rgCx.scale(0.5,0.5);
+  rgCx.strokeStyle='#2a2a2a';rgCx.fillStyle='#2a2a2a';
+  rgCx.lineWidth=11;rgCx.strokeRect(48,48,w-96,h-96);
+  rgCx.lineWidth=4;[168,128,88].forEach((r,i)=>{rgCx.setLineDash(i===1?[14,12]:[]);rgCx.beginPath();rgCx.arc(w/2,740,r,0,7);rgCx.stroke();});
+  rgCx.setLineDash([]);rgCx.textAlign='center';
+  rgCx.font=`700 ${fs}px "Cormorant Garamond",Georgia,serif`;
+  L.forEach((s,i)=>rgCx.fillText(s,w/2,235+i*fs*1.04));
+  rgCx.restore();
+
+  /* Spine Texture */
+  spCx.clearRect(0,0,256,1024);
+  spCx.fillStyle=cloth||c2;spCx.fillRect(0,0,256,1024);
+  spCx.strokeStyle=ac;spCx.lineWidth=6;spCx.strokeRect(18,22,220,980);
+  spCx.save();spCx.translate(128,512);spCx.rotate(Math.PI/2);
+  spCx.fillStyle=ac;spCx.textAlign='center';spCx.textBaseline='middle';
+  let sfs=54;do{spCx.font=`700 ${sfs}px "Cormorant Garamond",Georgia,serif`;sfs-=3}while(spCx.measureText(cur.t).width>390&&sfs>24);
+  spCx.fillText(cur.t,0,0);
+  spCx.restore();
+  spCx.fillStyle=fg;spCx.textAlign='center';spCx.font='600 24px Inter,sans-serif';
+  spCx.fillText('Nº 26',128,940);
+  spCx.font='500 20px "Cormorant Garamond",serif';
+  spCx.fillText(cur.a.split(' ').slice(-1)[0].toUpperCase(),128,95);
+
+  if(SREG.clothMat)SREG.clothMat.color.set(cloth||c2);
+  if(SREG.spineMat)SREG.spineMat.color.set(cloth||c2);
+  if(covTex)covTex.needsUpdate=true;
+  if(embTex)embTex.needsUpdate=true;
+  if(roughTex)roughTex.needsUpdate=true;
+  if(spineTex)spineTex.needsUpdate=true;
+}
+
+/* 5. UI Setup, Header Book Dropdown & Independent Override Controls */
+const opts=(s,o)=>$(s).innerHTML=Object.entries(o).map(([k,v])=>`<option value="${k}">${Array.isArray(v)?k:v}</option>`).join('');
+opts('#bm',{'':'Edition palette',...MOOD});
+opts('#bv',MOTIFS);
+opts('#bs',SH);
+opts('#bf',MT);
+opts('#bmot',MOTIONS);
+
+function buildBookMenu(){
+  const mkItem=(b,idx)=>`<button class="dd-item" role="menuitem" data-i="${idx}"><span class="sw" style="background:${b.col}"></span><span class="meta"><b>${b.n}</b><small>${b.a} · ${b.era}</small></span><span class="tag">${b.genre}</span></button>`;
+  const geo=B.map((b,i)=>[b,i]).filter(([b])=>b.g==='georgian').map(([b,i])=>mkItem(b,i)).join('');
+  const wrd=B.map((b,i)=>[b,i]).filter(([b])=>b.g!=='georgian').map(([b,i])=>mkItem(b,i)).join('');
+  $('#bar').innerHTML=`<div class="dd-sec">Georgian Classics</div>${geo}<div class="dd-sec">World Editions</div>${wrd}<div class="dd-sec">Bespoke</div><button class="dd-item" role="menuitem" data-i="c"><span class="sw" style="background:var(--gold)"></span><span class="meta"><b>Custom Edition ✎</b><small>Compose your own volume &amp; object</small></span><span class="tag">Studio</span></button>`;
+}
+buildBookMenu();
+
+function meta(){
+  if(cur.id==='custom'){
+    cur.on=SH[cur.sh]+' in '+MT[cur.mat].toLowerCase();
+    cur.s=`Custom pairing: "${cur.t}" suspended with a ${SH[cur.sh].toLowerCase()} (${MOTIONS[cur.motion].toLowerCase()}). Edit book or object independently.`;
+  }
+}
+function ui(){
+  meta();
+  $('#dt').textContent=cur.t;
+  $('#ds').textContent=`${cur.a} · ${cur.on}`;
+  $('#dn').textContent=cur.s;
+  $('#dg').textContent=`${cur.genre||'Custom'} · ${cur.era||'Edition'}`;
+  $('#mp').textContent=`${cur.t} + ${cur.on}`;
+  $('#bookLbl').textContent=cur.id==='custom'?(cur.t||'Custom'):(cur.n||cur.t);
+  $('#bookDot').style.background=cur.col;
+  $('#bcHex').textContent=(cur.col||'#FFB03B').toUpperCase();
+  const activeKey=cur.id==='custom'?'c':String(B.findIndex(x=>x.n===cur.n));
+  document.querySelectorAll('#bar .dd-item').forEach(b=>b.classList.toggle('on',b.dataset.i===activeKey));
+}
+function fill(){
+  $('#bt').value=cur.t;
+  $('#ba').value=cur.a;
+  $('#bv').value=cur.motif;
+  $('#bm').value='';
+  $('#bs').value=cur.sh;
+  $('#bf').value=cur.mat;
+  $('#bmot').value=cur.motion;
+  $('#bc').value=cur.col;
+  $('#bcHex').textContent=cur.col.toUpperCase();
+  $('#bnfc').value=nfcMode;
+}
+function setBook(i){
+  cur={...B[i],pal:[...B[i].pal]};
+  fill();drawCover();buildArt();ui();
+}
+
+const bookDd=$('#bookDd'),bookBtn=$('#bookBtn');
+const toggleDd=v=>{
+  const open=v===undefined?!bookDd.classList.contains('open'):v;
+  bookDd.classList.toggle('open',open);
+  bookBtn.setAttribute('aria-expanded',String(open));
+};
+bookBtn.onclick=e=>{e.stopPropagation();toggleDd();};
+document.addEventListener('click',e=>{if(!bookDd.contains(e.target))toggleDd(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')toggleDd(false);});
+
+$('#bar').onclick=e=>{
+  const btn=e.target.closest('.dd-item');if(!btn)return;
+  const i=btn.dataset.i;
+  toggleDd(false);
+  if(i==='c'){cur.id='custom';tg(true);ui();$('#bt').focus();}
+  else setBook(+i);
+};
+
+/* Independent Book Overrides vs Object Overrides */
+['bt','ba','bv','bm'].forEach(k=>$('#'+k).addEventListener('input',()=>{
+  cur.t=$('#bt').value||'Untitled';
+  cur.a=$('#ba').value||'Anonymous';
+  cur.motif=$('#bv').value;
+  if($('#bm').value)cur.pal=[...MOOD[$('#bm').value]];
+  cur.id='custom';cur.genre='Custom';cur.era='Bespoke';
+  drawCover();ui();
+}));
+['bs','bf','bmot','bc'].forEach(k=>$('#'+k).addEventListener('input',()=>{
+  cur.sh=$('#bs').value;
+  cur.mat=$('#bf').value;
+  cur.motion=$('#bmot').value;
+  cur.col=$('#bc').value;
+  cur.id='custom';
+  drawCover();buildArt();ui();
+}));
+$('#bnfc').addEventListener('change',()=>{
+  nfcMode=$('#bnfc').value;
+  if(SREG.nfcPlate&&SREG.nfcCutout){
+    SREG.nfcPlate.visible=(nfcMode==='plate');
+    SREG.nfcCutout.visible=(nfcMode==='cutout');
+  }
+});
+
+/* Camera & Exploded Controls */
+function setExp(v){
+  expanded=v;
+  $('#bx').textContent=v?'Collapse View':'Expand View';
+  $('#bx').classList.toggle('on',v);
+}
+function preset(k){
+  Object.assign(go,P[k]);
+  setExp(k==='exp');
+}
+$('#bx').onclick=()=>preset(expanded?'hero':'exp');
+
+const dr=$('#drawer'),tg=v=>{
+  dr.classList.toggle('open',v);
+  const open=dr.classList.contains('open');
+  document.body.classList.toggle('dopen',open);
+  $('#bd').classList.toggle('on',open);
+};
+$('#bd').onclick=()=>tg();$('#dc').onclick=()=>tg(false);
+if(innerWidth>900)tg(true);else tg(false);
+$('#hb').onclick=()=>document.body.classList.toggle('nohud');
+
+/* Pre-create SVG leader lines & callout pills */
+const svgNS='http://www.w3.org/2000/svg',svgEl=$('#leaders');
+const leaderPaths=[],leaderDots=[];
+const pills=K.map((k,i)=>{
+  const d=document.createElement('div');
+  d.className='pill';
+  d.innerHTML=`<i>0${i+1}</i><div><b>${LBL[i][0]}</b><small>${LBL[i][1]}</small></div>`;
+  $('#pills').appendChild(d);
+
+  const p=document.createElementNS(svgNS,'path');
+  p.setAttribute('fill','none');p.setAttribute('stroke','#C9A24B');p.setAttribute('stroke-width','1.5');
+  p.setAttribute('stroke-linecap','round');p.setAttribute('stroke-linejoin','round');
+  svgEl.appendChild(p);leaderPaths.push(p);
+
+  const c=document.createElementNS(svgNS,'circle');
+  c.setAttribute('r','3.5');c.setAttribute('fill','#C9A24B');c.setAttribute('stroke','#14110f');c.setAttribute('stroke-width','1');
+  svgEl.appendChild(c);leaderDots.push(c);
+  return d;
+});
+
+/* Orbit & Zoom Input */
+const cvs=$('#c'),ptr=new Map();let pd=0;
+const dist=()=>{const a=[...ptr.values()];return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])};
+cvs.addEventListener('pointerdown',e=>{cvs.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);if(ptr.size===2)pd=dist()});
+cvs.addEventListener('pointermove',e=>{
+  const p=ptr.get(e.pointerId);if(!p)return;
+  if(ptr.size===1){
+    go.th-=(e.clientX-p[0])*.008;
+    go.ph=cl(go.ph-(e.clientY-p[1])*.006,.22,expanded?1.76:1.58);
+  }
+  ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2){const d=dist();go.r=cl(go.r*pd/d,2.8,16);pd=d;}
+});
+['pointerup','pointercancel'].forEach(n=>cvs.addEventListener(n,e=>ptr.delete(e.pointerId)));
+cvs.addEventListener('wheel',e=>{e.preventDefault();go.r=cl(go.r*(1+e.deltaY*.001),2.8,16)},{passive:false});
+addEventListener('resize',()=>{W=innerWidth;H=innerHeight;if(ok){R.setSize(W,H);CAM.aspect=W/H;CAM.updateProjectionMatrix()}});
+
+/* Sales Brief & Reservation Modal */
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),2200)}
+$('#bc2').onclick=()=>{
+  const s=`Nº 26 Magnetic Levitation: Literary & Mythic Edition (Tier S, 9.5/10)\nPairing: ${cur.t} by ${cur.a} (${cur.genre||'Custom'}) + ${cur.on} [${MOTIONS[cur.motion]}]\nPrice $189 | Unit cost $45 | Gross margin $144 (76.2%)\nLTV expansion: NFC Book-Drop Cover Plates at $29–$49 each (audio readings, AR lore, seasonal swaps), +$58–$98 for two plates\nHardware: Luxury hollowed linen-and-brass hardcover book housing recessed copper levitation coil, Hall-effect feedback PCB, N52 magnet core & flush USB-C/DC bezel\nPilot options: 1 unit collector, 10 units retail pilot, 50 units batch`;
+  const fb=()=>{const a=document.createElement('textarea');a.value=s;document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Sales brief copied')}catch(e){toast('Copy failed')}a.remove()};
+  navigator.clipboard?navigator.clipboard.writeText(s).then(()=>toast('Sales brief copied'),fb):fb();
+};
+const Q=[[1,'1 Unit · Collector',189],[10,'10 Units · Retail Pilot',129],[50,'50 Units · Batch',109]];
+$('#mq').innerHTML=Q.map((q,i)=>`<label class="opt"><input type="radio" name="q" value="${i}" ${i?'':'checked'}><span>${q[1]}</span><b>$${q[2]}/unit</b></label>`).join('');
+function tot(){const q=Q[+document.querySelector('[name=q]:checked').value],n=+$('#mn').value,u=q[2]+n;$('#mt').innerHTML=`<b>$${(q[0]*u).toLocaleString()}</b> total · sculpture gross margin ${((q[2]-45)/q[2]*100).toFixed(1)}%`;return[q,n,u]}
+const om=v=>{$('#modal').classList.toggle('open',v);if(v){$('#mr').textContent='';tot()}};
+$('#bo').onclick=()=>om(true);$('#mx').onclick=()=>om(false);$('#modal').onclick=e=>e.target.id==='modal'&&om(false);$('#mq').onchange=$('#mn').onchange=tot;
+$('#mc').onclick=()=>{const e=$('#me').value.trim();if(!/^\S+@\S+\.\S+$/.test(e)){toast('Enter a valid email address');return}const[q,n,u]=tot();$('#mr').textContent=`Reservation N26-${Math.random().toString(36).slice(2,8).toUpperCase()}: ${q[1]}, ${cur.t} + ${cur.on}${n?', NFC +$'+n+' per unit':''}, $${(q[0]*u).toLocaleString()}. Confirmation for ${e}. Demo only: no payment taken.`};
+
+/* 7. Init & Animation Loop */
+fill();drawCover();buildArt();ui();
+Promise.all([
+  document.fonts.load('700 100px "Cormorant Garamond"'),
+  document.fonts.load('italic 600 60px "Cormorant Garamond"'),
+  document.fonts.load('700 80px "Noto Serif Georgian"'),
+  document.fonts.load('600 50px "Noto Serif Georgian"'),
+  document.fonts.load('600 22px Inter')
+]).then(drawCover).catch(()=>{});
+
+const v3=ok&&new T.Vector3(),camR=ok&&new T.Vector3();
+function applyMotion(obj,s,mot){
+  let bob=Math.sin(s*1.35)*.06;
+  obj.scale.setScalar(1);
+  if(mot==='precession'){
+    obj.rotation.set(0.10,s*0.46,Math.sin(s*0.6)*0.16);
+  }else if(mot==='scanSweep'){
+    bob=Math.sin(s*2.1)*0.025;
+    obj.rotation.set(0.05*Math.sin(s*1.2),Math.sin(s*0.65)*0.75,0);
+  }else if(mot==='liquidPulse'){
+    const sc=1+0.045*Math.sin(s*1.8);obj.scale.setScalar(sc);
+    obj.rotation.set(Math.sin(s*0.9)*0.12,s*0.35,Math.cos(s*0.7)*0.08);
+  }else if(mot==='tiltedPrecession'){
+    obj.rotation.set(0.45,s*0.55,Math.sin(s*0.5)*0.14);
+  }else if(mot==='whimsicalTick'){
+    const tick=Math.floor(s*2)+Math.pow(s*2%1,3);
+    bob=Math.sin(s*1.8)*0.075;
+    obj.rotation.set(-0.18,Math.sin(s*0.5)*0.35,Math.sin(tick*0.5)*0.14);
+  }else if(mot==='calmGyro'){
+    bob=Math.sin(s*1.1)*0.04;obj.rotation.set(0,s*0.18,0);
+    obj.traverse(ch=>{
+      if(ch.name==='gyro1')ch.rotation.y=s*0.42;
+      if(ch.name==='gyro2')ch.rotation.x=Math.PI/3+s*0.32;
+      if(ch.name==='gyro3')ch.rotation.z=-s*0.26;
+    });
+  }else if(mot==='harmonicPulse'){
+    bob=Math.sin(s*1.4)*0.085;
+    obj.rotation.set(0.14,s*0.42,0);
+  }else if(mot==='microSpin'){
+    bob=Math.sin(s*1.6)*0.045;
+    obj.rotation.set(0.18*Math.sin(s*0.7),s*0.85,0);
+  }else if(mot==='pendulumPoise'){
+    bob=Math.sin(s*1.2)*0.04;
+    obj.rotation.set(0,Math.sin(s*0.5)*0.45,0);
+    obj.traverse(ch=>{
+      if(ch.name==='cring-1')ch.rotation.y=s*0.55;
+      if(ch.name==='cring0')ch.rotation.y=-s*0.42;
+      if(ch.name==='cring1')ch.rotation.y=s*0.68;
+    });
+  }else if(mot==='celestialBob'){
+    bob=Math.sin(s*1.1)*0.08;
+    obj.rotation.set(Math.sin(s*0.6)*0.1,s*0.32,Math.sin(s*0.8)*0.12);
+  }else if(mot==='pendulumSway'){
+    bob=Math.sin(s*1.35)*0.035;
+    obj.rotation.set(0,Math.sin(s*0.45)*0.25,Math.sin(s*1.35)*0.24);
+  }else if(mot==='moonDrift'){
+    bob=Math.sin(s*1.25)*0.065;
+    obj.rotation.set(Math.cos(s*0.6)*0.14,s*0.38+Math.sin(s*0.7)*0.18,0);
+  }else{
+    obj.rotation.set(0,s*0.5,0);
+  }
+  return bob;
+}
+
+function layoutCallouts(e,bob){
+  const show=cl((e-0.32)*1.8,0,1);
+  const hudHidden=document.body.classList.contains('nohud');
+  const alpha=hudHidden?0:show;
+  const pWrap=$('#pills');
+  svgEl.style.opacity=alpha;
+  pWrap.style.opacity=alpha;
+  if(alpha<=0.01)return;
+
+  camR.set(1,0,0).applyQuaternion(CAM.quaternion);
+  camR.y=0;
+  if(camR.lengthSq()<1e-5)camR.set(1,0,0);else camR.normalize();
+
+  const rightBound=(dr.classList.contains('open')&&W>=900)?W-416:W-12;
+  const leftBound=12,topBound=78,botBound=H-26;
+  const minGap=W<640?30:38;
+  const leftItems=[],rightItems=[];
+
+  for(let i=0;i<K.length;i++){
+    const side=(i%2===0)?1:-1;
+    const wy=BASE_Y[i]+OFF[K[i]]*e+(i===0?bob:0);
+    v3.set(camR.x*side*ANCHOR_R[i],wy,camR.z*side*ANCHOR_R[i]).project(CAM);
+    const ax=(v3.x*0.5+0.5)*W;
+    const ay=(-v3.y*0.5+0.5)*H;
+    const item={i,side,ax,ay,ly:ay};
+    if(side===1)rightItems.push(item);else leftItems.push(item);
+  }
+
+  const resolveSide=(items,isRight)=>{
+    items.sort((a,b)=>a.ay-b.ay);
+    for(let k=0;k<items.length;k++){
+      const prevY=k===0?topBound:items[k-1].ly+minGap;
+      items[k].ly=Math.max(items[k].ly,prevY);
+    }
+    for(let k=items.length-1;k>=0;k--){
+      const nextY=k===items.length-1?botBound:items[k+1].ly-minGap;
+      items[k].ly=Math.min(items[k].ly,nextY);
+      if(items[k].ly<topBound)items[k].ly=topBound;
+    }
+    items.forEach(it=>{
+      const p=pills[it.i];
+      const pw=p.offsetWidth||155;
+      const offset=W<640?24:46;
+      let lx=it.ax+it.side*offset;
+      if(isRight){
+        lx=cl(lx,leftBound+40,rightBound-pw);
+        p.style.transform=`translate(${lx}px,${it.ly}px) translate(0,-50%)`;
+      }else{
+        lx=cl(lx,leftBound+pw,rightBound-40);
+        p.style.transform=`translate(${lx}px,${it.ly}px) translate(-100%,-50%)`;
+      }
+      const elbowX=it.ax+(isRight?1:-1)*Math.min(18,Math.abs(lx-it.ax)*0.45);
+      leaderPaths[it.i].setAttribute('d',`M ${it.ax.toFixed(1)},${it.ay.toFixed(1)} L ${elbowX.toFixed(1)},${it.ly.toFixed(1)} L ${lx.toFixed(1)},${it.ly.toFixed(1)}`);
+      leaderDots[it.i].setAttribute('cx',it.ax.toFixed(1));
+      leaderDots[it.i].setAttribute('cy',it.ay.toFixed(1));
+    });
+  };
+
+  resolveSide(rightItems,true);
+  resolveSide(leftItems,false);
+}
+
+function loop(t){
+  requestAnimationFrame(loop);
+  if(!ok)return;
+  const s=t/1000;
+
+  for(const k in go)ca[k]+=(go[k]-ca[k])*0.075;
+  expT+=((expanded?1:0)-expT)*0.075;
+  const e=expT*expT*(3-2*expT);
+
+  K.forEach(k=>G[k].position.y=OFF[k]*e);
+  if(SREG.ground)SREG.ground.position.y=OFF.bookCase*e;
+
+  const camY=Math.max((SREG.ground?SREG.ground.position.y:0)+0.16,ca.ty+ca.r*Math.cos(ca.ph));
+  CAM.position.set(
+    ca.r*Math.sin(ca.ph)*Math.sin(ca.th),
+    camY,
+    ca.r*Math.sin(ca.ph)*Math.cos(ca.th)
+  );
+  CAM.lookAt(0,ca.ty,0);
+
+  const bob=G.obj?applyMotion(G.obj,s,cur.motion):0;
+  if(G.obj)G.obj.position.y=1.48+bob;
+  PL.position.set(0,1.48+OFF.art*e+bob,0.95);
+
+  /* Animate magnetic field & Hall-sensor flux zone */
+  G.flux.rotation.y=s*0.24;
+  RM.emissiveIntensity=0.95+Math.sin(s*2.8)*0.28;
+  RM.opacity=0.18+0.55*e;
+  SREG.fluxRings.forEach(fr=>{
+    fr.position.y=fr.userData.baseY+Math.sin(s*2.2-fr.userData.idx*0.9)*0.055;
+    const sc=1+0.05*Math.sin(s*2.0+fr.userData.idx);
+    fr.scale.set(sc,sc,1);
+    fr.material.color.set(0x66e0ff);
+    fr.material.opacity=e*0.78;
+  });
+  SREG.fluxArcs.forEach((arc,idx)=>{
+    arc.material.color.set(0xffcf5c);
+    arc.material.opacity=e*0.62*(0.75+0.25*Math.sin(s*3+idx));
+  });
+
+  layoutCallouts(e,bob);
+  R.render(S,CAM);
+}
+
+if(ok){R.setSize(W,H);requestAnimationFrame(loop);}
+</script></body></html>

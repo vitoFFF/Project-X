@@ -11022,7 +11022,7 @@ let piWalkController = null;
 
 Object.assign(i18n.ge, {
   viz_pendulum: "ორმაგი ქანქარა",
-  viz_piwalk: "π ციფრების ხეტიალი",
+  viz_piwalk: "ციფრების ხეტიალი",
   viz_circle: "წრე",
   viz_cube: "კუბი",
   fx_tab_styles: "სტილები",
@@ -11041,7 +11041,7 @@ Object.assign(i18n.ge, {
 
 Object.assign(i18n.en, {
   viz_pendulum: "Double Pendulum",
-  viz_piwalk: "π Digit Random Walk",
+  viz_piwalk: "Digit Random Walk",
   viz_circle: "Circle",
   viz_cube: "Cube",
   fx_tab_styles: "Styles",
