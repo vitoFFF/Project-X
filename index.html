@@ -23,16 +23,23 @@
         glacier: ["light", "#edf3f8"],
         obsidian: ["dark", "#06080e"],
         "emerald-noir": ["dark", "#070b09"],
-        "arctic-noir": ["dark", "#050b14"]
+        "arctic-noir": ["dark", "#050b14"],
+        blueprint: ["dark", "#041526"]
       };
-      var pr = "glacier", lg = "ge";
+      var pr = "blueprint", lg = "ge";
       try {
-        pr = localStorage.getItem("pi_theme_preset") || "glacier";
+        if (!localStorage.getItem("pi_blueprint_v1")) {
+          localStorage.setItem("pi_theme_preset", "blueprint");
+          localStorage.setItem("pi_theme", "dark");
+          localStorage.setItem("pi_card_style", "right-inset");
+          localStorage.setItem("pi_blueprint_v1", "1");
+        }
+        pr = localStorage.getItem("pi_theme_preset") || "blueprint";
         lg = localStorage.getItem("pi_lang") || "ge";
       } catch (_) {}
       if (pr === "dark") pr = "obsidian";
       else if (pr === "light") pr = "botanical";
-      if (!presets[pr]) pr = "glacier";
+      if (!presets[pr]) pr = "blueprint";
       r.setAttribute("data-theme", presets[pr][0]);
       r.setAttribute("data-style-theme", pr);
       r.setAttribute("lang", lg === "en" ? "en" : "ka");
@@ -56,7 +63,7 @@
 </head>
 
 <body>
-  <!-- PERF_BODY_STYLE_START --><script>(function(){var d={botanical:"left-bleed",champagne:"corner-inset",glacier:"right-inset",obsidian:"left-bleed","emerald-noir":"left-bleed","arctic-noir":"right-inset"};var pr=document.documentElement.getAttribute("data-style-theme")||"glacier";var st=d[pr]||"left-bleed";try{st=localStorage.getItem("pi_card_style")||st;}catch(_){}if(st!=="left-bleed"&&st!=="right-inset"&&st!=="corner-inset")st="left-bleed";document.body.dataset.cardStyle=st;})();</script><!-- PERF_BODY_STYLE_END -->
+  <!-- PERF_BODY_STYLE_START --><script>(function(){var d={botanical:"left-bleed",champagne:"corner-inset",glacier:"right-inset",obsidian:"left-bleed","emerald-noir":"left-bleed","arctic-noir":"right-inset",blueprint:"right-inset"};var pr=document.documentElement.getAttribute("data-style-theme")||"blueprint";var st=d[pr]||"right-inset";try{st=localStorage.getItem("pi_card_style")||st;}catch(_){}if(st!=="left-bleed"&&st!=="right-inset"&&st!=="corner-inset")st="right-inset";document.body.dataset.cardStyle=st;})();</script><!-- PERF_BODY_STYLE_END -->
   <!-- Procedural Volumetric God-Light, Illuminated Motes & Cosmic Orbital Canvas -->
   <canvas id="bgCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
@@ -66,6 +73,15 @@
     <div class="god-light-haze"></div>
     <div class="god-light-rim-right"></div>
   </div>
+
+  <!-- BLUEPRINT_AND_FX_LAYERS_START -->
+  <div id="fxBackdrop" class="fx-backdrop" hidden aria-hidden="true"></div>
+  <canvas id="bg2d" class="fx-bg-layer" hidden aria-hidden="true"></canvas>
+  <canvas id="bg3d" class="fx-bg-layer" hidden aria-hidden="true"></canvas>
+  <div class="blueprint-grid-overlay" aria-hidden="true"></div>
+  <canvas id="chronosBgCanvas" class="chronos-bg-canvas" hidden aria-hidden="true"></canvas>
+  <canvas id="fxOverlayCanvas" class="fx-overlay-canvas" aria-hidden="true"></canvas>
+  <!-- BLUEPRINT_AND_FX_LAYERS_END -->
 
   <!-- ================= HEADER ================= -->
   <header class="site-header" id="siteHeader">
@@ -79,13 +95,16 @@
 
       <nav class="desktop-nav" aria-label="Primary navigation">
         <a href="#/" class="nav-link active" data-route="home">
-          <span data-i18n="nav_home">თეზისი</span>
+          <span data-i18n="nav_home">დედამიწა</span>
         </a>
         <a href="#/capabilities" class="nav-link" data-route="capabilities">
           <span data-i18n="nav_cap">არსენალი</span>
         </a>
         <a href="#/projects" class="nav-link" data-route="projects">
           <span data-i18n="nav_proj">პროექტები &amp; IP</span>
+        </a>
+        <a href="#/toy" class="nav-link" data-route="toy">
+          <span data-i18n="nav_toy">სათამაშოები</span>
         </a>
         <a href="#/engineering" class="nav-link" data-route="engineering">
           <span data-i18n="nav_eng">ხედვა &amp; კაპიტალი</span>
@@ -152,7 +171,7 @@
 
             <div class="tm-group-label">
               <span data-tm-i18n="tm_dark_lbl">მუქი თემები · DARK</span>
-              <span>3</span>
+              <span>4</span>
             </div>
             <div class="tm-preset-list">
               <button type="button" class="tm-preset-btn" data-set-theme="obsidian" data-default-style="left-bleed">
@@ -190,6 +209,18 @@
                   <span class="tm-dot" style="background:#2dd4bf"></span>
                 </div>
               </button>
+
+              <button type="button" class="tm-preset-btn" data-set-theme="blueprint" data-default-style="right-inset">
+                <div class="tm-preset-info">
+                  <span class="tm-preset-title">07 · Blueprint CAD Hologram</span>
+                  <span class="tm-preset-sub" data-tm-i18n="tm_blueprint_sub">კად-ჰოლოგრამა &amp; ციანი</span>
+                </div>
+                <div class="tm-swatches">
+                  <span class="tm-dot" style="background:#041526"></span>
+                  <span class="tm-dot" style="background:#00e5ff"></span>
+                  <span class="tm-dot" style="background:#fde047"></span>
+                </div>
+              </button>
             </div>
 
             <div class="tm-divider"></div>
@@ -207,6 +238,54 @@
         </div>
         <!-- THEME_DROPDOWN_END -->
 
+        <!-- VFX_DROPDOWN_START -->
+        <div class="theme-dropdown-wrap vfx-dropdown-wrap" id="vfxDropdown">
+          <button id="vfxToggle" class="icon-btn theme-trigger vfx-trigger" type="button" aria-label="FX Lab — Styles, Modes &amp; Trails" aria-expanded="false" aria-haspopup="true">
+            <span id="vfxTriggerIcon" class="vfx-trigger-ico" aria-hidden="true">🧪</span>
+            <span id="vfxTriggerLabel" class="theme-trigger-label">FX Lab</span>
+            <i class="fa-solid fa-chevron-down theme-chevron" aria-hidden="true"></i>
+          </button>
+
+          <div class="theme-menu fx-lab-menu" id="vfxMenu" role="menu">
+            <div class="fxlab-head">
+              <div class="fxlab-title-row">
+                <span class="fxlab-badge">FX LAB</span>
+                <span class="vfx-realtime-badge">REALTIME</span>
+              </div>
+              <button type="button" id="fxMenuResetBtn" class="fxlab-reset-btn" title="Restore default">
+                <i class="fa-solid fa-rotate-left"></i>
+                <span data-vfx-i18n="fx_reset_btn">Reset</span>
+              </button>
+            </div>
+
+            <div class="fxlab-tabs" role="tablist">
+              <button type="button" class="fxlab-tab active" data-fxtab="styles" data-vfx-i18n="fx_tab_styles">Styles</button>
+              <button type="button" class="fxlab-tab" data-fxtab="modes" data-vfx-i18n="fx_tab_modes">Modes</button>
+              <button type="button" class="fxlab-tab" data-fxtab="trails" data-vfx-i18n="fx_tab_trails">Trails</button>
+            </div>
+
+            <div class="fxlab-panel active" id="fxPanelStyles" data-fxpanel="styles">
+              <div id="fxStyleList" class="fxlab-list"></div>
+            </div>
+
+            <div class="fxlab-panel" id="fxPanelModes" data-fxpanel="modes" hidden>
+              <div class="fxlab-power-row">
+                <span class="fxlab-power-lbl" data-vfx-i18n="vfx_power">Power</span>
+                <input id="fxPowerRange" class="vfx-power-range" type="range" min="0.4" max="2" step="0.1" value="1" />
+                <span id="fxPowerVal" class="fxlab-power-val">1.0×</span>
+              </div>
+              <div id="fxModeList" class="fxlab-list"></div>
+            </div>
+
+            <div class="fxlab-panel" id="fxPanelTrails" data-fxpanel="trails" hidden>
+              <div id="fxTrailList" class="fxlab-list"></div>
+            </div>
+
+            <div id="fxHint" class="fxlab-hint"></div>
+          </div>
+        </div>
+        <!-- VFX_DROPDOWN_END -->
+
         <button id="pwaInstallBtn" class="icon-btn pwa-install-btn" type="button" hidden aria-label="Install Web App">
           <i class="fa-solid fa-download" aria-hidden="true"></i>
           <span class="pwa-install-lbl" data-pwa-i18n="pwa_btn">App</span>
@@ -221,7 +300,7 @@
     <div id="mobileDrawer" class="mobile-drawer" aria-hidden="true">
       <div class="mobile-nav-list">
         <a href="#/" class="mobile-nav-link active" data-route="home">
-          <span data-i18n="nav_home">თეზისი</span>
+          <span data-i18n="nav_home">დედამიწა</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
         <a href="#/capabilities" class="mobile-nav-link" data-route="capabilities">
@@ -230,6 +309,10 @@
         </a>
         <a href="#/projects" class="mobile-nav-link" data-route="projects">
           <span data-i18n="nav_proj">პროექტები &amp; IP</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#/toy" class="mobile-nav-link" data-route="toy">
+          <span data-i18n="nav_toy">სათამაშოები</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
         <a href="#/engineering" class="mobile-nav-link" data-route="engineering">
@@ -316,31 +399,130 @@
             </div>
           </div>
 
-          <!-- Pure Minimalistic 3D Double Pendulum Simulation (Zero Overlay Text) -->
-          <div class="surface-card chaos-stage" aria-label="3D Double Pendulum Visual">
-            <div class="chaos-visual" id="chaosContainer">
-              <canvas id="chaosCanvas"></canvas>
-              <div class="chaos-controls-float">
-                <button type="button" id="simCamBtn" class="sim-icon-btn" aria-label="3D ხედის გასწორება" title="3D ხედის გასწორება">
-                  <i class="fa-solid fa-cube"></i>
+          <!-- HERO_VIZ_START -->
+          <div class="hero-visual-col">
+            <div class="viz-switcher-bar">
+              <div class="viz-pill-group" role="tablist" aria-label="Simulation Mode">
+                <button type="button" id="vizPendulumBtn" class="viz-pill active" data-viz="pendulum">
+                  <span aria-hidden="true">⚙</span>
+                  <span data-viz-i18n="viz_pendulum">ორმაგი ქანქარა</span>
                 </button>
-                <button type="button" id="simToggleBtn" class="sim-icon-btn" aria-pressed="false" aria-label="პაუზა" title="პაუზა">
-                  <i id="simToggleIcon" class="fa-solid fa-pause"></i>
+                <button type="button" id="vizPiWalkBtn" class="viz-pill" data-viz="piwalk">
+                  <span class="viz-pi-sym" aria-hidden="true">π</span>
+                  <span data-viz-i18n="viz_piwalk">π ციფრების ხეტიალი</span>
                 </button>
-                <button type="button" id="simResetBtn" class="sim-icon-btn" aria-label="თავიდან" title="თავიდან">
-                  <i class="fa-solid fa-rotate-left"></i>
+              </div>
+
+              <div class="viz-pill-group pi-boundary-group" id="pendulumDimGroup" role="group" aria-label="Pendulum Dimension">
+                <button type="button" id="pendulum2dBtn" class="viz-pill active" data-pdim="2d">2D</button>
+                <button type="button" id="pendulum3dBtn" class="viz-pill" data-pdim="3d">3D</button>
+              </div>
+
+              <div class="viz-pill-group pi-boundary-group" id="piBoundaryGroup" hidden role="group" aria-label="Container Shape">
+                <button type="button" id="piCircleBtn" class="viz-pill active" data-pi-shape="circle">
+                  <span aria-hidden="true">◯</span>
+                  <span data-viz-i18n="viz_circle">წრე</span>
+                </button>
+                <button type="button" id="piCubeBtn" class="viz-pill" data-pi-shape="cube">
+                  <span aria-hidden="true">▢</span>
+                  <span data-viz-i18n="viz_cube">კუბი</span>
                 </button>
               </div>
             </div>
+
+            <div class="surface-card chaos-stage" aria-label="Interactive Physics &amp; Math Visualizer">
+              <div class="chaos-visual" id="chaosContainer">
+                <canvas id="pendulum2dCanvas" class="pendulum-2d-canvas"></canvas>
+                <canvas id="chaosCanvas" hidden></canvas>
+                <canvas id="piWalkCanvas" class="pi-walk-canvas" hidden></canvas>
+
+                <div id="piWalkHud" class="pi-walk-hud" hidden>
+                  <span id="piModeLabel" class="pi-hud-mode">π STOCHASTIC WALK // CIRCLE LATTICE</span>
+                  <span id="piStepReadout" class="pi-hud-step">STEP #0000 • DIGIT: 3 • θ = 108° • 1.0×</span>
+                </div>
+
+                <div id="piDigitsRibbon" class="pi-digits-ribbon" hidden aria-hidden="true">
+                  <span class="pi-ribbon-eq">π =</span>
+                  <div id="piDigitsStream" class="pi-digits-stream"></div>
+                </div>
+
+                <div class="chaos-controls-float">
+                  <button type="button" id="simCamBtn" class="sim-icon-btn" aria-label="პერსპექტიული დახრა / ხედი" title="პერსპექტიული დახრა / ხედი">
+                    <i id="simCamIcon" class="fa-solid fa-layer-group"></i>
+                  </button>
+                  <button type="button" id="simToggleBtn" class="sim-icon-btn" aria-pressed="false" aria-label="პაუზა" title="პაუზა">
+                    <i id="simToggleIcon" class="fa-solid fa-pause"></i>
+                  </button>
+                  <button type="button" id="simResetBtn" class="sim-icon-btn" aria-label="თავიდან" title="თავიდან">
+                    <i class="fa-solid fa-rotate-left"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- HERO_VIZ_END -->
+        </div>
+      
+    <!-- EARTH_COSMIC_START -->
+    <div class="wrap">
+      <div class="surface-card cosmic-console" id="earthCosmicConsole">
+        <div class="cosmic-bar">
+          <div class="cosmic-status">
+            <span class="pulse-dot"></span>
+            <span data-cosmic-i18n="cosmic_status">EARTH FRAME // 41.72°N 44.78°E // CMB DIPOLE +627 KM/S</span>
+          </div>
+          <div class="cosmic-actions">
+            <button type="button" id="cosmicChronosBtn" class="cosmic-action-btn" aria-pressed="false">
+              <span>⏳</span>
+              <span data-vfx-i18n="cosmic_btn_chronos">Bullet-Time Chronos</span>
+            </button>
+            <button type="button" id="cosmicPaleDotBtn" class="cosmic-action-btn" aria-pressed="false">
+              <span>🌍</span>
+              <span data-cosmic-i18n="cosmic_btn_dot">Pale Blue Dot</span>
+            </button>
+            <button type="button" id="cosmicEntropyBtn" class="cosmic-action-btn" aria-pressed="false">
+              <span>🫧</span>
+              <span id="cosmicEntropyLabel" data-cosmic-i18n="cosmic_btn_ent">Increase Entropy</span>
+            </button>
           </div>
         </div>
+
+        <div class="cosmic-grid">
+          <div class="cosmic-cell">
+            <span class="cosmic-k" data-cosmic-i18n="cosmic_d_lbl">კოსმოსური ოდომეტრი (სესია)</span>
+            <span class="cosmic-v" id="cosmicSessionDist">0 km</span>
+            <span class="cosmic-sub" data-cosmic-i18n="cosmic_d_sub">+627 კმ/წმ CMB-ს მიმართ</span>
+          </div>
+          <div class="cosmic-cell">
+            <span class="cosmic-k" data-cosmic-i18n="cosmic_v_lbl">ჯამური სიჩქარე (41.7°N)</span>
+            <span class="cosmic-v">2,257,200 km/h</span>
+            <span class="cosmic-sub" data-cosmic-i18n="cosmic_v_sub">ბრუნვა 1,246 · მზე 107k · გალაქტიკა 828k</span>
+          </div>
+          <div class="cosmic-cell">
+            <span class="cosmic-k" data-cosmic-i18n="cosmic_voy_lbl">Voyager 1 · სინათლის დრო</span>
+            <span class="cosmic-v" id="cosmicVoyagerTime">24h 01m 20s</span>
+            <span class="cosmic-sub" id="cosmicVoyagerDist">25.93B km · 1.001 Light-Day</span>
+          </div>
+          <div class="cosmic-cell">
+            <span class="cosmic-k" data-cosmic-i18n="cosmic_rel_lbl">რელატივისტური სქროლი (γ)</span>
+            <span class="cosmic-v" id="cosmicRelVal">1 + 0.00e-18</span>
+            <span class="cosmic-sub" id="cosmicRelNote" data-cosmic-i18n="cosmic_rel_idle">გასქროლე ფიზიკური დროის შესანელებლად</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="paleBlueDotBanner" class="pale-blue-dot-banner" aria-live="polite">
+        <span class="pbd-dot"></span>
+        <span id="paleBlueDotQuote" data-cosmic-i18n="cosmic_dot_quote">„შეხედე ისევ იმ წერტილს. ეს აქ არის. ეს სახლია.“ — Carl Sagan</span>
+      </div>
+    </div>
+    <!-- EARTH_COSMIC_END -->
       </section>
 
       <!-- Architectural Pillars: Founder Unfair Advantage -->
       <section class="section pillars-section">
         <div class="wrap">
           <div class="section-header">
-            <div class="kicker reveal" data-i18n="pil_kicker">00 // FOUNDER MANIFESTO &amp; UNFAIR MOAT</div>
             <h2 class="section-title reveal" data-i18n="pil_title">ქაოსიდან მონოპოლიამდე: 0.01 სიზუსტე ქმნის ახალ რეალობას.</h2>
             <p class="section-desc reveal" data-i18n="pil_desc">დააკვირდით სიმულაციას: 0.01 რადიანის სხვაობა საწყის პირობებში ბადებს სრულიად ახალ ტრაექტორიას. სწორედ ასე გარდაიქმნება ფუნდამენტური მათემატიკა შეუდარებელ კაპიტალად.</p>
           </div>
@@ -389,7 +571,6 @@
       <section class="section flagship-section">
         <div class="wrap">
           <div class="section-header">
-            <div class="kicker reveal" data-i18n="fl_kicker">00 // FLAGSHIP VENTURE THESES</div>
             <h2 class="section-title reveal" data-i18n="fl_title">ფლაგმანი ინიციატივები — მზად საინვესტიციო მასშტაბირებისთვის.</h2>
             <p class="section-desc reveal" data-i18n="fl_desc">შერჩეული გარღვევითი პროექტები ჩემი 56-პროექტიანი პორტფოლიოდან. დააჭირეთ სრული არქიტექტურული დოსიეს გასახსნელად.</p>
           </div>
@@ -426,8 +607,8 @@
                 <span class="status-pill concept" data-i18n="fl3_badge">სამეცნიერო ბირთვი</span>
                 <span class="project-id">#03</span>
               </div>
-              <h3 class="project-title" data-i18n="fl3_t">მათემატიკური AI კვლევის ლაბორატორია</h3>
-              <p class="project-desc" data-i18n="fl3_d">~4,000 წიგნისა და ნაშრომის სიმბოლურ-ვექტორული კორპუსი ღია სამეცნიერო თეორემებისა და ალგორითმების აღმოსაჩენად.</p>
+              OM→10 პოსტ-RH მათემატიკის კომპრესორი</h3>
+              <p class="project-desc" data-i18n="fl3_d">OpenAI-ს 730-ხელნაწერიანი და Nov 2026-ის 17M-ხაზიანი Lean 4 RH/GRH მტკიცების შეკუმშვა ადამიანურ ინტუიციამდე + 4,000 წიგნის კორპუსი.</p>
               <div class="project-card-foot" style="color: var(--violet);">
                 <span data-i18n="fl_open">დოსიეს ნახვა</span>
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
@@ -454,14 +635,12 @@
       <section class="section portal-section">
         <div class="wrap">
           <div class="section-header">
-            <div class="kicker reveal" data-i18n="pt_kicker">00 // არქიტექტურული ნავიგაცია</div>
             <h2 class="section-title reveal" data-i18n="pt_title">სრული პორტფოლიოს სტრუქტურული ბლოკები.</h2>
           </div>
 
           <div class="grid-3">
             <a href="#/capabilities" class="surface-card interactive portal-card reveal" data-route="capabilities">
               <div class="portal-top">
-                <span class="kicker" style="margin-bottom: 0;" data-i18n="pt_cap_k">01 // დამფუძნებლის არსენალი</span>
                 <span class="portal-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
               </div>
               <h3 class="portal-title" data-i18n="pt_cap_t">18 მულტიდისციპლინური დომენი</h3>
@@ -474,7 +653,6 @@
 
             <a href="#/projects" class="surface-card interactive portal-card reveal" data-route="projects">
               <div class="portal-top">
-                <span class="kicker" style="margin-bottom: 0;" data-i18n="pt_proj_k">02 // ვენჩურების &amp; IP კატალოგი</span>
                 <span class="portal-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
               </div>
               <h3 class="portal-title" data-i18n="pt_proj_t">56 პროექტი, იდეა &amp; პროტოტიპი</h3>
@@ -487,7 +665,6 @@
 
             <a href="#/engineering" class="surface-card interactive portal-card reveal" data-route="engineering">
               <div class="portal-top">
-                <span class="kicker" style="margin-bottom: 0;" data-i18n="pt_eng_k">03–05 // აღსრულება &amp; კაპიტალი</span>
                 <span class="portal-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
               </div>
               <h3 class="portal-title" data-i18n="pt_eng_t">მონეტიზაცია, DeepTech &amp; გზამკვლევი</h3>
@@ -507,7 +684,6 @@
       <section class="section page-section">
         <div class="wrap">
           <div class="section-header compact-header">
-            <div class="kicker" data-i18n="cap_kicker">01 // FOUNDER ARSENAL</div>
             <h1 class="section-title" data-i18n="cap_title">18-განზომილებიანი ტექნოლოგიური არსენალი.</h1>
             <p class="section-desc" data-i18n="cap_desc">ყოვლისმომცველი ინჟინერიული მატრიცა 18 სპეციალიზებულ დომენში: წმინდა მათემატიკა, თეორიული ფიზიკა, LLM აგენტები, ჩაშენებული სილიკონი, კომპიუტერული ხედვა და მეხატრონიკა.</p>
           </div>
@@ -548,7 +724,6 @@
       <section class="section page-section">
         <div class="wrap">
           <div class="section-header proj-header compact-header">
-            <div class="kicker" data-i18n="pr_kicker">02 // VENTURE &amp; IP PORTFOLIO</div>
             <h1 class="section-title proj-page-title" data-i18n="pr_title">პროტოტიპები &amp; 56 იდეა.</h1>
             <p class="section-desc" data-i18n="pr_desc">საინვესტიციოდ სტრუქტურირებული პროექტები, მოქმედი პროტოტიპები და DeepTech კონცეფციები ზუსტი აგროტექნოლოგიიდან და კომპიუტერული ხედვიდან ავტონომიურ AI კომპანიებამდე.</p>
           </div>
@@ -580,11 +755,65 @@
     </div>
 
     <!-- ================= VIEW 4: ENGINEERING, CAPITAL ROADMAP & OPPORTUNITIES ================= -->
+    <!-- TOY_VIEW_START -->
+    <!-- ================= VIEW 4: TOY STORE (SEPARATE) ================= -->
+    <div id="view-toy" class="page-view" data-view="toy">
+      <section class="section page-section">
+        <div class="wrap">
+          <div class="section-header compact-header">
+            <h1 class="section-title" data-i18n="toy_title">კურატორული ინვესტიციების &amp; ფიზიკური ტექნიკის კოლექცია.</h1>
+            <p class="section-desc" data-i18n="toy_desc">საინჟინრო ხელოვნება, კინეტიკური სკულპტურები, ჭკვიანი სახლის მოწყობილობები და სამეცნიერო ექსპონატები — ადაპტირებული ყოველ თემაზე.</p>
+          </div>
+
+          <div class="hero-metrics toy-metrics">
+            <div class="hero-metric">
+              <span class="hero-metric-val" id="toyMetricCount">50</span>
+              <span class="hero-metric-lbl" data-i18n="toy_stat_items">შერჩეული პროდუქტი</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-val">$1.2M–6M</span>
+              <span class="hero-metric-lbl" data-i18n="toy_stat_rev">წლიური პოტენციალი</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-val">V</span>
+              <span class="hero-metric-lbl" data-i18n="toy_stat_tiers">საინვესტიციო დონე</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-val">6</span>
+              <span class="hero-metric-lbl" data-i18n="toy_stat_cats">კოლექცია</span>
+            </div>
+          </div>
+
+          <div class="surface-card proj-control-dock toy-control-dock">
+            <div class="filter-strip cat-wrap-strip" id="toyCatStrip" role="tablist" aria-label="Toy categories"></div>
+
+            <div class="proj-subbar">
+              <div class="filter-strip wrap-strip" id="toyTierStrip">
+                <button class="filter-pill active" type="button" data-toy-tier="all" data-i18n="toy_tier_all">ყველა Tier</button>
+                <button class="filter-pill" type="button" data-toy-tier="S">Tier S</button>
+                <button class="filter-pill" type="button" data-toy-tier="A">Tier A</button>
+                <button class="filter-pill" type="button" data-toy-tier="B">Tier B</button>
+                <button class="filter-pill" type="button" data-toy-tier="C">Tier C</button>
+                <button class="filter-pill" type="button" data-toy-tier="D">Tier D</button>
+              </div>
+
+              <div class="search-box proj-search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="toySearch" class="search-input" data-i18n-ph="toy_search_ph" placeholder="მოძებნეთ პროდუქტი, კატეგორია, Tier..." />
+                <button type="button" id="toySearchClear" class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="toyGrid" class="toy-grid"></div>
+        </div>
+      </section>
+    </div>
+    <!-- TOY_VIEW_END -->
     <div id="view-engineering" class="page-view" data-view="engineering">
       <section class="section page-section page-section-header-only">
         <div class="wrap">
           <div class="section-header compact-header" style="margin-bottom: 18px;">
-            <div class="kicker" data-i18n="eng_kicker">03–05 // EXECUTION &amp; CAPITAL ARCHITECTURE</div>
             <h1 class="section-title" data-i18n="eng_title">აღსრულების ძრავა, DeepTech მონოპოლია &amp; კაპიტალის გეგმა.</h1>
             <p class="section-desc" data-i18n="eng_desc">პირადი საინჟინრო შესაძლებლობების ტრანსფორმაცია სწრაფ ფულად ნაკადებად, გრძელვადიან ტექნოლოგიურ ბარიერებად და ვენჩურულ მასშტაბად.</p>
           </div>
@@ -627,7 +856,6 @@
       <section class="section" id="practical">
         <div class="wrap">
           <div class="section-header">
-            <div class="kicker reveal" data-i18n="dl_kicker">03 // სწრაფი მონეტიზაცია &amp; დანერგვა</div>
             <h2 class="section-title reveal" data-i18n="dl_title">რისი აგება და კომერციალიზაციაა შესაძლებელი დღესვე.</h2>
             <p class="section-desc reveal" data-i18n="dl_desc">კომერციული და საინჟინრო გადაწყვეტები, რომლებიც მზად არის საპილოტე დანერგვისთვის, B2B კონტრაქტებისთვის ან MVP პროდუქტის შესაქმნელად.</p>
           </div>
@@ -671,7 +899,6 @@
       <section class="section" id="deeptech">
         <div class="wrap">
           <div class="section-header">
-            <div class="kicker reveal" data-i18n="dp_kicker">04 // ინტელექტუალური მონოპოლია &amp; ჰორიზონტები</div>
             <h2 class="section-title reveal" data-i18n="dp_title">DeepTech საინჟინრო ბარიერები (Moats).</h2>
             <p class="section-desc reveal" data-i18n="dp_desc">კომპლექსური საინჟინრო მიმართულებები, რომლებიც ქმნიან მაღალბარიერიან, ინტელექტუალურ საკუთრებაზე დაფუძნებულ მონოპოლიებს.</p>
           </div>
@@ -693,7 +920,6 @@
       <section class="section" id="opportunities">
         <div class="wrap">
           <div class="section-header">
-            <div class="kicker reveal" data-i18n="op_kicker">05 // ვენჩურული შესაძლებლობები &amp; კაპიტალის გეგმა</div>
             <h2 class="section-title reveal" data-i18n="op_title">კომერციული მიმართულებები &amp; ზრდის ტრაექტორია.</h2>
             <p class="section-desc reveal" data-i18n="op_desc">ფოკუსირება მაღალი უკუგების B2B ამოცანებზე, რომელთაც ჰყავთ მკაფიო შემკვეთი, განმეორებადი SaaS/აპარატურული შემოსავალი და გლობალური მასშტაბის პოტენციალი.</p>
           </div>
@@ -796,6 +1022,72 @@
     </div>
   </div>
 
+  <!-- TOY_MODAL_START -->
+  <div class="modal-overlay" id="toyModal" role="dialog" aria-modal="true" aria-labelledby="toyModalTitle">
+    <div class="modal-box toy-modal-box">
+      <div class="modal-header">
+        <div style="min-width: 0;">
+          <div class="modal-badges">
+            <span id="toyModalTierPill" class="status-pill rnd">Tier S</span>
+            <span id="toyModalCatChip" class="tag-chip">Tech &amp; Gadgets</span>
+            <span id="toyModalRankChip" class="tag-chip">Nº 1</span>
+            <span id="toyModalScoreChip" class="tag-chip">◆ 10/10</span>
+          </div>
+          <h3 id="toyModalTitle" class="modal-title">Product</h3>
+        </div>
+        <button id="toyModalClose" class="modal-close" type="button" aria-label="Close modal"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+
+      <div class="modal-body">
+        <div class="toy-modal-media" id="toyModalMedia">
+          <img id="toyModalImg" src="" alt="" />
+        </div>
+
+        <div class="vm-stats-grid toy-modal-stats">
+          <div class="vm-stat">
+            <span class="vm-stat-k" data-i18n="toy_price">ფასი / შემოსავალი</span>
+            <span class="vm-stat-v" id="toyModalPrice" style="color: var(--price-text, var(--gold));">—</span>
+          </div>
+          <div class="vm-stat">
+            <span class="vm-stat-k" data-i18n="toy_cost">თვითღირებულება</span>
+            <span class="vm-stat-v" id="toyModalCost">—</span>
+          </div>
+          <div class="vm-stat">
+            <span class="vm-stat-k" data-i18n="toy_ltv">LTV / მოდელი</span>
+            <span class="vm-stat-v" id="toyModalLtv">—</span>
+          </div>
+          <div class="vm-stat">
+            <span class="vm-stat-k" data-i18n="toy_score">შეფასება</span>
+            <span class="vm-stat-v" id="toyModalScoreVal">—</span>
+          </div>
+        </div>
+
+        <div id="toyModalHighlight" class="modal-summary-box"></div>
+
+        <div>
+          <div class="modal-detail-label" data-i18n="toy_details">ინჟინერიული &amp; ბაზრის დეტალები</div>
+          <div id="toyModalDetails" class="modal-detail-text"></div>
+        </div>
+
+        <div>
+          <div class="modal-detail-label" data-i18n="toy_description">სრული აღწერა</div>
+          <div id="toyModalDesc" class="modal-detail-text"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="modal-nav-group">
+          <button type="button" id="toyModalPrevBtn" class="btn-secondary modal-btn"><i class="fa-solid fa-arrow-left"></i><span data-i18n="mod_prev">წინა</span></button>
+          <button type="button" id="toyModalNextBtn" class="btn-secondary modal-btn"><span data-i18n="mod_next">შემდეგი</span><i class="fa-solid fa-arrow-right"></i></button>
+        </div>
+        <div class="modal-nav-group">
+          <button type="button" id="toyModalCopyBtn" class="btn-secondary modal-btn"><i class="fa-solid fa-copy"></i><span data-i18n="toy_copy_brief">კოპირება</span></button>
+          <button type="button" id="toyModalInquireBtn" class="btn-primary modal-btn"><i class="fa-solid fa-handshake"></i><span data-i18n="toy_inquire">ინვესტიცია / პილოტი</span></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- TOY_MODAL_END -->
   <!-- INVESTOR BRIEF / PITCH MODAL -->
   <div class="modal-overlay" id="investorModal" role="dialog" aria-modal="true" aria-labelledby="invModalTitle">
     <div class="modal-box" style="width: min(560px, 100%);">
@@ -889,7 +1181,30 @@
   </div>
   <!-- PIN_MODAL_END -->
 
+  <!-- VFX_HUD_START -->
+  <div id="fxVoid" aria-hidden="true">
+    <div>
+      <h2>π</h2>
+      <p data-vfx-i18n="fx_void_txt">REALITY FRACTURED</p>
+      <button type="button" id="fxRebuildBtn" data-vfx-i18n="fx_rebuild">⟲ Reverse time and rebuild</button>
+    </div>
+  </div>
+  <div id="fxDot" aria-hidden="true">
+    <div>
+      <div class="p"></div>
+      <div data-vfx-i18n="fx_dot_txt">Every project, every plan,<br>on one pixel.</div>
+    </div>
+  </div>
+
+  <div id="fxActivePill" class="fx-active-pill" hidden>
+    <span class="pulse-dot"></span>
+    <span id="fxActivePillLabel" class="fx-active-pill-lbl">Chronos</span>
+    <button type="button" id="fxActiveRestoreBtn" class="fx-active-pill-btn" data-vfx-i18n="fx_pill_exit">✕ Restore [ESC]</button>
+  </div>
+  <!-- VFX_HUD_END -->
+
   <!-- Three.js r160.1 (UMD). For 100% offline/zero-CDN self-hosting, save locally to vendor/three.min.js and change src -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="app.js" defer></script>
   <!-- PWA_IOS_MODAL_START -->

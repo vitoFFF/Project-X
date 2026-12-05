@@ -18,7 +18,7 @@
   (function () {
     var root = document.documentElement;
     var lightPresets = { botanical: 1, champagne: 1, glacier: 1 };
-    var darkPresets = { "emerald-noir": 1, obsidian: 1, "arctic-noir": 1 };
+    var darkPresets = { "emerald-noir": 1, obsidian: 1, "arctic-noir": 1, blueprint: 1 };
     var theme = "dark";
     var preset = "";
     try {
@@ -132,6 +132,36 @@
     --guard-bg: rgba(56, 189, 248, 0.11);
     --stage-bg: #040912;
     --tele-bg: rgba(5, 13, 24, 0.92);
+  }
+
+
+  /* DARK 4: BLUEPRINT CAD HOLOGRAM */
+  :root[data-style-theme="blueprint"] {
+    --gold: #00e5ff;
+    --gold-b: #38bdf8;
+    --gold-m: #0284c7;
+    --bg: #041526;
+    --bg-elevated: rgba(6, 28, 48, 0.80);
+    --bg-nav: rgba(4, 21, 38, 0.86);
+    --glass: linear-gradient(158deg, rgba(6, 30, 52, 0.84), rgba(4, 21, 38, 0.94));
+    --panel-solid: #061c30;
+    --line: rgba(56, 189, 248, 0.22);
+    --line-strong: rgba(0, 229, 255, 0.44);
+    --line-gold: rgba(0, 229, 255, 0.56);
+    --text: #e0f7ff;
+    --text-soft: #bae6fd;
+    --muted: #7dd3fc;
+    --pill-bg: rgba(0, 229, 255, 0.065);
+    --btn-active-bg: linear-gradient(135deg, #00e5ff 0%, #0284c7 100%);
+    --btn-active-text: #031525;
+    --btn-active-shadow: 0 0 22px rgba(0, 229, 255, 0.42);
+    --brand-bg: linear-gradient(145deg, rgba(0, 229, 255, 0.18) 0%, rgba(2, 132, 199, 0.12) 100%);
+    --brand-border: rgba(0, 229, 255, 0.50);
+    --brand-text: #00e5ff;
+    --hero-title-grad: linear-gradient(125deg, #e0f7ff 25%, #00e5ff 66%, #fde047 100%);
+    --guard-bg: rgba(0, 229, 255, 0.10);
+    --stage-bg: #041526;
+    --tele-bg: rgba(4, 18, 34, 0.94);
   }
 
   /* ==========================================================================
@@ -653,11 +683,12 @@
             <button type="button" class="tm-item" data-preset="glacier"><span>Arctic Frosted Glass</span><span class="tm-dots"><i style="background:#edf3f8"></i><i style="background:#0ea5e9"></i><i style="background:#0d9488"></i></span></button>
           </div>
           <div class="tm-div"></div>
-          <div class="tm-lbl"><span>DARK</span><span>3</span></div>
+          <div class="tm-lbl"><span>DARK</span><span>4</span></div>
           <div class="tm-list">
             <button type="button" class="tm-item" data-preset="emerald-noir"><span>Emerald Sovereign Noir</span><span class="tm-dots"><i style="background:#070b09"></i><i style="background:#ebd07e"></i><i style="background:#34d399"></i></span></button>
             <button type="button" class="tm-item" data-preset="obsidian"><span>Obsidian Sovereign</span><span class="tm-dots"><i style="background:#05080f"></i><i style="background:#d4a024"></i><i style="background:#38bdf8"></i></span></button>
             <button type="button" class="tm-item" data-preset="arctic-noir"><span>Arctic Midnight Glass</span><span class="tm-dots"><i style="background:#050b14"></i><i style="background:#38bdf8"></i><i style="background:#2dd4bf"></i></span></button>
+            <button type="button" class="tm-item" data-preset="blueprint"><span>Blueprint CAD Hologram</span><span class="tm-dots"><i style="background:#041526"></i><i style="background:#00e5ff"></i><i style="background:#fde047"></i></span></button>
           </div>
         </div>
       </div>
@@ -809,6 +840,7 @@
     "emerald-noir": { polarity: "dark",  label: "Emerald Noir", bg: 0x060b09, disc: 0x0a1410, gold: 0xebd07e, reticle: 0xebd07e, glyph: "◆" },
     "obsidian":     { polarity: "dark",  label: "Obsidian",     bg: 0x060912, disc: 0x080b12, gold: 0xd4a024, reticle: 0xf3c65f, glyph: "☀" },
     "arctic-noir":  { polarity: "dark",  label: "Arctic Noir",  bg: 0x040912, disc: 0x091628, gold: 0x38bdf8, reticle: 0x2dd4bf, glyph: "☾" },
+    "blueprint":    { polarity: "dark",  label: "Blueprint CAD",bg: 0x041526, disc: 0x061c30, gold: 0x00e5ff, reticle: 0xfde047, glyph: "📐" },
     "botanical":    { polarity: "light", label: "Botanical",    bg: 0xdbe5db, disc: 0x16382b, gold: 0xb58932, reticle: 0xb58932, glyph: "✦" },
     "champagne":    { polarity: "light", label: "Champagne",    bg: 0xeee0cf, disc: 0x3a2618, gold: 0xc98b55, reticle: 0x9b5e2e, glyph: "✧" },
     "glacier":      { polarity: "light", label: "Arctic Glass", bg: 0xd7e6f2, disc: 0x1e354d, gold: 0x0ea5e9, reticle: 0x0d9488, glyph: "❄" }

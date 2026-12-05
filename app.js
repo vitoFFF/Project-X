@@ -208,80 +208,84 @@ const allProjects = [
   {
     "id": "03",
     "cat": "science",
-    "s": "concept",
+    "s": "rnd",
     "flagship": true,
     "n": {
-      "ge": "მათემატიკური AI კვლევითი ლაბორატორია — სიმბოლური გონი",
-      "en": "Mathematical AI Research Lab — Symbolic Cortex"
+      "ge": "THE 17M→10 COMPRESSOR // პოსტ-RH მათემატიკური კორტექსი",
+      "en": "THE 17M-TO-10 COMPRESSOR // Post-RH Mathematical Cortex"
     },
     "statusLabel": {
-      "ge": "სამეცნიერო ბირთვი",
-      "en": "Scientific Core"
+      "ge": "პოსტ-RH ბირთვი",
+      "en": "Post-RH Core"
     },
     "tagline": {
-      "ge": "LLM-ები ალგებრაში იტყუებიან; ~4,000 წიგნის კორპუსი + Wolfram სიზუსტე ქმნის სანდო სამეცნიერო კორტექსს.",
-      "en": "Generic LLMs hallucinate proofs; fusing ~4,000 math texts with Wolfram algebra builds verifiable scientific cortex."
+      "ge": "AI-მ უკვე დაწერა 17-მილიონხაზიანი Lean 4 RH/GRH მტკიცება და 250,000-გვერდიანი „სლოპი“ — კაცობრიობას ახლა კომპრესორი სჭირდება, რომ გაიგოს საკუთარი მათემატიკა.",
+      "en": "AI already generated 17M-line Lean 4 RH/GRH monoliths and 250,000-page 'slop'—humanity now desperately needs a topological proof compressor."
     },
     "highlights": {
       "ge": [
-        "Quant / R&D ლაბები",
-        "$2.5k–$8k/თვე",
-        "4,000+ წიგნის RAG"
+        "AI ლაბები / Quant / უნივერსიტ.",
+        "$4.5k–$18k/თვე",
+        "17M → 10-გვერდიანი ინტუიცია"
       ],
       "en": [
-        "Quant / Crypto Labs",
-        "$2.5k–$8k/mo",
-        "4,000-Text Vault"
+        "AI Labs / Quant / Math Depts",
+        "$4.5k–$18k/mo",
+        "17M → 10-Page Intuition"
       ]
     },
     "d": {
-      "ge": "მაღალგანზომილებიანი კვლევითი გარემო ~4,000 მათემატიკური წიგნით: აერთიანებს LLM ჰიპოთეზებსა და Wolfram სიმბოლურ ალგებრას.",
-      "en": "Formal reasoning lab indexing ~4,000 math books and papers, coupling LLM conjecture synthesis with Wolfram symbolic verification."
+      "ge": "2026 წლის ოქტომბრის 730-ნაშრომიანი და ნოემბრის 175,187-ფაილიანი Lean 4 RH/GRH გარღვევების შემდეგ მთავარი კედელი სისწორე კი არა, გაგებაა. 4,000-წიგნიანი კორპუსი + დამოკიდებულების გრაფი კუმშავს AI მტკიცებებს კრისტალურ ადამიანურ ინტუიციამდე.",
+      "en": "After Oct 2026's 730-paper dump and Nov 2026's 175,187-file Lean 4 RH/GRH proof, generation is solved—comprehension is broken. Fuses 4,000+ classic math texts with dependency-graph extraction to compress AI bloat into crystal human insight."
     },
     "t": [
-      "~4,000 Books",
-      "RAG Pipeline",
-      "Wolfram Engine",
-      "Symbolic Math",
-      "Proof Review"
+      "Lean 4 Compression",
+      "~4,000 Math Texts",
+      "Spine Extraction",
+      "Wolfram / SymPy",
+      "Post-RH Cortex"
     ],
     "demo": "Demo/Science-Math/03-mathematical-ai-research-lab.html",
     "dossier": {
       "buyer": {
-        "ge": "Quant / R&D ლაბები",
-        "en": "Quant / Crypto Labs"
+        "ge": "Frontier AI ლაბები / Quant / Fields ინსტიტუტები",
+        "en": "Frontier AI Labs / Quant / Math Institutes"
       },
       "ticket": {
-        "ge": "$2.5k–$8k/თვე",
-        "en": "$2.5k–$8k/mo"
+        "ge": "$4.5k–$18k/თვე",
+        "en": "$4.5k–$18k/mo"
       },
       "moat": {
-        "ge": "4,000+ წიგნის RAG",
-        "en": "4,000-Text Vault"
+        "ge": "4,000-წიგნიანი ანალოგიის რუკა & Spine Engine",
+        "en": "4,000-Text Analogy Vault & Spine Engine"
       },
       "hook": {
-        "ge": "დაუსვი ღია ჰიპოთეზა — AI ეძებს კავშირებს 4,000 წიგნში და თავადვე ტესტავს Wolfram-ში.",
-        "en": "Pose an open conjecture across 4,000 indexed books—watch AI synthesize lemmas and test them in Wolfram live."
+        "ge": "ჩააგდე 17-მილიონხაზიანი AI Lean 4 მონსტრი — 4 წუთში მიიღე მისი 12-გვერდიანი გეომეტრიული „ხერხემალი“ და გაიგე, რა ახალი იდეა იპოვა მანქანამ.",
+        "en": "Drop a 17-million-line AI Lean 4 monolith in—extract its 12-page human geometric spine and see what alien trick the machine actually discovered."
       },
       "psych": {
-        "ge": "სიზუსტის ავტორიტეტი — კვლევითი გუნდები იხდიან ფორმალურად გადამოწმებად ინტელექტში.",
-        "en": "Certainty Authority—elite research desks despise statistical guesswork and pay for symbolic verification."
+        "ge": "ეგზისტენციალური კონტროლი — მათემატიკოსებს ეშინიათ „Oracle-ის ეპოქის“, სადაც მანქანა ამტკიცებს, ადამიანი კი ვერაფერს იგებს.",
+        "en": "Epistemic Sovereignty—mathematicians refuse to live in an Oracle dark age where machines prove theorems no human brain can comprehend."
       },
       "luxury": {
-        "ge": "კერძო სამეცნიერო-საინჟინრო კორტექსი მათემატიკოსის საბოლოო ვერიფიკაციით.",
-        "en": "Private Symbolic Cortex built for rigorous mathematical and algorithmic discovery."
+        "ge": "პირადი პოსტ-სინგულარობის მათემატიკური თარჯიმანი და De-Bloater ლაბორატორია.",
+        "en": "Private Post-RH Mathematical Translator & De-Bloater Workstation."
       },
       "mech": {
-        "ge": "ვექტორული ინდექსაცია, ფორმალური ჰიპოთეზების გამოყოფა და კომპიუტერული ალგებრით შემოწმება.",
-        "en": "High-dimensional vector indexing, formal lemma extraction, and computer-algebra stress testing."
+        "ge": "Lean 4 AST-ის დამოკიდებულების გრაფის დაკუმშვა (17M → 300k → ჰუმანური ლემა-რუკა), ტაქტიკური ხმაურის წაშლა და 4,000 წიგნში კლასიკურ ანალოგებზე მიბმა.",
+        "en": "Lean 4 AST dependency-graph pruning (17M → 300k → core lemma tree), tactic noise elimination, and semantic mapping onto 4,000 classical texts."
       },
       "edge": {
-        "ge": "4,000+ ტექსტის კურირებული ბიბლიოთეკა + სიმბოლური ბირთვი, რომელსაც ჩათბოტები ვერ აკოპირებენ.",
-        "en": "Curated 4,000-volume math corpus paired with symbolic algebra that thin wrappers cannot copy."
+        "ge": "ჩათბოტები მხოლოდ 250k-გვერდიან „სლოპს“ ბეჭდავენ; ეს სისტემა ერთადერთია, რომელიც კოდს გარდაქმნის სასწავლო, ციტირებად ადამიანურ იდეად.",
+        "en": "Raw models dump 250,000-page unreadable prose; our spine engine distills machine proofs into publishable human conceptual breakthroughs."
       },
       "guard": {
-        "ge": "კონცეპტუალური სამეცნიერო ბირთვი — საბოლოო მტკიცებულება მოითხოვს მათემატიკოსის ვალიდაციას.",
-        "en": "Scientific core concept; every formal conjecture and proof requires human mathematician sign-off."
+        "ge": "ყოველი შეკუმშული ლემა ინარჩუნებს 100% ფორმალურ ბმას ორიგინალ Lean 4 ბირთვთან.",
+        "en": "Every compressed lemma retains strict formal equivalence checks back to the original Lean 4 kernel."
+      },
+      "extra": {
+        "ge": "<b>2026 წლის კონტექსტი:</b> ოპტიმიზებულია 2026 წლის ოქტომბერ-ნოემბრის 175,187-ფაილიანი Lean 4 მონსტრების და Sernau-ს სტილის კომპრესიის სქემების გასაანალიზებლად.",
+        "en": "<b>Dec 2026 Reality:</b> Built specifically for post-Nov 2026 multi-million-line Lean 4 repositories and Sernau-style proof compression workflows."
       }
     },
     "demoLive": true
@@ -1570,77 +1574,77 @@ const allProjects = [
     "s": "prototype",
     "flagship": false,
     "n": {
-      "ge": "ქაოსისა და ფიზიკური სიმულაციების ვირუსული ლაბორატორია",
-      "en": "Chaos & Nonlinear Physics Simulation Lab"
+      "ge": "7/8 → 1/2 ZETA & NAVIER-STOKES BLOW-UP LAB",
+      "en": "7/8 → 1/2 Zeta Strip & Navier-Stokes Blow-Up Lab"
     },
     "statusLabel": {
-      "ge": "კვლევითი ლაბორატორია",
-      "en": "Research Lab"
+      "ge": "2026 ვირუსული ლაბი",
+      "en": "2026 Viral Lab"
     },
     "tagline": {
-      "ge": "გადაწიე მაგნიტური ქანქარა 0.001 მმ-ით და უყურე ფრაქტალურ აფეთქებას — ჰიპნოზური მათემატიკური ხელოვნება.",
-      "en": "Shift a magnetic pendulum 0.001mm and watch fractal chaos explode live—turning differential equations into viral visual proof."
+      "ge": "გადაწიე მაგნიტური ქანქარა 0.001 მმ-ით, ჩახედე OpenAI-ს 7/8 Quasi-RH კედელს და უყურე Navier–Stokes-ის 10,000-აგენტიან მორევის აფეთქებას ბრაუზერში.",
+      "en": "Shift a magnetic pendulum 0.001mm, zoom into Oct 2026's 7/8 Quasi-RH strip, and watch Navier–Stokes vortex blow-up cascades explode live."
     },
     "highlights": {
       "ge": [
-        "STEM უნივერსიტეტები / მედია",
-        "$49/წ + $2k–$8k Embed",
-        "ბრაუზერული ODE ძრავა"
+        "STEM / Quant / მედია",
+        "$99/წ + $3.5k Embed",
+        "Zeta Strip + Vortex ODE"
       ],
       "en": [
-        "STEM Academies / Media",
-        "$49/yr + $2k–$8k Embed",
-        "Live Browser ODE Engine"
+        "STEM / Quant / Media",
+        "$99/yr + $3.5k Embed",
+        "Zeta Strip + Vortex ODE"
       ]
     },
     "d": {
-      "ge": "ინტერაქტიული სიმულაციები: არაწრფივი დინამიკა, ფურიეს ეპიციკლები, მაგნიტური ქანქარა და ორბიტალური მექანიკა.",
-      "en": "Interactive browser simulations of nonlinear chaos, Fourier epicycles, magnetic pendulums, and orbital mechanics."
+      "ge": "არაწრფივი ქაოსის, ფურიეს ეპიციკლებისა და მაგნიტური ქანქარას ლაბი განახლდა 2026 წლის ორი ყველაზე სკანდალური მათემატიკური მოვლენით: 7/8→1/2 კრიტიკული ზოლის მიკროსკოპითა და ტურბულენტური სინგულარობის სიმულატორით.",
+      "en": "Nonlinear chaos, Fourier epicycles, and Runge-Kutta sandbox upgraded with two iconic 2026 mathematical battlegrounds: the 7/8 → 1/2 Zeta Critical Strip Microscope and a real-time Navier–Stokes self-similar blow-up simulator."
     },
     "t": [
-      "Fourier Series",
+      "Zeta Re(s)=1/2 & 7/8",
+      "Navier-Stokes Blow-Up",
       "Magnetic Pendulum",
-      "Chaos Theory",
       "Runge-Kutta",
-      "NumPy / SciPy"
+      "WebGL / SciPy"
     ],
     "demo": "Demo/Science-Math/21-mathematical-physical-simulation-lab.html",
     "dossier": {
       "buyer": {
-        "ge": "STEM უნივერსიტეტები / მედია",
-        "en": "STEM Academies / Media"
+        "ge": "STEM უნივერსიტეტები / სამეცნიერო მედია / Quant გუნდები",
+        "en": "STEM Academies / Science Media / Quant Desks"
       },
       "ticket": {
-        "ge": "$49/წ + $2k–$8k Embed",
-        "en": "$49/yr + $2k–$8k Embed"
+        "ge": "$99/წ + $3.5k Embed",
+        "en": "$99/yr + $3.5k Embed"
       },
       "moat": {
-        "ge": "ბრაუზერული ODE ძრავა",
-        "en": "Live Browser ODE Engine"
+        "ge": "ბრაუზერული WebGL + RK4 სიმულაციის ძრავა",
+        "en": "Real-Time Browser RK4 + Zeta Solver"
       },
       "hook": {
-        "ge": "ფურიეს ეპიციკლებით ნახატი პორტრეტი და მაგნიტური ქანქარას ფრაქტალები პირდაპირ ბრაუზერში.",
-        "en": "Drop two pendulums 0.001mm apart and watch diverging phase portraits paint chaotic art live."
+        "ge": "ერთ ეკრანზე ნახე OpenAI-ს ოქტომბრის 1/12–11/12 Quasi-RH კედელი, ნოემბრის 1/2 კრიტიკული ხაზი და სექტემბრის Navier–Stokes-ის ფეთქებადი მორევი.",
+        "en": "Inspect Oct 2026's 1/12–11/12 Quasi-RH fence, Nov 2026's 1/2 critical line, and Sept 2026's Navier–Stokes vortex singularity in one interactive canvas."
       },
       "psych": {
-        "ge": "იშვიათი გენიის ეფექტი — ტექნიკური დამკვეთი წამში ხვდება ღრმა მათემატიკურ-საინჟინრო სკოლას.",
-        "en": "Rare Genius Signaling—instantly elevates technical credibility far above generic software agencies."
+        "ge": "გენიალურობის ვიზუალური მტკიცებულება — 10 წამში ადამიანი ხედავს იმ მათემატიკას, რაზეც $15M-იანი კლასტერები იწვებოდა.",
+        "en": "Instant Intellectual Awe—visitors touch the exact frontier equations that burned $15M GPU clusters in 2026."
       },
       "luxury": {
-        "ge": "ინტერაქტიული მათემატიკური გალერეა და გამოყენებითი ფიზიკის სტენდი.",
-        "en": "Interactive mathematical art gallery and precision STEM computation sandbox."
+        "ge": "2026 წლის მათემატიკური რევოლუციის ინტერაქტიული ობსერვატორია ბრაუზერში.",
+        "en": "Interactive browser observatory of the 2026 mathematical singularity."
       },
       "mech": {
-        "ge": "Runge-Kutta რიცხვითი ინტეგრირება, ფაზური პორტრეტები და საწყის პირობებზე მგრძნობელობა.",
-        "en": "Browser-native numerical integration rendering live phase portraits and Lyapunov divergence."
+        "ge": "Runge-Kutta ინტეგრაცია, Hardy Z-ფუნქციის სწრაფი აპროქსიმაცია და მორევის ენსტროფიის სპექტრული ევოლუცია.",
+        "en": "Adaptive Runge-Kutta ODE integration, fast Riemann-Siegel Z-function evaluation, and vortex enstrophy cascade rendering."
       },
       "edge": {
-        "ge": "სწრაფი რიცხვითი ძრავა და გაზიარებადი ინტერაქტიული პრესეტები.",
-        "en": "Zero-install browser solver paired with shareable equation presets and custom embeds."
+        "ge": "ნულოვანი ინსტალაცია, 60fps ფაზური პორტრეტები და ვირუსული გაზიარებადი ექსპერიმენტები.",
+        "en": "Zero-install 60fps phase portraits paired with shareable 2026 Millennium-Problem presets."
       },
       "guard": {
-        "ge": "მოქმედი ლაბორატორია — იდეალურია ტექნიკური სადემო პორტფოლიოსა და STEM სწავლებისთვის.",
-        "en": "Working prototype lab suited for interactive EdTech, branded science media, and STEM demos."
+        "ge": "სადემონსტრაციო და საგანმანათლებლო ლაბი; რიცხვითი აფეთქებები კალიბრირებულია ადაპტური ბიჯით.",
+        "en": "Educational and R&D visualization lab with adaptive time-step safeguards near numerical blow-up."
       }
     },
     "demoLive": true
@@ -2225,77 +2229,77 @@ const allProjects = [
     "s": "rnd",
     "flagship": false,
     "n": {
-      "ge": "AI თეორემების აღმომჩენი — დისკრეტული მათემატიკის ძრავა",
-      "en": "AI Theorem Discovery & Counterexample Hunter"
+      "ge": "DUAL-KERNEL PROOF ASSASSIN // ნიშნის შეცდომების & „Comparator Gap“ მონადირე",
+      "en": "Dual-Kernel Proof Assassin & Sign-Error Hunter"
     },
     "statusLabel": {
-      "ge": "მათემატიკური კვლევა",
-      "en": "Math Frontier"
+      "ge": "ფრონტიერ-აუდიტის R&D",
+      "en": "Frontier Audit R&D"
     },
     "tagline": {
-      "ge": "ყველა ჩათბოტს აწყობს — გრაფთა თეორიაში რეალური კონტრმაგალითის პოვნა ლაბს გრანტებსა და ჟურნალებში სვამს.",
-      "en": "Everyone builds chatbots—hunting real counterexamples in graph theory lands journals and sovereign grants."
+      "ge": "OpenAI-ს 730 ნაშრომიდან 3 ერთ დღეში ნიშნის შეცდომით დაეცა, 404-ში მეორე ბირთვი გამორთული იყო — ეს AI „მკვლელი“ ანადგურებს ცრუ მტკიცებებს სკანდალამდე.",
+      "en": "3 of OpenAI's 730 papers died in 24h from a sign error and 404 comparator configs skipped the 2nd kernel—this autonomous assassin kills fake AI proofs pre-print."
     },
     "highlights": {
       "ge": [
-        "ERC / GITA / Crypto ლაბები",
-        "$25k–$150k გრანტი",
-        "კონტრმაგალითების არქივი"
+        "AI ლაბები / arXiv / Crypto",
+        "$30k–$180k Audit / Grant",
+        "Lean4 + nanoda + con-leche"
       ],
       "en": [
-        "Grants / Crypto Security",
-        "$25k–$150k Grant / R&D",
-        "Discrete Search Heuristics"
+        "AI Labs / Journals / Crypto",
+        "$30k–$180k Audit / Grant",
+        "Lean4 + nanoda + con-leche"
       ]
     },
     "d": {
-      "ge": "მათემატიკური ჰიპოთეზების ავტომატური ფორმულირება, სიმბოლური ძიება და კონტრმაგალითების პოვნა დისკრეტულ სტრუქტურებში.",
-      "en": "Automated mathematical conjecture formulation, symbolic search, and counterexample hunting in graph theory and algebra."
+      "ge": "2026 წლის მასობრივ AI-მათემატიკაში გაჩნდა „The Comparator Gap“: პროზა ერთს ამბობს, Lean კოდი სუსტ თეორემას ამტკიცებს, ან 1 მინუსი მთელ ჯაჭვს ანგრევს. ეს სისტემა მულტი-ბირთვიანი აუდიტითა და კონტრმაგალითებით არღვევს ცრუ პრეპრინტებს და უტევს P vs NP / Yang-Mills / BSD-ს.",
+      "en": "Mass AI proof generation exposed 'The Comparator Gap'—prose claiming more than Lean proved, or single sign errors collapsing paper families. This adversarial engine runs dual-kernel verification (nanoda / con-leche), audits prose-to-Lean alignment, and hunts counterexamples across P vs NP, Yang-Mills, and BSD."
     },
     "t": [
-      "Hypothesis Gen",
-      "Symbolic Math",
-      "Formal Verification",
-      "Combinatorics",
-      "Graph Invariants"
+      "Dual-Kernel Audit",
+      "nanoda / con-leche",
+      "Comparator Gap",
+      "Counterexample Hunter",
+      "P vs NP / BSD"
     ],
     "demo": "Demo/Science-Math/32-ai-generated-mathematics-theorem-discovery.html",
     "dossier": {
       "buyer": {
-        "ge": "ERC / GITA / Crypto ლაბები",
-        "en": "Grants / Crypto Security"
+        "ge": "AI კვლევითი ლაბები / სამეცნიერო ჟურნალები / Crypto აუდიტი",
+        "en": "AI Research Labs / Journals / Crypto Security"
       },
       "ticket": {
-        "ge": "$25k–$150k გრანტი",
-        "en": "$25k–$150k Grant / R&D"
+        "ge": "$30k–$180k გრანტი / ლიცენზია",
+        "en": "$30k–$180k Grant / License"
       },
       "moat": {
-        "ge": "კონტრმაგალითების არქივი",
-        "en": "Discrete Search Heuristics"
+        "ge": "Multi-Kernel Parity + Sign-Flip Fuzzing",
+        "en": "Multi-Kernel Parity + Sign-Flip Fuzzing"
       },
       "hook": {
-        "ge": "ავტონომიური მონადირე ღამეში ამოწმებს მილიონობით გრაფს, რათა იპოვოს ზუსტი კონტრმაგალითი.",
-        "en": "An autonomous math hunter sweeping millions of graph invariants overnight to kill flawed conjectures."
+        "ge": "ჩააგდე 700-ნაშრომიანი AI დაყრა ღამით — დილით სისტემა დაგიდებს ზუსტად რომელ ფურცელშია `+` ნიშანი `-`-ად გადაქცეული და სად იტყუება LaTeX Lean-თან შედარებით.",
+        "en": "Feed a 700-paper AI dump overnight—wake up to exact sign-error locations, weakened formalizations, and counterexample graphs killing flawed claims."
       },
       "psych": {
-        "ge": "ფრონტიერ-პრესტიჟი — ნამდვილი მათემატიკური აღმოჩენა ქმნის უძლეველ რეპუტაციულ კაპიტალს.",
-        "en": "Frontier Prestige—authentic mathematical discovery commands unmatched respect from tier-1 grants."
+        "ge": "რეპუტაციული თვითგადარჩენა — არცერთ ლაბს და ჟურნალს არ სურს ნაშრომის სასწრაფო გამოთხოვა 24 საათში.",
+        "en": "Reputational Survival—no lab or journal wants the public humiliation of retracting 3 AI breakthroughs within 24 hours."
       },
       "luxury": {
-        "ge": "დისკრეტული მათემატიკისა და კრიპტოგრაფიის აღმოჩენების სიმბოლური ძრავა.",
-        "en": "Pure discovery engine targeting discrete structures, combinatorics, and cryptography."
+        "ge": "დამოუკიდებელი ფორმალური „შავი ყუთი“ პოსტ-RH ეპოქის სამეცნიერო ჭეშმარიტებისთვის.",
+        "en": "Independent Formal Truth Firewall for the post-RH automated discovery era."
       },
       "mech": {
-        "ge": "LLM ჰიპოთეზების გენერაცია + სიმბოლური ძიების ძრავა აბსტრაქტული ალგებრისა და გრაფებისთვის.",
-        "en": "LLM conjecture proposing coupled with formal symbolic verification and counterexample search."
+        "ge": "AST-ის შედარება LaTeX მტკიცებებთან, დამოუკიდებელი Lean 4 ბირთვების (`nanoda`, `con-leche`) პარალელური გაშვება და დისკრეტული კონტრმაგალითების სიმბოლური ძიება.",
+        "en": "Semantic LaTeX-to-Lean AST auditing, mandatory multi-kernel execution (nanoda + con-leche), and automated counterexample fuzzing."
       },
       "edge": {
-        "ge": "უნიკალური ევრისტიკული ძიების ალგორითმები და დისკრეტული კონტრმაგალითების ბაზა.",
-        "en": "Proprietary search heuristics and curated discrete counterexample repositories."
+        "ge": "მხოლოდ მტკიცებათა გენერატორები ადვილად ტყუვდებიან; „Proof Assassin“ მოგებს მაშინაც, როცა მტკიცება ეცემა და მაშინაც, როცა დარჩენილ ათასწლეულის ბარიერებს არღვევს.",
+        "en": "While generators pray for luck, our adversarial assassin wins by catching subtle formalization loopholes and boundary bugs before publication."
       },
       "guard": {
-        "ge": "მათემატიკური კვლევა — ყოველი ნაპოვნი კონტრმაგალითი და ჰიპოთეზა მოწმდება ფორმალურად.",
-        "en": "Mathematical frontier R&D; every discovered invariant or counterexample is formally verified."
+        "ge": "ყველა უარყოფილი ან გასწორებული კონტრმაგალითი მოწმდება დამოუკიდებელი ბირთვებით.",
+        "en": "Every detected discrepancy and counterexample undergoes independent dual-kernel confirmation."
       }
     },
     "demoLive": true
@@ -2630,77 +2634,77 @@ const allProjects = [
     "s": "rnd",
     "flagship": false,
     "n": {
-      "ge": "გრძელვადიანი სამეცნიერო კვლევის ავტონომიური აგენტი",
-      "en": "Long-Horizon Scientific & R&D Discovery Agent"
+      "ge": "POST-GRH CASCADE ENGINE // პირობითი თეორემების „უპირობოდ“ გადამწერი",
+      "en": "Post-GRH Cascade Engine — Unconditional Discovery Agent"
     },
     "statusLabel": {
-      "ge": "სამეცნიერო R&D",
-      "en": "Scientific R&D"
+      "ge": "2026 პოსტ-GRH R&D",
+      "en": "2026 Post-GRH R&D"
     },
     "tagline": {
-      "ge": "ადამიანს 30 წუთში ავიწყდება ნაშრომი — ეს სისტემა თვეობით აკონტროლებს 10,000 ჰიპოთეზას დაუღალავად.",
-      "en": "Human focus fractures after 30 minutes—this persistent agent tracks 10,000 hypotheses, proofs, and failures across months."
+      "ge": "ათასობით თეორემა იწყებოდა სიტყვებით „Assuming GRH...“ — ახლა, როცა GRH Lean-ში დამტკიცდა, აგენტი მთელ arXiv-ს უპირობო ოქროდ გადაწერს.",
+      "en": "Thousands of papers began with 'Assuming GRH...'—now that GRH is verified in Lean 4, this long-horizon agent turns 50 years of conditional math unconditional."
     },
     "highlights": {
       "ge": [
-        "Biotech / Quant R&D",
-        "$5k–$20k/თვე",
-        "ციტატების გრაფი"
+        "Quant / Biotech / Math Labs",
+        "$8k–$28k/თვე",
+        "arXiv → Mathlib Dependency Cascade"
       ],
       "en": [
-        "Pharma / Quant",
-        "$5k–$20k/mo",
-        "Citation Graph"
+        "Quant / Biotech / Labs",
+        "$8k–$28k/mo",
+        "arXiv → Mathlib Cascade"
       ]
     },
     "d": {
-      "ge": "აგენტი, რომელიც თვეების განმავლობაში აწარმოებს კვლევას: აყალიბებს ჰიპოთეზებს, გეგმავს ექსპერიმენტებს და ეძებს კონტრმაგალითებს.",
-      "en": "Long-horizon research agent sustaining multi-month memory across literature RAG, experiment trees, and symbolic checks."
+      "ge": "გრძელვადიანი აგენტი, რომელიც თვეების განმავლობაში სკანირებს arXiv-სა და Mathlib-ს, პოულობს ყველა „Assuming RH/GRH“ შედეგს, აკავშირებს 2026 წლის ნოემბრის Lean 4 RH/GRH ბიბლიოთეკასთან და ავტომატურად აცხობს ახალ უპირობო თეორემებსა და ალგორითმულ საზღვრებს.",
+      "en": "Multi-month persistent agent sweeping arXiv and Mathlib for 'Assuming RH/GRH' dependencies, linking them against Nov 2026's verified Lean 4 GRH kernel, and synthesizing newly unconditional theorems and complexity bounds."
     },
     "t": [
-      "Long-Horizon",
-      "Scientific Agent",
-      "Hypothesis Gen",
-      "Literature RAG",
-      "Wolfram / Symbolic"
+      "Post-GRH Cascade",
+      "Long-Horizon Memory",
+      "arXiv → Lean 4",
+      "Citation Graph",
+      "Unconditional Proofs"
     ],
     "demo": "Demo/AI-Automation/49-long-horizon-research-agent.html",
     "dossier": {
       "buyer": {
-        "ge": "Biotech / Quant R&D",
-        "en": "Pharma / Quant"
+        "ge": "Quant ფონდები / Pharma / კვლევითი ინსტიტუტები",
+        "en": "Quant Desks / Pharma / Frontier R&D"
       },
       "ticket": {
-        "ge": "$5k–$20k/თვე",
-        "en": "$5k–$20k/mo"
+        "ge": "$8k–$28k/თვე",
+        "en": "$8k–$28k/mo"
       },
       "moat": {
-        "ge": "ციტატების გრაფი",
-        "en": "Citation Graph"
+        "ge": "პოსტ-GRH ციტატების გრაფი & Lean-ხიდი",
+        "en": "Post-GRH Citation Graph & Lean Bridge"
       },
       "hook": {
-        "ge": "დაავალე თეზისი დღეს — 30 დღეში მიიღე დადასტურებული მტკიცებულებებისა და კონტრმაგალითების სრული ხე.",
-        "en": "Assign a thesis today—return in 30 days to a verified tree of lemmas, dead ends, and counterexamples."
+        "ge": "დაავალე 1980–2026 წლების „Assuming GRH“ ნაშრომების ფონდი — 30 დღეში აგენტი გადის 10,000 დამოკიდებულებას და ბეჭდავს უკვე უპირობოდ დამტკიცებულ შედეგებს.",
+        "en": "Point the agent at 40 years of 'Assuming GRH' papers—return in 30 days to a verified tree of newly unconditional theorems wired straight into Lean 4."
       },
       "psych": {
-        "ge": "კოგნიტური უკვდავება — R&D დირექტორები იღებენ დაუღალავ მეცნიერ-თანაშემწეს ნულოვანი დავიწყებით.",
-        "en": "Zero Cognitive Fatigue—arms R&D directors with relentless months-long literature synthesis."
+        "ge": "მეცნიერული არბიტრაჟი — ვინც პირველი გადაწერს პირობით თეორემებს უპირობოდ, ის იღებს მთელ ციტირების და პატენტის მონოპოლიას.",
+        "en": "Scientific Arbitrage—whoever first harvests unconditional consequences from verified GRH owns the next decade of citations."
       },
       "luxury": {
-        "ge": "ინსტიტუციური სამეცნიერო ინტელექტი მაღალი ბარიერის კვლევებისთვის.",
-        "en": "Sovereign Institutional Research Core designed for frontier scientific teams."
+        "ge": "უძილო კოგნიტური კასკადი 2026-ის პოსტ-RH მათემატიკური ოქროს ციებ-ცხელებისთვის.",
+        "en": "Persistent Cognitive Cascade engineered for the post-RH mathematical gold rush."
       },
       "mech": {
-        "ge": "გრძელვადიანი მეხსიერების გრაფი, ლიტერატურის RAG და პერიოდული აღმასრულებელი ანგარიშები.",
-        "en": "Persistent citation graphs, literature RAG, and scheduled milestone briefings."
+        "ge": "გრძელვადიანი ციტატების გრაფი, პირობითი ჰიპოთეზების პარსინგი, Mathlib/Alpöge-Sernau იმპორტი და ავტომატური ლემა-გაერთიანება.",
+        "en": "Persistent citation graphs, conditional-assumption extraction, and automated formal wiring to verified Lean 4 GRH modules."
       },
       "edge": {
-        "ge": "დახურულ კორპუსზე დაგროვილი მრავალთვიანი ჰიპოთეზებისა და ვერიფიკაციის ხე.",
-        "en": "Private institutional citation graphs and verified multi-month hypothesis lineage."
+        "ge": "ჩვეულებრივი RAG უბრალოდ აჯამებს PDF-ს; კასკადის ძრავა ავტომატურად ცვლის დასკვნათა ტოტებს მთელ მეცნიერებაში.",
+        "en": "Standard RAG summarizes static PDFs; this engine ripples a single newly proved theorem through thousands of dependent papers."
       },
       "guard": {
-        "ge": "სამეცნიერო R&D — ყველა შუალედური დასკვნა გადის ექსპერტის შემოწმებას.",
-        "en": "Scientific R&D; periodic milestone briefs allow researchers to steer and validate branches."
+        "ge": "ყოველი უპირობო გაერთიანება გადის Lean 4-ის მკაცრ სავალდებულო შემოწმებას.",
+        "en": "Every newly unconditional result requires clean compilation through the Lean 4 verifier before export."
       }
     },
     "demoLive": true
@@ -4547,78 +4551,78 @@ const allProjects = [
     "s": "rnd",
     "flagship": false,
     "n": {
-      "ge": "AXIOM // Core — ჰიბრიდული PQC კომბინატორი & ProVerif ფორმალური ლაბი",
-      "en": "AXIOM // Core — Hybrid PQC Combiner & Formal Proof Lab"
+      "ge": "AXIOM // Core — პოსტ-RH კრიპტო-მტკიცებები & Lean-ProVerif ბირთვი",
+      "en": "AXIOM // Core — Post-RH Crypto Hardness & Lean-ProVerif Lab"
     },
     "statusLabel": {
-      "ge": "კრიპტო-მათემატიკური R&D",
-      "en": "Crypto-Math R&D"
+      "ge": "პოსტ-RH კრიპტო R&D",
+      "en": "Post-RH Crypto R&D"
     },
     "tagline": {
-      "ge": "მათემატიკოსის უსაფრთხო კვლევითი პოლიგონი: გამოსცადე საკუთარი ალგებრული შიფრები HKDF კომბინატორში რისკის გარეშე და დაამტკიცე პროტოკოლი ProVerif-ით.",
-      "en": "A cryptographer’s zero-risk sandbox: inject experimental algebraic primitives into a transcript-bound HKDF combiner and prove secrecy symbolically in ProVerif."
+      "ge": "RH-ის დამტკიცებამ მედია დააშინა „ბიტკოინი და RSA გატყდა?“ — AXIOM ამტკიცებს ProVerif + Lean 4-ში, რა გადარჩა, რა გახდა უპირობო და როგორ დავიცვათ Lattice/HQC.",
+      "en": "RH headlines panicked crypto ('Did RSA just break?')—AXIOM proves in ProVerif + Lean 4 which bounds turned unconditional and shields ML-KEM/HQC against quantum & math shifts."
     },
     "highlights": {
       "ge": [
-        "Crypto Labs / SecOps",
+        "Crypto Labs / Defense / SecOps",
         "Open-Source SDK + Audits",
-        "IND-CCA2 + Dolev-Yao Proof"
+        "Lean 4 + ProVerif + PQC"
       ],
       "en": [
-        "Crypto Labs / SecOps",
+        "Crypto Labs / Defense / SecOps",
         "Open-Source SDK + Audits",
-        "IND-CCA2 + Dolev-Yao Proof"
+        "Lean 4 + ProVerif + PQC"
       ]
     },
     "d": {
-      "ge": "სუფთა მათემატიკური Rust კრიპტო-ბირთვი (`core-crypto`): ციკლოტომური რგოლი R_q = Z_3329[X]/(X^256+1), კვაზი-ციკლური HQC კოდები, CustomMathSlot ტრეიტი და დოლევ-იაოს სიმბოლური ვერიფიკაცია.",
-      "en": "Pure mathematical Rust crypto-kernel (`core-crypto`) bridging cyclotomic ring R_q = Z_3329[X]/(X^256+1), quasi-cyclic HQC codes, a CustomMathSlot trait, and Dolev-Yao symbolic verification."
+      "ge": "სუფთა Rust კრიპტო-ბირთვი (`core-crypto`) გაძლიერებული 2026 წლის პოსტ-RH აუდიტით: აერთიანებს ციკლოტომურ მესერებს (ML-KEM-1024), HQC კოდებს, CustomMathSlot-ს და ProVerif + Lean 4 ფორმალურ ხიდს, რომელიც აჩვენებს რატომ უძლებს ჰიბრიდული კომბინატორი როგორც შორის კვანტურ შეტევას, ისე პოსტ-GRH ალგორითმებს.",
+      "en": "Pure mathematical Rust crypto-kernel (`core-crypto`) upgraded for the post-RH era: fuses cyclotomic lattices (ML-KEM-1024), HQC codes, CustomMathSlot, and a ProVerif + Lean 4 bridge proving immunity against both Shor's algorithm and post-GRH analytic number-theory optimizations."
     },
     "t": [
+      "Post-RH Crypto",
       "Module-LWE",
-      "ProVerif .pv",
+      "Lean 4 + ProVerif",
       "HKDF Combiner",
       "HQC Codes",
-      "CustomMathSlot",
-      "NIST KATs"
+      "CustomMathSlot"
     ],
     "demo": "Demo/Science-Math/65-axiom-pq-formal-lab.html",
     "dossier": {
       "buyer": {
-        "ge": "Crypto Labs / SecOps",
-        "en": "Crypto Labs / SecOps"
+        "ge": "Crypto Labs / Defense / Web3 L1 ფონდები",
+        "en": "Crypto Labs / Defense / L1 Foundations"
       },
       "ticket": {
-        "ge": "Open-Source SDK + Audits",
-        "en": "Open-Source SDK + Audits"
+        "ge": "Open-Source SDK + $15k–$75k Audits",
+        "en": "Open-Source SDK + $15k–$75k Audits"
       },
       "moat": {
-        "ge": "IND-CCA2 + Dolev-Yao Proof",
-        "en": "IND-CCA2 + Dolev-Yao Proof"
+        "ge": "Post-RH + IND-CCA2 + Dolev-Yao Proof",
+        "en": "Post-RH + IND-CCA2 + Dolev-Yao Proof"
       },
       "hook": {
-        "ge": "კრიპტოგრაფიაში „მე მჯერა“ არ მუშაობს — ჩასვი შენი ახალი ალგებრული სქემა, შეამოწმე ML-KEM-512/768/1024 ხმაურის ზღვრები და მიიღე მანქანური მტკიცებულება.",
-        "en": "In cryptography, hope is fatal—inspect ML-KEM-512/768/1024 noise bounds live, wrap novel math inside CustomMathSlot, and run automated ProVerif secrecy proofs."
+        "ge": "როცა ბორდი კითხულობს „RH დაამტკიცეს, ჩვენი დაშიფვრა უსაფრთხოა?“ — გაუშვი CustomMathSlot + Lean 4 + ProVerif აუდიტი და დადე მანქანური მტკიცებულება.",
+        "en": "When the board panics over post-RH headlines, run the Lean 4 + ProVerif + PQC combiner benchmark and hand them machine-checked proof."
       },
       "psych": {
-        "ge": "ფორმალური აბსოლუტიზმი — კომპანიები და თავდაცვის სექტორი იხდიან იმ ინფრასტრუქტურაში, სადაც უსაფრთხოება დამტკიცებულია სიმბოლური თეორემებით.",
-        "en": "Formal Certainty—critical infrastructure buyers trust cryptographic kernels backed by machine-verified symbolic proofs and KAT vectors."
+        "ge": "ფორმალური აბსოლუტიზმი ქაოსურ სიახლეებში — ფონდები იხდიან იმაში, რომ ერთმა მათემატიკურმა გარღვევამ არ ჩამოშალოს მილიარდიანი საცავი.",
+        "en": "Cryptographic Immunity Amid Breakthroughs—capital funds cryptographic agility ensuring no single math breakthrough collapses a treasury."
       },
       "luxury": {
-        "ge": "აკადემიური თეთრი ფურცლის (Whitepaper) დონის ინტერაქტიული მათემატიკური ლაბორატორია ბრაუზერსა და Rust CLI-ში.",
-        "en": "Whitepaper-grade interactive mathematical verification lab engineered for cryptographers and high-assurance architects."
+        "ge": "პოსტ-კვანტური და პოსტ-RH ეპოქის მათემატიკური სეიფის სიმულატორი Rust-ში.",
+        "en": "Post-Quantum & Post-RH Formal Cryptographic Kernel written in zeroize Rust."
       },
       "mech": {
-        "ge": "Random Oracle მოდელში Adv_comb <= min(Adv_ECC, Adv_LWE, Adv_HQC) + negl(λ); ტრანსკრიპტზე მიბმული HKDF და Tamarin/ProVerif მოდელირება.",
-        "en": "Random Oracle bound Adv_comb <= min(Adv_ECC, Adv_LWE, Adv_HQC) + negl(λ) via transcript-bound HKDF paired with ProVerif/Tamarin verification."
+        "ge": "ტრანსკრიპტზე მიბმული HKDF-SHA512 კომბინატორი (ECC ‖ ML-KEM ‖ HQC ‖ CustomMathSlot), Miller-ის უპირობო პრიმალობის აუდიტი და ProVerif/Lean 4 სიმბოლური ვერიფიკაცია.",
+        "en": "Transcript-bound HKDF-SHA512 combiner (ECC ‖ ML-KEM ‖ HQC ‖ CustomMathSlot), unconditional Miller-primality checks, and ProVerif/Lean 4 proofs."
       },
       "edge": {
-        "ge": "ინოვაციური CustomMathSlot არქიტექტურა საშუალებას გაძლევს შექმნა საკუთარი კრიპტო-მეთოდი ნულოვანი რისკით, სტანდარტების დასუსტების გარეშე.",
-        "en": "CustomMathSlot trait lets mathematicians pioneer new algebraic assumptions safely without weakening production IND-CCA2 bounds."
+        "ge": "მიუხედავად იმისა, რომ RSA ფაქტორიზაცია RH-ით არ ტყდება, კრიპტო-აგილურობა და CustomMathSlot გაძლევს ძალას შეცვალო მათემატიკა ერთ დღეში.",
+        "en": "While RSA factoring resists RH directly, crypto-agility via CustomMathSlot lets teams hot-swap algebraic hardness assumptions in hours."
       },
       "guard": {
-        "ge": "სრული CI/CD ჰიგიენა: cargo-audit, NIST Known Answer Tests (KAT) და ნეგატიური ტესტები დაზიანებულ ciphertext/AAD-ზე.",
-        "en": "Full CI/CD hygiene enforcing cargo-audit, NIST Known Answer Tests (KAT), and negative tampered-AAD regression suites."
+        "ge": "მხოლოდ constant-time Rust კრეიტები, ZeroizeOnDrop მეხსიერების ჰიგიენა, NIST KAT ვექტორები და ნეგატიური რეგრესიის ტესტები.",
+        "en": "Strictly constant-time Rust crates, ZeroizeOnDrop memory hygiene, NIST KAT vectors, and tampered-AAD negative tests."
       }
     },
     "demoLive": false
@@ -5239,6 +5243,415 @@ const allProjects = [
       }
     },
     "demoLive": false
+  },
+  {
+    "id": "73",
+    "cat": "astro",
+    "s": "rnd",
+    "flagship": true,
+    "n": {
+      "ge": "RADIATOR-OS // ორბიტალური AI დატაცენტრების თერმულ-რადიაციული ტვინი",
+      "en": "RADIATOR-OS // Orbital AI Data-Center Thermal & Radiation Brain"
+    },
+    "statusLabel": {
+      "ge": "SpaceTech R&D • Orbital AI",
+      "en": "SpaceTech R&D • Orbital AI"
+    },
+    "tagline": {
+      "ge": "ვაკუუმში ვენტილატორი არ ტრიალებს — როცა მზეზე ორბიტალური TPU 140°C-ზე დუღდება, RADIATOR-OS ლაზერით ისვრის AI-ტვინს დედამიწის ჩრდილში მყოფ „ცივ“ სატელიტზე 40 მილიწამში.",
+      "en": "Fans don't spin in vacuum—when sunlit orbital TPUs boil toward 140°C, RADIATOR-OS laser-hops live AI weights to cold-eclipse satellites in 40ms."
+    },
+    "highlights": {
+      "ge": [
+        "SpaceX / Google / Blue Origin",
+        "$25k–$120k/თვე + License",
+        "Stefan-Boltzmann + SEU Kernel"
+      ],
+      "en": [
+        "SpaceX / Google / Blue Origin",
+        "$25k–$120k/mo + License",
+        "Stefan-Boltzmann + SEU Kernel"
+      ]
+    },
+    "d": {
+      "ge": "2026 წელს Google-მა Project Suncatcher-ით ორბიტაზე TPU-ზე Gemma 4 გაუშვა, ხოლო SpaceX-მა 1 მილიონ AI სატელიტზე შეიტანა განაცხადი. მთავარი ფიზიკური კედელი ვაკუუმში ინფრაწითელი რადიატორით გაგრილება და კოსმოსური სხივების bit-flip-ებია. ეს სისტემა მართავს ორბიტალური კლასტერის თერმულ ციფრულ ტყუპსა და ოპტიკურ ლაზერულ მიგრაციას.",
+      "en": "Google's Project Suncatcher just ran Gemma 4 on orbital TPUs (Oct 2026) and SpaceX filed for 1M AI satellites—yet vacuum lacks air convection and cosmic rays flip bits. RADIATOR-OS fuses a Physics-Informed 3D radiative thermal twin with optical laser workload migration across sunlit and eclipse orbital nodes."
+    },
+    "t": [
+      "Orbital AI Compute",
+      "Stefan-Boltzmann PINN",
+      "Optical ISL Laser",
+      "SEU Bit-Flip ECC",
+      "3D Thermal Twin"
+    ],
+    "demo": "Demo/Astrophysics/73-radiator-os-orbital-ai.html",
+    "dossier": {
+      "buyer": {
+        "ge": "ორბიტალური AI კლასტერები / SpaceX / Google / Starcloud",
+        "en": "Orbital Compute Operators / SpaceX / Google / Starcloud"
+      },
+      "ticket": {
+        "ge": "$25k–$120k/თვე + Flight Software License",
+        "en": "$25k–$120k/mo + Flight Software License"
+      },
+      "moat": {
+        "ge": "რადიაციულ-თერმული PINN მოდელი & Optical Migration Protocol",
+        "en": "Radiative-Thermal PINN & Optical Migration Protocol"
+      },
+      "hook": {
+        "ge": "უყურე 3D ორბიტაზე: სატელიტი შედის მზის დარტყმაში, რადიატორი წითლდება — 40 მილიწამში LLM კონტექსტი ლაზერით გარბის პლანეტის ღამის ჩრდილში მყოფ სატელიტზე.",
+        "en": "Watch live in 3D orbit: a sunlit TPU hits thermal ceiling—in 40ms the live LLM KV-cache laser-hops across vacuum onto an eclipse-cooled sister satellite."
+      },
+      "psych": {
+        "ge": "მილიარდიანი სილიკონის გადარჩენა — ერთი გადამწვარი ორბიტალური GPU კლასტერი ნიშნავს ორბიტაზე გაყინულ $50M კაპიტალს.",
+        "en": "Multi-Million Silicon Survival—a single thermally throttled or fried orbital cluster strands $50M of launch capital in dead orbit."
+      },
+      "luxury": {
+        "ge": "ავტონომიური კოსმოსური ენერგო-თერმული ორკესტრატორი ორბიტალური AI ეპოქისთვის.",
+        "en": "Autonomous Orbital Energy & Thermal Orchestrator built for the off-planet AI era."
+      },
+      "mech": {
+        "ge": "Stefan–Boltzmann-ის $P = \\varepsilon \\sigma A (T^4 - T_{\\text{sink}}^4)$ არაწრფივი სოლვერი, Solar Flux პროგნოზირება, ოპტიკური ISL ლაზერული ჰოპი და კოსმოსური სხივების bit-flip-ის ECC მართვა.",
+        "en": "Nonlinear Stefan-Boltzmann radiative solver, orbital eclipse/flux prediction, optical ISL checkpoint migration, and dynamic SEU bit-flip redundancy."
+      },
+      "edge": {
+        "ge": "დედამიწის დატაცენტრების Kubernetes ვერ მუშაობს ვაკუუმსა და 90-წუთიან მზე-ყინვა ციკლებში; RADIATOR-OS პირდაპირ აერთიანებს თერმოდინამიკას და AI-ს.",
+        "en": "Terrestrial Kubernetes breaks in vacuum under 90-minute freeze/boil orbital cycles; we fuse thermodynamics directly into neural inference routing."
+      },
+      "guard": {
+        "ge": "კრიტიკული თერმული გათიშვის წრედი რჩება აპარატურულ Firmware-ში; ოპტიკური მიგრაცია მოქმედებს წინასწარ გაზომილ ზღვრებში.",
+        "en": "Hard thermal-shutdown interlocks remain in rad-hard flight firmware; laser migration runs within deterministic safety margins."
+      },
+      "extra": {
+        "ge": "<b>2026 წლის ფონი:</b> შექმნილია 2026 წლის ოქტომბერში გაშვებული Google Project Suncatcher-ისა და SpaceX/Blue Origin-ის ათასობით ორბიტალური კვანძის თერმული ბოთლნეკის გადასაჭრელად.",
+        "en": "<b>2026 Context:</b> Directly targets the #1 engineering bottleneck exposed by Google's Oct 2026 orbital TPU flight and 1M-satellite compute filings."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "74",
+    "cat": "astro",
+    "s": "concept",
+    "flagship": true,
+    "n": {
+      "ge": "NEO BROKER // ასტეროიდების „ოქროს ციებ-ცხელება“ & პლანეტარული დაცვის ტერმინალი",
+      "en": "NEO BROKER // Asteroid Spectral Gold-Rush & Impact Terminal"
+    },
+    "statusLabel": {
+      "ge": "Space Mining & Defense",
+      "en": "Space Mining & Defense"
+    },
+    "tagline": {
+      "ge": "Roman, Rubin და NEO Surveyor 300,000+ ახალ ასტეროიდს აღმოაჩენენ — ერთი $10 ტრილიონიანი პლატინის მაღაროა, მეორე ქალაქის მკვლელი. NEO BROKER ორივეს ერთ Bloomberg ტერმინალში ითვლის.",
+      "en": "Roman, Rubin, and NEO Surveyor will uncover 300,000+ new asteroids—one is a $10T platinum mine, another a city-killer. NEO BROKER scores both in one terminal."
+    },
+    "highlights": {
+      "ge": [
+        "Space Mining VCs / სააგენტოები",
+        "$4.5k–$25k/თვე ტერმინალი",
+        "100-Yr Lyapunov + Spectral Index"
+      ],
+      "en": [
+        "Space Mining VCs / Agencies",
+        "$4.5k–$25k/mo Terminal",
+        "100-Yr Lyapunov + Spectral Index"
+      ]
+    },
+    "d": {
+      "ge": "2026 წლის 30 აგვისტოს გაშვებული NASA Roman ტელესკოპი (1.4 TB/დღე) და Vera Rubin ობსერვატორია ასტეროიდების ზვავს ქმნიან. ავტონომიური Multi-Agent სისტემა რეალურ დროში აფასებს თითოეულ კლდეს: 100-წლიან ქაოსურ (Lyapunov) შეჯახების რისკს + სპექტრული პლატინა/კობალტი/წყლის ღირებულებასა და Δv მისიის ფასს.",
+      "en": "NASA's Nancy Grace Roman Telescope (1.4 TB/day, launched Aug 2026) and Vera Rubin Observatory create a firehose of 300,000+ asteroids. Multi-agent pipelines compute a 100-year chaotic Lyapunov Impact Tensor alongside NIR spectral platinum/cobalt/water-ice valuations and Δv accessibility."
+    },
+    "t": [
+      "Roman / Rubin Feeds",
+      "Lyapunov Chaos",
+      "NIR Spectral Mining",
+      "Delta-V Optimizer",
+      "Multi-Agent Broker"
+    ],
+    "demo": "Demo/Astrophysics/74-neo-broker-asteroid-terminal.html",
+    "dossier": {
+      "buyer": {
+        "ge": "Space Mining VC-ები / თავდაცვა / AstroForge-ის ტიპის კომპანიები",
+        "en": "Space Mining VCs / Planetary Defense / Orbital Logistics"
+      },
+      "ticket": {
+        "ge": "$4.5k–$25k/თვე Bloomberg-კლასის ლიცენზია",
+        "en": "$4.5k–$25k/mo Terminal License"
+      },
+      "moat": {
+        "ge": "ქაოსური N-Body ორბიტალური ბაზა & სპექტრული რეიტინგი",
+        "en": "Chaotic N-Body Ephemeris Vault & Spectral Assay Index"
+      },
+      "hook": {
+        "ge": "დააკლიკე ახლა აღმოჩენილ ასტეროიდს Rubin-ის ნაკადიდან — 8 წამში ხედავ მის 100-წლიან ორბიტალურ ქაოსს, $380B მეტალის პროფილს და Δv საწვავის ფასს.",
+        "en": "Click any newly flagged asteroid from tonight's Rubin stream—see its 100-year chaotic impact probability, $380B metal assay, and Δv launch budget in 8 seconds."
+      },
+      "psych": {
+        "ge": "ასიმეტრიული საბადო და ეგზისტენციალური სიჩქარე — კოსმოსურ ბაზარზე ყველაზე ძვირია იმის ცოდნა, რომელ კლდეზე ღირს $200M რაკეტის გაშვება.",
+        "en": "Information Asymmetry at Trillion-Dollar Scale—nobody burns $200M launching to the wrong rock when Δv and spectral composition decide everything."
+      },
+      "luxury": {
+        "ge": "პირველი „Bloomberg Terminal“ კოსმოსური რესურსების ბირჟისა და პლანეტარული დაცვისთვის.",
+        "en": "The Bloomberg Terminal for Asteroid Resource Appraisal & Planetary Defense."
+      },
+      "mech": {
+        "ge": "სიმპლექტიკური N-body ინტეგრატორი, იარკოვსკის (Yarkovsky) თერმული დრიფტის გათვლა, M-ტიპისა და C-ტიპის სპექტრული კლასიფიკაცია და Lambert Δv მარშრუტიზაცია.",
+        "en": "Symplectic N-body chaos integration, Yarkovsky thermal drift modeling, NIR spectral assay classification, and Lambert Δv transfer optimization."
+      },
+      "edge": {
+        "ge": "აკადემიური კატალოგები მშრალი ციფრებია 6-თვიანი დაგვიანებით; NEO BROKER რეალურ დროში აფასებს ეკონომიკას და რისკს ერთ აგენტურ სისტემაში.",
+        "en": "Academic MPC tables publish dry numbers months late; NEO BROKER scores live asteroid risk and ROI in seconds."
+      },
+      "guard": {
+        "ge": "რესურსის შეფასება სპექტრული ალბათობაა და საჭიროებს გადამფრენი ზონდით ადგილზე დადასტურებას; პლანეტარული განგაშები ეყრდნობა NASA CNEOS სტანდარტებს.",
+        "en": "Assay values represent probabilistic spectral estimates pending close-range flyby validation; impact alerts mirror official uncertainty cones."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "75",
+    "cat": "astro",
+    "s": "prototype",
+    "flagship": false,
+    "n": {
+      "ge": "DARK-SKY SHIELD // 1,000,000 სატელიტის „ანტი-შტრიხი“ & ტრაფიკის CV",
+      "en": "DARK-SKY SHIELD // Anti-Streak CV & Orbital De-Confliction"
+    },
+    "statusLabel": {
+      "ge": "პროტოტიპის მიმართულება",
+      "en": "Prototype Direction"
+    },
+    "tagline": {
+      "ge": "მილიონი ორბიტალური AI სატელიტი და სარკე ტელესკოპების 10%+ კადრს ანადგურებს — DARK-SKY SHIELD რადიომეტრიული CV-ით შლის ზოლებს და სატელიტს ბრმა ზონისკენ უხრის პანელს.",
+      "en": "1M orbital AI satellites threaten to streak 10%+ of VLT/Rubin images—DARK-SKY SHIELD performs physics-safe pixel recovery and pitches satellite arrays out of glare."
+    },
+    "highlights": {
+      "ge": [
+        "ობსერვატორიები / Satellite Ops",
+        "$3.5k–$18k/თვე + API",
+        "FITS Radiometric Recovery"
+      ],
+      "en": [
+        "Observatories / Satellite Ops",
+        "$3.5k–$18k/mo + API",
+        "FITS Radiometric Recovery"
+      ]
+    },
+    "d": {
+      "ge": "ორმხრივი Computer Vision + ორბიტალური დაგეგმვის სისტემა: ობსერვატორიებისთვის ფიზიკურად აღადგენს სატელიტის ლაზერითა და მზის ანარეკლით დაზიანებულ FITS კადრებს ყალბი ვარსკვლავების დახატვის გარეშე, ხოლო სატელიტების ოპერატორებს აწვდის Anti-Glare დახრის API-ს.",
+      "en": "Dual-sided vision and astrodynamics platform: performs zero-hallucination radiometric streak removal on raw observatory FITS frames while offering constellation operators autonomous Anti-Glare solar-array pitch optimization."
+    },
+    "t": [
+      "FITS Vision",
+      "Satellite Streak Removal",
+      "Anti-Glare Pitch",
+      "Space Traffic AI",
+      "TLE / Orbit Sync"
+    ],
+    "demo": "Demo/Astrophysics/75-dark-sky-shield-cv.html",
+    "dossier": {
+      "buyer": {
+        "ge": "ასტრონომიული კონსორციუმები / მეგა-თანავარსკვლავედების ოპერატორები",
+        "en": "Observatories / Mega-Constellation Operators"
+      },
+      "ticket": {
+        "ge": "$3.5k–$18k/თვე + API",
+        "en": "$3.5k–$18k/mo + API"
+      },
+      "moat": {
+        "ge": "რადიომეტრიული ნულოვანი ჰალუცინაცია & ESG Sky Compliance",
+        "en": "Zero-Hallucination FITS Physics & ESG Sky Compliance"
+      },
+      "hook": {
+        "ge": "შეადარე ლაივში: 5 კაშკაშა სატელიტის ზოლით დასერილი Rubin-ის გალაქტიკა წამში სუფთავდება ზუსტი PSF და ხმაურის შენარჩუნებით.",
+        "en": "Live slider: watch 5 blinding satellite streaks vanish off a deep-field galaxy image while preserving exact photometric flux."
+      },
+      "psych": {
+        "ge": "მეცნიერული სისუფთავე & რეგულატორული იმუნიტეტი — სატელიტური გიგანტები იხდიან, რომ FCC-სა და ასტრონომიულ ბორდებთან ბლოკირება აირიდონ.",
+        "en": "Regulatory Immunity—constellation giants pay to prove dark-sky stewardship and prevent FCC licensing friction."
+      },
+      "luxury": {
+        "ge": "ღამის ცის დაცვისა და ასტრონომიული მონაცემების რეკონსტრუქციის ეტალონი.",
+        "en": "Zero-compromise Dark-Sky Stewardship & FITS Radiometric Restoration Suite."
+      },
+      "mech": {
+        "ge": "TLE ორბიტალური კვეთის პროგნოზი, PSF-შენარჩუნებული Inpainting-masking (დაფარული ფოტონების მკაცრი მარკირებით) და პანელის ანარეკლის BRDF ოპტიმიზაცია.",
+        "en": "TLE pass prediction, PSF-preserving mask reconstruction with strict uncertainty flags, and spacecraft solar-panel BRDF glare avoidance."
+      },
+      "edge": {
+        "ge": "ჩვეულებრივი AI ფოტო-რედაქტორები იგონებენ ვარსკვლავებს; DARK-SKY SHIELD ემორჩილება ფოტომეტრიულ კონსერვაციას და არ აყალბებს კვლევას.",
+        "en": "Consumer AI erasers hallucinate fake stars; DARK-SKY SHIELD enforces strict photometric conservation and auditability."
+      },
+      "guard": {
+        "ge": "ყოველი აღდგენილი პიქსელი ინახავს ბინარულ მეცნიერულ ნიღაბს, რათა აღმოჩენები არ დაეყრდნოს სინთეზურ პიქსელებს.",
+        "en": "All restored pixels preserve explicit FITS uncertainty bitmasks so science measurements never mistake reconstructions for raw photons."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "76",
+    "cat": "astro",
+    "s": "rnd",
+    "flagship": false,
+    "n": {
+      "ge": "BIOSIGNATURE LIE-DETECTOR // ეგზოპლანეტური სიცოცხლის ცრუ განგაშების აუდიტორი",
+      "en": "BIOSIGNATURE LIE-DETECTOR // Exoplanet False-Positive Firewall"
+    },
+    "statusLabel": {
+      "ge": "Astrobiology R&D",
+      "en": "Astrobiology R&D"
+    },
+    "tagline": {
+      "ge": "2027-ში PLATO და შემდეგ ARIEL ათასობით ეგზოპლანეტას დააკვირდებიან — სანამ მედია „უცხოპლანეტელებს“ იყვირებს, Adversarial AI ამოწმებს ხომ არ გვატყუებს ვულკანი და ფოტოქიმია.",
+      "en": "PLATO (2027) & ARIEL will scan thousands of exoplanets—before headlines scream 'Aliens!', adversarial chemical AI proves if volcanoes or UV photochemistry faked the signal."
+    },
+    "highlights": {
+      "ge": [
+        "ESA / NASA გრანტები / ლაბები",
+        "$15k–$60k R&D Grant",
+        "Adversarial Photochemical ODEs"
+      ],
+      "en": [
+        "ESA / NASA Teams / Institutes",
+        "$15k–$60k R&D Grant",
+        "Adversarial Photochemical ODEs"
+      ]
+    },
+    "d": {
+      "ge": "ბაიესურ-ადვერსარიული ასტრობიოლოგიური ძრავა Roman, JWST, PLATO და ARIEL სპექტრებისთვის: ერთი მოდელი ამტკიცებს ბიოსიგნატურას (O₂, CH₄, DMS), ხოლო მოწინააღმდეგე აგენტი არაწრფივი ატმოსფერული ქიმიის ODE-ებით ეძებს ყველა აბიოტურ გეოქიმიურ იმიტაციას.",
+      "en": "Bayesian adversarial verification engine for JWST, Roman, PLATO, and ARIEL transmission spectra: pits a biosignature hypothesis model against a ruthless prosecutor simulating abiotic photochemistry, UV flares, and magma outgassing."
+    },
+    "t": [
+      "Bayesian Retrieval",
+      "Exoplanet Spectra",
+      "Adversarial ODEs",
+      "PLATO / ARIEL / Roman",
+      "False-Discovery Audit"
+    ],
+    "demo": "Demo/Astrophysics/76-biosignature-lie-detector.html",
+    "dossier": {
+      "buyer": {
+        "ge": "ასტრობიოლოგიური კონსორციუმები / ESA / NASA კვლევითი ჯგუფები",
+        "en": "Astrobiology Consortia / ESA & NASA Science Teams"
+      },
+      "ticket": {
+        "ge": "$15k–$60k R&D / ინსტიტუციური გრანტი",
+        "en": "$15k–$60k R&D / Institutional Grant"
+      },
+      "moat": {
+        "ge": "აბიოტური „თაღლითობის“ ქიმიური ბიბლიოთეკა",
+        "en": "Abiotic Mimicry Reaction Library"
+      },
+      "hook": {
+        "ge": "ჩატვირთე ეგზოპლანეტის სპექტრი: „ბიოლოგიური AI“ vs „გეოქიმიური პროკურორი“ 3 წუთში აჩვენებს რამდენი სიგმა სიმართლეა და რამდენია წითელი ჯუჯა ვარსკვლავის ილუზია.",
+        "en": "Upload an exoplanet transmission spectrum: watch the Biologist AI duel the Geochemical Prosecutor live to calculate true Bayes-factor survival."
+      },
+      "psych": {
+        "ge": "სამეცნიერო უკვდავება vs სირცხვილი — ასტრობიოლოგიაში ცრუ „სიცოცხლის“ გამოცხადება კარიერას ანადგურებს; ეს სისტემა სკეპტიციზმის ციხესიმაგრეა.",
+        "en": "Discovery Integrity—crying wolf on alien life ruins careers; this firewall stress-tests every molecule against brutal abiotic reality first."
+      },
+      "luxury": {
+        "ge": "პირველი სასამართლო-სამეცნიერო აუდიტორი კოსმოსური ბიოსიგნატურებისთვის.",
+        "en": "Forensic Adversarial Auditor for Extra-Solar Biosignature Claims."
+      },
+      "mech": {
+        "ge": "სპექტრული გადაცემის (transmission spectroscopy) ინვერსია, ვარსკვლავური ლაქების (transit light source effect) ფილტრაცია და ფოტოქიმიური ODE ქსელების სტრეს-ტესტი.",
+        "en": "Transmission spectroscopy retrieval, stellar-contamination unmixing, and non-equilibrium photochemical ODE network stress-testing."
+      },
+      "edge": {
+        "ge": "სტანდარტული მილსადენები ეძებენ მხოლოდ საუკეთესო მორგებას; ჩვენი პროკურორი სპეციალურად ეძებს უიშვიათეს აბიოტურ ხვრელებს.",
+        "en": "Standard retrievals maximize fit; our adversarial engine actively optimizes to break biotic claims with abiotic physics."
+      },
+      "guard": {
+        "ge": "სამეცნიერო კვლევითი დამხმარე; Bayes Factor გადაწყვეტილებებს აფასებს მკაცრ სტატისტიკურ ზღვრებში.",
+        "en": "Scientific verification aid; presents calibrated Bayes-factor confidence intervals rather than binary claims."
+      }
+    },
+    "demoLive": false
+  },
+  {
+    "id": "77",
+    "cat": "astro",
+    "s": "concept",
+    "flagship": false,
+    "n": {
+      "ge": "SWARM-LAGRANGE // თვითმართვადი ტელესკოპების „Uber“ კილონოვას დასაჭერად",
+      "en": "SWARM-LAGRANGE // Autonomous Global Telescope Swarm OS"
+    },
+    "statusLabel": {
+      "ge": "კონცეფცია • Multi-Messenger",
+      "en": "Concept • Multi-Messenger"
+    },
+    "tagline": {
+      "ge": "როცა LIGO გრავიტაციულ ტალღას იჭერს, კილონოვას სინათლე წუთებში ქრება — AI 10 წამში აბრუნებს მსოფლიოს ათასობით თავისუფალ ტელესკოპს ერთი ვირტუალური გიგანტის შესაკრავად.",
+      "en": "When LIGO catches a gravitational wave, the kilonova fades in minutes—this AI routes thousands of idle telescopes worldwide within 10s into one virtual super-mirror."
+    },
+    "highlights": {
+      "ge": [
+        "უნივერსიტეტები / Sky Networks",
+        "$1.2k–$8k/თვე Orchestrator",
+        "10-Sec Global Slew Mesh"
+      ],
+      "en": [
+        "Universities / Observatory Nets",
+        "$1.2k–$8k/mo Orchestrator",
+        "10-Sec Global Slew Mesh"
+      ]
+    },
+    "d": {
+      "ge": "2026 წლის Blanco 4მ ტელესკოპის პირველი AI-მართვის წარმატების შემდეგ: გლობალური MQTT/RL დისპეტჩერი აერთიანებს მსოფლიოს ნახევრად-ცარიელ 0.4მ–2მ ტელესკოპებს (მათ შორის კავკასიის/აბასთუმნის განედებს), გვერდს უვლის ღრუბლებსა და სატელიტურ ზოლებს და სინქრონულად იჭერს სუპერნოვებსა და FRB-ებს.",
+      "en": "Inspired by July 2026's first AI self-driving Blanco telescope milestone: a global MQTT + RL scheduler unifying idle 0.4m–2m telescopes across continents, dodging clouds and satellite streaks to capture fleeting LIGO kilonovae and FRBs within 10 seconds."
+    },
+    "t": [
+      "Self-Driving Telescopes",
+      "LIGO / Rubin Alerts",
+      "RL Slew Scheduler",
+      "Cloud-Dodge Routing",
+      "MQTT Telemetry"
+    ],
+    "demo": "Demo/Astrophysics/77-swarm-lagrange-telescopes.html",
+    "dossier": {
+      "buyer": {
+        "ge": "საუნივერსიტეტო ობსერვატორიები / კერძო ასტრო-ქსელები / გრანტები",
+        "en": "University Observatories / Robotic Sky Networks / Grants"
+      },
+      "ticket": {
+        "ge": "$1.2k–$8k/თვე + Observing-Time Marketplace",
+        "en": "$1.2k–$8k/mo + Observing-Time Fee"
+      },
+      "moat": {
+        "ge": "გლობალური განედების ბადე & ღამის ამინდის ოპტიმიზაცია",
+        "en": "Longitudinal Sky Mesh & Live Weather/TLE Router"
+      },
+      "hook": {
+        "ge": "LIGO-დან მოდის ალერტი → რუკაზე ერთდროულად ინთება და ბრუნდება 140 ტელესკოპი ჩილიდან საქართველომდე ღრუბლების გვერდის ავლით.",
+        "en": "A LIGO chirp hits the bus—watch 140 robotic domes across Chile, Tenerife, and the Caucasus slew in unison around real-time cloud cover."
+      },
+      "psych": {
+        "ge": "დროის მონოპოლია — გარდამავალ ასტროფიზიკაში ვინც პირველი იღებს ფოტონს მე-20 წამზე, ნობელისა და Nature-ის აღმოჩენაც მისია.",
+        "en": "Photon-Race Dominance—in transient astrophysics, the first team capturing photons at T+20s owns the Nature cover."
+      },
+      "luxury": {
+        "ge": "პლანეტარული მასშტაბის ავტონომიური ასტრონომიული ნერვული ქსელი.",
+        "en": "Planetary-Scale Autonomous Multi-Messenger Telescope Mesh."
+      },
+      "mech": {
+        "ge": "GCN/Rubin Kafka ალერტების ინჟესტი, ღრუბლებისა და მთვარის ხმაურის RL შეფასება, მრავალტელესკოპიანი sky-tiling ოპტიმიზაცია და ავტომატური stack-ანალიზი.",
+        "en": "Kafka/GCN alert ingestion, real-time cloud/moon/TLE cost scoring, multi-site sky-tiling optimization, and automated photometry stacking."
+      },
+      "edge": {
+        "ge": "პატარა ტელესკოპების ქსელი იძლევა 24-საათიან უწყვეტ გრძედზე დაკვირვებას, რასაც ერთი $1B ობსერვატორიაც ვერ აკეთებს დედამიწის ბრუნვის გამო.",
+        "en": "Geographically distributed small apertures deliver continuous 24-hour sky longitude coverage a single $1B mountain observatory physically cannot match."
+      },
+      "guard": {
+        "ge": "თითოეულ ტელესკოპს რჩება ლოკალური ამინდის, ტენიანობის და მზისგან დაცვის აპარატურული ბლოკირება.",
+        "en": "Every dome retains local weather-station, sun-avoidance, and dome-interlock hardware safety limits."
+      }
+    },
+    "demoLive": false
   }
 ];
 
@@ -5278,9 +5691,10 @@ const allProjects = [
 
 
 
-const categoryOrder = ['agtech', 'ai', 'vision', 'robotics', 'science', 'apps', 'neuro'];
+const categoryOrder = ['agtech', 'astro', 'ai', 'vision', 'robotics', 'science', 'apps', 'neuro'];
 const categoryMeta = {
   agtech:   { icon: '🌱', ge: 'AgTech', en: 'AgTech' },
+  astro:    { icon: '🪐', ge: 'ასტროფიზიკა', en: 'Astrophysics' },
   ai:       { icon: '🤖', ge: 'AI & Automation', en: 'AI & Automation' },
   vision:   { icon: '👁️', ge: 'Computer Vision', en: 'Computer Vision' },
   robotics: { icon: '⚙️', ge: 'Robotics & Hardware', en: 'Robotics & Hardware' },
@@ -5292,7 +5706,7 @@ const categoryMeta = {
 const i18n = {
   ge: {
     brand_sub: "პერსონალური R&D • საინვესტიციო შოუკეისი",
-    nav_home: "თეზისი", nav_cap: "არსენალი", nav_proj: "პროექტები &amp; IP", nav_eng: "ხედვა & კაპიტალი",
+    nav_home: "დედამიწა", nav_cap: "არსენალი", nav_proj: "პროექტები &amp; IP", nav_toy: "სათამაშოები", nav_eng: "ხედვა & კაპიტალი",
     nav_deliv: "სწრაფი დანერგვა", nav_deep: "DeepTech მონოპოლია", nav_opp: "კაპიტალი & ROI",
     hero_eyebrow: "FOUNDER SHOWCASE • DEEP-TECH IP ",
     hero_title: '<span>ერთი მცირე ნაბიჯი საკმარისია,</span><span></span><span class="gold-gradient hero-line-accent">რომ მთელი გზა შეიცვალოს</span><span class="gold-gradient"></span>',
@@ -5314,7 +5728,7 @@ const i18n = {
     fl_desc: `შერჩეული გარღვევითი პროექტები ჩემი ${allProjects.length}-პროექტიანი პორტფოლიოდან. დააჭირეთ სრული არქიტექტურული დოსიეს გასახსნელად.`,
     fl1_badge: "აქტიური ფლაგმანი", fl1_t: "VINE MIND — ჩხავერის 4D ტერუარის იმპერია", fl1_d: "72 საათით ადრე დანახული უხილავი საფრთხე: 20-წლიანი ჩხავერი (ბახვი, ~10,000 ძირი) × 4D ნერვული სისტემა & NFC ბოთლის პასპორტი.",
     fl2_badge: "DeepTech R&D", fl2_t: "ავტონომიური AI კომპანია (Agent Swarm)", fl2_d: "Scout, Scientist, Builder, Verifier აგენტების სინთეზი, რომელიც პოულობს ბაზრის ნიშებს, აგებს პროტოტიპს და აწარმოებს გაყიდვებს.",
-    fl3_badge: "სამეცნიერო ბირთვი", fl3_t: "მათემატიკური AI კვლევის ლაბორატორია", fl3_d: "~4,000 წიგნისა და ნაშრომის სიმბოლურ-ვექტორული კორპუსი ღია სამეცნიერო თეორემებისა და ალგორითმების აღმოსაჩენად.",
+    fl3_badge: "სამეცნიერო ბირთვი", fl3_t: "17M→10 პოსტ-RH მათემატიკის კომპრესორი", fl3_d: "OpenAI-ს 730-ხელნაწერიანი და Nov 2026-ის 17M-ხაზიანი Lean 4 RH/GRH მტკიცების შეკუმშვა ადამიანურ ინტუიციამდე + 4,000 წიგნის კორპუსი.",
     fl4_badge: "სოციალური Impact", fl4_t: "SmartPlay AI — Privacy-First უსაფრთხოება", fl4_d: "Edge AI პლატფორმა სკოლებისა და ბაღებისთვის: კონფლიქტებისა და საფრთხეების პრევენცია ნედლი ვიდეოს გარეშე.",
     fl_open: "დოსიეს ნახვა",
     pt_kicker: "00 // არქიტექტურული ნავიგაცია", pt_title: "სრული პორტფოლიოს სტრუქტურული ბლოკები.",
@@ -5381,14 +5795,14 @@ const i18n = {
     inv_badge: "INVESTOR BRIEF // DIRECT ACCESS",
     inv_title: "საინვესტიციო პრეზენტაცია & პარტნიორობა",
     inv_summary: "მზად არის პერსონალური დემონსტრაციისთვის, სრული Pitch Deck-ის განსახილველად და ადრეული სტადიის სტრატეგიული კაპიტალის მოსაზიდად.",
-    inv_r1_k: "პორტფოლიოს მოცულობა", inv_r1_v: `${allProjects.length} პროექტი • 7 ვერტიკალი • 18 დომენი`,
+    inv_r1_k: "პორტფოლიოს მოცულობა", inv_r1_v: `${allProjects.length} პროექტი • ${categoryOrder.length} ვერტიკალი • 18 დომენი`,
     inv_r2_k: "საინვესტიციო ფოკუსი", inv_r2_v: "PRE-SEED / DEEP-TECH R&D & PILOTS",
     inv_r3_k: "პირდაპირი კავშირი",
     inv_btn_proj: "პროექტების დათვალიერება", inv_btn_copy: "კონტაქტის კოპირება", inv_copied: "დაკოპირდა!"
   },
   en: {
     brand_sub: "Personal R&D Lab • Venture Showcase",
-    nav_home: "Thesis", nav_cap: "Tech Arsenal", nav_proj: "Ventures & IP", nav_eng: "Roadmap",
+    nav_home: "Earth", nav_cap: "Tech Arsenal", nav_proj: "Ventures & IP", nav_toy: "Toy", nav_eng: "Roadmap",
     nav_deliv: "Delivery", nav_deep: "DeepTech Moats", nav_opp: "Capital & ROI",
     hero_eyebrow: "FOUNDER SHOWCASE • DEEP-TECH IP •",
     hero_title: '<span>One Small Shift </span><span></span><span class="gold-gradient hero-line-accent">Changes the Whole Road</span><span class="gold-gradient"></span>',
@@ -5477,7 +5891,7 @@ const i18n = {
     inv_badge: "INVESTOR BRIEF // DIRECT ACCESS",
     inv_title: "Strategic Capital & Live Demo",
     inv_summary: "Available for live interactive walkthroughs, full Pitch Deck review, and early-stage venture capital partnerships.",
-    inv_r1_k: "PORTFOLIO SCOPE", inv_r1_v: `${allProjects.length} Projects • 7 Verticals • 18 Domains`,
+    inv_r1_k: "PORTFOLIO SCOPE", inv_r1_v: `${allProjects.length} Projects • ${categoryOrder.length} Verticals • 18 Domains`,
     inv_r2_k: "ROUND FOCUS", inv_r2_v: "PRE-SEED / DEEP-TECH R&D & PILOTS",
     inv_r3_k: "DIRECT CHANNEL",
     inv_btn_proj: "Browse Portfolio", inv_btn_copy: "Copy Contact Email", inv_copied: "Copied!"
@@ -5505,7 +5919,7 @@ let currentOpenProjectId = null;
 let chaosController = null;
 let bgController = null;
 /* === PERF_JS_APPLIED === */
-const dirtyViews = { capabilities: true, projects: true };
+const dirtyViews = { capabilities: true, projects: true, toy: true };
 
 function buildProjImgAttrs(url, idx) {
   const prio = idx < 6 ? '' : ' fetchpriority="low"';
@@ -5688,7 +6102,8 @@ const THEME_PRESETS = {
   glacier:        { polarity: 'light', label: { ge: 'Arctic Glass', en: 'Arctic Glass' }, meta: '#edf3f8', defaultStyle: 'right-inset',  icon: 'fa-regular fa-snowflake' },
   obsidian:       { polarity: 'dark',  label: { ge: 'Obsidian', en: 'Obsidian' },         meta: '#06080e', defaultStyle: 'left-bleed',   icon: 'fa-solid fa-sun' },
   'emerald-noir': { polarity: 'dark',  label: { ge: 'Emerald Noir', en: 'Emerald Noir' }, meta: '#070b09', defaultStyle: 'left-bleed',   icon: 'fa-solid fa-gem' },
-  'arctic-noir':  { polarity: 'dark',  label: { ge: 'Arctic Noir', en: 'Arctic Noir' },   meta: '#050b14', defaultStyle: 'right-inset',  icon: 'fa-solid fa-moon' }
+  'arctic-noir':  { polarity: 'dark',  label: { ge: 'Arctic Noir', en: 'Arctic Noir' },   meta: '#050b14', defaultStyle: 'right-inset',  icon: 'fa-solid fa-moon' },
+  blueprint:      { polarity: 'dark',  label: { ge: 'Blueprint CAD', en: 'Blueprint CAD' }, meta: '#041526', defaultStyle: 'right-inset',  icon: 'fa-solid fa-compass-drafting' }
 };
 
 const THEME_MENU_I18N = {
@@ -5702,6 +6117,7 @@ const THEME_MENU_I18N = {
     tm_obsidian_sub: 'ორიგინალი ლაქშერი ოქრო',
     tm_emnoir_sub: '24K ღამის ზურმუხტი',
     tm_arcnoir_sub: 'მუქი კრიო-მინა & ფირუზი',
+    tm_blueprint_sub: 'კად-ჰოლოგრამა & ციანი',
     tm_st_left: 'მარცხნივ · Bleed',
     tm_st_right: 'მარჯვნივ · Inset',
     tm_st_corner: 'კუთხე · Grand'
@@ -5716,6 +6132,7 @@ const THEME_MENU_I18N = {
     tm_obsidian_sub: 'Signature Obsidian Gold',
     tm_emnoir_sub: '24K Nocturnal Emerald',
     tm_arcnoir_sub: 'Cryo Smoked Glass',
+    tm_blueprint_sub: 'CAD Hologram & Cyan',
     tm_st_left: 'Left · Bleed',
     tm_st_right: 'Right · Inset',
     tm_st_corner: 'Corner · Grand'
@@ -5732,8 +6149,8 @@ const PROJECT_MEDIA_MAP = {
     "cap": "60S DEMO ENGINE · ENTERPRISE"
   },
   "03": {
-    "img": "https://images.unsplash.com/photo-1758685734226-e5a8327bf502?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "4,000-TEXT CORPUS · WOLFRAM"
+    "img": "https://images.unsplash.com/photo-1782915892765-a7a3f11441ba?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "4,000-TEXT CORPUS · 17M→10 SPINE"
   },
   "04": {
     "img": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?fm=jpg&q=80&w=1400&auto=format&fit=crop",
@@ -5784,7 +6201,7 @@ const PROJECT_MEDIA_MAP = {
     "cap": "6-AXIS BARISTA · KINETIC KIOSK"
   },
   "18": {
-    "img": "https://images.unsplash.com/photo-1524676347681-e677a364744f?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "img": "https://images.unsplash.com/photo-1746981374544-4d90d477aa92?fm=jpg&q=80&w=1400&auto=format&fit=crop",
     "cap": "UAV SFM · SUB-CM DSM / DTM"
   },
   "19": {
@@ -5792,12 +6209,12 @@ const PROJECT_MEDIA_MAP = {
     "cap": "ZERO-BACKLASH · CUSTOM CAD"
   },
   "20": {
-    "img": "https://images.unsplash.com/photo-1512950050685-b1d4ae63d2df?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "img": "https://images.unsplash.com/photo-1763226015334-9a2d3fb11ea5?fm=jpg&q=80&w=1400&auto=format&fit=crop",
     "cap": "13.8B YEARS · WEBGL HOROLOGY"
   },
   "21": {
-    "img": "https://images.unsplash.com/photo-1754304342349-ac409efb67c7?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "RUNGE-KUTTA · FRACTAL PHASE"
+    "img": "https://images.unsplash.com/photo-1755456068187-c2f56ad73d09?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "ZETA 7/8→1/2 · VORTEX BLOW-UP"
   },
   "22": {
     "img": "https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?fm=jpg&q=80&w=1400&auto=format&fit=crop",
@@ -5828,8 +6245,8 @@ const PROJECT_MEDIA_MAP = {
     "cap": "PREDICTIVE CODING · SPIKE IP"
   },
   "32": {
-    "img": "https://images.unsplash.com/photo-1758685733737-71f8945decf1?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "GRAPH INVARIANTS · FORMAL SEARCH"
+    "img": "https://images.unsplash.com/photo-1794908471781-bc2f340df901?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "DUAL-KERNEL · SIGN-ERROR AUDIT"
   },
   "33": {
     "img": "https://images.unsplash.com/photo-1543872084-c7bd3822856f?fm=jpg&q=80&w=1400&auto=format&fit=crop",
@@ -5944,8 +6361,8 @@ const PROJECT_MEDIA_MAP = {
     "cap": "RUST · ML-KEM-1024 · ZERO-METADATA"
   },
   "65": {
-    "img": "https://images.unsplash.com/photo-1758685734226-e5a8327bf502?fm=jpg&q=80&w=1400&auto=format&fit=crop",
-    "cap": "MODULE-LWE · HQC · PROVERIF"
+    "img": "https://images.unsplash.com/photo-1679669693237-74d556d6b5ba?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "MODULE-LWE · LEAN 4 + PROVERIF"
   },
   "66": {
     "img": "https://images.unsplash.com/photo-1784800612141-39dc10d2578e?fm=jpg&q=80&w=1400&auto=format&fit=crop",
@@ -5974,10 +6391,31 @@ const PROJECT_MEDIA_MAP = {
   "72": {
     "img": "https://images.unsplash.com/photo-1776781425616-ac439341d953?fm=jpg&q=80&w=1400&auto=format&fit=crop",
     "cap": "CITRUS VISION · PEST SURVEILLANCE"
+  },
+  "73": {
+    "img": "https://images.unsplash.com/photo-1708738793054-32b71e3fc822?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "ORBITAL TPU · RADIATIVE COOLING"
+  },
+  "74": {
+    "img": "https://images.unsplash.com/photo-1711992635262-78411abf4e33?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "300K NEOS · LYAPUNOV + PLATINUM"
+  },
+  "75": {
+    "img": "https://images.unsplash.com/photo-1786370761738-1e979ff6a062?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "ANTI-STREAK CV · 1M SATELLITES"
+  },
+  "76": {
+    "img": "https://images.unsplash.com/photo-1706211307394-52984fe4ebae?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "PLATO / ARIEL · BAYES VERIFIER"
+  },
+  "77": {
+    "img": "https://images.unsplash.com/photo-1759772082797-6c5fef25a39c?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "cap": "SWARM TELESCOPES · 10S SLEW"
   }
 };
 
 const CATEGORY_SVG_ICONS = {
+  astro: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="4.2" stroke="#6366f1" stroke-width="1.6"/><ellipse cx="10" cy="10" rx="8.4" ry="3.2" transform="rotate(-24 10 10)" stroke="#6366f1" stroke-width="1.5"/><circle cx="15.5" cy="5.5" r="1.1" fill="#6366f1"/></svg>',
   agtech: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none"><path d="M10 17V9M10 12C10 8.5 7 6 4 6.5C4 10 6.5 12 10 12ZM10 9.5C10 6 13 3.5 16 4C16 7.5 13.5 9.5 10 9.5Z" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   ai: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none"><rect x="4" y="6" width="12" height="9" rx="2.5" stroke="#0284c7" stroke-width="1.6"/><path d="M10 3v3M7.5 10.5h.01M12.5 10.5h.01" stroke="#0284c7" stroke-width="2" stroke-linecap="round"/></svg>',
   vision: '<svg viewBox="0 0 20 20" width="15" height="15" fill="none"><circle cx="10" cy="10" r="7" stroke="#dc2626" stroke-width="1.6"/><circle cx="10" cy="10" r="3.5" stroke="#dc2626" stroke-width="1.6"/><circle cx="10" cy="10" r="1.3" fill="#dc2626"/></svg>',
@@ -6001,6 +6439,7 @@ function getProjectMedia(p) {
 
 function getProjectFallbackDataUri(cat, id) {
   const motifs = {
+    astro: '<ellipse cx="300" cy="260" rx="190" ry="62" transform="rotate(-20 300 260)" fill="none" stroke="#818cf8" stroke-opacity="0.45" stroke-width="2"/><circle cx="300" cy="260" r="68" fill="none" stroke="#d8b25d" stroke-opacity="0.5" stroke-width="2"/><circle cx="448" cy="206" r="10" fill="#38bdf8" fill-opacity="0.8"/>',
     agtech: '<path d="M0 320 Q190 250 380 310 T760 270 L760 520 L0 520 Z" fill="#0d2c21"/><circle cx="380" cy="180" r="85" fill="none" stroke="#d8b25d" stroke-opacity="0.35" stroke-width="2"/>',
     ai: '<g stroke="#5eead4" stroke-opacity="0.22" stroke-width="1.5"><line x1="120" y1="120" x2="360" y2="260"/><line x1="120" y1="360" x2="360" y2="260"/><line x1="360" y1="260" x2="540" y2="180"/></g><circle cx="360" cy="260" r="56" fill="none" stroke="#d8b25d" stroke-opacity="0.45" stroke-width="2"/>',
     vision: '<circle cx="300" cy="260" r="140" fill="none" stroke="#5eead4" stroke-opacity="0.24" stroke-width="1.5"/><circle cx="300" cy="260" r="82" fill="none" stroke="#d8b25d" stroke-opacity="0.48" stroke-width="2" stroke-dasharray="10 8"/>',
@@ -6067,7 +6506,7 @@ function setEngJumpActive(anchorId) {
 }
 
 function navigateTo(view, anchorId = null, pushHash = true) {
-  const validViews = new Set(['home', 'capabilities', 'projects', 'engineering']);
+  const validViews = new Set(['home', 'capabilities', 'projects', 'toy', 'engineering']);
   const safeView = validViews.has(view) ? view : 'home';
   const prevView = currentView;
   currentView = safeView;
@@ -6085,6 +6524,9 @@ function navigateTo(view, anchorId = null, pushHash = true) {
     }
   }
 
+  if (prevView !== safeView && window.__fxLabEngine && window.__fxLabEngine.getMode() !== 'normal') {
+    window.__fxLabEngine.setMode('normal', true);
+  }
   setNavActive(safeView);
 
   if (safeView === 'capabilities' && dirtyViews.capabilities) {
@@ -6094,6 +6536,10 @@ function navigateTo(view, anchorId = null, pushHash = true) {
     renderProjCategoryTabs();
     renderProjects();
     dirtyViews.projects = false;
+  } else if (safeView === 'toy' && dirtyViews.toy) {
+    if (typeof renderToyCategoryTabs === 'function') renderToyCategoryTabs();
+    if (typeof renderToyCatalog === 'function') renderToyCatalog();
+    dirtyViews.toy = false;
   }
 
   if (safeView === 'engineering') {
@@ -6101,7 +6547,13 @@ function navigateTo(view, anchorId = null, pushHash = true) {
   }
 
   if (chaosController) {
-    chaosController.setActiveView(safeView === 'home');
+    chaosController.setActiveView(safeView === 'home' && window.__showcaseMode === 'pendulum' && window.__pendulumDim === '3d');
+  }
+  if (typeof pendulum2dController !== 'undefined' && pendulum2dController) {
+    pendulum2dController.setActiveView(safeView === 'home');
+  }
+  if (typeof piWalkController !== 'undefined' && piWalkController) {
+    piWalkController.setActiveView(safeView === 'home');
   }
 
   if (safeView === 'engineering' && anchorId) {
@@ -6128,6 +6580,8 @@ function syncRouteFromHash() {
     navigateTo('capabilities', null, false);
   } else if (h === 'projects') {
     navigateTo('projects', null, false);
+  } else if (h === 'toy') {
+    navigateTo('toy', null, false);
   } else if (h === 'engineering') {
     navigateTo('engineering', null, false);
   } else if (['practical', 'deeptech', 'opportunities'].includes(h)) {
@@ -6143,6 +6597,7 @@ function syncRouteFromHash() {
 /* ---------------- THEME & LANGUAGE ---------------- */
 /* THEME_SUITE_PATCH:SET_THEME_START */
 function setTheme(themeInput, opts = {}) {
+  if (!(opts && opts.fromFxLab) && window.__fxLabEngine) window.__fxLabEngine.clearStyleOnThemeChange();
   let presetId = themeInput;
   if (presetId === 'dark') presetId = 'obsidian';
   else if (presetId === 'light') presetId = 'botanical';
@@ -6169,10 +6624,13 @@ function setTheme(themeInput, opts = {}) {
 
   if (chaosController) chaosController.redraw();
   if (bgController) bgController.redraw();
+  if (typeof piWalkController !== 'undefined' && piWalkController) piWalkController.redraw();
+  if (typeof pendulum2dController !== 'undefined' && pendulum2dController) pendulum2dController.draw();
 }
 /* THEME_SUITE_PATCH:SET_THEME_END */
 
 function applyLanguage(lang) {
+  if (window.__fxLabEngine && window.__fxLabEngine.getMode() !== 'normal') window.__fxLabEngine.setMode('normal', true);
   currentLang = lang === 'en' ? 'en' : 'ge';
   safeSet('pi_lang', currentLang);
   document.documentElement.setAttribute('lang', currentLang === 'ge' ? 'ka' : 'en');
@@ -6196,6 +6654,7 @@ function applyLanguage(lang) {
 /* THEME_SUITE_PATCH:APPLY_LANG_DROPDOWN_START */
   if (chaosController) chaosController.updateHud();
   if (typeof syncThemeDropdownLanguage === 'function') syncThemeDropdownLanguage();
+  if (typeof syncVfxAndVizLanguage === 'function') syncVfxAndVizLanguage();
   if (currentView === 'capabilities') { renderCapabilities(); dirtyViews.capabilities = false; }
   else dirtyViews.capabilities = true;
 /* THEME_SUITE_PATCH:APPLY_LANG_DROPDOWN_END */
@@ -6732,6 +7191,17 @@ function initAmbientBackdrop() {
 
   const orbitalParticles = [];
   const godLightMotes = [];
+  let blackHoleActive = false;
+  let paleBlueDotActive = false;
+  let chronosActive = false;
+  const CHRONOS_EQS = ['e^(iπ) + 1 = 0', 'R_μν - ½Rg_μν = 8πT_μν', "Δt' = Δt / √(1 - v²/c²)", 'iℏ ∂ψ/∂t = Ĥψ', '∇ × B = μ₀J + μ₀ε₀ ∂E/∂t', 'S = k_B ln Ω', 'ζ(s) = Σ n⁻ˢ', 'ds² = -(1 - 2GM/rc²)c²dt²'];
+  const chronosNodes = Array.from({ length: 12 }, (_, idx) => ({ text: CHRONOS_EQS[idx % CHRONOS_EQS.length], x: 0.08 + ((idx * 0.23) % 0.84), y: (idx / 12), vy: 0.00018 + (idx % 4) * 0.00007, phase: idx * 0.9, depth: 0.65 + (idx % 3) * 0.22 }));
+  let bhX = -999, bhY = -999;
+  window.addEventListener('pointermove', (e) => {
+    if (!blackHoleActive) return;
+    bhX = e.clientX;
+    bhY = e.clientY;
+  }, { passive: true });
 
   // 128x320 sprites cut startup computation 4x with identical ultra-soft ray falloff
   function createBeamSprite(mode) {
@@ -6801,7 +7271,8 @@ function initAmbientBackdrop() {
     champagne:      ['#FAF3EA', '#F8EFE4', '#F1E4D5'],
     glacier:        ['#F2F7FB', '#EDF3F8', '#E4EEF7'],
     'emerald-noir': ['#080D0B', '#070B09', '#050806'],
-    'arctic-noir':  ['#07101C', '#050B14', '#040810']
+    'arctic-noir':  ['#07101C', '#050B14', '#040810'],
+    blueprint:      ['#061B30', '#041526', '#03101D']
   };
 
   const DOT_MAP = {
@@ -6809,7 +7280,8 @@ function initAmbientBackdrop() {
     champagne: 'rgba(120, 72, 36, 0.055)',
     glacier: 'rgba(14, 116, 144, 0.055)',
     'emerald-noir': 'rgba(52, 211, 153, 0.055)',
-    'arctic-noir': 'rgba(56, 189, 248, 0.055)'
+    'arctic-noir': 'rgba(56, 189, 248, 0.055)',
+    blueprint: 'rgba(0, 229, 255, 0.08)'
   };
 
   const ORB_PALETTES = {
@@ -6818,7 +7290,8 @@ function initAmbientBackdrop() {
     glacier:        ['rgba(14, 165, 233, 0.13)', 'rgba(13, 148, 136, 0.11)', 'rgba(14, 165, 233, 0.42)', 'rgba(13, 148, 136, 0.36)'],
     'emerald-noir': ['rgba(235, 208, 126, 0.12)','rgba(52, 211, 153, 0.11)', 'rgba(235, 208, 126, 0.72)','rgba(52, 211, 153, 0.66)'],
     'arctic-noir':  ['rgba(56, 189, 248, 0.13)', 'rgba(45, 212, 191, 0.11)', 'rgba(56, 189, 248, 0.72)', 'rgba(45, 212, 191, 0.66)'],
-    obsidian:       ['rgba(212, 160, 36, 0.11)', 'rgba(56, 189, 248, 0.10)', 'rgba(235, 185, 68, 0.72)', 'rgba(56, 189, 248, 0.68)']
+    obsidian:       ['rgba(212, 160, 36, 0.11)', 'rgba(56, 189, 248, 0.10)', 'rgba(235, 185, 68, 0.72)', 'rgba(56, 189, 248, 0.68)'],
+    blueprint:      ['rgba(0, 229, 255, 0.15)', 'rgba(253, 224, 71, 0.11)', 'rgba(0, 229, 255, 0.76)', 'rgba(253, 224, 71, 0.68)']
   };
 
   for (let i = 0; i < 240; i++) {
@@ -7025,9 +7498,10 @@ function initAmbientBackdrop() {
     }
 
     let lastGold = null;
+    const orbScale = chronosActive ? 0.25 : 1.0;
     for (let i = 0; i < orbitalParticles.length; i++) {
       const p = orbitalParticles[i];
-      p.angle += p.speed;
+      p.angle += p.speed * orbScale;
       const rx = baseRadius * p.rxFactor * 2.4;
       const ry = baseRadius * p.ryFactor * 2.4;
       const lx = Math.cos(p.angle) * rx;
@@ -7050,6 +7524,54 @@ function initAmbientBackdrop() {
     }
     ctx.globalAlpha = 1;
     ctx.restore();
+
+    if (blackHoleActive && bhX >= 0) {
+      ctx.save();
+      const bhGlow = ctx.createRadialGradient(bhX, bhY, 12, bhX, bhY, 120);
+      bhGlow.addColorStop(0.0, 'rgba(0, 0, 0, 0.92)');
+      bhGlow.addColorStop(0.22, 'rgba(212, 160, 36, 0.45)');
+      bhGlow.addColorStop(0.45, 'rgba(56, 189, 248, 0.22)');
+      bhGlow.addColorStop(1.0, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = bhGlow;
+      ctx.beginPath();
+      ctx.arc(bhX, bhY, 120, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(bhX, bhY, 24, 0, Math.PI * 2);
+      ctx.fillStyle = '#030408';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(243, 198, 95, 0.85)';
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    if (paleBlueDotActive) {
+      ctx.save();
+      const pbdX = w * 0.5;
+      const pbdY = h * 0.46;
+      const beam = ctx.createLinearGradient(pbdX - 180, 0, pbdX + 180, h);
+      beam.addColorStop(0.0, 'rgba(255, 224, 160, 0)');
+      beam.addColorStop(0.5, 'rgba(255, 224, 160, 0.14)');
+      beam.addColorStop(1.0, 'rgba(255, 224, 160, 0)');
+      ctx.fillStyle = beam;
+      ctx.fillRect(0, 0, w, h);
+
+      const dotHalo = ctx.createRadialGradient(pbdX, pbdY, 0, pbdX, pbdY, 44);
+      dotHalo.addColorStop(0.0, 'rgba(56, 189, 248, 0.95)');
+      dotHalo.addColorStop(0.18, 'rgba(56, 189, 248, 0.35)');
+      dotHalo.addColorStop(1.0, 'rgba(56, 189, 248, 0)');
+      ctx.fillStyle = dotHalo;
+      ctx.beginPath();
+      ctx.arc(pbdX, pbdY, 44, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.beginPath();
+      ctx.arc(pbdX, pbdY, 2.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#e0f2fe';
+      ctx.fill();
+      ctx.restore();
+    }
   }
 
   function loop(ts) {
@@ -7074,6 +7596,19 @@ function initAmbientBackdrop() {
 
   bgController = {
     redraw: () => draw(performance.now()),
+    setBlackHole: (v) => {
+      blackHoleActive = Boolean(v);
+      if (blackHoleActive && bhX < 0) { bhX = w * 0.5; bhY = h * 0.45; }
+      draw(performance.now());
+    },
+    setPaleBlueDot: (v) => {
+      paleBlueDotActive = Boolean(v);
+      draw(performance.now());
+    },
+    setChronos: (v) => {
+      chronosActive = Boolean(v);
+      draw(performance.now());
+    },
     destroy: () => {
       if (rafId) cancelAnimationFrame(rafId);
       if (resizeRafId) cancelAnimationFrame(resizeRafId);
@@ -7118,7 +7653,7 @@ function initChaosEngine() {
   const l1 = 1.0, l2 = 0.92;
   const g  = 9.80665;
   const PERTURBATION = 0.01;
-  const TIME_SCALE = 0.72;
+  let TIME_SCALE = 0.72;
   const Z_A = 0.16;
   const Z_B = -0.16;
 
@@ -7931,7 +8466,9 @@ function initChaosEngine() {
 
   /* --- Theme Adaptation (Obsidian Luxury Dark vs Satin Platinum Light) --- */
   function applySceneTheme() {
+    const preset = document.documentElement.getAttribute('data-style-theme') || 'obsidian';
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const isBlueprint = preset === 'blueprint';
     scene.environment = isDark ? envTargetDark.texture : envTargetLight.texture;
     renderer.toneMappingExposure = isDark ? 1.22 : 1.04;
 
@@ -7957,13 +8494,13 @@ function initChaosEngine() {
       rimLight.color.setHex(0x38bdf8);
       rimLight.intensity = 2.05;
 
-      outerBezelMat.color.setHex(0x151c2f);
+      outerBezelMat.color.setHex(isBlueprint ? 0x072642 : 0x151c2f);
       outerBezelMat.roughness = 0.24;
-      goldTrimMat.color.setHex(0xe8bd52);
-      armMatA.color.setHex(0xdfb045);
-      armMatB.color.setHex(0x3b4d70);
-      dialPlateMat.color.setHex(0x7dd3fc);
-      dialPlateMat.opacity = 0.22;
+      goldTrimMat.color.setHex(isBlueprint ? 0x00e5ff : 0xe8bd52);
+      armMatA.color.setHex(isBlueprint ? 0xeab308 : 0xdfb045);
+      armMatB.color.setHex(isBlueprint ? 0x0ea5e9 : 0x3b4d70);
+      dialPlateMat.color.setHex(isBlueprint ? 0x00e5ff : 0x7dd3fc);
+      dialPlateMat.opacity = isBlueprint ? 0.30 : 0.22;
 
       coreMatA.emissive.setHex(0xfbbf24);
       coreMatA.emissiveIntensity = 2.3;
@@ -7979,8 +8516,13 @@ function initChaosEngine() {
       sysA.bob2.bobLight.intensity = 1.55;
       sysB.bob2.bobLight.intensity = 1.55;
 
-      setRibbonTheme(outerRibbonA, [0xbe185d, 0xf43f5e, 0xf97316, 0xfef08a], 0.94, 1.0, THREE.AdditiveBlending);
-      setRibbonTheme(outerRibbonB, [0x7e22ce, 0x6366f1, 0x38bdf8, 0xe0f2fe], 0.96, 1.0, THREE.AdditiveBlending);
+      if (isBlueprint) {
+        setRibbonTheme(outerRibbonA, [0xca8a04, 0xf59e0b, 0xfde047, 0xfef9c3], 0.94, 1.0, THREE.AdditiveBlending);
+        setRibbonTheme(outerRibbonB, [0x0369a1, 0x0ea5e9, 0x00e5ff, 0xe0f7ff], 0.96, 1.0, THREE.AdditiveBlending);
+      } else {
+        setRibbonTheme(outerRibbonA, [0xbe185d, 0xf43f5e, 0xf97316, 0xfef08a], 0.94, 1.0, THREE.AdditiveBlending);
+        setRibbonTheme(outerRibbonB, [0x7e22ce, 0x6366f1, 0x38bdf8, 0xe0f2fe], 0.96, 1.0, THREE.AdditiveBlending);
+      }
       setRibbonTheme(innerRibbonA, [0xb45309, 0xd97706, 0xf59e0b, 0xfef3c7], 0.34, 0.85, THREE.AdditiveBlending);
       setRibbonTheme(innerRibbonB, [0x3730a3, 0x3b82f6, 0x38bdf8, 0xe0f2fe], 0.34, 0.85, THREE.AdditiveBlending);
 
@@ -8419,7 +8961,7 @@ function initChaosEngine() {
 
   /* --- Render Loop Scheduling --- */
   function shouldRun() {
-    return !contextLost && isHomeActive && isPageVisible && isInViewport && (!userPaused || settleFrames > 0);
+    return window.__showcaseMode === 'pendulum' && window.__pendulumDim === '3d' && !contextLost && isHomeActive && isPageVisible && isInViewport && (!userPaused || settleFrames > 0);
   }
 
   function stopLoop() {
@@ -8561,9 +9103,9 @@ function initChaosEngine() {
     syncLoop();
   }
 
-  if (toggleBtn) toggleBtn.addEventListener('click', togglePause);
-  if (resetBtn) resetBtn.addEventListener('click', reset);
-  if (camBtn) camBtn.addEventListener('click', recenterCamera);
+  if (toggleBtn) toggleBtn.addEventListener('click', () => { if (window.__showcaseMode === 'pendulum' && window.__pendulumDim === '3d') togglePause(); });
+  if (resetBtn) resetBtn.addEventListener('click', () => { if (window.__showcaseMode === 'pendulum' && window.__pendulumDim === '3d') reset(); });
+  if (camBtn) camBtn.addEventListener('click', () => { if (window.__showcaseMode === 'pendulum' && window.__pendulumDim === '3d') recenterCamera(); });
 
   canvas.addEventListener('pointerdown', onPointerDown);
   canvas.addEventListener('pointermove', onCanvasHoverMove, { passive: true });
@@ -8595,7 +9137,7 @@ function initChaosEngine() {
   pushTrailPoint(stateB, Z_B, trailB, innerB);
   applySceneTheme();
   updateHud();
-  if (isHomeActive) {
+  if (isHomeActive && window.__showcaseMode === 'pendulum' && window.__pendulumDim === '3d') {
     resize();
     renderScene(0);
     syncLoop();
@@ -8613,6 +9155,7 @@ function initChaosEngine() {
     togglePause,
     reset,
     recenterCamera,
+    setTimeScale: (v) => { TIME_SCALE = Number(v) || 0.72; },
     destroy: () => {
       stopLoop();
       if (resizeObserver) resizeObserver.disconnect();
@@ -8752,7 +9295,13 @@ function observeReveals() {
 
 /* ---------------- BOOTSTRAP ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
-  const savedPreset = safeGet('pi_theme_preset') || 'glacier';
+  if (!safeGet('pi_blueprint_v1')) {
+    safeSet('pi_theme_preset', 'blueprint');
+    safeSet('pi_theme', 'dark');
+    safeSet('pi_card_style', 'right-inset');
+    safeSet('pi_blueprint_v1', '1');
+  }
+  const savedPreset = safeGet('pi_theme_preset') || 'blueprint';
   const savedStyle = safeGet('pi_card_style') || (THEME_PRESETS[savedPreset]?.defaultStyle) || 'left-bleed';
 
   initAmbientBackdrop();
@@ -8947,6 +9496,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (modal?.classList.contains('open')) closeModal();
 /* PIN_GUARD_PATCH:ESC_END */
       if (investorModal?.classList.contains('open')) closeInvestorModal();
+      if (document.getElementById('toyModal')?.classList.contains('open') && typeof closeToyModal === 'function') closeToyModal();
       toggleDrawer(false);
     }
   });
@@ -9072,7 +9622,7 @@ document.addEventListener('DOMContentLoaded', () => {
     document.getElementById('langToggle')?.addEventListener('click', () => setTimeout(syncPwaLang, 0));
 
     // 2. Dismiss mobile keyboard smoothly on Search Enter
-    ['skillSearch', 'projSearch'].forEach((id) => {
+    ['skillSearch', 'projSearch', 'toySearch'].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
         el.addEventListener('keydown', (e) => {
@@ -9151,7 +9701,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // 4. Native Mobile Back-Button Support for Open Modals
-    const modalIds = ['projectModal', 'investorModal', 'pinModal', 'pwaIosModal'];
+    const modalIds = ['projectModal', 'investorModal', 'pinModal', 'pwaIosModal', 'toyModal'];
     let hasModalHistory = false;
     let ignoreNextPop = false;
     let closingFromPop = false;
@@ -9196,4 +9746,3644 @@ document.addEventListener('DOMContentLoaded', () => {
     }, true);
   });
 })();
-/* === PWA_RUNTIME_END === */
+/* === PWA_RUNTIME_END === *//* === TOY_STORE_JS_START === */
+Object.assign(i18n.ge, {
+  toy_title: "კურატორული ინვესტიციების & ფიზიკური ტექნიკის კოლექცია.",
+  toy_desc: "საინჟინრო ხელოვნება, კინეტიკური სკულპტურები, ჭკვიანი სახლის მოწყობილობები და სამეცნიერო ექსპონატები — ადაპტირებული ყოველ თემაზე.",
+  toy_stat_items: "შერჩეული პროდუქტი",
+  toy_stat_rev: "წლიური პოტენციალი",
+  toy_stat_tiers: "საინვესტიციო დონე",
+  toy_stat_cats: "კოლექცია",
+  toy_cat_all: "ყველა კოლექცია",
+  toy_tier_all: "ყველა Tier",
+  toy_search_ph: "მოძებნეთ პროდუქტი, კატეგორია, Tier...",
+  toy_empty: "მითითებული ფილტრით პროდუქტი ვერ მოიძებნა.",
+  toy_inspect: "დეტალურად",
+  toy_score: "შეფასება",
+  toy_cost: "თვითღირებულება",
+  toy_price: "ფასი / შემოსავალი",
+  toy_ltv: "LTV / მოდელი",
+  toy_details: "ინჟინერიული & ბაზრის დეტალები",
+  toy_description: "სრული აღწერა",
+  toy_inquire: "ინვესტიცია / პილოტი",
+  toy_copy_brief: "კოპირება",
+  toy_copied: "დაკოპირდა!"
+});
+
+Object.assign(i18n.en, {
+  toy_title: "Curated Physical Tech & Kinetic Investment Portfolio.",
+  toy_desc: "Kinetic sculptures, smart-home hardware, botanical instruments, and museum-grade scientific exhibits — ranked by return potential.",
+  toy_stat_items: "Acquisitions",
+  toy_stat_rev: "Annual Revenue",
+  toy_stat_tiers: "Investment Tiers",
+  toy_stat_cats: "Collections",
+  toy_cat_all: "All Collections",
+  toy_tier_all: "All Tiers",
+  toy_search_ph: "Search toys, categories, Tier S/A...",
+  toy_empty: "No products matched your current filter.",
+  toy_inspect: "Inspect",
+  toy_score: "Score",
+  toy_cost: "Unit Cost",
+  toy_price: "Price / Revenue",
+  toy_ltv: "LTV / Model",
+  toy_details: "Engineering & Market Details",
+  toy_description: "Full Description",
+  toy_inquire: "Inquire / Pilot",
+  toy_copy_brief: "Copy Brief",
+  toy_copied: "Copied!"
+});
+
+const TOY_CATEGORY_META = {
+  "Tech toys and gadgets": { ge: "ტექ-გაჯეტები", en: "Tech & Gadgets" },
+  "Smart Home":            { ge: "ჭკვიანი სახლი", en: "Smart Home" },
+  "Home Decor":            { ge: "ინტერიერის დეკორი", en: "Home Décor" },
+  "Educational":           { ge: "საგანმანათლებლო", en: "Educational" },
+  "Plants & Nature":       { ge: "ბოტანიკა", en: "Botanicals" },
+  "SciToy":                { ge: "სამეცნიერო", en: "Scientific" }
+};
+const TOY_CATEGORY_ORDER = [
+  "Tech toys and gadgets",
+  "Smart Home",
+  "Home Decor",
+  "Educational",
+  "Plants & Nature",
+  "SciToy"
+];
+
+const TOY_PRODUCTS = [
+  {
+    "rank": 1,
+    "name": "Meditation Sandscape",
+    "tier": "S",
+    "score": 10,
+    "category": "Tech toys and gadgets",
+    "description": "An exquisite autonomous kinetic sculpture that transforms meditation into art. Premium hardwood craftsmanship houses precision robotics that orchestrate eternal sand patterns—each session creating unique mandalas controlled via your executive device. Curated for corner offices and private sanctuaries where tranquility commands premium value.",
+    "cost": "$360",
+    "revenue": "$??/month",
+    "ltv": "$??/year",
+    "highlight": "Recurring revenue + simplest manufacturing",
+    "details": "Unique in market with no direct competitors. Best for making BIG money through subscription model.",
+    "imageUrl": "Demo/toyPgae/images/product_111.webp",
+    "uid": 0
+  },
+  {
+    "rank": 2,
+    "name": "Kinetic Art",
+    "tier": "S",
+    "score": 10,
+    "category": "Tech toys and gadgets",
+    "description": "Museum-grade kinetic sculpture that translates acoustic energy into mesmerizing liquid architecture. Bespoke hardwood framing encloses patented ferrofluid choreography—a living artwork that responds to your environment, voice, or curated soundscapes. The definitive statement piece for collectors who demand innovation meets artisanship.",
+    "cost": "$360",
+    "revenue": "$??/month",
+    "ltv": "$??/year",
+    "highlight": "Recurring revenue + simplest manufacturing",
+    "details": "Unique in market with no direct competitors. Best for making BIG money through subscription model.",
+    "imageUrl": "Demo/toyPgae/images/product_222.webp",
+    "uid": 1
+  },
+  {
+    "rank": 52,
+    "name": "Automated Drawing Machine",
+    "tier": "B",
+    "score": 8.5,
+    "category": "SciToy",
+    "description": "Precision CNC artistry at your command. This robotic drawing platform executes algorithmic masterpieces with sub-millimeter accuracy—from intricate mandalas to parametric designs. A convergence of computational creativity and mechanical precision, ideal for design studios and innovation spaces where art meets engineering excellence.",
+    "cost": "$58",
+    "revenue": "$199",
+    "ltv": "Single purchase",
+    "highlight": "STEM education and entertainment",
+    "details": "Creates intricate designs automatically. Great for education and content creation.",
+    "imageUrl": "Demo/toyPgae/images/product_52.webp",
+    "uid": 2
+  },
+  {
+    "rank": 26,
+    "name": "Magnetic Levitation",
+    "tier": "S",
+    "score": 9.5,
+    "category": "SciToy",
+    "description": "Defy convention with this electromagnetic levitation display platform. Precision-engineered magnetic suspension creates weightless product showcases or displays your most treasured objects in mid-air. Silent operation, exhibition-grade stability, and commanding presence make this essential for luxury retail environments and executive showrooms.",
+    "cost": "$45",
+    "revenue": "$189",
+    "ltv": "Single purchase",
+    "highlight": "High wow factor, perfect for viral content",
+    "details": "Visually stunning, works great for product displays and demonstrations.",
+    "imageUrl": "Demo/toyPgae/images/product_66.webp",
+    "uid": 3
+  },
+  {
+    "rank": 555,
+    "name": "The Nebula Core",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Premium dark-walnut woodcraft meets advanced ESP32 robotics in this stunning self-built kinetic art installation. Watch a wirelessly glowing orb float silently on a visible column of ultrasonic mist, locked in place by millimeter-precise PID stabilization. Command gravity via mobile app to sync levitation to your music's beat, or adjust hover height using touchless hand gestures. Experience the exclusive Zen Mode where sensors read your real-time heart rate and synchronize the ball's floating rhythm to your breathing. Far more than a model kit—this is a sophisticated, programmable display of code and mechanics that redefines luxury desk decor.",
+    "cost": "$52",
+    "revenue": "$179",
+    "ltv": "Single purchase",
+    "highlight": "Fascinating mechanical demonstration",
+    "details": "The Nebula Core elevates the standard Bernoulli air-suspension experiment into a sophisticated, luxury IoT device. By integrating an ESP32 microcontroller with industrial-grade sensors and a mobile application, this device transforms a floating ball into an interactive display of physics, data, and biology. It features millimeter-precision stability via PID algorithms, wireless power transmission for a glowing sphere, atmospheric mist generation, and bio-metric feedback",
+    "imageUrl": "Demo/toyPgae/images/product_555.webp",
+    "uid": 4
+  },
+  {
+    "rank": 27,
+    "name": "Perpetual Machine Simulator",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Engineering philosophy crystallized in kinetic sculpture. This perpetual motion demonstrator features precision bearings and balanced momentum transfer that appears to defy thermodynamics—a mesmerizing testament to energy conservation principles. Exhibition-quality construction makes this essential for executive spaces celebrating the intersection of science and art.",
+    "cost": "$52",
+    "revenue": "$179",
+    "ltv": "Single purchase",
+    "highlight": "Fascinating mechanical demonstration",
+    "details": "Beautiful desktop sculpture that demonstrates energy conservation principles.",
+    "imageUrl": "Demo/toyPgae/images/product_27.webp",
+    "uid": 5
+  },
+  {
+    "rank": 51,
+    "name": "Deep Time - Time to Death of Sun",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Contemplate cosmic timescales through precision horology. Astronomical gear ratios visualize the 5-billion-year countdown to solar extinction—each rotation representing epochs beyond human comprehension. A philosophical timepiece for visionaries and thought leaders who measure success against universal timelines, not quarterly earnings.",
+    "cost": "$52",
+    "revenue": "$189",
+    "ltv": "Single purchase",
+    "highlight": "Philosophical and scientific appeal",
+    "details": "Gear ratios demonstrate astronomical time scales. Unique concept with viral potential.",
+    "imageUrl": "Demo/toyPgae/images/product_51.webp",
+    "uid": 6
+  },
+  {
+    "rank": 34,
+    "name": "Electromagnetic Coil Accelerator",
+    "tier": "A",
+    "score": 9.5,
+    "category": "SciToy",
+    "description": "Witness electromagnetic physics in dramatic action. This precision coilgun demonstration harnesses sequential magnetic fields to accelerate projectiles with measurable force—a tangible display of electromagnetic induction principles. Engineered for technical demonstrations where theoretical physics demands visceral proof.",
+    "cost": "$58",
+    "revenue": "$199",
+    "ltv": "Single purchase",
+    "highlight": "High-tech physics demonstration",
+    "details": "Shows electromagnetic induction and projectile acceleration principles.",
+    "imageUrl": "Demo/toyPgae/images/product_34.webp",
+    "uid": 7
+  },
+  {
+    "rank": 54,
+    "name": "Infinite Mirror",
+    "tier": "B",
+    "score": 8,
+    "category": "SciToy",
+    "description": "Optical infinity through precision mirror architecture. Parallel reflective surfaces create endless depth illusions—transforming limited space into dimensional portals. Enhanced with architectural lighting, this classic effect becomes sophisticated ambient art for contemporary interiors valuing visual intrigue.",
+    "cost": "$35",
+    "revenue": "$129",
+    "ltv": "Single purchase",
+    "highlight": "Popular optical effect",
+    "details": "Creates infinite depth illusion. Common but still popular optical effect.",
+    "imageUrl": "Demo/toyPgae/images/product_54.webp",
+    "uid": 8
+  },
+  {
+    "rank": 30,
+    "name": "Ball Balance on the Plane",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Real-time control systems engineering made visible. This active balancing platform employs PID algorithms and precision servo motors to maintain sphere equilibrium on a dynamic plane—demonstrating the feedback control principles that govern everything from aerospace to industrial automation. Essential for technical demonstrations demanding hands-on systems engineering education.",
+    "cost": "$42",
+    "revenue": "$159",
+    "ltv": "Single purchase",
+    "highlight": "Engineering education tool",
+    "details": "Demonstrates control systems and robotics principles in real-time.",
+    "imageUrl": "Demo/toyPgae/images/product_30.webp",
+    "uid": 9
+  },
+  {
+    "rank": 57,
+    "name": "Algorithmic String Art",
+    "tier": "A",
+    "score": 9,
+    "category": "Home Decor",
+    "description": "Computational geometry woven into physical reality. A single continuous thread, kilometers long, traverses thousands of anchor points to render photorealistic portraits and geometric abstractions. Driven by complex algorithms, this piece represents the convergence of digital code and analog craftsmanship—a sophisticated statement for interiors that value mathematical beauty.",
+    "cost": "$45",
+    "revenue": "$189",
+    "ltv": "Single purchase",
+    "highlight": "High perceived value + art niche",
+    "details": "Generated by algorithm, woven by robot or hand. Unique aesthetic.",
+    "imageUrl": "Demo/toyPgae/images/product_57.webp",
+    "uid": 10
+  },
+  {
+    "rank": 38,
+    "name": "Newton Cradle",
+    "tier": "B",
+    "score": 8,
+    "category": "SciToy",
+    "description": "Timeless physics elegance in premium materials. Precision-balanced spheres demonstrate conservation of momentum and energy through satisfying kinetic rhythm—a desk sculpture that bridges executive tradition with scientific principle. Premium construction ensures this classic demonstration piece commands lasting presence.",
+    "cost": "$28",
+    "revenue": "$99",
+    "ltv": "Single purchase",
+    "highlight": "Timeless desk accessory",
+    "details": "Demonstrates conservation of momentum and energy. Classic executive toy.",
+    "imageUrl": "Demo/toyPgae/images/product_38.webp",
+    "uid": 11
+  },
+  {
+    "rank": 1,
+    "name": "Connected Woodworks Monthly Club",
+    "tier": "S",
+    "score": 10,
+    "category": "Tech toys and gadgets",
+    "description": "An exclusive members-only collection delivering premium IoT experiences monthly. Each delivery combines artisan woodcraft with cutting-edge smart technology—curated projects that elevate your living spaces while mastering emerging innovations. For the executive who values continuous refinement and technological sophistication.",
+    "cost": "$8/kit",
+    "revenue": "$29.99/month",
+    "ltv": "$180-360/year",
+    "highlight": "Recurring revenue + simplest manufacturing",
+    "details": "Unique in market with no direct competitors. Best for making BIG money through subscription model.",
+    "imageUrl": "Demo/toyPgae/images/product_1.webp",
+    "uid": 12
+  },
+  {
+    "rank": 2,
+    "name": "EdgeLit World Map",
+    "tier": "S",
+    "score": 10,
+    "category": "Home Decor",
+    "description": "Illuminate your global achievements with this architectural world map featuring 300+ precision-edge LEDs. Hand-crafted from premium hardwood with laser-etched continental details, each territory glows to mark your journeys, conquests, or corporate expansions. A sophisticated chronicle of ambition for the globally-minded executive.",
+    "cost": "$38-95",
+    "revenue": "$179-499",
+    "ltv": "Single purchase",
+    "highlight": "300 LEDs + TikTok-friendly + influencer potential",
+    "details": "Perfect for Airbnb décor, gifts, luxury wall art. Massive creator potential. Can go viral instantly.",
+    "imageUrl": "Demo/toyPgae/images/product_2.webp",
+    "uid": 13
+  },
+  {
+    "rank": 3,
+    "name": "RetroFlip Clock",
+    "tier": "S",
+    "score": 10,
+    "category": "Tech toys and gadgets",
+    "description": "Where timeless elegance meets mechanical precision. This handcrafted timepiece features authentic flip-card animation paired with custom wood cabinetry—each minute announced with the satisfying mechanics of a bygone era, elevated by contemporary design. The executive's choice for offices where heritage and innovation converge.",
+    "cost": "$48",
+    "revenue": "$179",
+    "ltv": "Single purchase",
+    "highlight": "Mechanical ASMR + memes + daily viral moments",
+    "details": "Zero competition in wooden flip-clock niche. Guaranteed viral category leader.",
+    "imageUrl": "Demo/toyPgae/images/product_3.webp",
+    "uid": 14
+  },
+  {
+    "rank": 4,
+    "name": "FireFly Jar Swarm",
+    "tier": "S",
+    "score": 10,
+    "category": "Home Decor",
+    "description": "Capture ethereal magic with this set of six synchronized illumination vessels. Each handblown glass dome houses intelligent LED choreography that mimics nature's nocturnal ballet—creating ambient swarms that transform private spaces into enchanted landscapes. Sophisticated ambiance for luxury residences and boutique hospitality.",
+    "cost": "$38",
+    "revenue": "$149",
+    "ltv": "Single purchase",
+    "highlight": "Group behavior = WOW factor",
+    "details": "Photogenic + very easy to mass produce. Fastest to sell 10,000 units.",
+    "imageUrl": "Demo/toyPgae/images/product_4.webp",
+    "uid": 15
+  },
+  {
+    "rank": 5,
+    "name": "LunaDream Lamp",
+    "tier": "A",
+    "score": 9.5,
+    "category": "Smart Home",
+    "description": "Your personal lunar companion, expertly crafted from premium materials with AI-powered sleep intelligence. This sophisticated bedside sentinel analyzes your circadian rhythms, curates ambient soundscapes, and whispers bedtime narratives tailored to your preferences. The ultimate sleep concierge for those who recognize rest as performance optimization.",
+    "cost": "$32",
+    "revenue": "$149",
+    "ltv": "App upsell",
+    "highlight": "High TikTok shareability",
+    "details": "Sleep products sell extremely well. Moon watching you sleep concept. AI stories = recurring revenue.",
+    "imageUrl": "Demo/toyPgae/images/product_5.webp",
+    "uid": 16
+  },
+  {
+    "rank": 6,
+    "name": "PlantPal",
+    "tier": "A",
+    "score": 9.5,
+    "category": "Plants & Nature",
+    "description": "Biophilic design meets digital companionship in this intelligent planter system. Precision moisture sensors and LED expression panels give your botanical investments personality and voice—ensuring your greenery thrives while adding character to minimalist interiors. For the discerning plant enthusiast who expects technology to enhance nature, not replace it.",
+    "cost": "$28",
+    "revenue": "$119",
+    "ltv": "Single purchase",
+    "highlight": "Gen Z target + guaranteed viral",
+    "details": "Plant niche is huge. Meme marketing engine potential.",
+    "imageUrl": "Demo/toyPgae/images/product_6.webp",
+    "uid": 17
+  },
+  {
+    "rank": 8,
+    "name": "MoodMirror",
+    "tier": "A",
+    "score": 9,
+    "category": "Smart Home",
+    "description": "An AI-enhanced vanity experience housed in artisan hardwood framing. Advanced facial analysis delivers personalized affirmations, skincare insights, and emotional intelligence—transforming your daily routine into a moment of self-recognition. Sophisticated technology for those who view personal development as an investment, not indulgence.",
+    "cost": "$38",
+    "revenue": "$169",
+    "ltv": "Single purchase",
+    "highlight": "Strong viral hook",
+    "details": "Perfect TikTok before-after mood detection content.",
+    "imageUrl": "Demo/toyPgae/images/product_8.webp",
+    "uid": 18
+  },
+  {
+    "rank": 9,
+    "name": "Modular Smart Home Command Center",
+    "tier": "A",
+    "score": 9,
+    "category": "Smart Home",
+    "description": "Your residence deserves unified command. This modular control architecture combines premium wood cabinetry with expandable smart home integration—climate, security, entertainment, all orchestrated from one elegant touchpoint. Each module seamlessly extends your domain's intelligence. The executive dashboard for sophisticated living environments.",
+    "cost": "$79 base",
+    "revenue": "$79 + modules",
+    "ltv": "$15-20/module",
+    "highlight": "Modular expansions = infinite revenue",
+    "details": "Wood aesthetic + practical utility. Smart home market grows yearly.",
+    "imageUrl": "Demo/toyPgae/images/product_9.webp",
+    "uid": 19
+  },
+  {
+    "rank": 11,
+    "name": "EchoWood Levitating Speaker",
+    "tier": "B",
+    "score": 8.5,
+    "category": "Tech toys and gadgets",
+    "description": "Acoustic excellence suspended in mid-air. This precision-engineered speaker orb floats weightlessly above its hardwood base, delivering 360-degree audiophile-grade sound through electromagnetic levitation. A gravity-defying conversation piece that transforms audio into art—crafted for spaces where every detail commands attention.",
+    "cost": "$62",
+    "revenue": "$229",
+    "ltv": "Single purchase",
+    "highlight": "Luxury price point",
+    "details": "Very premium, strong gifting product. Harder manufacturing with magnets.",
+    "imageUrl": "Demo/toyPgae/images/product_11.webp",
+    "uid": 20
+  },
+  {
+    "rank": 12,
+    "name": "Factory-in-a-Box",
+    "tier": "B",
+    "score": 8.5,
+    "category": "Educational",
+    "description": "Miniature industrial automation in exquisite detail. This precision-engineered educational system replicates modern manufacturing—robotic arms, conveyor logic, sensor feedback—all choreographed through programmable controllers. A sophisticated teaching instrument for engineering education and corporate training centers seeking tangible industry 4.0 demonstrations.",
+    "cost": "$45",
+    "revenue": "$169",
+    "ltv": "Single purchase",
+    "highlight": "Strong for schools & YouTube",
+    "details": "Requires precise CNC gears. Great educational tool.",
+    "imageUrl": "Demo/toyPgae/images/product_12.webp",
+    "uid": 21
+  },
+  {
+    "rank": 13,
+    "name": "Mars Mission Control Rover",
+    "tier": "B",
+    "score": 8,
+    "category": "Tech toys and gadgets",
+    "description": "Command interplanetary exploration from your desk. This precision-crafted rover features advanced suspension geometry, real-time telemetry, and authentic mission protocols—offering hands-on aerospace engineering education wrapped in premium materials. For space enthusiasts and engineering minds who refuse to compromise on technical authenticity.",
+    "cost": "$68",
+    "revenue": "$199",
+    "ltv": "Single purchase",
+    "highlight": "Space niche is hot",
+    "details": "Slightly harder with mechanics + suspension requirements.",
+    "imageUrl": "Demo/toyPgae/images/product_13.webp",
+    "uid": 22
+  },
+  {
+    "rank": 14,
+    "name": "Biodiversity Guardian",
+    "tier": "B",
+    "score": 8,
+    "category": "Plants & Nature",
+    "description": "Wildlife conservation meets intelligent design. This weather-sealed habitat features HD monitoring, species identification AI, and environmental data logging—creating a living observatory that connects your property to the natural world. For estates and institutions committed to ecological stewardship through sophisticated technology.",
+    "cost": "$48",
+    "revenue": "$139",
+    "ltv": "Single purchase",
+    "highlight": "Schools & nature lovers",
+    "details": "Weatherproofing increases complexity. Educational market.",
+    "imageUrl": "Demo/toyPgae/images/product_14.webp",
+    "uid": 23
+  },
+  {
+    "rank": 15,
+    "name": "Kinetic Sound Bloom",
+    "tier": "B",
+    "score": 8,
+    "category": "Home Decor",
+    "description": "Music becomes sculpture with this responsive kinetic installation. Precision-machined petals choreograph to acoustic frequencies, transforming sound waves into elegant mechanical ballet. From classical crescendos to contemporary beats, your audio collection gains physical dimension. Essential for audiophile environments and creative studios.",
+    "cost": "$42",
+    "revenue": "$119",
+    "ltv": "Single purchase",
+    "highlight": "Music-reactive = content creator niche",
+    "details": "Beautiful and viral. Strong for musicians and creators.",
+    "imageUrl": "Demo/toyPgae/images/product_15.webp",
+    "uid": 24
+  },
+  {
+    "rank": 16,
+    "name": "Infinite Calendar Clock",
+    "tier": "B",
+    "score": 8,
+    "category": "Home Decor",
+    "description": "Mechanical engineering meets timeless design in this perpetual calendar timepiece. Precision gears orchestrate the daily reveal—each date announced through satisfying mechanical rotation. Housed in premium materials with exhibition-grade finishing, it commands desk presence while honoring the artisanship of mechanical horology.",
+    "cost": "$35",
+    "revenue": "$149",
+    "ltv": "Single purchase",
+    "highlight": "Mechanical flipping = ASMR",
+    "details": "Mass appeal as executive gift. Timeless product.",
+    "imageUrl": "Demo/toyPgae/images/product_16.webp",
+    "uid": 25
+  },
+  {
+    "rank": 17,
+    "name": "Living Clock Smart Planter",
+    "tier": "C",
+    "score": 7.5,
+    "category": "Plants & Nature",
+    "description": "Botanical chronometry reimagined. This intelligent planter visualizes time through living growth patterns—bio-rhythms made visible as your plants mark hours and seasons. A contemplative fusion of horticulture and horology for spaces celebrating the intersection of nature's patience and human innovation.",
+    "cost": "$38",
+    "revenue": "$119",
+    "ltv": "Single purchase",
+    "highlight": "Time-lapse videos shareable",
+    "details": "Niche but trending. Strong visual content potential.",
+    "imageUrl": "Demo/toyPgae/images/product_17.webp",
+    "uid": 26
+  },
+  {
+    "rank": 18,
+    "name": "Data Crystal Weather Sculpture",
+    "tier": "C",
+    "score": 7.5,
+    "category": "Home Decor",
+    "description": "Meteorological data transformed into crystalline art. Real-time atmospheric conditions materialize as geometric light patterns within precision-crafted forms—ambient intelligence that converts invisible weather systems into contemplative visual displays for discerning minimalist interiors.",
+    "cost": "$18",
+    "revenue": "$99",
+    "ltv": "Single purchase",
+    "highlight": "Cheap to build",
+    "details": "Moderate retail. Beautiful aesthetic piece.",
+    "imageUrl": "Demo/toyPgae/images/product_18.webp",
+    "uid": 27
+  },
+  {
+    "rank": 19,
+    "name": "Crypto Grove Portfolio Forest",
+    "tier": "C",
+    "score": 7,
+    "category": "Tech toys and gadgets",
+    "description": "Digital wealth visualized through living ecosystems. Your cryptocurrency holdings manifest as dynamic forest growth—each asset a tree whose vitality reflects real-time market performance. A philosophical take on portfolio monitoring for the crypto-native investor who values organic metaphors over sterile spreadsheets.",
+    "cost": "$28",
+    "revenue": "$129",
+    "ltv": "Single purchase",
+    "highlight": "Trend-dependent",
+    "details": "Crypto markets fluctuate. Needs strong bull market.",
+    "imageUrl": "Demo/toyPgae/images/product_19.webp",
+    "uid": 28
+  },
+  {
+    "rank": 20,
+    "name": "Smart Growth Hydroponic Tower",
+    "tier": "C",
+    "score": 7,
+    "category": "Plants & Nature",
+    "description": "Vertical agriculture for the sophisticated urban dweller. This automated hydroponic system delivers restaurant-quality produce through precision nutrient delivery and environmental control—transforming kitchen corners into productive gardens. Sustainable luxury for those viewing self-sufficiency as the ultimate status symbol.",
+    "cost": "$65",
+    "revenue": "$199",
+    "ltv": "Seed refills",
+    "highlight": "Slower to scale",
+    "details": "Requires water management. Strong long-term but complex.",
+    "imageUrl": "Demo/toyPgae/images/product_20.webp",
+    "uid": 29
+  },
+  {
+    "rank": 21,
+    "name": "Story Engine NFC Tokens",
+    "tier": "C",
+    "score": 7,
+    "category": "Educational",
+    "description": "Physical storytelling reimagined through elegant wooden tokens. Each handcrafted piece unlocks curated narratives via near-field technology—transforming children's literature into tangible collections. A refined educational system for families valuing screen-free learning wrapped in artisan craftsmanship.",
+    "cost": "$15",
+    "revenue": "$79",
+    "ltv": "Story packs",
+    "highlight": "Great for schools",
+    "details": "Requires writing children's content. Medium viral potential.",
+    "imageUrl": "Demo/toyPgae/images/product_21.webp",
+    "uid": 30
+  },
+  {
+    "rank": 22,
+    "name": "AI Plant Guardian",
+    "tier": "D",
+    "score": 6.5,
+    "category": "Educational",
+    "description": "Neural networks meet botanical care in this educational AI system. Students train machine learning models using real plant health data—merging computer science with living biology. A practical STEM tool for progressive educational institutions prioritizing hands-on artificial intelligence education.",
+    "cost": "$25",
+    "revenue": "$69",
+    "ltv": "Single purchase",
+    "highlight": "More educational than viral",
+    "details": "Low retail price ceiling. STEM education focus.",
+    "imageUrl": "Demo/toyPgae/images/product_22.webp",
+    "uid": 31
+  },
+  {
+    "rank": 23,
+    "name": "Climate Crisis Detector",
+    "tier": "D",
+    "score": 6,
+    "category": "Educational",
+    "description": "Environmental consciousness through precision instrumentation. This comprehensive monitoring station tracks air quality, carbon levels, and atmospheric conditions—providing tangible climate data for educational institutions and research-focused organizations committed to evidence-based environmental awareness.",
+    "cost": "$35",
+    "revenue": "$89",
+    "ltv": "Single purchase",
+    "highlight": "Great for schools and grants",
+    "details": "Hard to sell to general public. Low viral potential.",
+    "imageUrl": "Demo/toyPgae/images/product_23.webp",
+    "uid": 32
+  },
+  {
+    "rank": 24,
+    "name": "LED Infinity Mirror Clock",
+    "tier": "D",
+    "score": 6,
+    "category": "Home Decor",
+    "description": "Optical depth meets functional timekeeping. Infinite reflections create dimensional intrigue while displaying the hour—a modern interpretation of classic mirror illusions. Accessible luxury for contemporary spaces seeking visual interest without substantial investment.",
+    "cost": "$32",
+    "revenue": "$99",
+    "ltv": "Single purchase",
+    "highlight": "Common niche",
+    "details": "Many variants online. Hard to differentiate.",
+    "imageUrl": "Demo/toyPgae/images/product_24.webp",
+    "uid": 33
+  },
+  {
+    "rank": 25,
+    "name": "Cube Balance",
+    "tier": "B",
+    "score": 8.5,
+    "category": "SciToy",
+    "description": "Gyroscopic engineering defying equilibrium expectations. This self-balancing cube employs precision reaction wheels and real-time control algorithms to maintain impossible poses on any corner or edge. A compelling demonstration of modern robotics principles—active stabilization made mesmerizing through elegant mechanical design.",
+    "cost": "$35",
+    "revenue": "$129",
+    "ltv": "Single purchase",
+    "highlight": "Mesmerizing physics demonstration",
+    "details": "Great educational tool showing gyroscopic principles and balance.",
+    "imageUrl": "Demo/toyPgae/images/product_25.webp",
+    "uid": 34
+  },
+  {
+    "rank": 28,
+    "name": "Magnetic Locks and Latches",
+    "tier": "B",
+    "score": 8,
+    "category": "SciToy",
+    "description": "Security engineering through invisible force. This demonstration system showcases electromagnetic locking mechanisms—revealing how magnetic field manipulation creates access control. Educational excellence for technical environments exploring physics applications in modern security architecture.",
+    "cost": "$28",
+    "revenue": "$99",
+    "ltv": "Single purchase",
+    "highlight": "Practical and educational",
+    "details": "Demonstrates magnetic field applications in security systems.",
+    "imageUrl": "Demo/toyPgae/images/product_28.webp",
+    "uid": 35
+  },
+  {
+    "rank": 29,
+    "name": "Kinetic wave generator",
+    "tier": "B",
+    "score": 8.5,
+    "category": "SciToy",
+    "description": "Mathematical beauty rendered in perpetual motion. Precision-machined elements create flowing sine and cosine wave patterns—transforming abstract trigonometry into hypnotic visual poetry. An elegant teaching instrument for technical environments where mathematics deserves to be experienced, not merely calculated.",
+    "cost": "$38",
+    "revenue": "$139",
+    "ltv": "Single purchase",
+    "highlight": "STEM education excellence",
+    "details": "Creates mesmerizing sine and cosine wave patterns, perfect for math education.",
+    "imageUrl": "Demo/toyPgae/images/product_29.webp",
+    "uid": 36
+  },
+  {
+    "rank": 35,
+    "name": "Taser Gun Demo",
+    "tier": "C",
+    "score": 6.5,
+    "category": "SciToy",
+    "description": "High-voltage physics commanding attention. This demonstration platform visualizes electrical discharge principles through controlled arcing—dramatic proof of voltage gradient behavior. A specialized educational tool for technical audiences exploring electrical engineering fundamentals with memorable visual impact.",
+    "cost": "$28",
+    "revenue": "$89",
+    "ltv": "Single purchase",
+    "highlight": "Attention-grabbing electrical display",
+    "details": "Demonstrates high voltage principles. Safety considerations limit market.",
+    "imageUrl": "Demo/toyPgae/images/product_35.webp",
+    "uid": 37
+  },
+  {
+    "rank": 36,
+    "name": "Relativity Watch/Wall Clock",
+    "tier": "B",
+    "score": 8.5,
+    "category": "SciToy",
+    "description": "Einstein's theory translated into functional artistry. Multiple clock faces display time at different relativistic velocities—visualizing how speed warps temporal perception. A conversation-commanding timepiece for intellectually curious spaces where physics serves as both education and elegant provocation.",
+    "cost": "$45",
+    "revenue": "$169",
+    "ltv": "Single purchase",
+    "highlight": "Unique physics-themed timepiece",
+    "details": "Shows time at different relativistic speeds, great conversation starter.",
+    "imageUrl": "Demo/toyPgae/images/product_36.webp",
+    "uid": 38
+  },
+  {
+    "rank": 39,
+    "name": "ESP32 Deauther & Hacking Tools",
+    "tier": "C",
+    "score": 6,
+    "category": "SciToy",
+    "description": "Cybersecurity education through ethical exploration. This programmable platform demonstrates WiFi protocol vulnerabilities and network security principles—hands-on learning for technical professionals and security researchers. Specialized knowledge tools for those understanding that true security requires understanding attack vectors.",
+    "cost": "$18",
+    "revenue": "$69",
+    "ltv": "Single purchase",
+    "highlight": "Niche security enthusiast market",
+    "details": "Educational tool for understanding WiFi protocols. Limited mainstream appeal.",
+    "imageUrl": "Demo/toyPgae/images/product_39.webp",
+    "uid": 39
+  },
+  {
+    "rank": 40,
+    "name": "Solar Tracker",
+    "tier": "B",
+    "score": 8,
+    "category": "SciToy",
+    "description": "Renewable energy engineering in miniature. This autonomous solar array demonstrates photovoltaic efficiency optimization through real-time sun tracking—precision sensors and servo control maximizing energy capture. An elegant demonstration of sustainable technology principles for environmentally conscious technical spaces.",
+    "cost": "$38",
+    "revenue": "$139",
+    "ltv": "Single purchase",
+    "highlight": "Renewable energy education",
+    "details": "Demonstrates solar efficiency and automated tracking systems.",
+    "imageUrl": "Demo/toyPgae/images/product_40.webp",
+    "uid": 40
+  },
+  {
+    "rank": 42,
+    "name": "Ultrasonic Levitation",
+    "tier": "S",
+    "score": 10,
+    "category": "SciToy",
+    "description": "Acoustic physics achieving the impossible. Precision-phased ultrasonic transducers create standing wave fields that suspend objects in mid-air through pure sound pressure—no magnets, no tricks, just advanced wave mechanics made visible. The ultimate demonstration piece for innovation labs and executive spaces that demand conversation-commanding presence.",
+    "cost": "$68",
+    "revenue": "$249",
+    "ltv": "Single purchase",
+    "highlight": "Mind-blowing acoustic demonstration",
+    "details": "Uses standing sound waves to levitate objects. Extremely viral potential.",
+    "imageUrl": "Demo/toyPgae/images/product_42.webp",
+    "uid": 41
+  },
+  {
+    "rank": 43,
+    "name": "Geometric Shadow Mapper",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Topology and cartography unified through light. This precision instrument projects 3D geometric forms onto 2D planes—demonstrating how map projections inevitably distort reality. An elegant educational tool for spaces valuing the intersection of mathematics, geography, and visual design thinking.",
+    "cost": "$35",
+    "revenue": "$149",
+    "ltv": "Single purchase",
+    "highlight": "Mathematical art meets science",
+    "details": "Projects sphere onto plane, demonstrates map projections and topology.",
+    "imageUrl": "Demo/toyPgae/images/product_43.webp",
+    "uid": 42
+  },
+  {
+    "rank": 44,
+    "name": "Vortex Lamp",
+    "tier": "A",
+    "score": 9.5,
+    "category": "SciToy",
+    "description": "Fluid dynamics transformed into living illumination. Precision airflow engineering generates perpetual atmospheric vortices—mesmerizing tornado simulations that visualize turbulent flow patterns with hypnotic beauty. Premium materials and architectural lighting create an ambient centerpiece for sophisticated environments demanding both science and aesthetics.",
+    "cost": "$48",
+    "revenue": "$179",
+    "ltv": "Single purchase",
+    "highlight": "Beautiful fluid dynamics display",
+    "details": "Creates mesmerizing vortex patterns. High visual appeal for viral content.",
+    "imageUrl": "Demo/toyPgae/images/product_44.webp",
+    "uid": 43
+  },
+  {
+    "rank": 45,
+    "name": "Kinetic Display",
+    "tier": "S",
+    "score": 10,
+    "category": "SciToy",
+    "description": "Electromagnetic choreography creating dimensional art. Hundreds of precision-controlled metal pins rise and fall in perfect synchronization, transforming digital data into tactile 3D sculptures—waves, portraits, animations all rendered in physical space. Museum-caliber kinetic installation for corporate lobbies and private collections demanding unparalleled visual impact.",
+    "cost": "$85",
+    "revenue": "$299",
+    "ltv": "Single purchase",
+    "highlight": "Ultra-premium kinetic art",
+    "details": "Metal rods controlled by electromagnets create 3D displays. Extremely viral.",
+    "imageUrl": "Demo/toyPgae/images/product_45.webp",
+    "uid": 44
+  },
+  {
+    "rank": 46,
+    "name": "Double Pendulum Chaotic Spinner",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Chaos theory made beautifully tangible. This double-pendulum system demonstrates deterministic unpredictability—identical launches yielding wildly different trajectories, visualizing how small variations cascade into chaos. Precision bearings and balanced construction create an elegant demonstration piece for those fascinated by complexity science and nonlinear dynamics.",
+    "cost": "$32",
+    "revenue": "$129",
+    "ltv": "Single purchase",
+    "highlight": "Chaos theory visualization",
+    "details": "Beautiful demonstration of deterministic chaos and sensitive dependence.",
+    "imageUrl": "Demo/toyPgae/images/product_46.webp",
+    "uid": 45
+  },
+  {
+    "rank": 47,
+    "name": "Magic Drinking Bird",
+    "tier": "C",
+    "score": 7.5,
+    "category": "SciToy",
+    "description": "Classic thermodynamics through nostalgic charm. This heritage demonstration toy visualizes heat engine principles via perpetual drinking motion—accessible physics education wrapped in vintage appeal. An affordable conversation starter celebrating the enduring elegance of simple scientific principles.",
+    "cost": "$8",
+    "revenue": "$29",
+    "ltv": "Single purchase",
+    "highlight": "Low cost, nostalgic appeal",
+    "details": "Classic toy demonstrating thermodynamics. Saturated market but cheap to produce.",
+    "imageUrl": "Demo/toyPgae/images/product_47.webp",
+    "uid": 46
+  },
+  {
+    "rank": 49,
+    "name": "Constant Width Shapes",
+    "tier": "C",
+    "score": 7.5,
+    "category": "SciToy",
+    "description": "Geometric curiosity in precision-machined form. Reuleaux triangles and constant-width curves demonstrate unexpected mathematical properties—shapes that roll with perfect circularity despite non-circular profiles. An elegant desk curiosity for mathematically-minded spaces appreciating geometric elegance.",
+    "cost": "$18",
+    "revenue": "$69",
+    "ltv": "Single purchase",
+    "highlight": "Mathematical curiosity",
+    "details": "Demonstrates Reuleaux triangle and other constant-width curves.",
+    "imageUrl": "Demo/toyPgae/images/product_49.webp",
+    "uid": 47
+  },
+  {
+    "rank": 56,
+    "name": "Smart Home Control Hub",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Centralized intelligence for the connected residence. This expandable automation hub orchestrates your smart ecosystem—lighting, climate, security—all managed through elegant tactile controls. Modular architecture ensures your control system evolves with emerging technologies. The command center for discerning technical living environments.",
+    "cost": "$55",
+    "revenue": "$199",
+    "ltv": "Module expansions",
+    "highlight": "Growing smart home market",
+    "details": "Central hub for home automation. Recurring revenue through add-ons.",
+    "imageUrl": "Demo/toyPgae/images/product_56.webp",
+    "uid": 48
+  },
+  {
+    "rank": 31,
+    "name": "Ultrasonic Cleaner",
+    "tier": "C",
+    "score": 7.5,
+    "category": "SciToy",
+    "description": "High-frequency precision meets practical utility. Ultrasonic cavitation technology delivers laboratory-grade cleaning through sound wave physics—demonstrating wave mechanics while providing genuine functionality for delicate items. Science made useful for those appreciating engineering elegance in everyday tools.",
+    "cost": "$35",
+    "revenue": "$119",
+    "ltv": "Single purchase",
+    "highlight": "Useful and educational",
+    "details": "Demonstrates ultrasonic wave applications with practical cleaning utility.",
+    "imageUrl": "Demo/toyPgae/images/product_31.webp",
+    "uid": 49
+  }
+];
+
+let activeToyCat = "all";
+let activeToyTier = "all";
+let toyQuery = "";
+let filteredToyIndices = TOY_PRODUCTS.map((_, idx) => idx);
+let currentOpenToyIdx = null;
+
+window.__toyFallbackSvg = function (category, rank) {
+  const label = escapeHtmlAttr(category || "TOY");
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 360"><defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#141e30"/><stop offset="100%" stop-color="#0b101b"/></linearGradient></defs><rect width="600" height="360" fill="url(#tg)"/><circle cx="300" cy="180" r="88" fill="none" stroke="#d4a024" stroke-opacity="0.45" stroke-width="2"/><circle cx="300" cy="180" r="52" fill="none" stroke="#38bdf8" stroke-opacity="0.35" stroke-width="1.5" stroke-dasharray="8 6"/><text x="28" y="42" fill="#f3c65f" fill-opacity="0.7" font-family="monospace" font-size="16" font-weight="700">Nº ${escapeHtmlAttr(rank)} // ${label.toUpperCase()}</text></svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+};
+
+function getToyCatLabel(cat) {
+  const meta = TOY_CATEGORY_META[cat];
+  return meta ? (meta[currentLang] || meta.en) : cat;
+}
+
+function renderToyCategoryTabs() {
+  const strip = document.getElementById("toyCatStrip");
+  if (!strip) return;
+  const counts = {};
+  TOY_CATEGORY_ORDER.forEach(c => { counts[c] = 0; });
+  TOY_PRODUCTS.forEach(p => { counts[p.category] = (counts[p.category] || 0) + 1; });
+
+  let html = `<button type="button" class="filter-pill ${activeToyCat === "all" ? "active" : ""}" data-toy-cat="all"><span>${i18n[currentLang].toy_cat_all}</span><span class="count-badge">${TOY_PRODUCTS.length}</span></button>`;
+  TOY_CATEGORY_ORDER.forEach(cat => {
+    html += `<button type="button" class="filter-pill ${activeToyCat === cat ? "active" : ""}" data-toy-cat="${escapeHtmlAttr(cat)}"><span>${escapeHtmlAttr(getToyCatLabel(cat))}</span><span class="count-badge">${counts[cat] || 0}</span></button>`;
+  });
+  strip.innerHTML = html;
+
+  strip.querySelectorAll("[data-toy-cat]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeToyCat = btn.getAttribute("data-toy-cat") || "all";
+      renderToyCategoryTabs();
+      renderToyCatalog();
+    });
+  });
+}
+
+function renderToyCatalog() {
+  const grid = document.getElementById("toyGrid");
+  const metricEl = document.getElementById("toyMetricCount");
+  if (metricEl) metricEl.textContent = String(TOY_PRODUCTS.length);
+  if (!grid) return;
+
+  const q = toyQuery.toLowerCase().trim();
+  const matched = [];
+  TOY_PRODUCTS.forEach((p, idx) => {
+    if (activeToyCat !== "all" && p.category !== activeToyCat) return;
+    if (activeToyTier !== "all" && p.tier !== activeToyTier) return;
+    if (q) {
+      const hay = `${p.rank} ${p.name} ${p.category} ${p.tier} ${p.highlight} ${p.details} ${p.description} ${p.revenue}`.toLowerCase();
+      if (!hay.includes(q)) return;
+    }
+    matched.push({ p, idx });
+  });
+
+  filteredToyIndices = matched.map(item => item.idx);
+
+  if (!matched.length) {
+    grid.innerHTML = `
+      <div class="surface-card empty-state" style="grid-column: 1 / -1;">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <p style="color: var(--text-muted);">${i18n[currentLang].toy_empty}</p>
+        <button type="button" class="btn-secondary" onclick="resetToyFilters()">${i18n[currentLang].cap_reset}</button>
+      </div>`;
+    return;
+  }
+
+  const lblCost = i18n[currentLang].toy_cost || "Cost";
+  const lblPrice = i18n[currentLang].toy_price || "Price";
+  const lblLtv = i18n[currentLang].toy_ltv || "LTV";
+  const lblInspect = i18n[currentLang].toy_inspect || "Inspect";
+
+  grid.innerHTML = matched.map(({ p, idx }) => {
+    const tierLow = String(p.tier || "b").toLowerCase();
+    const isTierS = tierLow === "s";
+    const safeName = escapeHtmlAttr(p.name);
+    const safeCat = escapeHtmlAttr(p.category);
+    const safeImg = escapeHtmlAttr(p.imageUrl);
+    return `
+      <article role="button" tabindex="0" class="surface-card interactive toy-card ${isTierS ? "is-tier-s" : ""}" onclick="openToyModal(${idx})" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openToyModal(${idx});}">
+        <div class="toy-card-media">
+          <img src="${safeImg}" alt="${safeName}" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=window.__toyFallbackSvg('${safeCat}','${p.rank}');" />
+          <span class="toy-rank-pill">Nº ${p.rank}</span>
+          <span class="toy-tier-badge tier-${tierLow}">Tier ${escapeHtmlAttr(p.tier)}</span>
+        </div>
+        <div class="toy-card-body">
+          <div class="toy-card-meta">
+            <span class="tag-chip">${escapeHtmlAttr(getToyCatLabel(p.category))}</span>
+            <span class="toy-score-pill">◆ ${p.score}/10</span>
+          </div>
+          <h3 class="toy-card-title">${safeName}</h3>
+          <p class="toy-card-desc">${escapeHtmlAttr(p.description)}</p>
+          <div class="deal-ledger toy-ledger">
+            <div class="deal-cell"><span class="deal-k">${lblCost}</span><span class="deal-v">${escapeHtmlAttr(p.cost)}</span></div>
+            <div class="deal-cell is-ticket"><span class="deal-k">${lblPrice}</span><span class="deal-v">${escapeHtmlAttr(p.revenue)}</span></div>
+            <div class="deal-cell"><span class="deal-k">${lblLtv}</span><span class="deal-v">${escapeHtmlAttr(p.ltv)}</span></div>
+          </div>
+          <div class="toy-card-foot">
+            <span class="toy-highlight-hint">${escapeHtmlAttr(p.highlight)}</span>
+            <span class="foot-brief"><span>${lblInspect}</span><i class="fa-solid fa-arrow-right"></i></span>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
+
+function resetToyFilters() {
+  activeToyCat = "all";
+  activeToyTier = "all";
+  toyQuery = "";
+  const searchEl = document.getElementById("toySearch");
+  const clearEl = document.getElementById("toySearchClear");
+  if (searchEl) searchEl.value = "";
+  if (clearEl) clearEl.classList.remove("visible");
+  document.querySelectorAll("#toyTierStrip .filter-pill").forEach(b => b.classList.toggle("active", b.getAttribute("data-toy-tier") === "all"));
+  renderToyCategoryTabs();
+  renderToyCatalog();
+}
+
+function openToyModal(idx) {
+  const modal = document.getElementById("toyModal");
+  const p = TOY_PRODUCTS[idx];
+  if (!modal || !p) return;
+  currentOpenToyIdx = idx;
+
+  const tierMap = { S: "rnd", A: "prototype", B: "active", C: "concept", D: "concept" };
+  const tierPill = document.getElementById("toyModalTierPill");
+  if (tierPill) {
+    tierPill.className = `status-pill ${tierMap[p.tier] || "prototype"}`;
+    tierPill.textContent = `Tier ${p.tier}`;
+  }
+
+  const catChip = document.getElementById("toyModalCatChip");
+  const rankChip = document.getElementById("toyModalRankChip");
+  const scoreChip = document.getElementById("toyModalScoreChip");
+  if (catChip) catChip.textContent = getToyCatLabel(p.category);
+  if (rankChip) rankChip.textContent = `Nº ${p.rank}`;
+  if (scoreChip) scoreChip.textContent = `◆ ${p.score}/10`;
+
+  document.getElementById("toyModalTitle").textContent = p.name;
+  document.getElementById("toyModalPrice").textContent = p.revenue;
+  document.getElementById("toyModalCost").textContent = p.cost;
+  document.getElementById("toyModalLtv").textContent = p.ltv;
+  document.getElementById("toyModalScoreVal").textContent = `${p.score} / 10`;
+  document.getElementById("toyModalHighlight").textContent = p.highlight;
+  document.getElementById("toyModalDetails").textContent = p.details;
+  document.getElementById("toyModalDesc").textContent = p.description;
+
+  const imgEl = document.getElementById("toyModalImg");
+  if (imgEl) {
+    imgEl.alt = p.name;
+    imgEl.onerror = function () {
+      this.onerror = null;
+      this.src = window.__toyFallbackSvg(p.category, p.rank);
+    };
+    imgEl.src = p.imageUrl;
+  }
+
+  const list = filteredToyIndices.length ? filteredToyIndices : TOY_PRODUCTS.map((_, i) => i);
+  const pos = Math.max(0, list.indexOf(idx));
+  const prevBtn = document.getElementById("toyModalPrevBtn");
+  const nextBtn = document.getElementById("toyModalNextBtn");
+  if (prevBtn && nextBtn) {
+    prevBtn.disabled = list.length <= 1;
+    nextBtn.disabled = list.length <= 1;
+    prevBtn.onclick = () => openToyModal(list[(pos - 1 + list.length) % list.length]);
+    nextBtn.onclick = () => openToyModal(list[(pos + 1) % list.length]);
+  }
+
+  const copyBtn = document.getElementById("toyModalCopyBtn");
+  if (copyBtn) {
+    const cSpan = copyBtn.querySelector("span");
+    if (cSpan) cSpan.textContent = i18n[currentLang].toy_copy_brief || "Copy Brief";
+    copyBtn.onclick = () => {
+      const txt = `Nº ${p.rank} — ${p.name} (Tier ${p.tier}, Score ${p.score}/10)\nPrice: ${p.revenue} | Cost: ${p.cost} | LTV: ${p.ltv}\nHighlight: ${p.highlight}\n${p.details}\n${p.description}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).catch(() => {});
+      }
+      if (cSpan) {
+        cSpan.textContent = i18n[currentLang].toy_copied || "Copied!";
+        setTimeout(() => {
+          cSpan.textContent = i18n[currentLang].toy_copy_brief || "Copy Brief";
+        }, 1600);
+      }
+    };
+  }
+
+  const inquireBtn = document.getElementById("toyModalInquireBtn");
+  if (inquireBtn) {
+    inquireBtn.onclick = () => {
+      closeToyModal();
+      const ctxEl = document.getElementById("investorContextPill");
+      if (ctxEl) {
+        const lbl = currentLang === "ge" ? "არჩეული პროდუქტი" : "Selected Product";
+        ctxEl.textContent = `${lbl}: Nº ${p.rank} — ${p.name} (${p.revenue})`;
+        ctxEl.classList.add("visible");
+      }
+      openInvestorModal();
+    };
+  }
+
+  modal.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+
+function closeToyModal() {
+  const modal = document.getElementById("toyModal");
+  currentOpenToyIdx = null;
+  if (modal) modal.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("#toyTierStrip .filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      activeToyTier = btn.getAttribute("data-toy-tier") || "all";
+      document.querySelectorAll("#toyTierStrip .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderToyCatalog();
+    });
+  });
+
+  const toySearch = document.getElementById("toySearch");
+  const toyClear = document.getElementById("toySearchClear");
+  if (toySearch && toyClear) {
+    toySearch.addEventListener("input", () => {
+      toyQuery = toySearch.value;
+      toyClear.classList.toggle("visible", toyQuery.trim().length > 0);
+      renderToyCatalog();
+    });
+    toyClear.addEventListener("click", () => {
+      toyQuery = "";
+      toySearch.value = "";
+      toyClear.classList.remove("visible");
+      renderToyCatalog();
+      toySearch.focus();
+    });
+  }
+
+  const toyModal = document.getElementById("toyModal");
+  document.getElementById("toyModalClose")?.addEventListener("click", closeToyModal);
+  toyModal?.addEventListener("click", e => { if (e.target === toyModal) closeToyModal(); });
+
+  const toyGridEl = document.getElementById("toyGrid");
+  if (toyGridEl) {
+    let spotRaf = null;
+    let spotCard = null;
+    let spotX = 0, spotY = 0;
+    toyGridEl.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const card = e.target.closest(".toy-card");
+      if (!card) return;
+      spotCard = card;
+      spotX = e.clientX;
+      spotY = e.clientY;
+      if (spotRaf !== null) return;
+      spotRaf = requestAnimationFrame(() => {
+        spotRaf = null;
+        if (!spotCard) return;
+        const r = spotCard.getBoundingClientRect();
+        spotCard.style.setProperty("--mx", `${spotX - r.left}px`);
+        spotCard.style.setProperty("--my", `${spotY - r.top}px`);
+      });
+    }, { passive: true });
+  }
+});
+/* === TOY_STORE_JS_END === */
+/* === ASTRO_COSMIC_JS_START === */
+Object.assign(i18n.ge, {
+  cosmic_status: "EARTH FRAME // 41.72°N 44.78°E // CMB DIPOLE +627 KM/S",
+  cosmic_btn_bh: "Event Horizon",
+  cosmic_btn_dot: "Pale Blue Dot",
+  cosmic_btn_ent: "Entropy +",
+  cosmic_btn_crunch: "Big Crunch!",
+  cosmic_d_lbl: "კოსმოსური ოდომეტრი (სესია)",
+  cosmic_d_sub: "+627 კმ/წმ CMB-ს მიმართ",
+  cosmic_v_lbl: "ჯამური სიჩქარე (41.7°N)",
+  cosmic_v_sub: "ბრუნვა 1,246 · მზე 107k · გალაქტიკა 828k",
+  cosmic_voy_lbl: "Voyager 1 · სინათლის დრო",
+  cosmic_rel_lbl: "რელატივისტური სქროლი (γ)",
+  cosmic_rel_idle: "გასქროლე ფიზიკური დროის შესანელებლად",
+  cosmic_rel_active: "ნელა დაბერდი ამ სქროლისას",
+  cosmic_dot_quote: "„შეხედე ისევ იმ წერტილს. ეს აქ არის. ეს სახლია.“ — Carl Sagan"
+});
+
+Object.assign(i18n.en, {
+  cosmic_status: "EARTH FRAME // 41.72°N 44.78°E // CMB DIPOLE +627 KM/S",
+  cosmic_btn_bh: "Event Horizon",
+  cosmic_btn_dot: "Pale Blue Dot",
+  cosmic_btn_ent: "Entropy +",
+  cosmic_btn_crunch: "Big Crunch!",
+  cosmic_d_lbl: "Cosmic Distance Traveled",
+  cosmic_d_sub: "+627 km/s vs CMB rest frame",
+  cosmic_v_lbl: "Composite Velocity (41.7°N)",
+  cosmic_v_sub: "Spin 1,246 · Sun 107k · Galaxy 828k km/h",
+  cosmic_voy_lbl: "Voyager 1 · One-Way Light",
+  cosmic_rel_lbl: "Relativistic Scroll (γ − 1)",
+  cosmic_rel_idle: "Scroll fast to dilate proper time",
+  cosmic_rel_active: "younger than an idle investor",
+  cosmic_dot_quote: "\"Look again at that dot. That's here. That's home.\" — Carl Sagan"
+});
+
+(function initEarthCosmicConsole() {
+  const sessionStartMs = Date.now();
+  const VOYAGER_EPOCH_MS = Date.UTC(2026, 10, 18, 10, 16, 7); // 1 Light-Day milestone (Nov 18, 2026)
+  const VOYAGER_BASE_KM = 25902068356;
+  const VOYAGER_SPEED_KMS = 16.95;
+  const LIGHT_DAY_KM = 25902068371;
+  const CMB_SPEED_KMS = 627.0;
+  let dilatedElapsedSec = 0;
+  let lastCosmicTickMs = Date.now();
+
+  let entropyActive = false;
+  let blackHoleOn = false;
+  let paleDotTimer = null;
+
+  let lastScrollY = window.scrollY || 0;
+  let lastScrollTs = performance.now();
+  let peakGammaOffset = 0;
+
+  function syncCosmicLanguage() {
+    const dict = i18n[currentLang] || i18n.ge;
+    document.querySelectorAll("[data-cosmic-i18n]").forEach(el => {
+      const k = el.getAttribute("data-cosmic-i18n");
+      if (dict[k] !== undefined) el.textContent = dict[k];
+    });
+    const entLbl = document.getElementById("cosmicEntropyLabel");
+    if (entLbl) entLbl.textContent = entropyActive ? dict.cosmic_btn_crunch : dict.cosmic_btn_ent;
+  }
+
+  function formatLightTime(seconds) {
+    const total = Math.max(0, Math.floor(seconds));
+    const h = Math.floor(total / 3600);
+    const m = Math.floor((total % 3600) / 60);
+    const s = total % 60;
+    return `${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m ${String(s).padStart(2, "0")}s`;
+  }
+
+  function tickCosmicTelemetry() {
+    const now = Date.now();
+    const dtMs = Math.max(0, Math.min(now - lastCosmicTickMs, 500));
+    lastCosmicTickMs = now;
+    if (document.hidden || currentView !== "home") return;
+    const rate = window.__vfxMode === "chronos" ? 0.25 : 1.0;
+    dilatedElapsedSec += (dtMs / 1000) * rate;
+
+    // 1. Cosmic Session Odometer
+    const distEl = document.getElementById("cosmicSessionDist");
+    if (distEl) {
+      const km = Math.round(dilatedElapsedSec * CMB_SPEED_KMS);
+      distEl.textContent = `${km.toLocaleString("en-US")} km`;
+    }
+
+    // 2. Voyager 1 Live Light-Time & Billion-km Distance
+    const voyTimeEl = document.getElementById("cosmicVoyagerTime");
+    const voyDistEl = document.getElementById("cosmicVoyagerDist");
+    if (voyTimeEl && voyDistEl) {
+      const sinceEpochSec = (sessionStartMs - VOYAGER_EPOCH_MS) / 1000 + dilatedElapsedSec;
+      const distKm = VOYAGER_BASE_KM + sinceEpochSec * VOYAGER_SPEED_KMS;
+      const lightSec = distKm / 299792.458;
+      const lightDays = distKm / LIGHT_DAY_KM;
+      voyTimeEl.textContent = formatLightTime(lightSec);
+      voyDistEl.textContent = `${(distKm / 1e9).toFixed(3)}B km · ${lightDays.toFixed(4)} ld`;
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    syncCosmicLanguage();
+    document.getElementById("langToggle")?.addEventListener("click", () => setTimeout(syncCosmicLanguage, 0));
+
+    // Relativistic Scroll Time Dilation
+    window.addEventListener("scroll", () => {
+      if (currentView !== "home") return;
+      const now = performance.now();
+      const dtSec = Math.max(0.016, (now - lastScrollTs) / 1000);
+      const dyPx = Math.abs((window.scrollY || 0) - lastScrollY);
+      lastScrollY = window.scrollY || 0;
+      lastScrollTs = now;
+
+      // Map screen scroll speed into relativistic demo proxy (~0.0005c to 0.08c at rapid flick)
+      const vPxPerSec = dyPx / dtSec;
+      const beta = Math.min(0.18, (vPxPerSec / 65000) * 0.12);
+      const gammaMinus1 = 0.5 * beta * beta;
+      if (gammaMinus1 > peakGammaOffset) peakGammaOffset = gammaMinus1;
+
+      const relVal = document.getElementById("cosmicRelVal");
+      const relNote = document.getElementById("cosmicRelNote");
+      if (relVal && vPxPerSec > 40) {
+        const expStr = gammaMinus1 > 0 ? gammaMinus1.toExponential(2) : "0.00e+0";
+        relVal.textContent = `1 + ${expStr}`;
+        if (relNote) {
+          const nsSaved = (gammaMinus1 * 1e6).toFixed(2);
+          const dict = i18n[currentLang] || i18n.ge;
+          relNote.textContent = currentLang === "ge"
+            ? `+${nsSaved} μs ${dict.cosmic_rel_active}`
+            : `+${nsSaved} μs ${dict.cosmic_rel_active}`;
+        }
+      }
+    }, { passive: true });
+
+    // 1. Event Horizon Gravitational Lensing Cursor
+    const bhBtn = document.getElementById("cosmicBlackHoleBtn");
+    bhBtn?.addEventListener("click", () => {
+      blackHoleOn = window.__vfxMode !== "blackhole";
+      if (typeof window.setSiteVfxMode === "function") {
+        window.setSiteVfxMode(blackHoleOn ? "blackhole" : "normal");
+      }
+    });
+
+    // 2. Pale Blue Dot Focus Mode
+    const dotBtn = document.getElementById("cosmicPaleDotBtn");
+    const dotBanner = document.getElementById("paleBlueDotBanner");
+    function setPaleDot(on) {
+      document.body.classList.toggle("pale-blue-dot-mode", on);
+      if (dotBanner) dotBanner.classList.toggle("visible", on);
+      if (dotBtn) dotBtn.setAttribute("aria-pressed", String(on));
+      if (bgController && typeof bgController.setPaleBlueDot === "function") {
+        bgController.setPaleBlueDot(on);
+      }
+      clearTimeout(paleDotTimer);
+      if (on) {
+        paleDotTimer = setTimeout(() => setPaleDot(false), 5000);
+      }
+    }
+    dotBtn?.addEventListener("click", () => {
+      setPaleDot(!document.body.classList.contains("pale-blue-dot-mode"));
+    });
+
+    // 3. Hubble Expansion / Big Crunch
+    const entBtn = document.getElementById("cosmicEntropyBtn");
+    const entLbl = document.getElementById("cosmicEntropyLabel");
+    const homeView = document.getElementById("view-home");
+    entBtn?.addEventListener("click", () => {
+      entropyActive = !entropyActive;
+      entBtn.setAttribute("aria-pressed", String(entropyActive));
+      homeView?.classList.toggle("cosmic-entropy-active", entropyActive);
+      const dict = i18n[currentLang] || i18n.ge;
+      if (entLbl) entLbl.textContent = entropyActive ? dict.cosmic_btn_crunch : dict.cosmic_btn_ent;
+    });
+
+    tickCosmicTelemetry();
+    setInterval(tickCosmicTelemetry, 120);
+  });
+})();
+/* === ASTRO_COSMIC_JS_END === */
+
+/* === BLUEPRINT_CHRONOS_PI_JS_START === */
+window.__vfxMode = 'normal';
+window.__vfxPower = 1.0;
+window.__showcaseMode = 'pendulum';
+window.__pendulumDim = '2d';
+window.__fxLabEngine = null;
+
+let pendulum2dController = null;
+let piWalkController = null;
+
+Object.assign(i18n.ge, {
+  viz_pendulum: "ორმაგი ქანქარა",
+  viz_piwalk: "π ციფრების ხეტიალი",
+  viz_circle: "წრე",
+  viz_cube: "კუბი",
+  fx_tab_styles: "სტილები",
+  fx_tab_modes: "რეჟიმები",
+  fx_tab_trails: "კვალი",
+  fx_reset_btn: "განულება",
+  fx_pill_exit: "✕ აღდგენა [ESC]",
+  cosmic_btn_chronos: "Bullet-Time Chronos",
+  vfx_power: "ძალა",
+  fx_void_txt: "რეალობა გატყდა",
+  fx_rebuild: "⟲ დროის უკან დაბრუნება & აღდგენა",
+  fx_dot_txt: "ყველა პროექტი, ყველა გეგმა,<br>ერთ პიქსელზე.",
+  pi_circle_lbl: "π სტოქასტური ხეტიალი // წრიული ბადე",
+  pi_cube_lbl: "π სტოქასტური ხეტიალი // კუბური ბადე"
+});
+
+Object.assign(i18n.en, {
+  viz_pendulum: "Double Pendulum",
+  viz_piwalk: "π Digit Random Walk",
+  viz_circle: "Circle",
+  viz_cube: "Cube",
+  fx_tab_styles: "Styles",
+  fx_tab_modes: "Modes",
+  fx_tab_trails: "Trails",
+  fx_reset_btn: "Reset",
+  fx_pill_exit: "✕ Restore [ESC]",
+  cosmic_btn_chronos: "Bullet-Time Chronos",
+  vfx_power: "Power",
+  fx_void_txt: "REALITY FRACTURED",
+  fx_rebuild: "⟲ Reverse time and rebuild",
+  fx_dot_txt: "Every project, every plan,<br>on one pixel.",
+  pi_circle_lbl: "π STOCHASTIC WALK // CIRCLE LATTICE",
+  pi_cube_lbl: "π STOCHASTIC WALK // CUBE LATTICE"
+});
+
+function syncVfxAndVizLanguage() {
+  const dict = i18n[currentLang] || i18n.ge;
+  document.querySelectorAll('[data-viz-i18n]').forEach(el => {
+    const k = el.getAttribute('data-viz-i18n');
+    if (dict[k] !== undefined) el.textContent = dict[k];
+  });
+  document.querySelectorAll('[data-vfx-i18n]').forEach(el => {
+    const k = el.getAttribute('data-vfx-i18n');
+    if (dict[k] !== undefined) el.innerHTML = dict[k];
+  });
+  if (piWalkController && typeof piWalkController.updateHud === 'function') piWalkController.updateHud();
+}
+
+/* ============================================================================
+   1. FX LAB ENGINE (Header Dropdown: 11 Styles, 24 Modes incl. Chronos, 9 Trails)
+      - Black Hole / Event Horizon & Destroy/Tour/Mute dock cleanly removed
+      - Full CSS token synchronization across all UI cards, buttons & visualizers
+   ============================================================================ */
+(function initFullFxLab() {
+  const TAU = Math.PI * 2;
+  const rnd = (a = 1, b = 0) => b + Math.random() * (a - b);
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const pick = a => a[Math.random() * a.length | 0];
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const fxCanvas = document.getElementById('fxOverlayCanvas');
+  const ctx = fxCanvas ? fxCanvas.getContext('2d') : null;
+  const bg2 = document.getElementById('bg2d');
+  const g2 = bg2 ? bg2.getContext('2d') : null;
+  const bg3 = document.getElementById('bg3d');
+  const fxBackdrop = document.getElementById('fxBackdrop');
+  const chronosCanvas = document.getElementById('chronosBgCanvas');
+  const chronosCtx = chronosCanvas ? chronosCanvas.getContext('2d') : null;
+
+  let W = window.innerWidth, H = window.innerHeight, DPR = Math.min(1.5, window.devicePixelRatio || 1);
+  let POWER = 1.0;
+  const mouse = { x: W * 0.65, y: H * 0.42, px: W * 0.65, py: H * 0.42, vx: 0, vy: 0, down: false, moved: false };
+
+  let fxStyle = 'none';
+  let mode = null, modeId = 'normal';
+  let trail = 'none', ribbon = [], lastCrack = null, swarm = [];
+  let parts = [], cracks = [], shakeAmt = 0;
+  let renderer = null, world3 = null, rain2 = [], mtick = 0;
+  let cine = null;
+  let loopRaf = null, lastLoopMs = performance.now();
+
+  function sizeCanvas(c, g) {
+    if (!c) return;
+    c.width = Math.round(W * DPR);
+    c.height = Math.round(H * DPR);
+    if (g) g.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  /* --- Particles, Cracks, Lightning --- */
+  function emit(x, y, n, o = {}) {
+    for (let i = 0; i < n && parts.length < 2400; i++) {
+      const a = rnd(TAU), s = rnd(o.speed ?? 5, (o.speed ?? 5) * 0.2);
+      parts.push({
+        x: x + rnd(o.spreadX ?? 0, -(o.spreadX ?? 0)),
+        y: y + rnd(o.spreadY ?? 0, -(o.spreadY ?? 0)),
+        vx: Math.cos(a) * s + (o.vx ?? 0),
+        vy: Math.sin(a) * s + (o.vy ?? 0),
+        g: o.g ?? 0.12,
+        life: 0,
+        max: rnd(o.life ?? 70, (o.life ?? 70) * 0.5),
+        r: rnd(o.size ?? 3, 0.8),
+        c: Array.isArray(o.color) ? pick(o.color) : (o.color ?? '#ffb347'),
+        type: o.type ?? 'dot'
+      });
+    }
+  }
+
+  function drawParts() {
+    if (!ctx || !parts.length) return;
+    parts = parts.filter(p => ++p.life < p.max);
+    for (const p of parts) {
+      p.x += p.vx; p.y += p.vy; p.vy += p.g; p.vx *= 0.985; p.vy *= 0.985;
+      const k = 1 - p.life / p.max;
+      ctx.globalAlpha = k;
+      ctx.fillStyle = ctx.strokeStyle = p.c;
+      if (p.type === 'spark') {
+        ctx.lineWidth = p.r * 0.6;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 3, p.y - p.vy * 3); ctx.stroke();
+      } else if (p.type === 'square') {
+        ctx.fillRect(p.x, p.y, p.r * 1.6, p.r * 1.6);
+      } else if (p.type === 'ring') {
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (2.4 - k), 0, TAU); ctx.stroke();
+      } else if (p.type === 'glyph') {
+        ctx.font = `${8 + p.r * 4}px monospace`;
+        ctx.fillText(String.fromCharCode(0x30A0 + (p.r * 31 | 0)), p.x, p.y);
+      } else {
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (0.4 + k * 0.6), 0, TAU); ctx.fill();
+      }
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  function jagged(x1, y1, x2, y2, rough = 0.22, depth = 4) {
+    let pts = [[x1, y1], [x2, y2]];
+    for (let d = 0; d < depth; d++) {
+      const n = [pts[0]];
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1], b = pts[i], dx = b[0] - a[0], dy = b[1] - a[1], o = rnd(rough, -rough) / (d + 1);
+        n.push([(a[0] + b[0]) / 2 - dy * o, (a[1] + b[1]) / 2 + dx * o], b);
+      }
+      pts = n;
+    }
+    return pts;
+  }
+  function strokePts(p) {
+    if (!ctx || !p.length) return;
+    ctx.beginPath();
+    p.forEach((q, i) => (i ? ctx.lineTo(q[0], q[1]) : ctx.moveTo(q[0], q[1])));
+    ctx.stroke();
+  }
+  function bolt(x1, y1, x2, y2, color, w = 2) {
+    if (!ctx) return;
+    ctx.strokeStyle = color; ctx.lineWidth = w; ctx.shadowColor = color; ctx.shadowBlur = 14;
+    strokePts(jagged(x1, y1, x2, y2, 0.32, 5));
+    ctx.shadowBlur = 0;
+  }
+  function addCrack(pts, w, life) {
+    cracks.push({ pts, w, life, max: life, sy: window.scrollY });
+    if (cracks.length > 500) cracks.shift();
+  }
+  function impact(x, y, power = 1, life = 1e9) {
+    const rays = 9 + (rnd(5) | 0), ends = [];
+    for (let i = 0; i < rays; i++) {
+      const a = (i / rays) * TAU + rnd(0.25, -0.25), L = rnd(260, 80) * power;
+      const p = jagged(x, y, x + Math.cos(a) * L, y + Math.sin(a) * L, 0.2);
+      addCrack(p, 1.6, life); ends.push([a, L]);
+      if (Math.random() < 0.7) {
+        const m = p[p.length * 0.55 | 0], b = a + rnd(0.9, -0.9);
+        addCrack(jagged(m[0], m[1], m[0] + Math.cos(b) * L * 0.4, m[1] + Math.sin(b) * L * 0.4), 0.8, life);
+      }
+    }
+    for (const k of [0.18, 0.42]) {
+      for (let i = 0; i < rays; i++) {
+        if (Math.random() < 0.25) continue;
+        const [a, L] = ends[i], [b, M] = ends[(i + 1) % rays];
+        addCrack(jagged(x + Math.cos(a) * L * k, y + Math.sin(a) * L * k, x + Math.cos(b) * M * k, y + Math.sin(b) * M * k, 0.12, 2), 0.8, life);
+      }
+    }
+    emit(x, y, 26, { speed: 7, color: ['#fff', '#bfe8ff', '#7fbfe8'], type: 'square', g: 0.35, size: 2.5 });
+    shakeAmt = Math.max(shakeAmt, 9 * power);
+  }
+  function drawCracks() {
+    if (!ctx || !cracks.length) return;
+    cracks = cracks.filter(c => --c.life > 0);
+    ctx.lineJoin = 'round';
+    for (const c of cracks) {
+      ctx.save();
+      ctx.globalAlpha = Math.min(1, c.life / 60);
+      ctx.translate(0, c.sy - window.scrollY);
+      ctx.strokeStyle = 'rgba(8,20,36,0.75)'; ctx.lineWidth = c.w + 0.8; strokePts(c.pts);
+      ctx.translate(1.2, 1.2); ctx.strokeStyle = 'rgba(225,246,255,0.95)'; ctx.lineWidth = c.w * 0.6; strokePts(c.pts);
+      ctx.restore();
+    }
+  }
+
+  /* --- DOM ATOMS (Scoped cleanly to active view + brand/nav, preserving Modals & Header Controls) --- */
+  const touched = new Set();
+  const splitOriginals = new Map();
+  const CLEAR = ['transform', 'filter', 'opacity', 'clipPath', 'visibility', 'textShadow', 'transition'];
+  let restoreTimer = 0;
+
+  function ensureHeroTextSplit(withChars) {
+    const activeView = document.querySelector('.page-view.active-view');
+    if (!activeView) return;
+    const h1 = activeView.querySelector('.hero-title');
+    if (h1 && !splitOriginals.has(h1)) {
+      splitOriginals.set(h1, h1.innerHTML);
+      h1.querySelectorAll(':scope > span').forEach(line => {
+        const txt = (line.textContent || '').trim();
+        if (!txt) return;
+        const isGrad = line.classList.contains('gold-gradient');
+        if (withChars && !isGrad) {
+          const words = txt.split(/\s+/);
+          line.innerHTML = words.map(w => `<span class="hw">${[...w].map(c => `<span class="ch" style="display:inline-block">${c}</span>`).join('')}</span>`).join(' ');
+        } else {
+          const words = txt.split(/\s+/);
+          line.innerHTML = words.map(w => `<span class="hw" style="display:inline-block">${w}</span>`).join(' ');
+        }
+      });
+    }
+    const lead = activeView.querySelector('.hero-desc');
+    if (lead && !splitOriginals.has(lead)) {
+      splitOriginals.set(lead, lead.innerHTML);
+      const words = (lead.textContent || '').trim().split(/\s+/);
+      lead.innerHTML = words.map(w => `<span class="wd" style="display:inline-block">${w.replace(/&/g, '&amp;')}</span>`).join(' ');
+    }
+  }
+
+  function restoreHeroTextSplit() {
+    splitOriginals.forEach((html, el) => { el.innerHTML = html; });
+    splitOriginals.clear();
+  }
+
+  const ATOM_BASE_LIST = [
+    '#siteHeader .brand-mark', '#siteHeader .brand-title', '#siteHeader .desktop-nav .nav-link',
+    '.hero-eyebrow', '.hero-ctas > *', '.hero-metric', '.viz-switcher-bar', '.chaos-stage',
+    '.cosmic-bar', '.cosmic-cell', '.pillar-card', '.flagship-card', '.portal-card',
+    '.cap-banner', '.cap-control-dock', '.skill-card', '.proj-control-dock', '.cat-header', '.project-card',
+    '.toy-metrics .hero-metric', '.toy-control-dock', '.toy-card', '.founder-brief-card', '.eng-dock-wrap',
+    '.delivery-card', '.deeptech-card', '.opp-card', '.roadmap-step', '.section-title'
+  ];
+
+  function collectAtoms(fine = false) {
+    ensureHeroTextSplit(fine);
+    const activeView = document.querySelector('.page-view.active-view');
+    const heroParts = fine
+      ? ['.hero-title .ch', '.hero-title .gold-gradient .hw', '.hero-desc .wd']
+      : ['.hero-title .hw', '.hero-desc .wd'];
+    const viewSel = [...ATOM_BASE_LIST.slice(3), ...heroParts].join(',');
+    const headerEls = [...document.querySelectorAll(ATOM_BASE_LIST.slice(0, 3).join(','))];
+    const viewEls = activeView ? [...activeView.querySelectorAll(viewSel)] : [];
+    const seen = new Set();
+    const out = [];
+
+    [...headerEls, ...viewEls].forEach(el => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      const r = el.getBoundingClientRect();
+      if (!r.width || !r.height || r.bottom < -30 || r.top > H + 30) return;
+      el.classList.add('fx-moving');
+      touched.add(el);
+      out.push({
+        el,
+        hx: r.left + r.width / 2 + window.scrollX,
+        hy: r.top + r.height / 2 + window.scrollY,
+        w: r.width, h: r.height, x: 0, y: 0, vx: 0, vy: 0, a: 0, s: 1, heat: 0,
+        heavy: clamp(75 / Math.sqrt(r.width * r.height), 0.22, 1.15)
+      });
+    });
+    return out;
+  }
+
+  const ax = a => a.hx - window.scrollX + a.x;
+  const ay = a => a.hy - window.scrollY + a.y;
+  const put = (a, extra = '') => {
+    a.el.style.transform = `translate(${a.x.toFixed(1)}px,${a.y.toFixed(1)}px) rotate(${a.a.toFixed(3)}rad) ${extra}`;
+  };
+
+  function resetAtoms(animate) {
+    clearTimeout(restoreTimer);
+    const list = [...touched];
+    const wipe = () => {
+      list.forEach(el => {
+        CLEAR.forEach(p => { el.style[p] = ''; });
+        el.classList.remove('fx-moving', 'zap');
+        touched.delete(el);
+      });
+      restoreHeroTextSplit();
+    };
+    if (!animate) return wipe();
+    list.forEach(el => {
+      el.classList.remove('fx-moving', 'zap');
+      el.style.visibility = '';
+      el.style.transition = 'transform .9s cubic-bezier(.2,1.4,.35,1),opacity .7s,filter .5s,clip-path .7s';
+      el.style.transform = el.style.filter = el.style.textShadow = '';
+      el.style.opacity = '';
+      el.style.clipPath = '';
+    });
+    restoreTimer = setTimeout(wipe, 950);
+  }
+
+  const SURF_SEL = [
+    '.desktop-nav', '.brand-mark', '.hero-eyebrow', '.hero-title', '.btn-primary', '.btn-secondary',
+    '.hero-metrics', '.chaos-stage', '.cosmic-console', '.pillar-card', '.flagship-card', '.portal-card',
+    '.skill-card', '.project-card', '.toy-card', '.delivery-card', '.deeptech-card', '.opp-card', '.roadmap-step', '.section-title'
+  ].join(',');
+
+  function surfaces() {
+    const activeView = document.querySelector('.page-view.active-view');
+    const nodes = [
+      ...document.querySelectorAll('#siteHeader .desktop-nav, #siteHeader .brand-mark'),
+      ...(activeView ? activeView.querySelectorAll(SURF_SEL) : [])
+    ];
+    return nodes.map(el => {
+      const r = el.getBoundingClientRect();
+      return { x: r.left + window.scrollX, y: r.top + window.scrollY, w: r.width, heap: new Float32Array(Math.ceil(r.width / 4)) };
+    }).filter(s => s.w > 10);
+  }
+
+  /* --- Full Page Snapshot for Wormhole, X-Ray & Glass Shatter --- */
+  function copyCanvases(root) {
+    const pairs = [
+      ['#pendulum2dCanvas', '.pendulum-2d-canvas'],
+      ['#piWalkCanvas', '.pi-walk-canvas'],
+      ['#chaosCanvas', '#chaosCanvas']
+    ];
+    pairs.forEach(([srcSel, dstSel]) => {
+      const src = document.querySelector(srcSel);
+      if (!src || src.hidden || !src.width || !src.height) return;
+      root.querySelectorAll(dstSel).forEach(c => {
+        if (c.width !== src.width || c.height !== src.height) {
+          c.width = src.width; c.height = src.height;
+        }
+        const cg = c.getContext('2d');
+        if (cg) {
+          cg.clearRect(0, 0, c.width, c.height);
+          try { cg.drawImage(src, 0, 0); } catch (_) {}
+        }
+      });
+    });
+  }
+
+  function snapshot(styleId, onlyVisible) {
+    const box = document.createElement('div');
+    box.className = 'fx-snapshot';
+    box.setAttribute('data-fx-style', styleId || 'arctic');
+
+    const wrap = document.createElement('div');
+    wrap.className = 'fx-snap-wrap';
+
+    const hdr = document.getElementById('siteHeader')?.cloneNode(true);
+    const mainEl = document.querySelector('main')?.cloneNode(true);
+    if (hdr) {
+      hdr.removeAttribute('id');
+      hdr.querySelectorAll('[id]').forEach(e => e.removeAttribute('id'));
+      wrap.appendChild(hdr);
+    }
+    if (mainEl) {
+      mainEl.removeAttribute('id');
+      mainEl.querySelectorAll('.page-view:not(.active-view)').forEach(v => v.remove());
+      mainEl.querySelectorAll('[id]').forEach(e => { e.style.scrollMargin = '0'; e.removeAttribute('id'); });
+      if (onlyVisible) {
+        const av = mainEl.querySelector('.page-view.active-view');
+        const realAv = document.querySelector('.page-view.active-view');
+        if (av && realAv) {
+          [...realAv.children].forEach((origSec, i) => {
+            const r = origSec.getBoundingClientRect();
+            if (r.bottom < 0 || r.top > H) {
+              const cSec = av.children[i];
+              if (cSec) { cSec.style.height = r.height + 'px'; cSec.style.paddingTop = '0'; cSec.style.visibility = 'hidden'; cSec.innerHTML = ''; }
+            }
+          });
+        }
+      }
+      wrap.appendChild(mainEl);
+    }
+
+    box.appendChild(wrap);
+    box.style.width = window.innerWidth + 'px';
+    box.style.top = -window.scrollY + 'px';
+    copyCanvases(box);
+    return box;
+  }
+
+  /* ============================================================================
+     11 VISUAL STYLES FROM infinity-fx-lab.html (+ Portfolio Default)
+     ============================================================================ */
+  const STYLES = [
+    ['none',      '🎨 Portfolio Theme',   []],
+    ['arctic',    '❄️ Arctic Glass',      ['#eef5fa', '#0a84c6', '#0d8571']],
+    ['space',     '🌌 Spiral Galaxy',     ['#03040c', '#7aa2ff', '#c77dff']],
+    ['synth',     '🌆 Synthwave Horizon', ['#12021f', '#ff2ec4', '#22e8ff']],
+    ['quantum',   '⚛️ Quantum Field',     ['#020b12', '#28dcff', '#4dffc3']],
+    ['aurora',    '🌠 Aurora Borealis',   ['#030a14', '#5dffb8', '#7db4ff']],
+    ['warp',      '🚀 Hyperspace Warp',   ['#000000', '#8fd8ff', '#ffd28a']],
+    ['helix',     '🧬 DNA Helix',         ['#07040f', '#b58cff', '#5ef2d6']],
+    ['gold',      '👑 Obsidian Gold',     ['#0a0805', '#e8c26a', '#d98b3a']],
+    ['matrix',    '🟩 Matrix Terminal',   ['#000500', '#2bff6e', '#a6ff3d']],
+    ['blueprint', '📐 Blueprint',         ['#0b3d78', '#9fe3ff', '#ffe27a']],
+    ['paper',     '📰 Ink & Paper',       ['#f3ecdc', '#a3261c', '#201a12']]
+  ];
+  const FX_STYLE_IDS = STYLES.map(s => s[0]).filter(id => id !== 'none');
+
+  function makePoints(pos, col, size, opacity = 1) {
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
+    return new THREE.Points(g, new THREE.PointsMaterial({
+      size, vertexColors: true, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending
+    }));
+  }
+  const pushRgb = (arr, hex, k = 1) => {
+    const c = new THREE.Color(hex);
+    arr.push(c.r * k, c.g * k, c.b * k);
+  };
+
+  const BUILD = {
+    space(scene, cam) {
+      const p = [], c = [];
+      for (let i = 0; i < 14000; i++) {
+        const r = Math.pow(Math.random(), 0.65) * 60, arm = ((i % 4) / 4) * TAU, a = arm + r * 0.13, s = (1 - r / 80) * 5;
+        p.push(Math.cos(a) * r + rnd(s, -s), rnd(s, -s) * 0.45, Math.sin(a) * r + rnd(s, -s));
+        pushRgb(c, r < 12 ? '#ffd9a8' : pick(['#5f7dff', '#9b6bff', '#8fd0ff']), rnd(1, 0.35));
+      }
+      const gal = makePoints(p, c, 0.34); gal.position.set(14, 0, 0); scene.add(gal);
+      cam.position.set(0, 30, 58);
+      return t => {
+        gal.rotation.y = t * 0.05;
+        cam.position.x = (mouse.x / W - 0.5) * 22;
+        cam.position.y = 30 + (mouse.y / H - 0.5) * 16;
+        cam.lookAt(0, -4, 0);
+      };
+    },
+    synth(scene, cam) {
+      const geo = new THREE.PlaneGeometry(240, 200, 60, 50); geo.rotateX(-Math.PI / 2);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: 0xff2ec4, wireframe: true, transparent: true, opacity: 0.45 }));
+      scene.add(mesh);
+      const sun = new THREE.Mesh(new THREE.CircleGeometry(22, 64), new THREE.ShaderMaterial({
+        transparent: true,
+        uniforms: { t: { value: 0 } },
+        vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+        fragmentShader: 'varying vec2 v;uniform float t;void main(){if(v.y<.55&&fract(v.y*18.+t*.6)<(.55-v.y)*1.4)discard;gl_FragColor=vec4(mix(vec3(1.,.15,.65),vec3(1.,.85,.25),v.y),.8);}'
+      }));
+      sun.position.set(26, 12, -95); scene.add(sun); cam.position.set(0, 9, 40);
+      const P = geo.attributes.position, base = P.array.slice(), cell = 4;
+      return t => {
+        const off = (t * 9) % cell, row = Math.floor((t * 9) / cell);
+        for (let i = 0; i < P.count; i++) {
+          const x = base[i * 3], z = base[i * 3 + 2], gz = Math.round(z / cell) - row, edge = Math.max(0, Math.abs(x) - 18) / 100;
+          P.array[i * 3 + 1] = (Math.sin(x * 0.21 + gz * 0.53) + Math.sin(x * 0.09 - gz * 0.31)) * edge * 14;
+          P.array[i * 3 + 2] = z + off;
+        }
+        P.needsUpdate = true; sun.material.uniforms.t.value = t;
+        cam.position.x = (mouse.x / W - 0.5) * 12; cam.lookAt(0, 6, -20);
+      };
+    },
+    quantum(scene, cam) {
+      const N = 115, p = [], c = [];
+      for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { p.push((i - N / 2) * 1.15, 0, (j - N / 2) * 1.15); pushRgb(c, '#28dcff', 0.72); }
+      const f = makePoints(p, c, 0.34); scene.add(f); cam.position.set(0, 20, 48);
+      const P = f.geometry.attributes.position;
+      return t => {
+        const mx = (mouse.x / W - 0.5) * 80, mz = (mouse.y / H - 0.5) * 60;
+        for (let i = 0; i < P.count; i++) {
+          const x = P.array[i * 3], z = P.array[i * 3 + 2], d = Math.hypot(x - mx, z - mz);
+          P.array[i * 3 + 1] = Math.sin(x * 0.18 + t * 1.4) * 1.6 + Math.cos(z * 0.15 + t) * 1.6 + (Math.sin(d * 0.7 - t * 6) * 5) / (1 + d * 0.18) - 6;
+        }
+        P.needsUpdate = true; cam.lookAt(0, -6, 0);
+      };
+    },
+    aurora(scene) {
+      const u = { t: { value: 0 }, m: { value: new THREE.Vector2(0.5, 0.5) } };
+      const q = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), new THREE.ShaderMaterial({
+        uniforms: u,
+        vertexShader: 'varying vec2 v;void main(){v=uv;gl_Position=vec4(position,1.);}',
+        fragmentShader: `varying vec2 v;uniform float t;uniform vec2 m;
+float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5453);}
+float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fbm(vec2 p){float s=0.,a=.5;for(int i=0;i<5;i++){s+=a*n(p);p*=2.03;a*=.5;}return s;}
+void main(){vec3 c=vec3(.012,.035,.075);for(int i=0;i<3;i++){float k=float(i);float y=.45+k*.13+(fbm(vec2(v.x*2.4+t*.06+k*7.,t*.05))-.5)*.55+(m.y-.5)*.08;float d=v.y-y;float b=exp(-d*d*(d>0.?35.:600.));float r=.45+.9*fbm(vec2(v.x*22.+k*3.-t*.25+m.x*2.,k));c+=b*r*mix(vec3(.1,1.,.55),vec3(.35,.4,1.),k*.5)*.42;}
+c+=step(.9975,h(floor(v*vec2(520.,300.))))*(.4+.4*sin(t*2.+v.x*90.));gl_FragColor=vec4(c,1.);}`
+      }));
+      scene.add(q);
+      return t => { u.t.value = t; u.m.value.set(mouse.x / W, 1 - mouse.y / H); };
+    },
+    warp(scene, cam) {
+      const N = 1300, pos = new Float32Array(N * 6), st = [];
+      for (let i = 0; i < N; i++) st.push({ a: rnd(TAU), r: rnd(70, 4), z: rnd(0, -300) });
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+      scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x9fdcff, transparent: true, opacity: 0.8 })));
+      cam.position.set(0, 0, 10);
+      return () => {
+        const v = (1.4 + Math.min(6, Math.hypot(mouse.vx, mouse.vy) * 0.12)) * POWER;
+        st.forEach((s, i) => {
+          s.z += v; if (s.z > 10) s.z = -300;
+          const x = Math.cos(s.a) * s.r, y = Math.sin(s.a) * s.r;
+          pos.set([x, y, s.z, x, y, s.z - v * 5], i * 6);
+        });
+        g.attributes.position.needsUpdate = true;
+        cam.rotation.set((mouse.y / H - 0.5) * -0.18, (mouse.x / W - 0.5) * -0.25, 0);
+      };
+    },
+    helix(scene, cam) {
+      const grp = new THREE.Group(), p = [], c = [];
+      for (let i = 0; i < 900; i++) {
+        const y = (i / 900 - 0.5) * 90, a = y * 0.24;
+        for (const s of [0, Math.PI]) {
+          p.push(Math.cos(a + s) * 9 + rnd(0.5, -0.5), y, Math.sin(a + s) * 9 + rnd(0.5, -0.5));
+          pushRgb(c, s ? '#5ef2d6' : '#b58cff');
+        }
+        if (i % 18 === 0) {
+          for (let k = -9; k <= 9; k += 0.6) {
+            p.push(Math.cos(a) * k, y, Math.sin(a) * k);
+            pushRgb(c, k > 0 ? '#ff8fab' : '#ffd36b', 0.65);
+          }
+        }
+      }
+      grp.add(makePoints(p, c, 0.5)); grp.position.x = 24; grp.rotation.z = 0.42; scene.add(grp); cam.position.set(0, 0, 55);
+      return t => {
+        grp.children[0].rotation.y = t * 0.5 + window.scrollY * 0.004;
+        cam.position.x = (mouse.x / W - 0.5) * 8; cam.lookAt(0, 0, 0);
+      };
+    },
+    gold(scene, cam) {
+      const k = new THREE.TorusKnotGeometry(13, 3.6, 400, 24, 2, 3), P = k.attributes.position, c = [];
+      for (let i = 0; i < P.count; i++) pushRgb(c, pick(['#e8c26a', '#fff0bd', '#b3822e']), 0.8);
+      const a = makePoints(Array.from(P.array), c, 0.22); a.position.x = 18; scene.add(a);
+      const rings = [22, 27, 33].map(r => {
+        const m = new THREE.Mesh(new THREE.TorusGeometry(r, 0.05, 8, 160), new THREE.MeshBasicMaterial({ color: 0xe8c26a, transparent: true, opacity: 0.45 }));
+        m.position.x = 18; scene.add(m); return m;
+      });
+      cam.position.set(0, 0, 60);
+      return t => {
+        a.rotation.set(t * 0.13, t * 0.19, 0);
+        rings.forEach((r, i) => r.rotation.set(t * 0.1 * (i + 1) + (mouse.y / H), t * 0.07 * (3 - i) + (mouse.x / W), 0));
+      };
+    }
+  };
+
+  function disposeWorld() {
+    if (!world3) return;
+    world3.scene.traverse(o => {
+      if (o.geometry) o.geometry.dispose();
+      if (o.material) {
+        if (Array.isArray(o.material)) o.material.forEach(m => m.dispose());
+        else o.material.dispose();
+      }
+    });
+    world3 = null;
+    if (renderer) renderer.clear();
+  }
+
+  function applyFxStyle(id) {
+    if (!STYLES.some(s => s[0] === id)) id = 'none';
+    fxStyle = id;
+    disposeWorld();
+    if (g2) g2.clearRect(0, 0, W, H);
+    rain2 = [];
+
+    const themeLbl = document.getElementById('themeCurrentLabel');
+    const themeIcon = document.getElementById('themeIcon');
+
+    if (id === 'none') {
+      document.documentElement.removeAttribute('data-fx-style');
+      if (fxBackdrop) { fxBackdrop.hidden = true; fxBackdrop.removeAttribute('data-fx-style'); }
+      if (bg2) bg2.hidden = true;
+      if (bg3) bg3.hidden = true;
+
+      const preset = document.documentElement.getAttribute('data-style-theme') || 'blueprint';
+      const cfg = (typeof THEME_PRESETS !== 'undefined' && THEME_PRESETS[preset]) ? THEME_PRESETS[preset] : { polarity: 'dark', icon: 'fa-solid fa-compass-drafting' };
+      document.documentElement.setAttribute('data-theme', cfg.polarity);
+      if (themeIcon && cfg.icon) themeIcon.className = cfg.icon;
+      if (typeof syncThemeDropdownUI === 'function') syncThemeDropdownUI();
+      safeSet('pi_fx_style', 'none');
+    } else {
+      const isLightFx = (id === 'arctic' || id === 'paper');
+      const stEntry = STYLES.find(s => s[0] === id);
+      const stName = stEntry ? stEntry[1].replace(/^\S+\s+/, '') : id;
+
+      document.documentElement.setAttribute('data-fx-style', id);
+      document.documentElement.setAttribute('data-theme', isLightFx ? 'light' : 'dark');
+      if (fxBackdrop) { fxBackdrop.hidden = false; fxBackdrop.setAttribute('data-fx-style', id); }
+      if (bg2) bg2.hidden = id !== 'matrix';
+      if (bg3) bg3.hidden = !BUILD[id];
+
+      // Keep Header Theme Badge Honest & Clear active check in #themeMenu
+      if (themeLbl) themeLbl.textContent = stName;
+      if (themeIcon) themeIcon.className = isLightFx ? 'fa-solid fa-snowflake' : 'fa-solid fa-wand-magic-sparkles';
+      document.querySelectorAll('#themeMenu [data-set-theme]').forEach(b => b.classList.remove('active'));
+
+      if (BUILD[id] && window.THREE && bg3) {
+        try {
+          if (!renderer) {
+            renderer = new THREE.WebGLRenderer({ canvas: bg3, alpha: true, antialias: true });
+            renderer.setPixelRatio(DPR);
+            renderer.setSize(W, H, false);
+          }
+          const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(60, W / H, 0.1, 1000);
+          world3 = { scene: sc, cam, update: BUILD[id](sc, cam), drawn: false };
+        } catch (e) {
+          toast('WebGL unavailable: showing flat style');
+        }
+      }
+      if (id === 'matrix') rain2 = Array.from({ length: Math.ceil(W / 18) }, () => rnd(H));
+      safeSet('pi_fx_style', id);
+    }
+
+    if (typeof bgController !== 'undefined' && bgController) bgController.redraw();
+    if (typeof chaosController !== 'undefined' && chaosController) chaosController.redraw();
+    if (pendulum2dController) pendulum2dController.draw();
+    if (piWalkController) piWalkController.redraw();
+    syncMenuActiveStates();
+    syncLoopState();
+  }
+
+  function setFxStyle(id) {
+    const keepMode = modeId;
+    if (keepMode !== 'normal') setFxMode('normal', true);
+    applyFxStyle(id);
+    if (keepMode !== 'normal') setFxMode(keepMode, true);
+  }
+
+  function drawBackground(t) {
+    if (fxStyle === 'none') return;
+    if (world3 && !(reduced && world3.drawn) && renderer) {
+      world3.update(t * (modeId === 'chronos' ? 0.25 : 1.0));
+      renderer.render(world3.scene, world3.cam);
+      world3.drawn = true;
+    }
+    if (fxStyle === 'matrix' && g2 && ++mtick % 3 === 0) {
+      g2.fillStyle = 'rgba(0,5,0,0.14)';
+      g2.fillRect(0, 0, W, H);
+      g2.font = '16px monospace';
+      rain2.forEach((y, i) => {
+        g2.fillStyle = Math.random() < 0.04 ? '#e8ffe8' : '#1fd655';
+        g2.fillText(String.fromCharCode(0x30A0 + (rnd(95) | 0)), i * 18, y);
+        rain2[i] = (y > H && Math.random() < 0.03) ? 0 : y + 18;
+      });
+    }
+  }
+
+  /* ============================================================================
+     CHRONOS MODE (Dedicated z-index:3 3D Parallax Equations + Cursor Dilation Lens)
+     ============================================================================ */
+  const CHRONOS_EQUATIONS = [
+    'e^(iπ) + 1 = 0',
+    'R_μν − ½R g_μν = 8πT_μν',
+    "Δt' = Δt / √(1 − v²/c²)",
+    'iℏ ∂ψ/∂t = Ĥψ',
+    'ds² = −(1 − r_s/r)c²dt² + dr²',
+    '∇ × B = μ₀J + μ₀ε₀ ∂E/∂t',
+    'S = k_B ln Ω',
+    'ζ(½ + it) = 0',
+    'ℒ(q, q̇, t) = T − V',
+    'γ = (1 − β²)⁻¹/²',
+    'G_μν + Λg_μν = κT_μν',
+    '∮ E · dA = Q / ε₀'
+  ];
+
+  function chronosMode() {
+    let eqNodes = [], echoes = [];
+    return {
+      allowClicks: true,
+      enter() {
+        if (chronosCanvas) chronosCanvas.hidden = false;
+        eqNodes = Array.from({ length: 24 }, (_, idx) => ({
+          text: CHRONOS_EQUATIONS[idx % CHRONOS_EQUATIONS.length],
+          nx: 0.06 + ((idx * 0.197) % 0.88),
+          ny: (idx / 24) * 1.15 - 0.07,
+          z: 0.50 + ((idx * 0.29) % 0.95),
+          speed: 0.008 + (idx % 5) * 0.003,
+          phase: idx * 1.15,
+          hasTag: idx % 3 === 0
+        })).sort((a, b) => a.z - b.z);
+        echoes = [];
+      },
+      frame(t, dt) {
+        const preset = document.documentElement.getAttribute('data-style-theme') || 'blueprint';
+        const activeFx = fxStyle !== 'none' ? fxStyle : preset;
+        const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+        const isBp = activeFx === 'blueprint' || activeFx === 'quantum';
+        const mainRgb = activeFx === 'matrix' ? '43, 255, 110' : (activeFx === 'synth' ? '255, 46, 196' : (isBp ? '0, 229, 255' : (isDark ? '251, 191, 36' : '2, 132, 199')));
+        const secRgb = activeFx === 'matrix' ? '166, 255, 61' : (activeFx === 'synth' ? '34, 232, 255' : (isBp ? '253, 224, 71' : (isDark ? '56, 189, 248' : '13, 148, 136')));
+        const parX = (mouse.x / Math.max(1, W) - 0.5) * 64;
+        const parY = (mouse.y / Math.max(1, H) - 0.5) * 44;
+
+        if (chronosCtx) {
+          chronosCtx.clearRect(0, 0, W, H);
+          chronosCtx.save();
+          for (let g = 0; g < 3; g++) {
+            const cy = H * (0.24 + g * 0.27) + Math.sin(t * 0.22 + g) * 24 - parY * 0.25;
+            chronosCtx.beginPath();
+            chronosCtx.moveTo(0, cy + 50);
+            chronosCtx.bezierCurveTo(W * 0.33, cy - 65, W * 0.67, cy + 75, W, cy - 35);
+            chronosCtx.strokeStyle = `rgba(${g % 2 === 0 ? mainRgb : secRgb}, ${isDark ? 0.16 : 0.19})`;
+            chronosCtx.lineWidth = 1.2;
+            chronosCtx.setLineDash([8, 14]);
+            chronosCtx.lineDashOffset = -t * 14 * (g % 2 === 0 ? 1 : -1);
+            chronosCtx.stroke();
+          }
+          chronosCtx.setLineDash([]);
+          chronosCtx.textAlign = 'center';
+          chronosCtx.textBaseline = 'middle';
+
+          for (let i = 0; i < eqNodes.length; i++) {
+            const n = eqNodes[i];
+            n.ny -= n.speed * dt * POWER;
+            if (n.ny < -0.10) n.ny = 1.10;
+            const x = n.nx * W + Math.sin(t * 0.38 + n.phase) * 18 * n.z - parX * n.z;
+            const y = n.ny * H - parY * n.z;
+            if (x < -160 || x > W + 160 || y < -50 || y > H + 50) continue;
+
+            const pulse = 0.78 + 0.22 * Math.sin(t * 0.9 + n.phase);
+            const alpha = Math.min(0.90, (0.30 + (n.z - 0.45) * 0.45) * pulse);
+            const fs = Math.round(11 + (n.z - 0.45) * 10);
+            const rgb = n.hasTag ? secRgb : mainRgb;
+
+            chronosCtx.font = `600 ${fs}px "JetBrains Mono", monospace`;
+            chronosCtx.shadowColor = `rgba(${rgb}, ${isDark ? 0.78 : 0.35})`;
+            chronosCtx.shadowBlur = isDark ? 12 * n.z : 6;
+            chronosCtx.fillStyle = `rgba(${rgb}, ${alpha})`;
+            chronosCtx.fillText(n.text, x, y);
+
+            if (n.hasTag) {
+              const tw = chronosCtx.measureText(n.text).width;
+              chronosCtx.shadowBlur = 0;
+              chronosCtx.strokeStyle = `rgba(${rgb}, ${alpha * 0.55})`;
+              chronosCtx.lineWidth = 1;
+              const px = tw * 0.5 + 10, py = fs * 0.75;
+              chronosCtx.beginPath();
+              chronosCtx.moveTo(x - px + 6, y - py); chronosCtx.lineTo(x - px, y - py);
+              chronosCtx.lineTo(x - px, y + py); chronosCtx.lineTo(x - px + 6, y + py);
+              chronosCtx.moveTo(x + px - 6, y - py); chronosCtx.lineTo(x + px, y - py);
+              chronosCtx.lineTo(x + px, y + py); chronosCtx.lineTo(x + px - 6, y + py);
+              chronosCtx.stroke();
+            }
+          }
+          chronosCtx.shadowBlur = 0;
+          chronosCtx.restore();
+        }
+
+        if (!ctx) return;
+        const speed = Math.hypot(mouse.vx, mouse.vy);
+        if (speed > 2.2 && echoes.length < 28) echoes.push({ x: mouse.x, y: mouse.y, r: 22, alpha: 0.55 });
+        const rad = 148 * (0.85 + POWER * 0.15);
+        const grad = ctx.createRadialGradient(mouse.x, mouse.y, 6, mouse.x, mouse.y, rad * 1.18);
+        grad.addColorStop(0, `rgba(${mainRgb}, 0.18)`);
+        grad.addColorStop(0.65, `rgba(${secRgb}, 0.06)`);
+        grad.addColorStop(1, `rgba(${secRgb}, 0)`);
+        ctx.fillStyle = grad;
+        ctx.beginPath(); ctx.arc(mouse.x, mouse.y, rad * 1.18, 0, TAU); ctx.fill();
+
+        ctx.save();
+        ctx.translate(mouse.x, mouse.y);
+        ctx.rotate(t * 0.35);
+        ctx.beginPath(); ctx.arc(0, 0, rad, 0, TAU);
+        ctx.strokeStyle = `rgba(${mainRgb}, 0.55)`; ctx.lineWidth = 1.4; ctx.setLineDash([12, 8]); ctx.stroke();
+        ctx.rotate(-t * 0.85);
+        ctx.beginPath(); ctx.arc(0, 0, rad * 0.64, 0, TAU);
+        ctx.strokeStyle = `rgba(${secRgb}, 0.42)`; ctx.lineWidth = 1.1; ctx.setLineDash([4, 10]); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.restore();
+
+        const beta = Math.min(0.96, 0.848 + Math.min(0.11, speed * 0.002));
+        const gamma = (1 / Math.sqrt(Math.max(0.01, 1 - beta * beta))).toFixed(2);
+        ctx.font = '700 10.5px "JetBrains Mono", monospace';
+        ctx.fillStyle = `rgba(${secRgb}, 0.92)`;
+        ctx.fillText(`Δt' = ${(1 / Number(gamma)).toFixed(3)} Δt · γ=${gamma}`, mouse.x + 18, mouse.y - rad * 0.72);
+
+        for (let i = echoes.length - 1; i >= 0; i--) {
+          const e = echoes[i];
+          e.alpha -= 0.022; e.r += 0.7;
+          if (e.alpha <= 0) { echoes.splice(i, 1); continue; }
+          ctx.beginPath(); ctx.arc(e.x, e.y, e.r, 0, TAU);
+          ctx.strokeStyle = `rgba(${mainRgb}, ${e.alpha})`; ctx.lineWidth = 1.15; ctx.stroke();
+        }
+      },
+      down(x, y) {
+        emit(x, y, 1, { speed: 0.08, color: '#00e5ff', type: 'ring', size: 22, g: 0, life: 32 });
+      },
+      exit() {
+        if (chronosCtx) chronosCtx.clearRect(0, 0, W, H);
+        if (chronosCanvas) chronosCanvas.hidden = true;
+      }
+    };
+  }
+
+  /* ============================================================================
+     INTERACTIVE PHYSICS & VFX MODES (All modes minus Event Horizon / Black Hole)
+     ============================================================================ */
+  function physics(opt) {
+    let M, eng, list, grab, sy;
+    return {
+      lock: true, loose: true,
+      enter() {
+        M = window.Matter;
+        if (!M) { toast('Matter.js did not load: physics modes need internet'); return; }
+        sy = window.scrollY;
+        eng = M.Engine.create();
+        eng.gravity.y = opt.g ?? 1;
+        grab = null;
+        list = collectAtoms(false);
+        for (const a of list) {
+          a.b = M.Bodies.rectangle(a.hx - window.scrollX, a.hy - sy, a.w, a.h, {
+            restitution: opt.bounce ?? 0.35, friction: 0.35, frictionAir: opt.air ?? 0.012,
+            isStatic: !!opt.frozen, chamfer: { radius: Math.min(9, a.h / 3) }
+          });
+          if (opt.kick) {
+            M.Body.setVelocity(a.b, { x: rnd(opt.kick, -opt.kick), y: rnd(opt.kick, -opt.kick) });
+            M.Body.setAngularVelocity(a.b, rnd(0.025, -0.025));
+          }
+        }
+        const floor = H - 16, T = 400;
+        const wall = (x, y, w, h) => M.Bodies.rectangle(x, y, w, h, { isStatic: true });
+        M.Composite.add(eng.world, [
+          wall(W / 2, floor + T / 2, W * 3, T),
+          wall(W / 2, -T / 2 - 4, W * 3, T),
+          wall(-T / 2, H / 2, T, H * 3),
+          wall(W + T / 2, H / 2, T, H * 3),
+          ...list.map(a => a.b)
+        ]);
+      },
+      frame() {
+        if (!eng) return;
+        if (opt.tilt) {
+          eng.gravity.x = ((mouse.x - W / 2) / (W / 2)) * 1.5 * POWER;
+          eng.gravity.y = ((mouse.y - H / 2) / (H / 2)) * 1.5 * POWER;
+        } else if (!opt.frozen) {
+          eng.gravity.y = (opt.g ?? 1) * POWER;
+        }
+        if (opt.push && !grab) {
+          for (const a of list) {
+            const p = a.b.position, dx = p.x - mouse.x, dy = p.y - mouse.y, d = Math.hypot(dx, dy) || 1;
+            if (d < 150) {
+              M.Body.setVelocity(a.b, {
+                x: a.b.velocity.x + (dx / d) * (1 - d / 150) * 1.6 * POWER,
+                y: a.b.velocity.y + (dy / d) * (1 - d / 150) * 1.6 * POWER
+              });
+            }
+          }
+        }
+        if (grab) {
+          const p = grab.b.position;
+          M.Body.setVelocity(grab.b, { x: (mouse.x - grab.ox - p.x) * 0.3, y: (mouse.y - grab.oy - p.y) * 0.3 });
+        }
+        M.Engine.update(eng, 1000 / 60);
+        for (const a of list) {
+          const p = a.b.position;
+          a.x = p.x - (a.hx - window.scrollX);
+          a.y = p.y - (a.hy - sy);
+          a.a = a.b.angle;
+          put(a);
+        }
+      },
+      down(x, y) {
+        if (!eng) return;
+        if (opt.frozen) {
+          const R = 230 * POWER;
+          shakeAmt = 22 * POWER;
+          emit(x, y, 130, { speed: 13 * POWER, color: ['#fff3b0', '#ff9f1c', '#ff4d2d', '#8a8f99'], type: 'spark', g: 0.18 });
+          emit(x, y, 3, { speed: 0.1, color: '#ffd28a', type: 'ring', size: 90, g: 0, life: 34 });
+          for (const a of list) {
+            const p = a.b.position, dx = p.x - x, dy = p.y - y, d = Math.hypot(dx, dy) || 1;
+            if (d > R) continue;
+            if (a.b.isStatic) M.Body.setStatic(a.b, false);
+            const f = (1 - (d / R) * 0.7) * 24 * POWER * a.heavy;
+            M.Body.setVelocity(a.b, { x: (dx / d) * f, y: (dy / d) * f - 6 });
+            M.Body.setAngularVelocity(a.b, rnd(0.3, -0.3));
+          }
+          return;
+        }
+        const hit = M.Query.point(list.map(a => a.b), { x, y })[0];
+        if (hit) grab = { b: hit, ox: x - hit.position.x, oy: y - hit.position.y };
+      },
+      up() { grab = null; },
+      exit() { if (eng && M) M.Engine.clear(eng); eng = null; grab = null; }
+    };
+  }
+
+  function snowMode() {
+    let flakes, surf, wind = 0;
+    return {
+      enter() {
+        surf = surfaces();
+        flakes = Array.from({ length: Math.min(700, W / 2.4 | 0) }, () => ({ x: rnd(W), y: rnd(H, -H), r: rnd(3.4, 0.9), s: rnd(TAU) }));
+      },
+      frame(t) {
+        if (!ctx) return;
+        const light = document.documentElement.getAttribute('data-theme') === 'light';
+        const sx = window.scrollX, sy = window.scrollY;
+        wind += ((mouse.x / W - 0.5) * 2.2 - wind) * 0.02;
+        ctx.fillStyle = light ? '#8fc4ee' : '#ffffff';
+        for (const f of flakes) {
+          const oy = f.y;
+          f.y += (0.5 + f.r * 0.42) * POWER;
+          f.x += wind + Math.sin(t * 1.4 + f.s) * 0.5;
+          const dx = f.x - mouse.x, dy = f.y - mouse.y, d = Math.hypot(dx, dy);
+          if (d < 90 && d > 0) { f.x += (dx / d) * 4 + mouse.vx * 0.12; f.y += (dy / d) * 3; }
+          let landed = f.y > H + 5;
+          if (!landed && f.r > 1.3) {
+            for (const s of surf) {
+              const px = f.x + sx - s.x;
+              if (px < 0 || px >= s.w) continue;
+              const i = px / 4 | 0, top = s.y - sy - s.heap[i];
+              if (oy <= top + 1 && f.y >= top && s.heap[i] < 18) {
+                s.heap[i] += f.r * 0.7 * POWER;
+                if (i > 0) s.heap[i - 1] += f.r * 0.35;
+                if (i < s.heap.length - 1) s.heap[i + 1] += f.r * 0.35;
+                landed = true;
+                break;
+              }
+            }
+          }
+          if (landed) { f.y = rnd(-10, -80); f.x = rnd(W + 100, -50); }
+          if (f.x > W + 60) f.x = -50;
+          if (f.x < -60) f.x = W + 50;
+          ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, TAU); ctx.fill();
+        }
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = light ? 'rgba(80,150,210,0.55)' : 'rgba(190,220,255,0.7)';
+        ctx.lineWidth = 1;
+        for (const s of surf) {
+          const x = s.x - sx, y = s.y - sy;
+          if (y < -30 || y > H + 30) continue;
+          const h = s.heap, n = h.length;
+          for (let i = 1; i < n - 1; i++) h[i] += ((h[i - 1] + h[i + 1]) / 2 - h[i]) * 0.18;
+          if (Math.abs(mouse.y - y) < 40) {
+            for (let i = 0; i < n; i++) {
+              if (Math.abs(x + i * 4 - mouse.x) < 34 && h[i] > 1) {
+                if (Math.random() < 0.12) emit(x + i * 4, y - h[i], 2, { speed: 2, color: light ? '#9cccf0' : '#fff', vx: mouse.vx * 0.15 });
+                h[i] *= 0.55;
+              }
+            }
+          }
+          ctx.beginPath(); ctx.moveTo(x, y);
+          for (let i = 0; i < n; i++) ctx.lineTo(x + i * 4 + 2, y - Math.min(18, h[i]));
+          ctx.lineTo(x + s.w, y); ctx.fill(); ctx.stroke();
+        }
+      },
+      down(x, y) { emit(x, y, 60, { speed: 6, color: ['#fff', '#cfe9ff'], g: 0.2 }); }
+    };
+  }
+
+  function stormMode() {
+    let drops, surf, flash = 0, strike = null, next = 2;
+    const zapAt = (x, y) => {
+      strike = { x, y, sx: x + rnd(220, -220), life: 14 };
+      flash = 0.28; shakeAmt = 8;
+      emit(x, y, 40, { speed: 8, color: ['#fff', '#aee2ff'], type: 'spark' });
+    };
+    return {
+      enter() {
+        surf = surfaces();
+        drops = Array.from({ length: 420 }, () => ({ x: rnd(W * 1.3, -W * 0.15), y: rnd(H, -H), v: rnd(17, 10) }));
+        next = 2;
+      },
+      frame(t, dt) {
+        if (!ctx) return;
+        const light = document.documentElement.getAttribute('data-theme') === 'light';
+        const wind = 3 + (mouse.x / W - 0.5) * 7;
+        ctx.fillStyle = 'rgba(8,18,36,0.16)'; ctx.fillRect(0, 0, W, H);
+        ctx.strokeStyle = light ? 'rgba(30,90,160,0.55)' : 'rgba(170,210,255,0.6)';
+        ctx.lineWidth = 1.2;
+        ctx.beginPath();
+        for (const d of drops) {
+          const oy = d.y; d.y += d.v * POWER; d.x += wind;
+          let hit = d.y > H;
+          if (!hit) {
+            for (const s of surf) {
+              const top = s.y - window.scrollY;
+              if (oy < top && d.y >= top && d.x + window.scrollX > s.x && d.x + window.scrollX < s.x + s.w) {
+                hit = true;
+                if (Math.random() < 0.45) emit(d.x, top, 2, { speed: 2.2, color: '#9fd0ff', vy: -2, g: 0.3, life: 20, size: 1.6 });
+                break;
+              }
+            }
+          }
+          if (hit) { d.y = rnd(0, -120); d.x = rnd(W * 1.3, -W * 0.3); }
+          ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - wind * 1.6, d.y - d.v * 1.6);
+        }
+        ctx.stroke();
+        if ((next -= dt) < 0) {
+          const s = pick(surf);
+          if (s) zapAt(clamp(s.x - window.scrollX + rnd(s.w), 0, W), clamp(s.y - window.scrollY, 60, H - 120));
+          next = rnd(8, 4);
+        }
+        if (strike && strike.life-- > 0 && strike.life % 3) bolt(strike.sx, 0, strike.x, strike.y, '#cfeaff', 3);
+        if (flash > 0.005) { ctx.fillStyle = `rgba(210,232,255,${flash})`; ctx.fillRect(0, 0, W, H); flash *= 0.82; }
+      },
+      down: zapAt
+    };
+  }
+
+  function lensMode(xray) {
+    let lens, snap, alt, r, grow;
+    const build = () => {
+      if (lens) lens.remove();
+      alt = xray ? 'blueprint' : pick(FX_STYLE_IDS.filter(s => s !== fxStyle));
+      lens = document.createElement('div');
+      lens.className = 'fx-lens' + (xray ? ' xray' : '');
+      snap = snapshot(alt, false);
+      lens.appendChild(snap);
+      document.body.appendChild(lens);
+    };
+    return {
+      enter() { r = 0; grow = false; build(); },
+      frame(t) {
+        const target = grow ? Math.hypot(W, H) * 1.1 : (xray ? 150 : 170) * POWER * (mouse.down ? 1.35 : 1);
+        r += (target - r) * (grow ? 0.07 : 0.12);
+        snap.style.top = -window.scrollY + 'px';
+        copyCanvases(snap);
+        lens.style.clipPath = `circle(${r}px at ${mouse.x}px ${mouse.y}px)`;
+        if (ctx) {
+          ctx.lineWidth = 2; ctx.shadowBlur = 20;
+          for (let i = 0; i < (xray ? 1 : 3); i++) {
+            ctx.strokeStyle = ctx.shadowColor = xray ? '#4dffe1' : ['#7df', '#c77dff', '#ffb36b'][i];
+            ctx.beginPath();
+            const s = t * (2 + i) * (i % 2 ? -1 : 1);
+            ctx.arc(mouse.x, mouse.y, r + i * 7, s, s + (xray ? TAU : 4.4));
+            ctx.stroke();
+          }
+          ctx.shadowBlur = 0;
+          ctx.fillStyle = '#4dffe1'; ctx.font = '11px monospace';
+          if (xray) {
+            ctx.fillText(`X-RAY  x:${mouse.x | 0}  y:${mouse.y | 0}`, mouse.x - 70, mouse.y + r + 20);
+            ctx.fillRect(mouse.x - 12, mouse.y, 24, 1);
+            ctx.fillRect(mouse.x, mouse.y - 12, 1, 24);
+          }
+        }
+        if (grow && r > Math.hypot(W, H)) { applyFxStyle(alt); r = 0; grow = false; build(); }
+      },
+      down() { if (!xray && !grow) grow = true; },
+      exit() { if (lens) lens.remove(); lens = null; }
+    };
+  }
+
+  function setStageVisibility(hidden) {
+    const els = [document.getElementById('siteHeader'), document.querySelector('main'), document.querySelector('footer.site-footer')];
+    els.forEach(el => { if (el) el.style.visibility = hidden ? 'hidden' : ''; });
+  }
+
+  const glass = {
+    shards: [], t: 0, dir: 0,
+    break(x, y) {
+      if (this.shards.length) return;
+      const curSt = fxStyle !== 'none' ? fxStyle : (document.documentElement.getAttribute('data-style-theme') || 'blueprint');
+      const src = snapshot(curSt, true), N = 10, rings = [0, 120, 320, Math.hypot(W, H) * 1.3];
+      const ang = Array.from({ length: N }, (_, i) => (i / N) * TAU + rnd(0.22, -0.22));
+      const V = rings.map((r, k) => ang.map(a => { const rr = k && k < 3 ? r * rnd(1.25, 0.75) : r; return [x + Math.cos(a) * rr, y + Math.sin(a) * rr]; }));
+      const polys = [];
+      for (let k = 0; k < 3; k++) for (let i = 0; i < N; i++) { const j = (i + 1) % N; polys.push(k ? [V[k][i], V[k][j], V[k + 1][j], V[k + 1][i]] : [V[0][i], V[1][j], V[1][i]]); }
+      for (const p of polys) {
+        if (p.every(q => q[0] < 0) || p.every(q => q[0] > W) || p.every(q => q[1] < 0) || p.every(q => q[1] > H)) continue;
+        const el = document.createElement('div');
+        el.className = 'fx-shard';
+        el.appendChild(src.cloneNode(true));
+        copyCanvases(el);
+        el.style.clipPath = `polygon(${p.map(q => `${q[0].toFixed(0)}px ${q[1].toFixed(0)}px`).join(',')})`;
+        const cx = p.reduce((s, q) => s + q[0], 0) / p.length, cy = p.reduce((s, q) => s + q[1], 0) / p.length;
+        const d = Math.hypot(cx - x, cy - y) || 1, v = rnd(420, 130) * POWER;
+        el.style.transformOrigin = `${cx}px ${cy}px`;
+        document.body.appendChild(el);
+        this.shards.push({ el, vx: ((cx - x) / d) * v, vy: ((cy - y) / d) * v - rnd(260, 60), rx: rnd(2.4, -2.4), ry: rnd(2.4, -2.4), rz: rnd(1.4, -1.4), delay: d / 4000 });
+      }
+      this.t = 0; this.dir = 1; cracks = [];
+      setStageVisibility(true);
+      const voidEl = document.getElementById('fxVoid');
+      if (voidEl) voidEl.style.display = 'grid';
+      document.body.classList.add('fx-lock');
+      shakeAmt = 20;
+      emit(x, y, 150, { speed: 14, color: ['#fff', '#bfe8ff'], type: 'square', g: 0.35 });
+    },
+    rebuild() { if (this.shards.length && this.dir !== -1) { this.t = Math.min(this.t, 2.4); this.dir = -1; } },
+    frame(dt) {
+      if (!this.shards.length) return;
+      this.t = clamp(this.t + dt * this.dir * (this.dir < 0 ? 1.7 : 1), 0, 4);
+      for (const s of this.shards) {
+        const t = Math.max(0, this.t - s.delay);
+        s.el.style.transform = `perspective(1200px) translate(${s.vx * t}px,${s.vy * t + 520 * t * t}px) rotateX(${s.rx * t}rad) rotateY(${s.ry * t}rad) rotate(${s.rz * t}rad)`;
+      }
+      if (this.dir < 0 && this.t === 0) this.clear();
+    },
+    clear() {
+      if (!this.shards.length) return;
+      this.shards.forEach(s => s.el.remove());
+      this.shards = [];
+      setStageVisibility(false);
+      const voidEl = document.getElementById('fxVoid');
+      if (voidEl) voidEl.style.display = 'none';
+      document.body.classList.remove('fx-lock');
+    }
+  };
+
+  function shatterMode() {
+    let hits;
+    return {
+      enter() { hits = 0; },
+      frame() {
+        if (!glass.shards.length && hits >= 3) hits = 0;
+        if (!glass.shards.length && ctx) {
+          ctx.fillStyle = '#e5484d'; ctx.font = 'bold 12px monospace';
+          ctx.fillText(`${3 - hits} hit${hits === 2 ? '' : 's'} left`, mouse.x + 16, mouse.y - 12);
+        }
+      },
+      down(x, y) {
+        if (glass.shards.length) return;
+        if (++hits >= 3) glass.break(x, y);
+        else impact(x, y, 0.7 + hits * 0.35);
+      },
+      exit() { cracks = []; }
+    };
+  }
+
+  function clipPoly(poly, p, n, sign) {
+    const out = [], d = q => ((q[0] - p[0]) * n[0] + (q[1] - p[1]) * n[1]) * sign;
+    poly.forEach((a, i) => {
+      const b = poly[(i + 1) % poly.length], da = d(a), db = d(b);
+      if (da >= 0) out.push(a);
+      if (da * db < 0) { const k = da / (da - db); out.push([a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]); }
+    });
+    return out;
+  }
+  const STYLE_COPY = ['font', 'color', 'letterSpacing', 'textTransform', 'textAlign', 'backgroundColor', 'backgroundImage', 'border', 'borderRadius', 'padding', 'fontVariant'];
+
+  function bladeMode() {
+    let list, halves, start, sliceTrail;
+    function slice(a, p0, p1) {
+      const x = ax(a) - a.w / 2, y = ay(a) - a.h / 2, dx = p1[0] - p0[0], dy = p1[1] - p0[1], L = Math.hypot(dx, dy) || 1, n = [-dy / L, dx / L];
+      const rect = [[0, 0], [a.w, 0], [a.w, a.h], [0, a.h]], local = [p0[0] - x, p0[1] - y], cs = getComputedStyle(a.el);
+      const A = clipPoly(rect, local, n, 1), B = clipPoly(rect, local, n, -1);
+      if (A.length < 3 || B.length < 3) return;
+      [[A, 1], [B, -1]].forEach(([poly, s]) => {
+        const wrap = document.createElement('div');
+        if (fxStyle !== 'none') wrap.setAttribute('data-fx-style', fxStyle);
+        wrap.style.cssText = `position:fixed;left:${x}px;top:${y}px;width:${a.w}px;height:${a.h}px;z-index:35;pointer-events:none;clip-path:polygon(${poly.map(q => `${q[0]}px ${q[1]}px`).join(',')})`;
+        const c = a.el.cloneNode(true);
+        c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+        c.removeAttribute('style'); c.classList.remove('fx-moving');
+        STYLE_COPY.forEach(k => { c.style[k] = cs[k]; });
+        Object.assign(c.style, { display: 'block', width: a.w + 'px', height: a.h + 'px', margin: 0, whiteSpace: 'nowrap' });
+        wrap.appendChild(c); copyCanvases(wrap); document.body.appendChild(wrap);
+        halves.push({ el: wrap, x: 0, y: 0, a: 0, vx: n[0] * s * rnd(3.5, 1.5), vy: n[1] * s * rnd(3.5, 1.5) - 2, va: s * rnd(0.04, 0.008) });
+      });
+      a.cut = true; a.el.style.visibility = 'hidden';
+      emit(ax(a), ay(a), 18, { speed: 6, color: ['#fff', '#ffd166'], type: 'spark' });
+      shakeAmt = Math.max(shakeAmt, 5);
+    }
+    const crosses = (a, p, q) => {
+      for (let i = 0; i <= 24; i++) {
+        const x = p[0] + ((q[0] - p[0]) * i) / 24, y = p[1] + ((q[1] - p[1]) * i) / 24;
+        if (Math.abs(x - ax(a)) < a.w / 2 && Math.abs(y - ay(a)) < a.h / 2) return true;
+      }
+      return false;
+    };
+    return {
+      lock: true, loose: true,
+      enter() { list = collectAtoms(false); halves = []; start = null; sliceTrail = []; },
+      down(x, y) { start = [x, y]; },
+      up(x, y) {
+        if (!start || Math.hypot(x - start[0], y - start[1]) < 20) { start = null; return; }
+        const p = start, q = [x, y]; start = null; sliceTrail = [{ p, q, life: 18 }];
+        list.filter(a => !a.cut && crosses(a, p, q)).forEach(a => slice(a, p, q));
+      },
+      frame() {
+        for (const h of halves) {
+          h.vy += 0.42 * POWER; h.x += h.vx; h.y += h.vy; h.a += h.va;
+          h.el.style.transform = `translate(${h.x}px,${h.y}px) rotate(${h.a}rad)`;
+        }
+        halves = halves.filter(h => h.y < H * 1.5 || (h.el.remove(), false));
+        if (ctx) {
+          ctx.strokeStyle = '#fff'; ctx.shadowColor = '#ff3b5c'; ctx.shadowBlur = 18;
+          if (start) { ctx.lineWidth = 2; ctx.setLineDash([8, 6]); strokePts([start, [mouse.x, mouse.y]]); ctx.setLineDash([]); }
+          for (const s of sliceTrail) if (s.life-- > 0) { ctx.lineWidth = s.life / 3; strokePts([s.p, s.q]); }
+          ctx.shadowBlur = 0;
+        }
+      },
+      exit() { halves.forEach(h => h.el.remove()); halves = []; }
+    };
+  }
+
+  function atomMode(cfg) {
+    let list, st;
+    return {
+      lock: cfg.lock, loose: cfg.loose,
+      enter() { list = collectAtoms(!!cfg.fine); st = {}; cfg.init && cfg.init(list, st); },
+      frame(t, dt) { cfg.frame(list, st, t, dt); },
+      down(x, y) { cfg.down && cfg.down(list, st, x, y); },
+      exit() { cfg.exit && cfg.exit(list, st); }
+    };
+  }
+
+  const dustMode = () => atomMode({
+    fine: true, loose: true,
+    init(l, s) { s.queue = []; },
+    frame(l, s) {
+      for (const a of l) {
+        if (!a.gone && Math.abs(ax(a) - mouse.x) < a.w / 2 + 8 && Math.abs(ay(a) - mouse.y) < a.h / 2 + 8 && mouse.moved && a.w * a.h < 68000) {
+          s.queue.push({ a, at: 0 });
+        }
+      }
+      s.queue = s.queue.filter(q => {
+        if (q.at-- > 0) return true;
+        const a = q.a; if (a.gone) return false; a.gone = true;
+        const col = getComputedStyle(a.el).color;
+        a.el.style.transition = 'clip-path .8s linear,opacity .8s,filter .8s';
+        a.el.style.clipPath = 'inset(0 0 0 100%)'; a.el.style.opacity = 0; a.el.style.filter = 'blur(4px)';
+        emit(ax(a), ay(a), Math.min(90, 8 + (a.w * a.h / 240 | 0)), {
+          spreadX: a.w / 2, spreadY: a.h / 2, speed: 0.9, vx: 1.9 * POWER, vy: -0.5, g: -0.018,
+          color: [col, '#c9a97a', '#8d99ae'], type: 'square', size: 2.2, life: 120
+        });
+        return false;
+      });
+    },
+    down(l, s) {
+      l.filter(a => !a.gone).sort(() => Math.random() - 0.5).slice(0, Math.ceil(l.length / 2)).forEach(a => s.queue.push({ a, at: rnd(90) | 0 }));
+    }
+  });
+
+  const swapMode = () => atomMode({
+    loose: true, lock: true,
+    init(l) { l.forEach(a => { a.slot = { x: a.hx, y: a.hy }; a.cool = 0; }); },
+    frame(l, s, t) {
+      for (const a of l) {
+        if (t > a.cool && mouse.moved && Math.abs(ax(a) - mouse.x) < a.w / 2 && Math.abs(ay(a) - mouse.y) < a.h / 2) {
+          const peers = l.filter(b => b !== a && b.heavy > a.heavy * 0.6 && b.heavy < a.heavy * 1.7);
+          const b = pick(peers);
+          if (b) {
+            [a.slot, b.slot] = [b.slot, a.slot];
+            a.cool = b.cool = t + 0.8;
+            emit(mouse.x, mouse.y, 14, { speed: 4, color: ['#7df', '#c77dff'], g: 0, life: 30 });
+          }
+        }
+        const tx = a.slot.x - a.hx, ty = a.slot.y - a.hy;
+        a.vx = (a.vx + (tx - a.x) * 0.03) * 0.84;
+        a.vy = (a.vy + (ty - a.y) * 0.03) * 0.84;
+        a.x += a.vx; a.y += a.vy; a.a = clamp(a.vx * 0.012, -0.6, 0.6);
+        put(a, `scale(${1 + Math.min(0.35, Math.hypot(a.vx, a.vy) * 0.012)})`);
+      }
+    },
+    down(l) {
+      const slots = l.map(a => a.slot).sort(() => Math.random() - 0.5);
+      l.forEach((a, i) => { a.slot = slots[i]; });
+    }
+  });
+
+  const wavesMode = () => atomMode({
+    fine: true,
+    init(l, s) { s.r = [{ x: W / 2, y: H / 2, t: 0, k: 1 }]; s.acc = 0; },
+    frame(l, s, t, dt) {
+      if ((s.acc += dt) > 0.16 && Math.hypot(mouse.vx, mouse.vy) > 5) { s.acc = 0; s.r.push({ x: mouse.x, y: mouse.y, t: 0, k: 0.35 }); }
+      s.r = s.r.filter(r => (r.t += dt) < 3);
+      if (ctx) {
+        for (const r of s.r) {
+          ctx.strokeStyle = `rgba(60,180,255,${0.55 * r.k * (1 - r.t / 3)})`; ctx.lineWidth = 2;
+          for (let i = 0; i < 3; i++) { const rad = r.t * 430 - i * 38; if (rad > 0) { ctx.beginPath(); ctx.arc(r.x, r.y, rad, 0, TAU); ctx.stroke(); } }
+        }
+      }
+      for (const a of l) {
+        let x = 0, y = 0, sc = 0;
+        for (const r of s.r) {
+          const dx = ax(a) - a.x - r.x, dy = ay(a) - a.y - r.y, d = Math.hypot(dx, dy) || 1, q = d - r.t * 430;
+          if (Math.abs(q) < 110) {
+            const amp = Math.cos((q / 110) * (Math.PI / 2)) * Math.sin(q / 17) * Math.exp(-r.t * 0.8) * 24 * r.k * POWER;
+            x += (dx / d) * amp; y += (dy / d) * amp; sc += amp / 130;
+          }
+        }
+        a.x = x * a.heavy; a.y = y * a.heavy; put(a, `scale(${1 + sc * a.heavy})`);
+      }
+    },
+    down(l, s, x, y) { s.r.push({ x, y, t: 0, k: 1.3 }); }
+  });
+
+  const quantumMode = () => atomMode({
+    init(l, s) { s.n = 0; s.obs = 0; },
+    frame(l, s, t, dt) {
+      s.n++; s.obs -= dt;
+      l.forEach((a, i) => {
+        const u = s.obs > 0 ? 0 : clamp((Math.hypot(ax(a) - a.x - mouse.x, ay(a) - a.y - mouse.y) - 90) / 260, 0, 1) * POWER;
+        a.x = (Math.sin(t * 3.1 + i * 7.7) + Math.sin(t * 7.3 + i * 3.1)) * 6 * u * a.heavy;
+        a.y = (Math.cos(t * 2.7 + i * 5.3) + Math.sin(t * 6.1 + i)) * 5 * u * a.heavy;
+        put(a);
+        if ((s.n + i) % 3 === 0) {
+          a.el.style.filter = u > 0.03 ? `blur(${(u * 2.6).toFixed(1)}px)` : '';
+          a.el.style.opacity = 1 - Math.min(0.6, u * 0.4 * (1 + Math.sin(t * 9 + i * 13)));
+          a.el.style.textShadow = u > 0.3 ? `${u * 9}px 0 rgba(0,200,255,.5),${-u * 9}px 0 rgba(255,60,180,.45)` : '';
+        }
+      });
+      if (ctx) {
+        ctx.strokeStyle = 'rgba(60,200,255,0.8)'; ctx.setLineDash([4, 6]);
+        ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 90, t, t + TAU); ctx.stroke(); ctx.setLineDash([]);
+        ctx.fillStyle = '#28b8e8'; ctx.font = '11px monospace';
+        ctx.fillText(s.obs > 0 ? 'WAVE FUNCTION COLLAPSED' : 'OBSERVER |ψ⟩', mouse.x - 48, mouse.y + 108);
+      }
+    },
+    down(l, s) { s.obs = 1.8; }
+  });
+
+  const relativityMode = () => atomMode({
+    init(l, s) { s.b = 0; s.d = 0; },
+    frame(l, s) {
+      const sp = Math.hypot(mouse.vx, mouse.vy);
+      s.b += (Math.min(0.99, (sp / 48) * POWER) - s.b) * 0.09;
+      if (sp > 2) s.d = Math.atan2(mouse.vy, mouse.vx);
+      const gamma = 1 / Math.sqrt(1 - s.b * s.b), cx = Math.cos(s.d), cy = Math.sin(s.d);
+      for (const a of l) {
+        const dx = ax(a) - a.x - mouse.x, dy = ay(a) - a.y - mouse.y, d = Math.hypot(dx, dy) || 1;
+        const ahead = (dx * cx + dy * cy) / d, k = 1 / (1 + d / 380), c = Math.max(0.25, 1 - (1 - 1 / gamma) * k * 1.4);
+        a.x = -cx * s.b * 60 * k * a.heavy; a.y = -cy * s.b * 60 * k * a.heavy;
+        put(a, `rotate(${s.d}rad) scale(${c.toFixed(3)},1) rotate(${-s.d}rad)`);
+        a.el.style.filter = s.b > 0.15 ? `hue-rotate(${(ahead * s.b * k * 150).toFixed(0)}deg) saturate(${1 + s.b * k * 2})` : '';
+      }
+      if (ctx) {
+        ctx.fillStyle = '#ff7ab8'; ctx.font = 'bold 12px monospace';
+        ctx.fillText(`v = ${s.b.toFixed(3)} c   γ = ${gamma.toFixed(2)}`, mouse.x + 18, mouse.y - 14);
+      }
+    }
+  });
+
+  const magnetMode = () => atomMode({
+    frame(l) {
+      const poles = [[mouse.x, mouse.y, 1], [W / 2, H / 2, -1]];
+      const field = (x, y) => {
+        let fx_ = 0, fy = 0;
+        for (const [px, py, q] of poles) { const dx = x - px, dy = y - py, d = Math.max(30, Math.hypot(dx, dy)); fx_ += (q * dx) / (d ** 3); fy += (q * dy) / (d ** 3); }
+        return [fx_, fy];
+      };
+      if (ctx) {
+        ctx.lineWidth = 1.4;
+        for (let x = 18; x < W; x += 36) for (let y = 18; y < H; y += 36) {
+          const [u, v] = field(x, y), m = Math.hypot(u, v), a = Math.atan2(v, u), k = clamp(m * 14000, 0.12, 0.9);
+          ctx.strokeStyle = `rgba(40,150,220,${k})`;
+          ctx.beginPath(); ctx.moveTo(x - Math.cos(a) * 11 * k, y - Math.sin(a) * 11 * k); ctx.lineTo(x + Math.cos(a) * 11 * k, y + Math.sin(a) * 11 * k); ctx.stroke();
+        }
+        for (const [x, y, q] of poles) {
+          ctx.fillStyle = q > 0 ? '#ff4d5e' : '#3b82f6';
+          ctx.beginPath(); ctx.arc(x, y, 11, 0, TAU); ctx.fill();
+          ctx.fillStyle = '#fff'; ctx.font = 'bold 12px monospace'; ctx.fillText(q > 0 ? 'N' : 'S', x - 3.5, y + 4);
+        }
+      }
+      for (const a of l) {
+        const x = ax(a) - a.x, y = ay(a) - a.y, [u, v] = field(x, y), dx = mouse.x - x, dy = mouse.y - y, d = Math.hypot(dx, dy) || 1, k = clamp(1 - d / 330, 0, 1) * POWER;
+        let ang = Math.atan2(v, u); if (ang > Math.PI / 2) ang -= Math.PI; if (ang < -Math.PI / 2) ang += Math.PI;
+        a.x += ((dx / d) * k * 55 * a.heavy - a.x) * 0.15;
+        a.y += ((dy / d) * k * 55 * a.heavy - a.y) * 0.15;
+        a.a += (ang * Math.min(1, k * 1.5) * a.heavy - a.a) * 0.15;
+        put(a);
+      }
+    }
+  });
+
+  const teslaMode = () => atomMode({
+    init(l, s) { s.hit = new Set(); },
+    frame(l, s) {
+      const near = l.map(a => ({ a, d: Math.hypot(ax(a) - mouse.x, ay(a) - mouse.y) })).filter(o => o.d < 330 * POWER).sort((p, q) => p.d - q.d).slice(0, mouse.down ? 14 : 5);
+      s.hit.forEach(a => { a.el.classList.remove('zap'); a.x = a.y = 0; put(a); }); s.hit.clear();
+      for (const { a } of near) {
+        if (Math.random() < 0.78) {
+          bolt(mouse.x, mouse.y, ax(a) + rnd(a.w / 3, -a.w / 3), ay(a), Math.random() < 0.5 ? '#4fc3ff' : '#a970ff', 1.8);
+          a.el.classList.add('zap'); a.x = rnd(2.5, -2.5); a.y = rnd(2.5, -2.5); put(a); s.hit.add(a);
+          if (Math.random() < 0.12) emit(ax(a), ay(a), 3, { speed: 4, color: '#9fe4ff', type: 'spark', life: 25 });
+        }
+      }
+      if (ctx) {
+        ctx.fillStyle = '#fff'; ctx.shadowColor = '#4fc3ff'; ctx.shadowBlur = 30;
+        ctx.beginPath(); ctx.arc(mouse.x, mouse.y, 7 + rnd(4), 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
+      }
+    }
+  });
+
+  const meltMode = () => atomMode({
+    fine: true,
+    frame(l) {
+      for (const a of l) {
+        const d = Math.hypot(ax(a) - mouse.x, a.hy - window.scrollY - mouse.y);
+        a.heat = clamp(a.heat + (d < 130 ? (1 - d / 130) * 0.035 * POWER : -0.0025), 0, 1);
+        const h = a.heat * a.heat * a.heavy;
+        a.y = h * 85; a.a = Math.sin(a.hx) * h * 0.14;
+        put(a, `scale(${1 - h * 0.3},${1 + h * 1.7}) skewX(${Math.sin(a.hx * 0.1) * h * 12}deg)`);
+        a.el.style.filter = a.heat > 0.08 ? `blur(${(h * 1.8).toFixed(1)}px) sepia(${a.heat}) saturate(${1 + a.heat * 4}) hue-rotate(-25deg)` : '';
+        if (a.heat > 0.35 && Math.random() < 0.02) emit(ax(a), ay(a) + a.h, 1, { speed: 0.3, color: '#ff7a1a', g: 0.22, size: 3.5 });
+      }
+      if (ctx) {
+        const gr = ctx.createRadialGradient(mouse.x, mouse.y, 0, mouse.x, mouse.y, 130);
+        gr.addColorStop(0, 'rgba(255,120,20,0.32)'); gr.addColorStop(1, 'rgba(255,60,0,0)');
+        ctx.fillStyle = gr; ctx.fillRect(mouse.x - 130, mouse.y - 130, 260, 260);
+      }
+    }
+  });
+
+  const glitchMode = () => atomMode({
+    fine: true,
+    init(l, s) { s.burst = 0; },
+    frame(l, s) {
+      if (Math.random() < 0.025 * POWER) s.burst = 10;
+      s.burst--;
+      for (const a of l) {
+        const near = Math.hypot(ax(a) - mouse.x, ay(a) - mouse.y) < 120;
+        if ((near && Math.random() < 0.35) || (s.burst > 0 && Math.random() < 0.12)) {
+          a.x = rnd(14, -14) * POWER; a.y = rnd(2, -2); a.g = 5;
+          put(a, `skewX(${rnd(18, -18)}deg)`);
+          a.el.style.textShadow = '4px 0 #ff0050,-4px 0 #00e5ff';
+          a.el.style.filter = Math.random() < 0.15 ? 'invert(1)' : '';
+        } else if (a.g && --a.g === 0) {
+          a.x = a.y = 0; put(a); a.el.style.textShadow = a.el.style.filter = '';
+        }
+      }
+      if (ctx) {
+        if (s.burst > 0) {
+          for (let i = 0; i < 5; i++) {
+            ctx.fillStyle = pick(['rgba(255,0,80,.22)', 'rgba(0,229,255,.22)', 'rgba(255,255,255,.16)']);
+            ctx.fillRect(rnd(W, -100), rnd(H), rnd(500, 60), rnd(14, 1));
+          }
+        }
+        ctx.fillStyle = 'rgba(0,0,0,0.06)';
+        for (let y = 0; y < H; y += 4) ctx.fillRect(0, y, W, 1);
+      }
+    }
+  });
+
+  function explode3DMode() {
+    let list, depth, rx, ry;
+    const mainEl = document.querySelector('main');
+    const wheel = e => { e.preventDefault(); depth = clamp(depth - e.deltaY * 0.001, 0, 2.4); };
+    return {
+      lock: true,
+      enter() {
+        if (mainEl) mainEl.classList.add('x3d');
+        list = collectAtoms(true); depth = 1; rx = ry = 0;
+        list.forEach((a, i) => {
+          a.z = a.el.matches('.chaos-stage') ? 90
+            : a.el.matches('.ch') ? 170 + Math.sin(i * 0.5) * 25
+            : a.el.matches('.wd') ? 70 + (i % 5) * 9
+            : 110 + (i % 4) * 30;
+        });
+        window.addEventListener('wheel', wheel, { passive: false });
+      },
+      frame(t) {
+        ry += ((mouse.x / W - 0.5) * 44 - ry) * 0.07;
+        rx += (-(mouse.y / H - 0.5) * 30 - rx) * 0.07;
+        if (mainEl) {
+          mainEl.style.transformOrigin = `50% ${window.scrollY + H / 2}px`;
+          mainEl.style.transform = `perspective(1500px) translateZ(-260px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+        }
+        list.forEach((a, i) => {
+          a.el.style.transform = `translateZ(${(a.z + Math.sin(t * 1.5 + i * 0.3) * 6) * depth * POWER}px)`;
+        });
+      },
+      exit() {
+        window.removeEventListener('wheel', wheel);
+        if (mainEl) {
+          mainEl.classList.remove('x3d');
+          mainEl.style.transform = mainEl.style.transformOrigin = '';
+        }
+      }
+    };
+  }
+
+  /* --- MODES REGISTRY (24 Modes — Event Horizon / Black Hole removed) --- */
+  const MODES = [
+    ['Calm',            'normal',     '✨ Showroom',                     'Pick a Mode or Style in FX Lab.', () => ({ enter() {} })],
+    ['Gravity',         'gravity',    '🍎 Earth Gravity',                'Everything falls. Drag and throw any element.', () => physics({ g: 1, kick: 2 })],
+    ['Gravity',         'moon',       '🌙 Moon Gravity',                 'Low gravity, big bounce. Drag and throw.', () => physics({ g: 0.17, bounce: 0.75, air: 0.004 })],
+    ['Gravity',         'zerog',      '🛰️ Zero-G',                       'Weightless page. Cursor pushes objects, drag to throw.', () => physics({ g: 0, bounce: 0.9, air: 0.006, kick: 1.6, push: true })],
+    ['Gravity',         'antigrav',   '🎈 Anti-Gravity',                 'The page floats to the ceiling.', () => physics({ g: -0.7, bounce: 0.5, kick: 0.5 })],
+    ['Gravity',         'tilt',       '🧭 Gravity Compass',              'Gravity points toward your cursor.', () => physics({ tilt: true, bounce: 0.45 })],
+    ['Destruction',     'bomb',       '💣 Detonator',                    'Click anywhere to detonate.', () => physics({ frozen: true })],
+    ['Destruction',     'shatter',    '🔨 Glass Breaker',                'Click 3 times to shatter reality, then reverse time.', shatterMode],
+    ['Destruction',     'blade',      '⚔️ Blade',                        'Drag a line across elements and release to slice them.', bladeMode],
+    ['Destruction',     'dust',       '🏜️ Entropy',                      'Sweep to disintegrate. Click to erase half of what is left.', dustMode],
+    ['Destruction',     'melt',       '🔥 Meltdown',                     'Hover to melt. Move away to cool down.', meltMode],
+    ['Weather',         'snow',       '❄️ Snowfall',                     'Snow piles up on your UI. Brush it off with the cursor.', snowMode],
+    ['Weather',         'storm',      '⛈️ Thunderstorm',                 'Rain splashes on elements. Click to call lightning.', stormMode],
+    ['Cosmos & Science','chronos',    '⏳ Bullet-Time Chronos & Telemetry','0.25× time dilation, 3D parallax formulas & temporal lens.', chronosMode],
+    ['Cosmos & Science','wormhole',   '🌀 Wormhole Swap',                'The lens shows a parallel universe. Click to swap everything.', () => lensMode(false)],
+    ['Cosmos & Science','magnet',     '🧲 Magnetic Field',               'Your cursor is a north pole.', magnetMode],
+    ['Cosmos & Science','tesla',      '⚡ Tesla Coil',                   'Arcs jump to nearby elements. Hold for overload.', teslaMode],
+    ['Cosmos & Science','waves',      '🌊 Wave Interference',            'Move or click to send waves through the page.', wavesMode],
+    ['Cosmos & Science','quantum',    '👁️ Observer Effect',              'Reality is only sharp where you look. Click to collapse it.', quantumMode],
+    ['Cosmos & Science','relativity', '🚄 Relativity',                   'Move fast: length contraction and Doppler color shift.', relativityMode],
+    ['Mind Bending',    'swap',       '🔀 Chaos Swap',                   'Touch an element and it trades places. Click to shuffle all.', swapMode],
+    ['Mind Bending',    'explode3d',  '🧊 4th Wall (3D)',                'The page splits into 3D layers. Move to orbit, scroll for depth.', explode3DMode],
+    ['Mind Bending',    'xray',       '🩻 X-Ray Vision',                 'See the wireframe under the design.', () => lensMode(true)],
+    ['Mind Bending',    'glitch',     '📺 Reality Glitch',               'The simulation is breaking.', glitchMode]
+  ];
+
+  const TRAILS = [
+    ['none',      '🚫 No Trail'],
+    ['crack',     '🪓 Crack the Screen'],
+    ['neon',      '🌈 Neon Ribbon'],
+    ['stars',     '✨ Stardust'],
+    ['fire',      '🔥 Fire'],
+    ['lightning', '⚡ Lightning'],
+    ['bubbles',   '🫧 Bubbles'],
+    ['glyphs',    '🟩 Code Rain'],
+    ['comet',     '☄️ Gravity Swarm']
+  ];
+
+  function setTrail(id) {
+    trail = id; ribbon = []; lastCrack = null;
+    if (id !== 'crack' && modeId !== 'shatter') cracks = [];
+    swarm = id === 'comet' ? Array.from({ length: 90 }, () => ({ x: rnd(W), y: rnd(H), vx: 0, vy: 0, h: rnd(60, 180) })) : [];
+    syncMenuActiveStates();
+    syncLoopState();
+  }
+
+  function drawTrail(t) {
+    if (!ctx) return;
+    const sp = Math.hypot(mouse.vx, mouse.vy), x = mouse.x, y = mouse.y;
+    if (trail === 'crack') {
+      if (!lastCrack || sp > 160) lastCrack = [x, y];
+      const d = Math.hypot(x - lastCrack[0], y - lastCrack[1]);
+      if (d > 22) {
+        addCrack(jagged(lastCrack[0], lastCrack[1], x, y, 0.38, 3), 1.8, 320);
+        if (Math.random() < 0.6) { const a = rnd(TAU), L = rnd(70, 18); addCrack(jagged(x, y, x + Math.cos(a) * L, y + Math.sin(a) * L, 0.35, 3), 0.8, 260); }
+        if (Math.random() < 0.25) emit(x, y, 4, { speed: 3, color: ['#fff', '#9fd4f5'], type: 'square', g: 0.3 });
+        lastCrack = [x, y];
+      }
+    }
+    if (trail === 'neon') {
+      ribbon.push([x, y]); if (ribbon.length > 34) ribbon.shift();
+      ctx.lineCap = 'round';
+      for (let i = 1; i < ribbon.length; i++) {
+        ctx.strokeStyle = ctx.shadowColor = `hsl(${(i * 8 + t * 140) % 360},100%,60%)`;
+        ctx.shadowBlur = 12; ctx.lineWidth = (i / ribbon.length) * 12;
+        ctx.beginPath(); ctx.moveTo(...ribbon[i - 1]); ctx.lineTo(...ribbon[i]); ctx.stroke();
+      }
+      ctx.shadowBlur = 0;
+    }
+    if (trail === 'stars' && sp > 1) emit(x, y, 3, { speed: 1.8, color: ['#ffd166', '#7dd3fc', '#f0abfc'], g: 0.03, type: 'spark', life: 55 });
+    if (trail === 'fire') emit(x, y, 6, { speed: 1.3, spreadX: 5, color: ['#fff2a8', '#ffa62b', '#ff5714', '#d7263d'], vy: -1.4, g: -0.07, size: 6, life: 40 });
+    if (trail === 'lightning') {
+      ribbon.push([x, y]); if (ribbon.length > 12) ribbon.shift();
+      if (sp > 1 && ribbon.length) {
+        bolt(...ribbon[0], x, y, '#6fc8ff', 2.4);
+        if (Math.random() < 0.4) bolt(x, y, x + rnd(90, -90), y + rnd(90, -90), '#b794ff', 1);
+      }
+    }
+    if (trail === 'bubbles' && sp > 1 && Math.random() < 0.55) emit(x, y, 1, { speed: 0.8, vy: -1, g: -0.025, type: 'ring', color: ['#38bdf8', '#2dd4bf', '#a78bfa'], size: 9, life: 100 });
+    if (trail === 'glyphs' && sp > 1) emit(x, y, 2, { speed: 0.5, spreadX: 18, vy: 1.5, g: 0.08, type: 'glyph', color: ['#16c75a', '#4dff88'], size: 3, life: 60 });
+    for (const p of swarm) {
+      const dx = x - p.x, dy = y - p.y, d = Math.max(40, Math.hypot(dx, dy));
+      p.vx = (p.vx + (dx / d) * 0.55 * POWER - (dy / d) * 0.16) * 0.975;
+      p.vy = (p.vy + (dy / d) * 0.55 * POWER + (dx / d) * 0.16) * 0.975;
+      p.x += p.vx; p.y += p.vy;
+      ctx.strokeStyle = `hsl(${p.h},95%,58%)`; ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 2.6, p.y - p.vy * 2.6); ctx.stroke();
+    }
+  }
+
+  /* --- MODE MANAGER & UI SYNC --- */
+  function endCinematic() {
+    if (!cine) return;
+    cine.timers.forEach(clearTimeout);
+    cine = null;
+    const dotEl = document.getElementById('fxDot'), mainEl = document.querySelector('main');
+    if (dotEl) dotEl.style.display = 'none';
+    if (mainEl) mainEl.style.cssText = '';
+    document.body.classList.remove('fx-lock', 'fx-loose');
+    resetAtoms(false);
+  }
+
+  function syncMenuActiveStates() {
+    document.querySelectorAll('#fxStyleList [data-fxstyle]').forEach(b => b.classList.toggle('active', b.dataset.fxstyle === fxStyle));
+    document.querySelectorAll('#fxModeList [data-fxmode]').forEach(b => b.classList.toggle('active', b.dataset.fxmode === modeId));
+    document.querySelectorAll('#fxTrailList [data-fxtrail]').forEach(b => b.classList.toggle('active', b.dataset.fxtrail === trail));
+
+    const trig = document.getElementById('vfxToggle');
+    const trigIco = document.getElementById('vfxTriggerIcon');
+    const trigLbl = document.getElementById('vfxTriggerLabel');
+    const isCustom = fxStyle !== 'none' || modeId !== 'normal' || trail !== 'none';
+    if (trig) trig.classList.toggle('is-active', isCustom);
+
+    const mDef = MODES.find(m => m[1] === modeId) || MODES[0];
+    const sDef = STYLES.find(s => s[0] === fxStyle);
+    if (trigIco) trigIco.textContent = modeId !== 'normal' ? mDef[2].split(' ')[0] : (fxStyle !== 'none' && sDef ? sDef[1].split(' ')[0] : '🧪');
+    if (trigLbl) trigLbl.textContent = modeId !== 'normal' ? (modeId === 'chronos' ? 'Chronos' : mDef[2].split(' ').slice(1).join(' ')) : 'FX Lab';
+
+    const pill = document.getElementById('fxActivePill');
+    const pillLbl = document.getElementById('fxActivePillLabel');
+    if (pill) {
+      const showPill = modeId !== 'normal' || trail !== 'none';
+      pill.hidden = !showPill;
+      if (showPill && pillLbl) {
+        const tDef = TRAILS.find(t => t[0] === trail);
+        pillLbl.textContent = modeId !== 'normal' ? mDef[2] : (tDef ? tDef[1] : trail);
+      }
+    }
+  }
+
+  function setFxMode(id, instant) {
+    const def = MODES.find(m => m[1] === id) || MODES[0];
+    if (cine) endCinematic();
+    glass.clear();
+    if (mode) { mode.exit && mode.exit(); mode = null; }
+    resetAtoms(!instant && def[1] === 'normal');
+    parts = []; cracks = []; mouse.down = false;
+
+    modeId = def[1];
+    window.__vfxMode = modeId;
+    mode = def[4]();
+
+    const blocksClicks = modeId !== 'normal' && !mode.allowClicks;
+    document.body.classList.toggle('fx-active', blocksClicks);
+    document.body.classList.toggle('fx-lock', !!mode.lock);
+    document.body.classList.toggle('fx-loose', !!mode.loose);
+    document.body.classList.toggle('vfx-chronos', modeId === 'chronos');
+
+    if (typeof bgController !== 'undefined' && bgController && typeof bgController.setChronos === 'function') {
+      bgController.setChronos(modeId === 'chronos');
+    }
+    if (typeof chaosController !== 'undefined' && chaosController && typeof chaosController.setTimeScale === 'function') {
+      chaosController.setTimeScale(modeId === 'chronos' ? 0.22 : 0.72);
+    }
+
+    const hintEl = document.getElementById('fxHint');
+    if (hintEl) hintEl.textContent = def[3] + (modeId !== 'normal' ? ' (Esc = restore)' : '');
+
+    document.getElementById('cosmicChronosBtn')?.setAttribute('aria-pressed', String(modeId === 'chronos'));
+
+    mouse.moved = false;
+    mode.enter();
+    syncMenuActiveStates();
+    syncLoopState();
+  }
+
+  function buildFxLabMenu() {
+    const styleList = document.getElementById('fxStyleList');
+    if (styleList) {
+      styleList.innerHTML = STYLES.map(([id, label, dots]) => {
+        const sw = dots.length
+          ? `<div class="tm-swatches">${dots.map(c => `<span class="tm-dot" style="background:${c}"></span>`).join('')}</div>`
+          : `<span class="fxlab-item-chk">✓</span>`;
+        return `<button type="button" class="fxlab-item" data-fxstyle="${id}"><span>${label}</span>${sw}</button>`;
+      }).join('');
+      styleList.onclick = e => {
+        const b = e.target.closest('[data-fxstyle]');
+        if (b) setFxStyle(b.dataset.fxstyle);
+      };
+    }
+
+    const modeList = document.getElementById('fxModeList');
+    if (modeList) {
+      let html = '', curGroup = '';
+      MODES.forEach(([group, id, label]) => {
+        if (group !== curGroup) {
+          curGroup = group;
+          html += `<div class="fxlab-group-title">${group}</div>`;
+        }
+        html += `<button type="button" class="fxlab-item" data-fxmode="${id}"><span>${label}</span><span class="fxlab-item-chk">✓</span></button>`;
+      });
+      modeList.innerHTML = html;
+      modeList.onclick = e => {
+        const b = e.target.closest('[data-fxmode]');
+        if (!b) return;
+        setFxMode(b.dataset.fxmode);
+        document.getElementById('vfxDropdown')?.classList.remove('open');
+        document.getElementById('vfxToggle')?.setAttribute('aria-expanded', 'false');
+      };
+    }
+
+    const trailList = document.getElementById('fxTrailList');
+    if (trailList) {
+      trailList.innerHTML = TRAILS.map(([id, label]) =>
+        `<button type="button" class="fxlab-item" data-fxtrail="${id}"><span>${label}</span><span class="fxlab-item-chk">✓</span></button>`
+      ).join('');
+      trailList.onclick = e => {
+        const b = e.target.closest('[data-fxtrail]');
+        if (!b) return;
+        setTrail(b.dataset.fxtrail);
+      };
+    }
+
+    document.querySelectorAll('#vfxMenu [data-fxtab]').forEach(tab => {
+      tab.addEventListener('click', () => {
+        const target = tab.dataset.fxtab;
+        document.querySelectorAll('#vfxMenu [data-fxtab]').forEach(t => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('#vfxMenu [data-fxpanel]').forEach(p => {
+          const on = p.dataset.fxpanel === target;
+          p.classList.toggle('active', on);
+          p.hidden = !on;
+        });
+      });
+    });
+  }
+
+  function toast(msg) { const h = document.getElementById('fxHint'); if (h) h.textContent = '⚠ ' + msg; }
+
+  function needsLoop() {
+    return fxStyle !== 'none' || modeId !== 'normal' || trail !== 'none' || parts.length > 0 || cracks.length > 0 || glass.shards.length > 0 || cine !== null || shakeAmt > 0.2;
+  }
+
+  function syncLoopState() {
+    if (needsLoop()) {
+      if (loopRaf === null) { lastLoopMs = performance.now(); loopRaf = requestAnimationFrame(fxTick); }
+    } else if (loopRaf !== null) {
+      cancelAnimationFrame(loopRaf);
+      loopRaf = null;
+      if (ctx) ctx.clearRect(0, 0, W, H);
+    }
+  }
+
+  function fxTick(now) {
+    if (!needsLoop()) {
+      loopRaf = null;
+      if (ctx) ctx.clearRect(0, 0, W, H);
+      return;
+    }
+    if (now - lastLoopMs < 13) { loopRaf = requestAnimationFrame(fxTick); return; }
+    const dt = Math.min(0.05, (now - lastLoopMs) / 1000);
+    lastLoopMs = now;
+    const t = now / 1000;
+
+    mouse.vx = mouse.x - mouse.px;
+    mouse.vy = mouse.y - mouse.py;
+    mouse.px = mouse.x;
+    mouse.py = mouse.y;
+
+    if (!document.hidden) {
+      if (ctx) ctx.clearRect(0, 0, W, H);
+      drawBackground(t);
+      if (mode && mode.frame && !cine && !glass.shards.length) mode.frame(t, dt);
+      glass.frame(dt);
+      drawCracks();
+      drawTrail(t);
+      drawParts();
+
+      const mainEl = document.querySelector('main');
+      if (shakeAmt > 0.4) {
+        const s = reduced ? 0 : shakeAmt;
+        if (fxCanvas) fxCanvas.style.transform = `translate(${rnd(s, -s)}px,${rnd(s, -s)}px)`;
+        if (fxBackdrop) fxBackdrop.style.transform = `translate(${rnd(s, -s)}px,${rnd(s, -s)}px)`;
+        if (mainEl) mainEl.style.translate = `${rnd(s, -s) * 0.3}px ${rnd(s, -s) * 0.3}px`;
+        shakeAmt *= 0.88;
+      } else if (shakeAmt) {
+        shakeAmt = 0;
+        if (fxCanvas) fxCanvas.style.transform = '';
+        if (fxBackdrop) fxBackdrop.style.transform = '';
+        if (mainEl) mainEl.style.translate = '';
+      }
+    }
+
+    loopRaf = requestAnimationFrame(fxTick);
+  }
+
+  function restoreAll() {
+    if (glass.shards.length) return glass.rebuild();
+    setTrail('none');
+    setFxMode('normal');
+  }
+
+  window.setSiteVfxMode = m => setFxMode(m);
+  window.__fxLabEngine = {
+    setStyle: setFxStyle,
+    setMode: setFxMode,
+    setTrail,
+    clearStyleOnThemeChange: () => { if (fxStyle !== 'none') applyFxStyle('none'); },
+    restoreAll,
+    getStyle: () => fxStyle,
+    getMode: () => modeId
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const resizeAll = (resetOnWidthChange = false) => {
+      const prevW = W;
+      W = window.innerWidth; H = window.innerHeight;
+      DPR = Math.min(1.5, window.devicePixelRatio || 1);
+      sizeCanvas(fxCanvas, ctx);
+      sizeCanvas(bg2, g2);
+      sizeCanvas(chronosCanvas, chronosCtx);
+      if (renderer) {
+        renderer.setPixelRatio(DPR);
+        renderer.setSize(W, H, false);
+        if (world3) { world3.cam.aspect = W / H; world3.cam.updateProjectionMatrix(); world3.drawn = false; }
+      }
+      if (resetOnWidthChange && Math.abs(W - prevW) > 6 && modeId !== 'normal') {
+        setFxMode('normal', true);
+      }
+    };
+    resizeAll(false);
+    let rzTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(rzTimer);
+      rzTimer = setTimeout(() => resizeAll(true), 180);
+    }, { passive: true });
+
+    buildFxLabMenu();
+
+    const pwrInput = document.getElementById('fxPowerRange');
+    const pwrVal = document.getElementById('fxPowerVal');
+    if (pwrInput) {
+      pwrInput.addEventListener('input', e => {
+        POWER = window.__vfxPower = parseFloat(e.target.value) || 1.0;
+        if (pwrVal) pwrVal.textContent = `${POWER.toFixed(1)}×`;
+      });
+    }
+
+    const vfxDd = document.getElementById('vfxDropdown');
+    const vfxToggle = document.getElementById('vfxToggle');
+    if (vfxToggle && vfxDd) {
+      vfxToggle.addEventListener('click', e => {
+        e.stopPropagation();
+        document.getElementById('themeDropdown')?.classList.remove('open');
+        const open = vfxDd.classList.toggle('open');
+        vfxToggle.setAttribute('aria-expanded', String(open));
+      });
+      document.addEventListener('click', e => {
+        if (!vfxDd.contains(e.target)) {
+          vfxDd.classList.remove('open');
+          vfxToggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    document.getElementById('fxMenuResetBtn')?.addEventListener('click', restoreAll);
+    document.getElementById('fxActiveRestoreBtn')?.addEventListener('click', restoreAll);
+    document.getElementById('fxRebuildBtn')?.addEventListener('click', () => glass.rebuild());
+
+    document.getElementById('cosmicChronosBtn')?.addEventListener('click', () => {
+      setFxMode(modeId === 'chronos' ? 'normal' : 'chronos');
+    });
+
+    const trackPtr = e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.moved = true; };
+    window.addEventListener('pointermove', trackPtr, { passive: true });
+
+    window.addEventListener('pointerdown', e => {
+      if (e.button > 0 || e.target.closest('#fxVoid') || e.target.closest('#siteHeader') || e.target.closest('#fxActivePill') || e.target.closest('.modal-overlay.open')) return;
+      trackPtr(e); mouse.px = mouse.x; mouse.py = mouse.y; mouse.down = true;
+      if (modeId !== 'normal') {
+        if (!mode?.allowClicks) e.preventDefault();
+        mode && mode.down && mode.down(mouse.x, mouse.y);
+      } else if (trail === 'crack' && !e.target.closest('button,a,input')) {
+        impact(mouse.x, mouse.y, 0.8, 340);
+        syncLoopState();
+      }
+    });
+
+    const mainEl = document.querySelector('main');
+    if (mainEl) {
+      mainEl.addEventListener('click', e => {
+        if (modeId !== 'normal' && !mode?.allowClicks) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    }
+
+    const releasePtr = () => {
+      if (mouse.down && mode && mode.up) mode.up(mouse.x, mouse.y);
+      mouse.down = false;
+    };
+    window.addEventListener('pointerup', releasePtr);
+    window.addEventListener('pointercancel', releasePtr);
+
+    window.addEventListener('keydown', e => {
+      const anyModalOpen = ['pinModal', 'projectModal', 'investorModal', 'toyModal', 'pwaIosModal'].some(
+        id => document.getElementById(id)?.classList.contains('open')
+      );
+      if (e.key === 'Escape') {
+        if (vfxDd?.classList.contains('open')) {
+          vfxDd.classList.remove('open');
+          vfxToggle?.setAttribute('aria-expanded', 'false');
+        }
+        if (!anyModalOpen && (modeId !== 'normal' || trail !== 'none' || glass.shards.length)) {
+          restoreAll();
+        }
+      }
+    });
+
+    const savedFx = safeGet('pi_fx_style') || 'none';
+    applyFxStyle(STYLES.some(s => s[0] === savedFx) ? savedFx : 'none');
+    setFxMode('normal', true);
+    setTrail('none');
+  });
+})();
+
+/* ============================================================================
+   2. NEW 2D HOROLOGICAL PENDULUM ENGINE (Based on infinity-fx-lab.html `orr`)
+   ============================================================================ */
+function initPendulum2dEngine() {
+  if (pendulum2dController) return pendulum2dController;
+
+  const canvas = document.getElementById('pendulum2dCanvas');
+  const container = document.getElementById('chaosContainer');
+  if (!canvas || !container) return null;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  const TAU = Math.PI * 2;
+  let w = 0, h = 0, dpr = 1;
+  let t = 0;
+  let paused = false;
+  let tilted = false;
+  let trails = [[], []];
+  let isHomeActive = currentView === 'home';
+  let isInViewport = true;
+  let rafId = null;
+  let lastTs = null;
+
+  function resize() {
+    const rect = container.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = rect.width;
+    h = rect.height;
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return true;
+  }
+
+  function getPalette() {
+    const fxSt = document.documentElement.getAttribute('data-fx-style');
+    if (fxSt && fxSt !== 'none') {
+      const cs = getComputedStyle(document.documentElement);
+      const a1 = cs.getPropertyValue('--gold').trim() || '#00e5ff';
+      const a2 = cs.getPropertyValue('--price-text').trim() || cs.getPropertyValue('--emerald').trim() || '#fde047';
+      return [a2, a1, 'rgba(130, 150, 170, 0.28)'];
+    }
+    const preset = document.documentElement.getAttribute('data-style-theme') || 'blueprint';
+    const map = {
+      blueprint:      ['#fde047', '#00e5ff', 'rgba(0, 229, 255, 0.25)'],
+      obsidian:       ['#f3c65f', '#38bdf8', 'rgba(130, 150, 170, 0.25)'],
+      'emerald-noir': ['#ebd07e', '#34d399', 'rgba(52, 211, 153, 0.22)'],
+      'arctic-noir':  ['#2dd4bf', '#38bdf8', 'rgba(56, 189, 248, 0.24)'],
+      botanical:      ['#b58932', '#114533', 'rgba(17, 69, 51, 0.22)'],
+      champagne:      ['#9b5e2e', '#c98b55', 'rgba(155, 94, 46, 0.22)'],
+      glacier:        ['#0d9488', '#0284c7', 'rgba(2, 132, 199, 0.24)']
+    };
+    return map[preset] || map.obsidian;
+  }
+
+  function draw() {
+    if (!w || !h) { if (!resize()) return; }
+    const [colA, colB, ringStroke] = getPalette();
+    const cols = [colA, colB];
+    const R = Math.min(w, h) * 0.43;
+
+    ctx.clearRect(0, 0, w, h);
+    ctx.save();
+    ctx.translate(w * 0.5, h * 0.5);
+
+    ctx.strokeStyle = colA;
+    ctx.lineWidth = 2.8;
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
+
+    ctx.lineWidth = 1.5;
+    for (let i = 0; i < 36; i++) {
+      const a = (i / 36) * TAU, inner = i % 3 ? 0.96 : 0.92;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * R, Math.sin(a) * R); ctx.lineTo(Math.cos(a) * R * inner, Math.sin(a) * R * inner); ctx.stroke();
+    }
+
+    ctx.strokeStyle = ringStroke;
+    ctx.lineWidth = 1;
+    [0.82, 0.45, 1.04].forEach(k => { ctx.beginPath(); ctx.arc(0, 0, R * k, 0, TAU); ctx.stroke(); });
+
+    const arms = [[0.45, 0.50, 0.43, -1.37, -2.5], [0.46, -0.71, 0.36, 1.93, 1.2]];
+    arms.forEach(([l1, s1, l2, s2, phase], i) => {
+      const a = t * s1 + phase, b = t * s2;
+      const x1 = Math.cos(a) * l1 * R, y1 = Math.sin(a) * l1 * R;
+      const x2 = x1 + Math.cos(b) * l2 * R, y2 = y1 + Math.sin(b) * l2 * R;
+      const tr = trails[i];
+      if (!paused) { tr.push([x2, y2]); if (tr.length > 330) tr.shift(); }
+
+      ctx.strokeStyle = cols[i]; ctx.lineCap = 'round';
+      for (let k = 1; k < tr.length; k++) {
+        ctx.globalAlpha = k / tr.length; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(tr[k - 1][0], tr[k - 1][1]); ctx.lineTo(tr[k][0], tr[k][1]); ctx.stroke();
+      }
+      ctx.globalAlpha = 1; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+
+      ctx.fillStyle = cols[i]; ctx.shadowColor = cols[i]; ctx.shadowBlur = 18;
+      [[x1, y1, 6], [x2, y2, 10]].forEach(([ox, oy, rad]) => {
+        ctx.beginPath(); ctx.arc(ox, oy, rad, 0, TAU); ctx.fill();
+      });
+      ctx.shadowBlur = 0;
+    });
+    ctx.restore();
+  }
+
+  function shouldRun() {
+    return window.__showcaseMode === 'pendulum' && window.__pendulumDim === '2d' && isHomeActive && isInViewport && !paused && !document.hidden;
+  }
+  function stopLoop() {
+    if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
+    lastTs = null;
+  }
+  function syncLoop() {
+    if (shouldRun()) { if (rafId === null) { lastTs = null; rafId = requestAnimationFrame(tick); } }
+    else stopLoop();
+  }
+  function tick(ts) {
+    if (!shouldRun()) { stopLoop(); return; }
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+    lastTs = ts;
+    t += dt * (window.__vfxMode === 'chronos' ? 0.25 : 1.0);
+    draw();
+    rafId = requestAnimationFrame(tick);
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      isInViewport = entries[0] ? entries[0].isIntersecting : true;
+      syncLoop();
+    }, { rootMargin: '80px 0px' }).observe(container);
+  }
+  window.addEventListener('resize', () => {
+    if (window.__showcaseMode === 'pendulum' && window.__pendulumDim === '2d' && resize()) draw();
+  }, { passive: true });
+  document.addEventListener('visibilitychange', syncLoop);
+
+  pendulum2dController = {
+    resize, draw, syncLoop,
+    reset: () => { t = 0; trails = [[], []]; draw(); },
+    togglePause: () => {
+      paused = !paused;
+      const ico = document.getElementById('simToggleIcon'), btn = document.getElementById('simToggleBtn');
+      if (ico) ico.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+      if (btn) btn.setAttribute('aria-pressed', String(paused));
+      syncLoop();
+    },
+    toggleTilt: () => {
+      tilted = !tilted;
+      container.classList.toggle('tilt', tilted);
+      document.getElementById('simCamBtn')?.classList.toggle('is-custom-view', tilted);
+    },
+    isPaused: () => paused,
+    isTilted: () => tilted,
+    setActiveView: active => {
+      isHomeActive = Boolean(active);
+      if (isHomeActive && window.__showcaseMode === 'pendulum' && window.__pendulumDim === '2d') { resize(); draw(); }
+      syncLoop();
+    }
+  };
+  return pendulum2dController;
+}
+
+/* ============================================================================
+   3. π DIGIT RANDOM WALK VISUALIZER (Slower Interpolated Walk + Improved Jewel Colors)
+   ============================================================================ */
+function initPiWalkEngine() {
+  if (piWalkController) return piWalkController;
+
+  const canvas = document.getElementById('piWalkCanvas');
+  const container = document.getElementById('chaosContainer');
+  if (!canvas || !container) return null;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+
+  let w = 0, h = 0, dpr = 1;
+  let piDigits = '', boundary = 'circle', paused = false, isActiveViz = false;
+  let isHomeActive = currentView === 'home', isInViewport = true, rafId = null, lastTs = null;
+
+  const SPEED_LEVELS = [
+    { mult: 1.0, rate: 4.5, label: '1.0×' },
+    { mult: 2.0, rate: 10.0, label: '2.0×' },
+    { mult: 0.5, rate: 2.0, label: '0.5×' }
+  ];
+  let speedIdx = 0, stepIndex = 0, segProgress = 1.0, currX = 0, currY = 0, nextX = 0, nextY = 0;
+  const MAX_POINTS = 1600;
+  let points = [];
+
+  function ensurePiDigits() {
+    if (piDigits) return piDigits;
+    const count = 2600, digits = BigInt(count + 16), scale = 10n ** digits;
+    function arccot(x) {
+      const x2 = BigInt(x) * BigInt(x);
+      let term = scale / BigInt(x), sum = term, k = 1n;
+      while (term > 0n) { term = term / x2; const div = term / (2n * k + 1n); if (k % 2n === 1n) sum -= div; else sum += div; k++; }
+      return sum;
+    }
+    piDigits = (4n * (4n * arccot(5) - arccot(239))).toString().slice(0, count);
+    return piDigits;
+  }
+
+  function computeNextTarget(fromX, fromY, digit) {
+    const theta = (digit / 10) * Math.PI * 2 - Math.PI / 2, stepLen = 0.082;
+    let nx = fromX + Math.cos(theta) * stepLen, ny = fromY + Math.sin(theta) * stepLen;
+    if (boundary === 'circle') {
+      const dist = Math.hypot(nx, ny), maxR = 0.90;
+      if (dist > maxR) { const ang = Math.atan2(ny, nx); nx = Math.cos(ang) * (maxR - (dist - maxR) * 0.65); ny = Math.sin(ang) * (maxR - (dist - maxR) * 0.65); }
+    } else {
+      const halfBox = 0.84;
+      if (nx > halfBox) nx = halfBox - (nx - halfBox) * 0.65;
+      if (nx < -halfBox) nx = -halfBox + (-halfBox - nx) * 0.65;
+      if (ny > halfBox) ny = halfBox - (ny - halfBox) * 0.65;
+      if (ny < -halfBox) ny = -halfBox + (-halfBox - ny) * 0.65;
+    }
+    return { x: nx, y: ny };
+  }
+
+  function reset() {
+    const str = ensurePiDigits();
+    stepIndex = 0; currX = 0; currY = 0;
+    const nxt = computeNextTarget(0, 0, parseInt(str[1] || '1', 10));
+    nextX = nxt.x; nextY = nxt.y; segProgress = 0;
+    points = [{ x: 0, y: 0, digit: parseInt(str[0], 10), step: 0 }];
+    updateHud(); draw();
+  }
+
+  function advanceOneStep() {
+    const str = ensurePiDigits();
+    if (stepIndex >= str.length - 2) { reset(); return; }
+    stepIndex++;
+    currX = nextX; currY = nextY;
+    points.push({ x: currX, y: currY, digit: parseInt(str[stepIndex], 10), step: stepIndex });
+    if (points.length > MAX_POINTS) points.shift();
+    const nxt = computeNextTarget(currX, currY, parseInt(str[stepIndex + 1], 10));
+    nextX = nxt.x; nextY = nxt.y;
+    updateHud();
+  }
+
+  function updateHud() {
+    if (!isActiveViz) return;
+    const str = ensurePiDigits(), d = parseInt(str[stepIndex] || '3', 10), dict = i18n[currentLang] || i18n.ge;
+    const modeEl = document.getElementById('piModeLabel'), stepEl = document.getElementById('piStepReadout'), streamEl = document.getElementById('piDigitsStream');
+    if (modeEl) modeEl.textContent = boundary === 'circle' ? dict.pi_circle_lbl : dict.pi_cube_lbl;
+    if (stepEl) stepEl.textContent = `STEP #${String(stepIndex).padStart(4, '0')} • DIGIT: ${d} • θ = ${d * 36}° • ${SPEED_LEVELS[speedIdx].label}`;
+    if (streamEl) {
+      const start = Math.max(0, stepIndex - 5), end = Math.min(str.length, stepIndex + 14);
+      let html = '';
+      for (let i = start; i < end; i++) {
+        const ch = i === 0 ? `${str[i]}.` : str[i];
+        html += i === stepIndex ? `<span class="pi-d-curr">${ch}</span>` : (i < stepIndex ? `<span class="pi-d-past">${ch}</span>` : `<span class="pi-d-next">${ch}</span>`);
+      }
+      streamEl.innerHTML = html;
+    }
+  }
+
+  function lerpRgb(c1, c2, t) {
+    return [Math.round(c1[0] + (c2[0] - c1[0]) * t), Math.round(c1[1] + (c2[1] - c1[1]) * t), Math.round(c1[2] + (c2[2] - c1[2]) * t)];
+  }
+  function samplePaletteColor(t, preset, isDark) {
+    const stops = preset === 'blueprint'
+      ? [[29, 78, 216], [0, 229, 255], [167, 139, 250], [244, 114, 182], [253, 224, 71]]
+      : (isDark
+          ? [[37, 99, 235], [56, 189, 248], [168, 85, 247], [244, 63, 94], [251, 191, 36]]
+          : [[30, 64, 175], [2, 132, 199], [13, 148, 136], [124, 58, 237], [217, 119, 6]]);
+    const scaled = Math.max(0, Math.min(1, t)) * (stops.length - 1), idx = Math.min(stops.length - 2, Math.floor(scaled));
+    return lerpRgb(stops[idx], stops[idx + 1], scaled - idx);
+  }
+
+  function resize() {
+    const rect = container.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+    dpr = Math.min(window.devicePixelRatio || 1, 2); w = rect.width; h = rect.height;
+    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return true;
+  }
+
+  function draw() {
+    if (!w || !h) { if (!resize()) return; }
+    ctx.clearRect(0, 0, w, h);
+    const cx = w * 0.5, cy = h * 0.48, R = Math.min(w, h) * 0.36;
+    const fxSt = document.documentElement.getAttribute('data-fx-style');
+    const preset = (fxSt && fxSt !== 'none') ? fxSt : (document.documentElement.getAttribute('data-style-theme') || 'blueprint');
+    const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
+    const isBp = preset === 'blueprint' || preset === 'quantum';
+
+    const rimColor = isBp ? 'rgba(0, 229, 255, 0.78)' : (isDark ? 'rgba(243, 198, 95, 0.78)' : 'rgba(15, 23, 42, 0.45)');
+    const gridColor = isBp ? 'rgba(0, 229, 255, 0.14)' : (isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)');
+    const lblColor = isBp ? 'rgba(186, 230, 253, 0.70)' : (isDark ? 'rgba(203, 213, 225, 0.65)' : 'rgba(51, 65, 85, 0.68)');
+    const activeAccent = isBp ? '#fde047' : (isDark ? '#f3c65f' : '#c6770a');
+    const str = ensurePiDigits(), activeDigit = parseInt(str[stepIndex] || '3', 10);
+
+    ctx.save(); ctx.translate(cx, cy);
+    if (boundary === 'circle') {
+      [0.25, 0.5, 0.75, 1.0].forEach((mult, idx) => {
+        ctx.beginPath(); ctx.arc(0, 0, R * mult, 0, Math.PI * 2);
+        ctx.strokeStyle = idx === 3 ? rimColor : gridColor; ctx.lineWidth = idx === 3 ? 1.8 : 1; ctx.stroke();
+      });
+      ctx.font = '700 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let d = 0; d < 10; d++) {
+        const ang = (d / 10) * Math.PI * 2 - Math.PI / 2, isCurr = d === activeDigit;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang) * R, Math.sin(ang) * R);
+        ctx.strokeStyle = isCurr ? (isBp ? 'rgba(253,224,71,0.36)' : 'rgba(245,158,11,0.35)') : gridColor;
+        ctx.lineWidth = isCurr ? 1.4 : 0.9; ctx.stroke();
+        ctx.fillStyle = isCurr ? activeAccent : lblColor;
+        ctx.fillText(String(d), Math.cos(ang) * (R + 15), Math.sin(ang) * (R + 15));
+      }
+    } else {
+      const half = R * 0.88, cells = 10, cellStep = (half * 2) / cells;
+      ctx.strokeStyle = gridColor; ctx.lineWidth = 1;
+      for (let i = 0; i <= cells; i++) {
+        const p = -half + i * cellStep;
+        ctx.beginPath(); ctx.moveTo(p, -half); ctx.lineTo(p, half); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-half, p); ctx.lineTo(half, p); ctx.stroke();
+      }
+      const off = 15;
+      ctx.strokeStyle = isBp ? 'rgba(0, 229, 255, 0.25)' : 'rgba(217, 155, 38, 0.24)';
+      ctx.strokeRect(-half + off, -half - off, half * 2, half * 2);
+      [[-half, -half], [half, -half], [-half, half], [half, half]].forEach(([bx, by]) => {
+        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + off, by - off); ctx.stroke();
+      });
+      ctx.strokeStyle = rimColor; ctx.lineWidth = 1.8; ctx.strokeRect(-half, -half, half * 2, half * 2);
+      ctx.font = '700 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      for (let d = 0; d < 10; d++) {
+        const ang = (d / 10) * Math.PI * 2 - Math.PI / 2;
+        ctx.fillStyle = d === activeDigit ? activeAccent : lblColor;
+        ctx.fillText(String(d), Math.cos(ang) * (half + 16), Math.sin(ang) * (half + 16));
+      }
+    }
+
+    const tipX = currX + (nextX - currX) * segProgress, tipY = currY + (nextY - currY) * segProgress, totalSegs = points.length;
+    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    for (let i = 1; i < totalSegs; i++) {
+      const p0 = points[i - 1], p1 = points[i], prog = i / Math.max(1, totalSegs);
+      const [r, gCol, b] = samplePaletteColor(prog, isBp ? 'blueprint' : preset, isDark);
+      ctx.beginPath(); ctx.moveTo(p0.x * R, p0.y * R); ctx.lineTo(p1.x * R, p1.y * R);
+      ctx.strokeStyle = `rgba(${r}, ${gCol}, ${b}, ${0.20 + prog * 0.80})`; ctx.lineWidth = 1.4 + prog * 1.8; ctx.stroke();
+      if (i >= totalSegs - 16) {
+        ctx.beginPath(); ctx.arc(p1.x * R, p1.y * R, 1.8 + prog * 1.1, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(${r}, ${gCol}, ${b}, ${0.55 + prog * 0.45})`; ctx.fill();
+      }
+    }
+    if (points.length >= 1) {
+      const lastPt = points[points.length - 1];
+      ctx.beginPath(); ctx.moveTo(lastPt.x * R, lastPt.y * R); ctx.lineTo(tipX * R, tipY * R);
+      ctx.strokeStyle = activeAccent; ctx.lineWidth = 3.1; ctx.stroke();
+    }
+    ctx.beginPath(); ctx.arc(0, 0, 3.8, 0, Math.PI * 2); ctx.fillStyle = rimColor; ctx.fill();
+
+    const hx = tipX * R, hy = tipY * R, halo = ctx.createRadialGradient(hx, hy, 1, hx, hy, 22);
+    halo.addColorStop(0, isBp ? 'rgba(0, 229, 255, 0.72)' : 'rgba(251, 191, 36, 0.68)');
+    halo.addColorStop(1, 'rgba(0, 229, 255, 0)');
+    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(hx, hy, 22, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
+    ctx.lineWidth = 2.2; ctx.strokeStyle = activeAccent; ctx.stroke();
+    ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.fillStyle = activeAccent;
+    ctx.fillText(`[${activeDigit}]`, hx + 15, hy - 11);
+    ctx.restore();
+  }
+
+  function shouldRun() { return isActiveViz && isHomeActive && isInViewport && !paused && !document.hidden; }
+  function stopLoop() { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } lastTs = null; }
+  function syncLoop() { if (shouldRun()) { if (rafId === null) { lastTs = null; rafId = requestAnimationFrame(tick); } } else stopLoop(); }
+  function tick(ts) {
+    if (!shouldRun()) { stopLoop(); return; }
+    if (lastTs === null) lastTs = ts;
+    const dt = Math.max(0, Math.min((ts - lastTs) / 1000, 0.05)); lastTs = ts;
+    segProgress += dt * SPEED_LEVELS[speedIdx].rate * (window.__vfxMode === 'chronos' ? 0.25 : 1.0);
+    while (segProgress >= 1.0) { segProgress -= 1.0; advanceOneStep(); }
+    draw(); rafId = requestAnimationFrame(tick);
+  }
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => { isInViewport = entries[0] ? entries[0].isIntersecting : true; syncLoop(); }, { rootMargin: '80px 0px' }).observe(container);
+  }
+  window.addEventListener('resize', () => { if (isActiveViz && resize()) draw(); }, { passive: true });
+  document.addEventListener('visibilitychange', syncLoop);
+
+  piWalkController = {
+    setActive: active => { isActiveViz = Boolean(active); },
+    setActiveView: active => { isHomeActive = Boolean(active); if (isHomeActive && isActiveViz) { resize(); draw(); } syncLoop(); },
+    setBoundary: shape => {
+      boundary = shape === 'cube' ? 'cube' : 'circle';
+      document.getElementById('piCircleBtn')?.classList.toggle('active', boundary === 'circle');
+      document.getElementById('piCubeBtn')?.classList.toggle('active', boundary === 'cube');
+      reset();
+    },
+    togglePause: () => {
+      paused = !paused;
+      const ico = document.getElementById('simToggleIcon'), btn = document.getElementById('simToggleBtn');
+      if (ico) ico.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+      if (btn) btn.setAttribute('aria-pressed', String(paused));
+      syncLoop();
+    },
+    cycleSpeed: () => { speedIdx = (speedIdx + 1) % SPEED_LEVELS.length; updateHud(); },
+    isPaused: () => paused,
+    reset, resize, draw, syncLoop,
+    redraw: () => { if (isActiveViz) draw(); },
+    updateHud
+  };
+  return piWalkController;
+}
+
+/* ============================================================================
+   4. UNIFIED HERO VISUALIZER SWITCHER (2D Pendulum | 3D Pendulum | π Walk)
+   ============================================================================ */
+function syncHeroVisualizer() {
+  const isPi = window.__showcaseMode === 'piwalk';
+  const is3d = !isPi && window.__pendulumDim === '3d';
+  const is2d = !isPi && window.__pendulumDim === '2d';
+
+  const p2dCanvas = document.getElementById('pendulum2dCanvas'), chaosCanvas = document.getElementById('chaosCanvas');
+  const piCanvas = document.getElementById('piWalkCanvas'), piHud = document.getElementById('piWalkHud'), piRibbon = document.getElementById('piDigitsRibbon');
+  const dimGroup = document.getElementById('pendulumDimGroup'), piBounds = document.getElementById('piBoundaryGroup'), container = document.getElementById('chaosContainer');
+  const btnPend = document.getElementById('vizPendulumBtn'), btnPi = document.getElementById('vizPiWalkBtn');
+  const btn2d = document.getElementById('pendulum2dBtn'), btn3d = document.getElementById('pendulum3dBtn');
+  const camIcon = document.getElementById('simCamIcon'), camBtn = document.getElementById('simCamBtn');
+  const toggleIcon = document.getElementById('simToggleIcon'), toggleBtn = document.getElementById('simToggleBtn');
+
+  if (btnPend) btnPend.classList.toggle('active', !isPi);
+  if (btnPi) btnPi.classList.toggle('active', isPi);
+  if (btn2d) btn2d.classList.toggle('active', is2d);
+  if (btn3d) btn3d.classList.toggle('active', is3d);
+  if (dimGroup) dimGroup.hidden = isPi;
+  if (piBounds) piBounds.hidden = !isPi;
+
+  if (p2dCanvas) p2dCanvas.hidden = !is2d;
+  if (chaosCanvas) chaosCanvas.hidden = !is3d;
+  if (piCanvas) piCanvas.hidden = !isPi;
+  if (piHud) piHud.hidden = !isPi;
+  if (piRibbon) piRibbon.hidden = !isPi;
+  if (container && !is2d) container.classList.remove('tilt');
+
+  if (isPi) {
+    if (camIcon) camIcon.className = 'fa-solid fa-gauge-high';
+    if (camBtn) camBtn.classList.remove('is-custom-view');
+    pendulum2dController?.syncLoop();
+    chaosController?.setActiveView(false);
+    piWalkController?.setActive(true); piWalkController?.reset(); piWalkController?.resize(); piWalkController?.updateHud(); piWalkController?.syncLoop();
+    const p = piWalkController?.isPaused() || false;
+    if (toggleIcon) toggleIcon.className = p ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+    if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(p));
+  } else if (is3d) {
+    if (camIcon) camIcon.className = 'fa-solid fa-cube';
+    pendulum2dController?.syncLoop();
+    piWalkController?.setActive(false); piWalkController?.syncLoop();
+    chaosController?.setActiveView(currentView === 'home');
+    chaosController?.updateHud();
+  } else {
+    if (camIcon) camIcon.className = 'fa-solid fa-layer-group';
+    if (container && pendulum2dController?.isTilted()) container.classList.add('tilt');
+    if (camBtn) camBtn.classList.toggle('is-custom-view', Boolean(pendulum2dController?.isTilted()));
+    chaosController?.setActiveView(false);
+    piWalkController?.setActive(false); piWalkController?.syncLoop();
+    pendulum2dController?.resize(); pendulum2dController?.draw(); pendulum2dController?.syncLoop();
+    const p = pendulum2dController?.isPaused() || false;
+    if (toggleIcon) toggleIcon.className = p ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+    if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(p));
+  }
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  initPendulum2dEngine();
+  initPiWalkEngine();
+  syncVfxAndVizLanguage();
+  syncHeroVisualizer();
+
+  document.getElementById('vizPendulumBtn')?.addEventListener('click', () => { window.__showcaseMode = 'pendulum'; syncHeroVisualizer(); });
+  document.getElementById('vizPiWalkBtn')?.addEventListener('click', () => { window.__showcaseMode = 'piwalk'; syncHeroVisualizer(); });
+  document.getElementById('pendulum2dBtn')?.addEventListener('click', () => { window.__showcaseMode = 'pendulum'; window.__pendulumDim = '2d'; syncHeroVisualizer(); });
+  document.getElementById('pendulum3dBtn')?.addEventListener('click', () => { window.__showcaseMode = 'pendulum'; window.__pendulumDim = '3d'; syncHeroVisualizer(); });
+  document.getElementById('piCircleBtn')?.addEventListener('click', () => { piWalkController?.setBoundary('circle'); });
+  document.getElementById('piCubeBtn')?.addEventListener('click', () => { piWalkController?.setBoundary('cube'); });
+
+  document.getElementById('simToggleBtn')?.addEventListener('click', () => {
+    if (window.__showcaseMode === 'piwalk') piWalkController?.togglePause();
+    else if (window.__pendulumDim === '2d') pendulum2dController?.togglePause();
+  });
+  document.getElementById('simResetBtn')?.addEventListener('click', () => {
+    if (window.__showcaseMode === 'piwalk') piWalkController?.reset();
+    else if (window.__pendulumDim === '2d') pendulum2dController?.reset();
+  });
+  document.getElementById('simCamBtn')?.addEventListener('click', () => {
+    if (window.__showcaseMode === 'piwalk') piWalkController?.cycleSpeed();
+    else if (window.__pendulumDim === '2d') pendulum2dController?.toggleTilt();
+  });
+});
+/* === BLUEPRINT_CHRONOS_PI_JS_END === */

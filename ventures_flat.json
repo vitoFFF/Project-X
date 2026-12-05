@@ -101,18 +101,18 @@
       "en": "Science & Math"
     },
     "accent_hex": "#a78bfa",
-    "status": "concept",
+    "status": "rnd",
     "status_label": {
-      "ge": "სამეცნიერო ბირთვი",
-      "en": "Scientific Core"
+      "ge": "პოსტ-RH ბირთვი",
+      "en": "Post-RH Core"
     },
     "title": {
-      "ge": "მათემატიკური AI კვლევითი ლაბორატორია — სიმბოლური გონი",
-      "en": "Mathematical AI Research Lab — Symbolic Cortex"
+      "ge": "THE 17M→10 COMPRESSOR // პოსტ-RH მათემატიკური კორტექსი",
+      "en": "THE 17M-TO-10 COMPRESSOR // Post-RH Mathematical Cortex"
     },
     "summary": {
-      "ge": "მაღალგანზომილებიანი კვლევითი გარემო ~4,000 მათემატიკური წიგნით: აერთიანებს LLM ჰიპოთეზებსა და Wolfram სიმბოლურ ალგებრას.",
-      "en": "Formal reasoning lab indexing ~4,000 math books and papers, coupling LLM conjecture synthesis with Wolfram symbolic verification."
+      "ge": "2026 წლის ოქტომბრის 730-ნაშრომიანი და ნოემბრის 175,187-ფაილიანი Lean 4 RH/GRH გარღვევების შემდეგ მთავარი კედელი სისწორე კი არა, გაგებაა. 4,000-წიგნიანი კორპუსი + დამოკიდებულების გრაფი კუმშავს AI მტკიცებებს კრისტალურ ადამიანურ ინტუიციამდე.",
+      "en": "After Oct 2026's 730-paper dump and Nov 2026's 175,187-file Lean 4 RH/GRH proof, generation is solved—comprehension is broken. Fuses 4,000+ classic math texts with dependency-graph extraction to compress AI bloat into crystal human insight."
     },
     "detail_html": {
       "ge": "",
@@ -123,11 +123,11 @@
       "en": ""
     },
     "tags": [
-      "~4,000 Books",
-      "RAG Pipeline",
-      "Wolfram Engine",
-      "Symbolic Math",
-      "Proof Review"
+      "Lean 4 Compression",
+      "~4,000 Math Texts",
+      "Spine Extraction",
+      "Wolfram / SymPy",
+      "Post-RH Cortex"
     ],
     "demo_path": "Demo/Science-Math/03-mathematical-ai-research-lab.html",
     "demo_folder": "Demo/Science-Math",
@@ -893,16 +893,16 @@
     "accent_hex": "#a78bfa",
     "status": "prototype",
     "status_label": {
-      "ge": "კვლევითი ლაბორატორია",
-      "en": "Research Lab"
+      "ge": "2026 ვირუსული ლაბი",
+      "en": "2026 Viral Lab"
     },
     "title": {
-      "ge": "ქაოსისა და ფიზიკური სიმულაციების ვირუსული ლაბორატორია",
-      "en": "Chaos & Nonlinear Physics Simulation Lab"
+      "ge": "7/8 → 1/2 ZETA & NAVIER-STOKES BLOW-UP LAB",
+      "en": "7/8 → 1/2 Zeta Strip & Navier-Stokes Blow-Up Lab"
     },
     "summary": {
-      "ge": "ინტერაქტიული სიმულაციები: არაწრფივი დინამიკა, ფურიეს ეპიციკლები, მაგნიტური ქანქარა და ორბიტალური მექანიკა.",
-      "en": "Interactive browser simulations of nonlinear chaos, Fourier epicycles, magnetic pendulums, and orbital mechanics."
+      "ge": "არაწრფივი ქაოსის, ფურიეს ეპიციკლებისა და მაგნიტური ქანქარას ლაბი განახლდა 2026 წლის ორი ყველაზე სკანდალური მათემატიკური მოვლენით: 7/8→1/2 კრიტიკული ზოლის მიკროსკოპითა და ტურბულენტური სინგულარობის სიმულატორით.",
+      "en": "Nonlinear chaos, Fourier epicycles, and Runge-Kutta sandbox upgraded with two iconic 2026 mathematical battlegrounds: the 7/8 → 1/2 Zeta Critical Strip Microscope and a real-time Navier–Stokes self-similar blow-up simulator."
     },
     "detail_html": {
       "ge": "",
@@ -913,11 +913,11 @@
       "en": ""
     },
     "tags": [
-      "Fourier Series",
+      "Zeta Re(s)=1/2 & 7/8",
+      "Navier-Stokes Blow-Up",
       "Magnetic Pendulum",
-      "Chaos Theory",
       "Runge-Kutta",
-      "NumPy / SciPy"
+      "WebGL / SciPy"
     ],
     "demo_path": "Demo/Science-Math/21-mathematical-physical-simulation-lab.html",
     "demo_folder": "Demo/Science-Math",
@@ -1264,16 +1264,16 @@
     "accent_hex": "#a78bfa",
     "status": "rnd",
     "status_label": {
-      "ge": "მათემატიკური კვლევა",
-      "en": "Math Frontier"
+      "ge": "ფრონტიერ-აუდიტის R&D",
+      "en": "Frontier Audit R&D"
     },
     "title": {
-      "ge": "AI თეორემების აღმომჩენი — დისკრეტული მათემატიკის ძრავა",
-      "en": "AI Theorem Discovery & Counterexample Hunter"
+      "ge": "DUAL-KERNEL PROOF ASSASSIN // ნიშნის შეცდომების & „Comparator Gap“ მონადირე",
+      "en": "Dual-Kernel Proof Assassin & Sign-Error Hunter"
     },
     "summary": {
-      "ge": "მათემატიკური ჰიპოთეზების ავტომატური ფორმულირება, სიმბოლური ძიება და კონტრმაგალითების პოვნა დისკრეტულ სტრუქტურებში.",
-      "en": "Automated mathematical conjecture formulation, symbolic search, and counterexample hunting in graph theory and algebra."
+      "ge": "2026 წლის მასობრივ AI-მათემატიკაში გაჩნდა „The Comparator Gap“: პროზა ერთს ამბობს, Lean კოდი სუსტ თეორემას ამტკიცებს, ან 1 მინუსი მთელ ჯაჭვს ანგრევს. ეს სისტემა მულტი-ბირთვიანი აუდიტითა და კონტრმაგალითებით არღვევს ცრუ პრეპრინტებს და უტევს P vs NP / Yang-Mills / BSD-ს.",
+      "en": "Mass AI proof generation exposed 'The Comparator Gap'—prose claiming more than Lean proved, or single sign errors collapsing paper families. This adversarial engine runs dual-kernel verification (nanoda / con-leche), audits prose-to-Lean alignment, and hunts counterexamples across P vs NP, Yang-Mills, and BSD."
     },
     "detail_html": {
       "ge": "",
@@ -1284,11 +1284,11 @@
       "en": ""
     },
     "tags": [
-      "Hypothesis Gen",
-      "Symbolic Math",
-      "Formal Verification",
-      "Combinatorics",
-      "Graph Invariants"
+      "Dual-Kernel Audit",
+      "nanoda / con-leche",
+      "Comparator Gap",
+      "Counterexample Hunter",
+      "P vs NP / BSD"
     ],
     "demo_path": "Demo/Science-Math/32-ai-generated-mathematics-theorem-discovery.html",
     "demo_folder": "Demo/Science-Math",
@@ -1494,16 +1494,16 @@
     "accent_hex": "#38bdf8",
     "status": "rnd",
     "status_label": {
-      "ge": "სამეცნიერო R&D",
-      "en": "Scientific R&D"
+      "ge": "2026 პოსტ-GRH R&D",
+      "en": "2026 Post-GRH R&D"
     },
     "title": {
-      "ge": "გრძელვადიანი სამეცნიერო კვლევის ავტონომიური აგენტი",
-      "en": "Long-Horizon Scientific & R&D Discovery Agent"
+      "ge": "POST-GRH CASCADE ENGINE // პირობითი თეორემების „უპირობოდ“ გადამწერი",
+      "en": "Post-GRH Cascade Engine — Unconditional Discovery Agent"
     },
     "summary": {
-      "ge": "აგენტი, რომელიც თვეების განმავლობაში აწარმოებს კვლევას: აყალიბებს ჰიპოთეზებს, გეგმავს ექსპერიმენტებს და ეძებს კონტრმაგალითებს.",
-      "en": "Long-horizon research agent sustaining multi-month memory across literature RAG, experiment trees, and symbolic checks."
+      "ge": "გრძელვადიანი აგენტი, რომელიც თვეების განმავლობაში სკანირებს arXiv-სა და Mathlib-ს, პოულობს ყველა „Assuming RH/GRH“ შედეგს, აკავშირებს 2026 წლის ნოემბრის Lean 4 RH/GRH ბიბლიოთეკასთან და ავტომატურად აცხობს ახალ უპირობო თეორემებსა და ალგორითმულ საზღვრებს.",
+      "en": "Multi-month persistent agent sweeping arXiv and Mathlib for 'Assuming RH/GRH' dependencies, linking them against Nov 2026's verified Lean 4 GRH kernel, and synthesizing newly unconditional theorems and complexity bounds."
     },
     "detail_html": {
       "ge": "",
@@ -1514,11 +1514,11 @@
       "en": ""
     },
     "tags": [
-      "Long-Horizon",
-      "Scientific Agent",
-      "Hypothesis Gen",
-      "Literature RAG",
-      "Wolfram / Symbolic"
+      "Post-GRH Cascade",
+      "Long-Horizon Memory",
+      "arXiv → Lean 4",
+      "Citation Graph",
+      "Unconditional Proofs"
     ],
     "demo_path": "Demo/AI-Automation/49-long-horizon-research-agent.html",
     "demo_folder": "Demo/AI-Automation",
@@ -2574,16 +2574,16 @@
     "accent_hex": "#a78bfa",
     "status": "rnd",
     "status_label": {
-      "ge": "კრიპტო-მათემატიკური R&D",
-      "en": "Crypto-Math R&D"
+      "ge": "პოსტ-RH კრიპტო R&D",
+      "en": "Post-RH Crypto R&D"
     },
     "title": {
-      "ge": "AXIOM // Core — ჰიბრიდული PQC კომბინატორი & ProVerif ფორმალური ლაბი",
-      "en": "AXIOM // Core — Hybrid PQC Combiner & Formal Proof Lab"
+      "ge": "AXIOM // Core — პოსტ-RH კრიპტო-მტკიცებები & Lean-ProVerif ბირთვი",
+      "en": "AXIOM // Core — Post-RH Crypto Hardness & Lean-ProVerif Lab"
     },
     "summary": {
-      "ge": "სუფთა მათემატიკური Rust კრიპტო-ბირთვი (`core-crypto`): ციკლოტომური რგოლი R_q = Z_3329[X]/(X^256+1), კვაზი-ციკლური HQC კოდები, CustomMathSlot ტრეიტი და დოლევ-იაოს სიმბოლური ვერიფიკაცია.",
-      "en": "Pure mathematical Rust crypto-kernel (`core-crypto`) bridging cyclotomic ring R_q = Z_3329[X]/(X^256+1), quasi-cyclic HQC codes, a CustomMathSlot trait, and Dolev-Yao symbolic verification."
+      "ge": "სუფთა Rust კრიპტო-ბირთვი (`core-crypto`) გაძლიერებული 2026 წლის პოსტ-RH აუდიტით: აერთიანებს ციკლოტომურ მესერებს (ML-KEM-1024), HQC კოდებს, CustomMathSlot-ს და ProVerif + Lean 4 ფორმალურ ხიდს, რომელიც აჩვენებს რატომ უძლებს ჰიბრიდული კომბინატორი როგორც შორის კვანტურ შეტევას, ისე პოსტ-GRH ალგორითმებს.",
+      "en": "Pure mathematical Rust crypto-kernel (`core-crypto`) upgraded for the post-RH era: fuses cyclotomic lattices (ML-KEM-1024), HQC codes, CustomMathSlot, and a ProVerif + Lean 4 bridge proving immunity against both Shor's algorithm and post-GRH analytic number-theory optimizations."
     },
     "detail_html": {
       "ge": "",
@@ -2594,12 +2594,12 @@
       "en": ""
     },
     "tags": [
+      "Post-RH Crypto",
       "Module-LWE",
-      "ProVerif .pv",
+      "Lean 4 + ProVerif",
       "HKDF Combiner",
       "HQC Codes",
-      "CustomMathSlot",
-      "NIST KATs"
+      "CustomMathSlot"
     ],
     "demo_path": "Demo/Science-Math/65-axiom-pq-formal-lab.html",
     "demo_folder": "Demo/Science-Math",
@@ -2952,5 +2952,235 @@
     "demo_size_bytes": 0,
     "prompt_path": "prompts/72-citrus-vision.prompt.md",
     "prompt_filename": "72-citrus-vision.prompt.md"
+  },
+  {
+    "id": "73",
+    "slug": "73-radiator-os-orbital-ai",
+    "cat": "astro",
+    "category_meta": {
+      "icon": "🪐",
+      "ge": "ასტროფიზიკა",
+      "en": "Astrophysics"
+    },
+    "accent_hex": "#d4a024",
+    "status": "rnd",
+    "status_label": {
+      "ge": "SpaceTech R&D • Orbital AI",
+      "en": "SpaceTech R&D • Orbital AI"
+    },
+    "title": {
+      "ge": "RADIATOR-OS // ორბიტალური AI დატაცენტრების თერმულ-რადიაციული ტვინი",
+      "en": "RADIATOR-OS // Orbital AI Data-Center Thermal & Radiation Brain"
+    },
+    "summary": {
+      "ge": "2026 წელს Google-მა Project Suncatcher-ით ორბიტაზე TPU-ზე Gemma 4 გაუშვა, ხოლო SpaceX-მა 1 მილიონ AI სატელიტზე შეიტანა განაცხადი. მთავარი ფიზიკური კედელი ვაკუუმში ინფრაწითელი რადიატორით გაგრილება და კოსმოსური სხივების bit-flip-ებია. ეს სისტემა მართავს ორბიტალური კლასტერის თერმულ ციფრულ ტყუპსა და ოპტიკურ ლაზერულ მიგრაციას.",
+      "en": "Google's Project Suncatcher just ran Gemma 4 on orbital TPUs (Oct 2026) and SpaceX filed for 1M AI satellites—yet vacuum lacks air convection and cosmic rays flip bits. RADIATOR-OS fuses a Physics-Informed 3D radiative thermal twin with optical laser workload migration across sunlit and eclipse orbital nodes."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "",
+      "en": ""
+    },
+    "tags": [
+      "Orbital AI Compute",
+      "Stefan-Boltzmann PINN",
+      "Optical ISL Laser",
+      "SEU Bit-Flip ECC",
+      "3D Thermal Twin"
+    ],
+    "demo_path": "Demo/Astrophysics/73-radiator-os-orbital-ai.html",
+    "demo_folder": "Demo/Astrophysics",
+    "demo_filename": "73-radiator-os-orbital-ai.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/73-radiator-os-orbital-ai.prompt.md",
+    "prompt_filename": "73-radiator-os-orbital-ai.prompt.md"
+  },
+  {
+    "id": "74",
+    "slug": "74-neo-broker-asteroid-terminal",
+    "cat": "astro",
+    "category_meta": {
+      "icon": "🪐",
+      "ge": "ასტროფიზიკა",
+      "en": "Astrophysics"
+    },
+    "accent_hex": "#d4a024",
+    "status": "concept",
+    "status_label": {
+      "ge": "Space Mining & Defense",
+      "en": "Space Mining & Defense"
+    },
+    "title": {
+      "ge": "NEO BROKER // ასტეროიდების „ოქროს ციებ-ცხელება“ & პლანეტარული დაცვის ტერმინალი",
+      "en": "NEO BROKER // Asteroid Spectral Gold-Rush & Impact Terminal"
+    },
+    "summary": {
+      "ge": "2026 წლის 30 აგვისტოს გაშვებული NASA Roman ტელესკოპი (1.4 TB/დღე) და Vera Rubin ობსერვატორია ასტეროიდების ზვავს ქმნიან. ავტონომიური Multi-Agent სისტემა რეალურ დროში აფასებს თითოეულ კლდეს: 100-წლიან ქაოსურ (Lyapunov) შეჯახების რისკს + სპექტრული პლატინა/კობალტი/წყლის ღირებულებასა და Δv მისიის ფასს.",
+      "en": "NASA's Nancy Grace Roman Telescope (1.4 TB/day, launched Aug 2026) and Vera Rubin Observatory create a firehose of 300,000+ asteroids. Multi-agent pipelines compute a 100-year chaotic Lyapunov Impact Tensor alongside NIR spectral platinum/cobalt/water-ice valuations and Δv accessibility."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "",
+      "en": ""
+    },
+    "tags": [
+      "Roman / Rubin Feeds",
+      "Lyapunov Chaos",
+      "NIR Spectral Mining",
+      "Delta-V Optimizer",
+      "Multi-Agent Broker"
+    ],
+    "demo_path": "Demo/Astrophysics/74-neo-broker-asteroid-terminal.html",
+    "demo_folder": "Demo/Astrophysics",
+    "demo_filename": "74-neo-broker-asteroid-terminal.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/74-neo-broker-asteroid-terminal.prompt.md",
+    "prompt_filename": "74-neo-broker-asteroid-terminal.prompt.md"
+  },
+  {
+    "id": "75",
+    "slug": "75-dark-sky-shield-cv",
+    "cat": "astro",
+    "category_meta": {
+      "icon": "🪐",
+      "ge": "ასტროფიზიკა",
+      "en": "Astrophysics"
+    },
+    "accent_hex": "#d4a024",
+    "status": "prototype",
+    "status_label": {
+      "ge": "პროტოტიპის მიმართულება",
+      "en": "Prototype Direction"
+    },
+    "title": {
+      "ge": "DARK-SKY SHIELD // 1,000,000 სატელიტის „ანტი-შტრიხი“ & ტრაფიკის CV",
+      "en": "DARK-SKY SHIELD // Anti-Streak CV & Orbital De-Confliction"
+    },
+    "summary": {
+      "ge": "ორმხრივი Computer Vision + ორბიტალური დაგეგმვის სისტემა: ობსერვატორიებისთვის ფიზიკურად აღადგენს სატელიტის ლაზერითა და მზის ანარეკლით დაზიანებულ FITS კადრებს ყალბი ვარსკვლავების დახატვის გარეშე, ხოლო სატელიტების ოპერატორებს აწვდის Anti-Glare დახრის API-ს.",
+      "en": "Dual-sided vision and astrodynamics platform: performs zero-hallucination radiometric streak removal on raw observatory FITS frames while offering constellation operators autonomous Anti-Glare solar-array pitch optimization."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "",
+      "en": ""
+    },
+    "tags": [
+      "FITS Vision",
+      "Satellite Streak Removal",
+      "Anti-Glare Pitch",
+      "Space Traffic AI",
+      "TLE / Orbit Sync"
+    ],
+    "demo_path": "Demo/Astrophysics/75-dark-sky-shield-cv.html",
+    "demo_folder": "Demo/Astrophysics",
+    "demo_filename": "75-dark-sky-shield-cv.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/75-dark-sky-shield-cv.prompt.md",
+    "prompt_filename": "75-dark-sky-shield-cv.prompt.md"
+  },
+  {
+    "id": "76",
+    "slug": "76-biosignature-lie-detector",
+    "cat": "astro",
+    "category_meta": {
+      "icon": "🪐",
+      "ge": "ასტროფიზიკა",
+      "en": "Astrophysics"
+    },
+    "accent_hex": "#d4a024",
+    "status": "rnd",
+    "status_label": {
+      "ge": "Astrobiology R&D",
+      "en": "Astrobiology R&D"
+    },
+    "title": {
+      "ge": "BIOSIGNATURE LIE-DETECTOR // ეგზოპლანეტური სიცოცხლის ცრუ განგაშების აუდიტორი",
+      "en": "BIOSIGNATURE LIE-DETECTOR // Exoplanet False-Positive Firewall"
+    },
+    "summary": {
+      "ge": "ბაიესურ-ადვერსარიული ასტრობიოლოგიური ძრავა Roman, JWST, PLATO და ARIEL სპექტრებისთვის: ერთი მოდელი ამტკიცებს ბიოსიგნატურას (O₂, CH₄, DMS), ხოლო მოწინააღმდეგე აგენტი არაწრფივი ატმოსფერული ქიმიის ODE-ებით ეძებს ყველა აბიოტურ გეოქიმიურ იმიტაციას.",
+      "en": "Bayesian adversarial verification engine for JWST, Roman, PLATO, and ARIEL transmission spectra: pits a biosignature hypothesis model against a ruthless prosecutor simulating abiotic photochemistry, UV flares, and magma outgassing."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "",
+      "en": ""
+    },
+    "tags": [
+      "Bayesian Retrieval",
+      "Exoplanet Spectra",
+      "Adversarial ODEs",
+      "PLATO / ARIEL / Roman",
+      "False-Discovery Audit"
+    ],
+    "demo_path": "Demo/Astrophysics/76-biosignature-lie-detector.html",
+    "demo_folder": "Demo/Astrophysics",
+    "demo_filename": "76-biosignature-lie-detector.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/76-biosignature-lie-detector.prompt.md",
+    "prompt_filename": "76-biosignature-lie-detector.prompt.md"
+  },
+  {
+    "id": "77",
+    "slug": "77-swarm-lagrange-telescopes",
+    "cat": "astro",
+    "category_meta": {
+      "icon": "🪐",
+      "ge": "ასტროფიზიკა",
+      "en": "Astrophysics"
+    },
+    "accent_hex": "#d4a024",
+    "status": "concept",
+    "status_label": {
+      "ge": "კონცეფცია • Multi-Messenger",
+      "en": "Concept • Multi-Messenger"
+    },
+    "title": {
+      "ge": "SWARM-LAGRANGE // თვითმართვადი ტელესკოპების „Uber“ კილონოვას დასაჭერად",
+      "en": "SWARM-LAGRANGE // Autonomous Global Telescope Swarm OS"
+    },
+    "summary": {
+      "ge": "2026 წლის Blanco 4მ ტელესკოპის პირველი AI-მართვის წარმატების შემდეგ: გლობალური MQTT/RL დისპეტჩერი აერთიანებს მსოფლიოს ნახევრად-ცარიელ 0.4მ–2მ ტელესკოპებს (მათ შორის კავკასიის/აბასთუმნის განედებს), გვერდს უვლის ღრუბლებსა და სატელიტურ ზოლებს და სინქრონულად იჭერს სუპერნოვებსა და FRB-ებს.",
+      "en": "Inspired by July 2026's first AI self-driving Blanco telescope milestone: a global MQTT + RL scheduler unifying idle 0.4m–2m telescopes across continents, dodging clouds and satellite streaks to capture fleeting LIGO kilonovae and FRBs within 10 seconds."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "",
+      "en": ""
+    },
+    "tags": [
+      "Self-Driving Telescopes",
+      "LIGO / Rubin Alerts",
+      "RL Slew Scheduler",
+      "Cloud-Dodge Routing",
+      "MQTT Telemetry"
+    ],
+    "demo_path": "Demo/Astrophysics/77-swarm-lagrange-telescopes.html",
+    "demo_folder": "Demo/Astrophysics",
+    "demo_filename": "77-swarm-lagrange-telescopes.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/77-swarm-lagrange-telescopes.prompt.md",
+    "prompt_filename": "77-swarm-lagrange-telescopes.prompt.md"
   }
 ]
