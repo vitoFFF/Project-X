@@ -1,4 +1,5 @@
 _backup_before_*/
+_backups/
 __pycache__/
 *.pyc
 .env

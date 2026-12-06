@@ -2179,8 +2179,8 @@
     "demo_path": "Demo/2027/83-kinetic-silence-anc-walls.html",
     "demo_folder": "Demo/2027",
     "demo_filename": "83-kinetic-silence-anc-walls.html",
-    "demo_exists": false,
-    "demo_size_bytes": 0,
+    "demo_exists": true,
+    "demo_size_bytes": 177518,
     "prompt_path": "prompts/83-kinetic-silence-anc-walls.prompt.md",
     "prompt_filename": "83-kinetic-silence-anc-walls.prompt.md"
   },
