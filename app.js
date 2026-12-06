@@ -10058,6 +10058,7 @@ function syncVfxAndVizLanguage() {
     const pairs = [
       ['#pendulum2dCanvas', '.pendulum-2d-canvas'],
       ['#piWalkCanvas', '.pi-walk-canvas'],
+      ['#piWalk3dCanvas', '.pi-walk-3d-canvas'],
       ['#chaosCanvas', '#chaosCanvas']
     ];
     pairs.forEach(([srcSel, dstSel]) => {
@@ -11602,8 +11603,9 @@ c+=step(.9975,h(floor(v*vec2(520.,300.))))*(.4+.4*sin(t*2.+v.x*90.));gl_FragColo
   });
 })();
 
+/* === PI_WALK_3D_JS_START === */
 /* ============================================================================
-   2. NEW 2D HOROLOGICAL PENDULUM ENGINE (Based on infinity-fx-lab.html `orr`)
+   2. 2D HOROLOGICAL DOUBLE PENDULUM (Real Lagrangian RK4, Δθ₀ = 0.01 rad)
    ============================================================================ */
 function initPendulum2dEngine() {
   if (pendulum2dController) return pendulum2dController;
@@ -11615,15 +11617,108 @@ function initPendulum2dEngine() {
   if (!ctx) return null;
 
   const TAU = Math.PI * 2;
+  const m1 = 1.0, m2 = 1.0;
+  const l1 = 1.0, l2 = 0.92;
+  const g = 9.80665;
+  const PERTURBATION = 0.01;
+  const TIME_SCALE = 0.72;
+  const FIXED_DT = 0.002;
+  const TRAIL_SAMPLE_DT = 0.008;
+  const MAX_TRAIL = 250;
+
+  const INIT_A = [2.36, 2.82, 0.35, -0.45];
+  const INIT_B = [2.36 + PERTURBATION, 2.82, 0.35, -0.45];
+
+  let stateA = [...INIT_A];
+  let stateB = [...INIT_B];
+  let trailA = [];
+  let trailB = [];
+
   let w = 0, h = 0, dpr = 1;
-  let t = 0;
+  let accumulator = 0;
+  let trailTimer = 0;
   let paused = false;
   let tilted = false;
-  let trails = [[], []];
   let isHomeActive = currentView === 'home';
   let isInViewport = true;
   let rafId = null;
   let lastTs = null;
+
+  function wrapPi(a) {
+    return ((((a + Math.PI) % TAU) + TAU) % TAU) - Math.PI;
+  }
+
+  const _k1 = new Float64Array(4), _k2 = new Float64Array(4);
+  const _k3 = new Float64Array(4), _k4 = new Float64Array(4);
+  const _tmpS = new Float64Array(4);
+
+  function derivativesInto(s, out) {
+    const a1 = s[0], a2 = s[1], v1 = s[2], v2 = s[3];
+    const delta = a1 - a2;
+    const sinD = Math.sin(delta);
+    const cosD = Math.cos(delta);
+    const denomBase = 2 * m1 + m2 - m2 * Math.cos(2 * delta);
+
+    out[0] = v1;
+    out[1] = v2;
+    out[2] = (
+      -g * (2 * m1 + m2) * Math.sin(a1)
+      - m2 * g * Math.sin(a1 - 2 * a2)
+      - 2 * sinD * m2 * (v2 * v2 * l2 + v1 * v1 * l1 * cosD)
+    ) / (l1 * denomBase);
+    out[3] = (
+      2 * sinD * (
+        v1 * v1 * l1 * (m1 + m2)
+        + g * (m1 + m2) * Math.cos(a1)
+        + v2 * v2 * l2 * m2 * cosD
+      )
+    ) / (l2 * denomBase);
+  }
+
+  function rk4StepState(s, dt) {
+    const hdt = 0.5 * dt;
+    derivativesInto(s, _k1);
+
+    _tmpS[0] = s[0] + hdt * _k1[0]; _tmpS[1] = s[1] + hdt * _k1[1];
+    _tmpS[2] = s[2] + hdt * _k1[2]; _tmpS[3] = s[3] + hdt * _k1[3];
+    derivativesInto(_tmpS, _k2);
+
+    _tmpS[0] = s[0] + hdt * _k2[0]; _tmpS[1] = s[1] + hdt * _k2[1];
+    _tmpS[2] = s[2] + hdt * _k2[2]; _tmpS[3] = s[3] + hdt * _k2[3];
+    derivativesInto(_tmpS, _k3);
+
+    _tmpS[0] = s[0] + dt * _k3[0]; _tmpS[1] = s[1] + dt * _k3[1];
+    _tmpS[2] = s[2] + dt * _k3[2]; _tmpS[3] = s[3] + dt * _k3[3];
+    derivativesInto(_tmpS, _k4);
+
+    const dt6 = dt / 6;
+    s[0] = wrapPi(s[0] + dt6 * (_k1[0] + 2 * _k2[0] + 2 * _k3[0] + _k4[0]));
+    s[1] = wrapPi(s[1] + dt6 * (_k1[1] + 2 * _k2[1] + 2 * _k3[1] + _k4[1]));
+    s[2] += dt6 * (_k1[2] + 2 * _k2[2] + 2 * _k3[2] + _k4[2]);
+    s[3] += dt6 * (_k1[3] + 2 * _k2[3] + 2 * _k3[3] + _k4[3]);
+
+    if (!Number.isFinite(s[0]) || !Number.isFinite(s[1]) || !Number.isFinite(s[2]) || !Number.isFinite(s[3])) {
+      resetPhysics();
+    }
+  }
+
+  function pushTrail(s, tr) {
+    const nx = l1 * Math.sin(s[0]) + l2 * Math.sin(s[1]);
+    const ny = l1 * Math.cos(s[0]) + l2 * Math.cos(s[1]);
+    tr.push([nx, ny]);
+    if (tr.length > MAX_TRAIL) tr.shift();
+  }
+
+  function resetPhysics() {
+    stateA = [...INIT_A];
+    stateB = [...INIT_B];
+    trailA = [];
+    trailB = [];
+    accumulator = 0;
+    trailTimer = 0;
+    pushTrail(stateA, trailA);
+    pushTrail(stateB, trailB);
+  }
 
   function resize() {
     const rect = container.getBoundingClientRect();
@@ -11643,17 +11738,17 @@ function initPendulum2dEngine() {
       const cs = getComputedStyle(document.documentElement);
       const a1 = cs.getPropertyValue('--gold').trim() || '#00e5ff';
       const a2 = cs.getPropertyValue('--price-text').trim() || cs.getPropertyValue('--emerald').trim() || '#fde047';
-      return [a2, a1, 'rgba(130, 150, 170, 0.28)'];
+      return [a2, a1, 'rgba(130, 150, 170, 0.24)'];
     }
     const preset = document.documentElement.getAttribute('data-style-theme') || 'blueprint';
     const map = {
-      blueprint:      ['#fde047', '#00e5ff', 'rgba(0, 229, 255, 0.25)'],
-      obsidian:       ['#f3c65f', '#38bdf8', 'rgba(130, 150, 170, 0.25)'],
+      blueprint:      ['#fde047', '#00e5ff', 'rgba(0, 229, 255, 0.24)'],
+      obsidian:       ['#f3c65f', '#38bdf8', 'rgba(130, 150, 170, 0.24)'],
       'emerald-noir': ['#ebd07e', '#34d399', 'rgba(52, 211, 153, 0.22)'],
       'arctic-noir':  ['#2dd4bf', '#38bdf8', 'rgba(56, 189, 248, 0.24)'],
-      botanical:      ['#b58932', '#114533', 'rgba(17, 69, 51, 0.22)'],
-      champagne:      ['#9b5e2e', '#c98b55', 'rgba(155, 94, 46, 0.22)'],
-      glacier:        ['#0d9488', '#0284c7', 'rgba(2, 132, 199, 0.24)']
+      botanical:      ['#b58932', '#114533', 'rgba(17, 69, 51, 0.20)'],
+      champagne:      ['#9b5e2e', '#c98b55', 'rgba(155, 94, 46, 0.20)'],
+      glacier:        ['#0d9488', '#0284c7', 'rgba(2, 132, 199, 0.22)']
     };
     return map[preset] || map.obsidian;
   }
@@ -11663,67 +11758,117 @@ function initPendulum2dEngine() {
     const [colA, colB, ringStroke] = getPalette();
     const cols = [colA, colB];
     const R = Math.min(w, h) * 0.43;
+    const armScale = (R * 0.89) / (l1 + l2);
 
     ctx.clearRect(0, 0, w, h);
     ctx.save();
     ctx.translate(w * 0.5, h * 0.5);
 
+    // Outer Horological Dial & Ticks
     ctx.strokeStyle = colA;
-    ctx.lineWidth = 2.8;
+    ctx.lineWidth = 2.4;
     ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.stroke();
 
-    ctx.lineWidth = 1.5;
+    ctx.lineWidth = 1.3;
     for (let i = 0; i < 36; i++) {
-      const a = (i / 36) * TAU, inner = i % 3 ? 0.96 : 0.92;
+      const a = (i / 36) * TAU, inner = i % 3 ? 0.965 : 0.925;
       ctx.beginPath(); ctx.moveTo(Math.cos(a) * R, Math.sin(a) * R); ctx.lineTo(Math.cos(a) * R * inner, Math.sin(a) * R * inner); ctx.stroke();
     }
 
     ctx.strokeStyle = ringStroke;
-    ctx.lineWidth = 1;
+    ctx.lineWidth = 0.9;
     [0.82, 0.45, 1.04].forEach(k => { ctx.beginPath(); ctx.arc(0, 0, R * k, 0, TAU); ctx.stroke(); });
 
-    const arms = [[0.45, 0.50, 0.43, -1.37, -2.5], [0.46, -0.71, 0.36, 1.93, 1.2]];
-    arms.forEach(([l1, s1, l2, s2, phase], i) => {
-      const a = t * s1 + phase, b = t * s2;
-      const x1 = Math.cos(a) * l1 * R, y1 = Math.sin(a) * l1 * R;
-      const x2 = x1 + Math.cos(b) * l2 * R, y2 = y1 + Math.sin(b) * l2 * R;
-      const tr = trails[i];
-      if (!paused) { tr.push([x2, y2]); if (tr.length > 330) tr.shift(); }
+    // Subtle Center Crosshair
+    ctx.beginPath();
+    ctx.moveTo(-R * 0.12, 0); ctx.lineTo(R * 0.12, 0);
+    ctx.moveTo(0, -R * 0.12); ctx.lineTo(0, R * 0.12);
+    ctx.stroke();
 
-      ctx.strokeStyle = cols[i]; ctx.lineCap = 'round';
+    const systems = [[stateA, trailA], [stateB, trailB]];
+    systems.forEach(([s, tr], idx) => {
+      const col = cols[idx];
+      const x1 = Math.sin(s[0]) * l1 * armScale;
+      const y1 = Math.cos(s[0]) * l1 * armScale;
+      const x2 = x1 + Math.sin(s[1]) * l2 * armScale;
+      const y2 = y1 + Math.cos(s[1]) * l2 * armScale;
+
+      ctx.strokeStyle = col;
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
       for (let k = 1; k < tr.length; k++) {
-        ctx.globalAlpha = k / tr.length; ctx.lineWidth = 2.6;
-        ctx.beginPath(); ctx.moveTo(tr[k - 1][0], tr[k - 1][1]); ctx.lineTo(tr[k][0], tr[k][1]); ctx.stroke();
+        const prog = k / tr.length;
+        ctx.globalAlpha = prog * 0.85;
+        ctx.lineWidth = 1.2 + prog * 1.9;
+        ctx.beginPath();
+        ctx.moveTo(tr[k - 1][0] * armScale, tr[k - 1][1] * armScale);
+        ctx.lineTo(tr[k][0] * armScale, tr[k][1] * armScale);
+        ctx.stroke();
       }
-      ctx.globalAlpha = 1; ctx.lineWidth = 4;
+
+      ctx.globalAlpha = 0.92;
+      ctx.lineWidth = 3.1;
       ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
 
-      ctx.fillStyle = cols[i]; ctx.shadowColor = cols[i]; ctx.shadowBlur = 18;
-      [[x1, y1, 6], [x2, y2, 10]].forEach(([ox, oy, rad]) => {
-        ctx.beginPath(); ctx.arc(ox, oy, rad, 0, TAU); ctx.fill();
-      });
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = col;
+      ctx.shadowColor = col;
+      ctx.shadowBlur = 14;
+      ctx.beginPath(); ctx.arc(x1, y1, 4.8, 0, TAU); ctx.fill();
+      ctx.beginPath(); ctx.arc(x2, y2, 8.2, 0, TAU); ctx.fill();
       ctx.shadowBlur = 0;
+
+      ctx.fillStyle = '#ffffff';
+      ctx.beginPath(); ctx.arc(x2, y2, 3.0, 0, TAU); ctx.fill();
     });
+
+    // Precision Center Pivot Pin
+    ctx.fillStyle = colA;
+    ctx.beginPath(); ctx.arc(0, 0, 4.5, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#ffffff';
+    ctx.beginPath(); ctx.arc(0, 0, 2.0, 0, TAU); ctx.fill();
+
     ctx.restore();
   }
 
   function shouldRun() {
     return window.__showcaseMode === 'pendulum' && window.__pendulumDim === '2d' && isHomeActive && isInViewport && !paused && !document.hidden;
   }
+
   function stopLoop() {
     if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
     lastTs = null;
   }
+
   function syncLoop() {
     if (shouldRun()) { if (rafId === null) { lastTs = null; rafId = requestAnimationFrame(tick); } }
     else stopLoop();
   }
+
   function tick(ts) {
     if (!shouldRun()) { stopLoop(); return; }
     if (lastTs === null) lastTs = ts;
-    const dt = Math.min(0.05, Math.max(0, (ts - lastTs) / 1000));
+    const rawDt = Math.min(0.04, Math.max(0, (ts - lastTs) / 1000));
     lastTs = ts;
-    t += dt * (window.__vfxMode === 'chronos' ? 0.25 : 1.0);
+
+    const rateScale = window.__vfxMode === 'chronos' ? 0.25 : 1.0;
+    accumulator += rawDt * TIME_SCALE * rateScale;
+    let steps = 0;
+    const maxSteps = 30;
+    while (accumulator >= FIXED_DT && steps < maxSteps) {
+      rk4StepState(stateA, FIXED_DT);
+      rk4StepState(stateB, FIXED_DT);
+      accumulator -= FIXED_DT;
+      trailTimer += FIXED_DT;
+      if (trailTimer >= TRAIL_SAMPLE_DT) {
+        trailTimer -= TRAIL_SAMPLE_DT;
+        pushTrail(stateA, trailA);
+        pushTrail(stateB, trailB);
+      }
+      steps++;
+    }
+    if (steps >= maxSteps) accumulator = 0;
+
     draw();
     rafId = requestAnimationFrame(tick);
   }
@@ -11739,9 +11884,11 @@ function initPendulum2dEngine() {
   }, { passive: true });
   document.addEventListener('visibilitychange', syncLoop);
 
+  resetPhysics();
+
   pendulum2dController = {
     resize, draw, syncLoop,
-    reset: () => { t = 0; trails = [[], []]; draw(); },
+    reset: () => { resetPhysics(); draw(); },
     togglePause: () => {
       paused = !paused;
       const ico = document.getElementById('simToggleIcon'), btn = document.getElementById('simToggleBtn');
@@ -11765,298 +11912,1961 @@ function initPendulum2dEngine() {
   return pendulum2dController;
 }
 
+Object.assign(i18n.ge, {
+  viz_shapes_btn: "ობიექტები",
+  viz_speed_title: "სიჩქარის შეცვლა",
+  viz_cam_3d: "3D ხედის გასწორება",
+  pi_walk_hud_fmt: "{sym} სტოქასტური ხეტიალი // {dim} {shape}",
+  shape_circle: "წრე",
+  shape_cube: "კუბი",
+  shape_sphere: "სფერო",
+  shape_octahedron: "ოქტაედრი",
+  shape_dodecahedron: "დოდეკაედრი",
+  shape_torus: "ტორი (ბეჭედი)",
+  shape_cylinder: "ცილინდრი",
+  shape_tesseract: "ჰიპერკუბი 4D→3D",
+  const_pi: "პი (Pi)",
+  const_phi: "ოქროს კვეთა",
+  const_e: "ეილერის რიცხვი",
+  const_sqrt2: "პითაგორას ფესვი",
+  const_tau: "ტაუ (2π)",
+  const_ln2: "ნატურალური ln(2)",
+  const_gamma: "ეილერ–მასკერონი",
+  const_apery: "აპერის მუდმივა",
+  const_champernowne: "ჩემპერნოუნი"
+});
+
+Object.assign(i18n.en, {
+  viz_shapes_btn: "Objects",
+  viz_speed_title: "Cycle Speed",
+  viz_cam_3d: "Reset 3D View",
+  pi_walk_hud_fmt: "{sym} STOCHASTIC WALK // {dim} {shape}",
+  shape_circle: "Circle",
+  shape_cube: "Cube",
+  shape_sphere: "Sphere",
+  shape_octahedron: "Octahedron",
+  shape_dodecahedron: "Dodecahedron",
+  shape_torus: "Torus",
+  shape_cylinder: "Cylinder",
+  shape_tesseract: "Hypercube 4D→3D",
+  const_pi: "Archimedes Pi",
+  const_phi: "Golden Ratio",
+  const_e: "Euler's Number",
+  const_sqrt2: "Pythagoras Root",
+  const_tau: "Circle Tau (2π)",
+  const_ln2: "Natural Log 2",
+  const_gamma: "Euler–Mascheroni",
+  const_apery: "Apéry's ζ(3)",
+  const_champernowne: "Champernowne"
+});
+
+const PRECOMPUTED_GAMMA_DIGITS = "05772156649015328606065120900824024310421593359399235988057672348848677267776646709369470632917467495146314472498070824809605040144865428362241739976449235362535003337429373377376739427925952582470949160087352039481656708532331517766115286211995015079847937450857057400299213547861466940296043254215190587755352673313992540129674205137541395491116851028079842348775872050384310939973613725530608893312676001724795378367592713515772261027349291394079843010341777177808815495706610750101619166334015227893586796549725203621287922655595366962817638879272680132431010476505963703947394957638906572967929601009015125195950922243501409349871228247949747195646976318506676129063811051824197444867836380861749455169892792301877391072945781554316005002182844096053772434203285478367015177394398700302370339518328690001558193988042707411542227819716523011073565833967348717650491941812300040654693142999297779569303100503086303418569803231083691640025892970890985486825777364288253954925873629596133298574739302373438847070370284412920166417850248733379080562754998434590761643167103146710722370021810745044418664759134803669025532458625442225345181387912434573501361297782278288148945909863846006293169471887149587525492366493520473243641097268276160877595088095126208404544477992299157248292516251278427659657083214610298214617951957959095922704208989627971255363217948873764210660607065982561990102880756125199137511678217643619057058440783573501580056077457934213144988500786415171615194565706170432450750081687052307890937046143066848179164968425491504967243121837838753564894950868454102340601622508515583867234944187880440940770106883795111307872023426395226920971608856908382511378712836820491178925944784861991185293910293099059255266917274468920443869711147174571574573203935209122316085086827558890109451681181016874975470969366671210206304827165895049327314860874940207006742590918248759621373842311442653135029230317517225722162832488381124589574386239870375766285513033143929995401853134141586212788648076110030152119657800681177737635016818389733896639868957932991456388644310370608078174489957958324579418962026049841043922507860460362527726022919682995860988339013787171422691788381952984456079160519727973604759102510995779133515791772251502549293246325028747677948421584050759929040185576459901862692677643726605711768133655908815548107470000623363725288949554636971433012007913085552639595497823023144039149740494746825947320846185246058776694882879530104063491722921858008706770690427926743284446968514971825678095841654491851457533196406331199373821573450874988325560888873528019019155089";
+
 /* ============================================================================
-   3. π DIGIT RANDOM WALK VISUALIZER (Slower Interpolated Walk + Improved Jewel Colors)
+   3. MINIMALIST LUXURY 2D & REAL 3D CONSTANT WALK (Three.js + Chamfered Silk Trail)
    ============================================================================ */
 function initPiWalkEngine() {
   if (piWalkController) return piWalkController;
 
-  const canvas = document.getElementById('piWalkCanvas');
+  const canvas2d = document.getElementById('piWalkCanvas');
+  const canvas3d = document.getElementById('piWalk3dCanvas');
   const container = document.getElementById('chaosContainer');
-  if (!canvas || !container) return null;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return null;
+  if (!canvas2d || !container) return null;
+  const ctx2d = canvas2d.getContext('2d');
+  if (!ctx2d) return null;
 
-  let w = 0, h = 0, dpr = 1;
-  let piDigits = '', boundary = 'circle', paused = false, isActiveViz = false;
-  let isHomeActive = currentView === 'home', isInViewport = true, rafId = null, lastTs = null;
+  const WALK_SHAPES = [
+    { id: 'circle',       dim: '2D', ico: '◯', labelKey: 'shape_circle',       sub: { ge: 'სიბრტყითი ბადე', en: 'Planar Lattice' } },
+    { id: 'cube',         dim: '3D', ico: '◇', labelKey: 'shape_cube',         sub: { ge: 'არქიტექტურული კუბი', en: 'Architectural Vault' } },
+    { id: 'sphere',       dim: '3D', ico: '◎', labelKey: 'shape_sphere',       sub: { ge: 'ასტროლაბის სფერო', en: 'Celestial Astrolabe' } },
+    { id: 'octahedron',   dim: '3D', ico: '◆', labelKey: 'shape_octahedron',   sub: { ge: '8-წახნაგა კრისტალი', en: '8-Face Crystal' } },
+    { id: 'dodecahedron', dim: '3D', ico: '⬡', labelKey: 'shape_dodecahedron', sub: { ge: '12-წახნაგა პლატონი', en: '12-Face Platonic' } },
+    { id: 'torus',        dim: '3D', ico: '◌', labelKey: 'shape_torus',        sub: { ge: 'ჰარმონიული ბეჭედი', en: 'Harmonic Ring' } },
+    { id: 'cylinder',     dim: '3D', ico: '⌬', labelKey: 'shape_cylinder',     sub: { ge: 'ქრონომეტრის კაფსულა', en: 'Chronometer Chamber' } },
+    { id: 'tesseract',    dim: '3D', ico: '❖', labelKey: 'shape_tesseract',    sub: { ge: '4D→3D როტაცია', en: '4D Kinetic Projection' } }
+  ];
+
+  const WALK_CONSTANTS = [
+    { id: 'pi',           sym: 'π',   short: 'Pi',   labelKey: 'const_pi',           preview: '3.1415926...' },
+    { id: 'phi',          sym: 'φ',   short: 'Phi',  labelKey: 'const_phi',          preview: '1.6180339...' },
+    { id: 'e',            sym: 'e',   short: 'e',    labelKey: 'const_e',            preview: '2.7182818...' },
+    { id: 'sqrt2',        sym: '√2',  short: '√2',   labelKey: 'const_sqrt2',        preview: '1.4142135...' },
+    { id: 'tau',          sym: 'τ',   short: 'Tau',  labelKey: 'const_tau',          preview: '6.2831853...' },
+    { id: 'ln2',          sym: 'ln2', short: 'ln2',  labelKey: 'const_ln2',          preview: '0.6931471...' },
+    { id: 'gamma',        sym: 'γ',   short: 'γ',    labelKey: 'const_gamma',        preview: '0.5772156...' },
+    { id: 'apery',        sym: 'ζ',   short: 'ζ(3)', labelKey: 'const_apery',        preview: '1.2020569...' },
+    { id: 'champernowne', sym: 'C₁₀', short: 'C₁₀',  labelKey: 'const_champernowne', preview: '0.1234567...' }
+  ];
 
   const SPEED_LEVELS = [
-    { mult: 1.0, rate: 4.5, label: '1.0×' },
-    { mult: 2.0, rate: 10.0, label: '2.0×' },
-    { mult: 0.5, rate: 2.0, label: '0.5×' }
+    { mult: 1.0, rate: 4.5,  label: '1×' },
+    { mult: 2.0, rate: 9.8,  label: '2×' },
+    { mult: 4.0, rate: 20.0, label: '4×' },
+    { mult: 0.5, rate: 2.0,  label: '0.5×' }
   ];
-  let speedIdx = 0, stepIndex = 0, segProgress = 1.0, currX = 0, currY = 0, nextX = 0, nextY = 0;
-  const MAX_POINTS = 1600;
+
+  const MAX_POINTS_2D = 1200;
+  const MAX_POINTS_3D = 620;
+  const MAX_RIBBON_VERTS = MAX_POINTS_3D * 3 + 8;
+  const DIGIT_COUNT = 2600;
+  const digitCache = {};
+
+  function bigSqrt(n) {
+    if (n < 2n) return n;
+    let x = 1n << BigInt((n.toString(2).length + 1) >> 1);
+    while (true) {
+      const y = (x + n / x) >> 1n;
+      if (y >= x) return x;
+      x = y;
+    }
+  }
+
+  function computeArccot(x, scale) {
+    const x2 = BigInt(x) * BigInt(x);
+    let term = scale / BigInt(x);
+    let sum = term;
+    let k = 1n;
+    while (term > 0n) {
+      term = term / x2;
+      const div = term / (2n * k + 1n);
+      if (k % 2n === 1n) sum -= div;
+      else sum += div;
+      k++;
+    }
+    return sum;
+  }
+
+  function computeAtanh(x, scale) {
+    const x2 = BigInt(x) * BigInt(x);
+    let power = scale / BigInt(x);
+    let sum = power;
+    let k = 1n;
+    while (power > 0n) {
+      power = power / x2;
+      const term = power / (2n * k + 1n);
+      if (term === 0n) break;
+      sum += term;
+      k++;
+    }
+    return sum;
+  }
+
+  function getConstantDigits(constId) {
+    if (digitCache[constId]) return digitCache[constId];
+    const guard = 24;
+    const digits = BigInt(DIGIT_COUNT + guard);
+    const scale = 10n ** digits;
+    let out = '';
+
+    if (constId === 'pi') {
+      out = (4n * (4n * computeArccot(5, scale) - computeArccot(239, scale))).toString();
+    } else if (constId === 'tau') {
+      out = (8n * (4n * computeArccot(5, scale) - computeArccot(239, scale))).toString();
+    } else if (constId === 'phi') {
+      const s5 = bigSqrt(5n * 10n ** (2n * digits));
+      out = ((scale + s5) / 2n).toString();
+    } else if (constId === 'sqrt2') {
+      out = bigSqrt(2n * 10n ** (2n * digits)).toString();
+    } else if (constId === 'e') {
+      let term = scale;
+      let sum = scale;
+      let k = 1n;
+      while (term > 0n) {
+        term = term / k;
+        sum += term;
+        k++;
+      }
+      out = sum.toString();
+    } else if (constId === 'ln2') {
+      const val = 14n * computeAtanh(31, scale) + 10n * computeAtanh(49, scale) + 6n * computeAtanh(161, scale);
+      out = '0' + val.toString().padStart(Number(digits), '0');
+    } else if (constId === 'apery') {
+      let a = scale / 6n;
+      let sum = 0n;
+      for (let k = 1n; a > 0n; k++) {
+        const num = 56n * k * k - 32n * k + 5n;
+        const dm = 2n * k - 1n;
+        const term = (a * num) / (4n * dm * dm);
+        if (term === 0n) break;
+        if (k % 2n === 1n) sum += term;
+        else sum -= term;
+        const m = 3n * k;
+        a = (a * k * k * k) / ((m + 3n) * (m + 2n) * (m + 1n));
+      }
+      out = sum.toString();
+    } else if (constId === 'gamma') {
+      out = PRECOMPUTED_GAMMA_DIGITS;
+    } else if (constId === 'champernowne') {
+      let s = '0';
+      let n = 1;
+      while (s.length < DIGIT_COUNT) {
+        s += String(n++);
+      }
+      out = s;
+    } else {
+      return getConstantDigits('pi');
+    }
+
+    digitCache[constId] = out.slice(0, DIGIT_COUNT);
+    return digitCache[constId];
+  }
+
+  /* --- 3D Golden-Angle Spherical Fibonacci Basis for Digits 0..9 --- */
+  const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+  const DIRS_3D = Array.from({ length: 10 }, (_, d) => {
+    const y = 1 - (2 * d + 1) / 10;
+    const r = Math.sqrt(Math.max(0, 1 - y * y));
+    const phi = d * GOLDEN_ANGLE;
+    const x = Math.cos(phi) * r;
+    const z = Math.sin(phi) * r;
+    const azDeg = Math.round(((phi * 180) / Math.PI) % 360);
+    const elDeg = Math.round((Math.asin(y) * 180) / Math.PI);
+    return { x, y, z, azDeg, elDeg };
+  });
+
+  /* --- Shared Walk State --- */
+  let w = 0, h = 0, dpr = 1;
+  let glW = 0, glH = 0, glDpr = 1;
+  let boundary = 'octahedron';
+  let constantId = 'pi';
+  let speedIdx = 0;
+  let paused = false;
+  let isActiveViz = false;
+  let isHomeActive = currentView === 'home';
+  let isInViewport = true;
+  let rafId = null;
+  let lastTs = null;
+  let renderedMenuLang = null;
+
+  let stepIndex = 0;
+  let segProgress = 0;
+  let currPos = { x: 0, y: 0, z: 0 };
+  let nextPos = { x: 0, y: 0, z: 0 };
+  let pendingHit = null;
   let points = [];
 
-  function ensurePiDigits() {
-    if (piDigits) return piDigits;
-    const count = 2600, digits = BigInt(count + 16), scale = 10n ** digits;
-    function arccot(x) {
-      const x2 = BigInt(x) * BigInt(x);
-      let term = scale / BigInt(x), sum = term, k = 1n;
-      while (term > 0n) { term = term / x2; const div = term / (2n * k + 1n); if (k % 2n === 1n) sum -= div; else sum += div; k++; }
-      return sum;
+  /* --- 3D Camera & WebGL State --- */
+  const HERO_AZ = 0.62;
+  const HERO_POL = 1.18;
+  const AUTO_ROT_SPEED = 0.21;
+  let autoAz = HERO_AZ;
+  let currentAz = HERO_AZ;
+  let currentPol = HERO_POL;
+  let targetAz = HERO_AZ;
+  let targetPol = HERO_POL;
+  let zoomMult = 1.0;
+  let userOrbited = false;
+  let isOrbiting = false;
+  let touchIntentPending = false;
+  let lastPtrX = 0;
+  let lastPtrY = 0;
+  let elapsed3D = 0;
+  let settleFrames = 0;
+  let webglAvailable = typeof THREE !== 'undefined' && Boolean(canvas3d);
+  let glCtxLost = false;
+  let glInitDone = false;
+
+  let renderer3d = null;
+  let scene3d = null;
+  let camera3d = null;
+  let rootGroup = null;
+  let cageGroup = null;
+  let dodecaPlanes = null;
+  let tesseractWire = null;
+  let tesseractNodes = null;
+  let ribbon3d = null;
+  let coreLine3d = null;
+  let nodePoints = null;
+  let walkerGroup = null;
+  let walkerGyro = null;
+  let walkerHaloMat = null;
+  let walkerCoreMat = null;
+  let walkerShellMat = null;
+  let walkerLight = null;
+  let aimLine = null;
+  let ripplePool = [];
+  let rippleCursor = 0;
+  let glowTex3d = null;
+
+  const chamferedBuf = [];
+  const TMP_V1 = new (typeof THREE !== 'undefined' ? THREE.Vector3 : Object)();
+  const TMP_Z = typeof THREE !== 'undefined' ? new THREE.Vector3(0, 0, 1) : null;
+
+  const TESS_VERTS_4D = [];
+  const TESS_EDGES_4D = [];
+  for (let i = 0; i < 16; i++) {
+    TESS_VERTS_4D.push([
+      (i & 1) ? 1 : -1,
+      (i & 2) ? 1 : -1,
+      (i & 4) ? 1 : -1,
+      (i & 8) ? 1 : -1
+    ]);
+  }
+  for (let i = 0; i < 16; i++) {
+    for (let bit = 0; bit < 4; bit++) {
+      const j = i ^ (1 << bit);
+      if (i < j) TESS_EDGES_4D.push([i, j]);
     }
-    piDigits = (4n * (4n * arccot(5) - arccot(239))).toString().slice(0, count);
-    return piDigits;
   }
 
-  function computeNextTarget(fromX, fromY, digit) {
-    const theta = (digit / 10) * Math.PI * 2 - Math.PI / 2, stepLen = 0.082;
-    let nx = fromX + Math.cos(theta) * stepLen, ny = fromY + Math.sin(theta) * stepLen;
-    if (boundary === 'circle') {
-      const dist = Math.hypot(nx, ny), maxR = 0.90;
-      if (dist > maxR) { const ang = Math.atan2(ny, nx); nx = Math.cos(ang) * (maxR - (dist - maxR) * 0.65); ny = Math.sin(ang) * (maxR - (dist - maxR) * 0.65); }
-    } else {
-      const halfBox = 0.84;
-      if (nx > halfBox) nx = halfBox - (nx - halfBox) * 0.65;
-      if (nx < -halfBox) nx = -halfBox + (-halfBox - nx) * 0.65;
-      if (ny > halfBox) ny = halfBox - (ny - halfBox) * 0.65;
-      if (ny < -halfBox) ny = -halfBox + (-halfBox - ny) * 0.65;
+  function isShape3D(shapeId = boundary) {
+    const sh = WALK_SHAPES.find(s => s.id === shapeId);
+    return Boolean(sh && sh.dim === '3D');
+  }
+
+  function getShapeMeta(shapeId = boundary) {
+    return WALK_SHAPES.find(s => s.id === shapeId) || WALK_SHAPES[0];
+  }
+
+  function getConstantMeta(cId = constantId) {
+    return WALK_CONSTANTS.find(c => c.id === cId) || WALK_CONSTANTS[0];
+  }
+
+  function buildDodecaPlanes(radius = 0.94) {
+    if (typeof THREE === 'undefined') {
+      const p = (1 + Math.sqrt(5)) / 2;
+      const raw = [
+        [0, 1, p], [0, -1, p], [0, 1, -p], [0, -1, -p],
+        [1, p, 0], [-1, p, 0], [1, -p, 0], [-1, -p, 0],
+        [p, 0, 1], [-p, 0, 1], [p, 0, -1], [-p, 0, -1]
+      ];
+      const inradius = radius * 0.79465;
+      return raw.map(([x, y, z]) => {
+        const l = Math.hypot(x, y, z);
+        return { nx: x / l, ny: y / l, nz: z / l, d: inradius };
+      });
     }
-    return { x: nx, y: ny };
-  }
-
-  function reset() {
-    const str = ensurePiDigits();
-    stepIndex = 0; currX = 0; currY = 0;
-    const nxt = computeNextTarget(0, 0, parseInt(str[1] || '1', 10));
-    nextX = nxt.x; nextY = nxt.y; segProgress = 0;
-    points = [{ x: 0, y: 0, digit: parseInt(str[0], 10), step: 0 }];
-    updateHud(); draw();
-  }
-
-  function advanceOneStep() {
-    const str = ensurePiDigits();
-    if (stepIndex >= str.length - 2) { reset(); return; }
-    stepIndex++;
-    currX = nextX; currY = nextY;
-    points.push({ x: currX, y: currY, digit: parseInt(str[stepIndex], 10), step: stepIndex });
-    if (points.length > MAX_POINTS) points.shift();
-    const nxt = computeNextTarget(currX, currY, parseInt(str[stepIndex + 1], 10));
-    nextX = nxt.x; nextY = nxt.y;
-    updateHud();
-  }
-
-  function updateHud() {
-    if (!isActiveViz) return;
-    const str = ensurePiDigits(), d = parseInt(str[stepIndex] || '3', 10), dict = i18n[currentLang] || i18n.ge;
-    const modeEl = document.getElementById('piModeLabel'), stepEl = document.getElementById('piStepReadout'), streamEl = document.getElementById('piDigitsStream');
-    if (modeEl) modeEl.textContent = boundary === 'circle' ? dict.pi_circle_lbl : dict.pi_cube_lbl;
-    if (stepEl) stepEl.textContent = `STEP #${String(stepIndex).padStart(4, '0')} • DIGIT: ${d} • θ = ${d * 36}° • ${SPEED_LEVELS[speedIdx].label}`;
-    if (streamEl) {
-      const start = Math.max(0, stepIndex - 5), end = Math.min(str.length, stepIndex + 14);
-      let html = '';
-      for (let i = start; i < end; i++) {
-        const ch = i === 0 ? `${str[i]}.` : str[i];
-        html += i === stepIndex ? `<span class="pi-d-curr">${ch}</span>` : (i < stepIndex ? `<span class="pi-d-past">${ch}</span>` : `<span class="pi-d-next">${ch}</span>`);
+    const geo = new THREE.DodecahedronGeometry(radius, 0);
+    const pos = geo.attributes.position;
+    const planes = [];
+    const v0 = new THREE.Vector3(), v1 = new THREE.Vector3(), v2 = new THREE.Vector3();
+    const e1 = new THREE.Vector3(), e2 = new THREE.Vector3(), n = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i += 3) {
+      v0.fromBufferAttribute(pos, i);
+      v1.fromBufferAttribute(pos, i + 1);
+      v2.fromBufferAttribute(pos, i + 2);
+      e1.subVectors(v1, v0);
+      e2.subVectors(v2, v0);
+      n.crossVectors(e1, e2).normalize();
+      if (n.dot(v0) < 0) n.negate();
+      const d = n.dot(v0);
+      if (!planes.some(pl => pl.nx * n.x + pl.ny * n.y + pl.nz * n.z > 0.995)) {
+        planes.push({ nx: n.x, ny: n.y, nz: n.z, d });
       }
-      streamEl.innerHTML = html;
     }
+    geo.dispose();
+    return planes;
   }
 
-  function lerpRgb(c1, c2, t) {
-    return [Math.round(c1[0] + (c2[0] - c1[0]) * t), Math.round(c1[1] + (c2[1] - c1[1]) * t), Math.round(c1[2] + (c2[2] - c1[2]) * t)];
-  }
-  function samplePaletteColor(t, preset, isDark) {
-    const stops = preset === 'blueprint'
-      ? [[29, 78, 216], [0, 229, 255], [167, 139, 250], [244, 114, 182], [253, 224, 71]]
-      : (isDark
-          ? [[37, 99, 235], [56, 189, 248], [168, 85, 247], [244, 63, 94], [251, 191, 36]]
-          : [[30, 64, 175], [2, 132, 199], [13, 148, 136], [124, 58, 237], [217, 119, 6]]);
-    const scaled = Math.max(0, Math.min(1, t)) * (stops.length - 1), idx = Math.min(stops.length - 2, Math.floor(scaled));
-    return lerpRgb(stops[idx], stops[idx + 1], scaled - idx);
+  function getSpawnOrigin(shapeId) {
+    if (shapeId === 'torus') return { x: 0.74, y: 0, z: 0 };
+    return { x: 0, y: 0, z: 0 };
   }
 
-  function resize() {
-    const rect = container.getBoundingClientRect();
-    if (rect.width <= 0 || rect.height <= 0) return false;
-    dpr = Math.min(window.devicePixelRatio || 1, 2); w = rect.width; h = rect.height;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    return true;
+  function computeNextTarget(from, digit) {
+    if (!isShape3D()) {
+      const theta = (digit / 10) * Math.PI * 2 - Math.PI / 2;
+      const stepLen = 0.082;
+      let nx = from.x + Math.cos(theta) * stepLen;
+      let ny = from.y + Math.sin(theta) * stepLen;
+      const dist = Math.hypot(nx, ny);
+      const maxR = 0.90;
+      if (dist > maxR) {
+        const ang = Math.atan2(ny, nx);
+        nx = Math.cos(ang) * (maxR - (dist - maxR) * 0.65);
+        ny = Math.sin(ang) * (maxR - (dist - maxR) * 0.65);
+      }
+      return { pos: { x: nx, y: ny, z: 0 }, hit: null };
+    }
+
+    const dir = DIRS_3D[digit];
+    const stepLen = boundary === 'torus' ? 0.125 : 0.175;
+    let nx = from.x + dir.x * stepLen;
+    let ny = from.y + dir.y * stepLen;
+    let nz = from.z + dir.z * stepLen;
+    let hit = null;
+
+    if (boundary === 'cube' || boundary === 'tesseract') {
+      const H = boundary === 'tesseract' ? 0.84 : 0.78;
+      if (Math.abs(nx) > H) {
+        const s = nx > 0 ? 1 : -1;
+        hit = { x: s * H, y: Math.max(-H, Math.min(H, ny)), z: Math.max(-H, Math.min(H, nz)), nx: -s, ny: 0, nz: 0 };
+        nx = s * Math.max(-H, 2 * H - Math.abs(nx));
+      }
+      if (Math.abs(ny) > H) {
+        const s = ny > 0 ? 1 : -1;
+        hit = { x: Math.max(-H, Math.min(H, nx)), y: s * H, z: Math.max(-H, Math.min(H, nz)), nx: 0, ny: -s, nz: 0 };
+        ny = s * Math.max(-H, 2 * H - Math.abs(ny));
+      }
+      if (Math.abs(nz) > H) {
+        const s = nz > 0 ? 1 : -1;
+        hit = { x: Math.max(-H, Math.min(H, nx)), y: Math.max(-H, Math.min(H, ny)), z: s * H, nx: 0, ny: 0, nz: -s };
+        nz = s * Math.max(-H, 2 * H - Math.abs(nz));
+      }
+      nx = Math.max(-H, Math.min(H, nx));
+      ny = Math.max(-H, Math.min(H, ny));
+      nz = Math.max(-H, Math.min(H, nz));
+    } else if (boundary === 'sphere') {
+      const R = 0.88;
+      const dist = Math.hypot(nx, ny, nz);
+      if (dist > R) {
+        const ux = nx / dist, uy = ny / dist, uz = nz / dist;
+        hit = { x: ux * R, y: uy * R, z: uz * R, nx: -ux, ny: -uy, nz: -uz };
+        const rad = Math.max(0, 2 * R - dist);
+        nx = ux * rad; ny = uy * rad; nz = uz * rad;
+      }
+    } else if (boundary === 'octahedron') {
+      const L = 1.02;
+      for (let pass = 0; pass < 2; pass++) {
+        const l1 = Math.abs(nx) + Math.abs(ny) + Math.abs(nz);
+        if (l1 > L) {
+          const sx = nx >= 0 ? 1 : -1;
+          const sy = ny >= 0 ? 1 : -1;
+          const sz = nz >= 0 ? 1 : -1;
+          const invSqrt3 = 1 / Math.sqrt(3);
+          const unx = sx * invSqrt3, uny = sy * invSqrt3, unz = sz * invSqrt3;
+          const excess = (l1 - L) * invSqrt3;
+          if (!hit) {
+            const hx = nx - unx * excess, hy = ny - uny * excess, hz = nz - unz * excess;
+            hit = { x: hx, y: hy, z: hz, nx: -unx, ny: -uny, nz: -unz };
+          }
+          const push = pass === 0 ? 1.78 * excess : 1.02 * excess;
+          nx -= unx * push; ny -= uny * push; nz -= unz * push;
+        }
+      }
+      const l1End = Math.abs(nx) + Math.abs(ny) + Math.abs(nz);
+      if (l1End > L) {
+        const f = L / l1End;
+        nx *= f; ny *= f; nz *= f;
+      }
+    } else if (boundary === 'dodecahedron') {
+      if (!dodecaPlanes) dodecaPlanes = buildDodecaPlanes(0.94);
+      for (let pass = 0; pass < 2; pass++) {
+        for (let i = 0; i < dodecaPlanes.length; i++) {
+          const pl = dodecaPlanes[i];
+          const proj = nx * pl.nx + ny * pl.ny + nz * pl.nz;
+          if (proj > pl.d) {
+            const excess = proj - pl.d;
+            if (!hit) {
+              hit = {
+                x: nx - pl.nx * excess, y: ny - pl.ny * excess, z: nz - pl.nz * excess,
+                nx: -pl.nx, ny: -pl.ny, nz: -pl.nz
+              };
+            }
+            const push = pass === 0 ? 1.82 * excess : 1.02 * excess;
+            nx -= pl.nx * push; ny -= pl.ny * push; nz -= pl.nz * push;
+          }
+        }
+      }
+    } else if (boundary === 'torus') {
+      const R0 = 0.74;
+      const r0 = 0.34;
+      const rho = Math.hypot(nx, nz);
+      const cx = rho > 1e-5 ? (nx / rho) * R0 : R0;
+      const cz = rho > 1e-5 ? (nz / rho) * R0 : 0;
+      const dx = nx - cx, dy = ny, dz = nz - cz;
+      const dTube = Math.hypot(dx, dy, dz);
+      if (dTube > r0) {
+        const ux = dx / dTube, uy = dy / dTube, uz = dz / dTube;
+        hit = { x: cx + ux * r0, y: uy * r0, z: cz + uz * r0, nx: -ux, ny: -uy, nz: -uz };
+        const rad = Math.max(0, 2 * r0 - dTube);
+        nx = cx + ux * rad; ny = uy * rad; nz = cz + uz * rad;
+      }
+    } else if (boundary === 'cylinder') {
+      const R = 0.68;
+      const H = 0.82;
+      const rho = Math.hypot(nx, nz);
+      if (rho > R) {
+        const ux = nx / rho, uz = nz / rho;
+        hit = { x: ux * R, y: Math.max(-H, Math.min(H, ny)), z: uz * R, nx: -ux, ny: 0, nz: -uz };
+        const rad = Math.max(0, 2 * R - rho);
+        nx = ux * rad; nz = uz * rad;
+      }
+      if (Math.abs(ny) > H) {
+        const s = ny > 0 ? 1 : -1;
+        hit = { x: nx, y: s * H, z: nz, nx: 0, ny: -s, nz: 0 };
+        ny = s * Math.max(-H, 2 * H - Math.abs(ny));
+      }
+    }
+
+    return { pos: { x: nx, y: ny, z: nz }, hit };
   }
 
-  function draw() {
-    if (!w || !h) { if (!resize()) return; }
-    ctx.clearRect(0, 0, w, h);
-    const cx = w * 0.5, cy = h * 0.48, R = Math.min(w, h) * 0.36;
+  function getActivePalette() {
     const fxSt = document.documentElement.getAttribute('data-fx-style');
     const preset = (fxSt && fxSt !== 'none') ? fxSt : (document.documentElement.getAttribute('data-style-theme') || 'blueprint');
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
     const isBp = preset === 'blueprint' || preset === 'quantum';
 
-    const rimColor = isBp ? 'rgba(0, 229, 255, 0.78)' : (isDark ? 'rgba(243, 198, 95, 0.78)' : 'rgba(15, 23, 42, 0.45)');
-    const gridColor = isBp ? 'rgba(0, 229, 255, 0.14)' : (isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)');
-    const lblColor = isBp ? 'rgba(186, 230, 253, 0.70)' : (isDark ? 'rgba(203, 213, 225, 0.65)' : 'rgba(51, 65, 85, 0.68)');
-    const activeAccent = isBp ? '#fde047' : (isDark ? '#f3c65f' : '#c6770a');
-    const str = ensurePiDigits(), activeDigit = parseInt(str[stepIndex] || '3', 10);
-
-    ctx.save(); ctx.translate(cx, cy);
-    if (boundary === 'circle') {
-      [0.25, 0.5, 0.75, 1.0].forEach((mult, idx) => {
-        ctx.beginPath(); ctx.arc(0, 0, R * mult, 0, Math.PI * 2);
-        ctx.strokeStyle = idx === 3 ? rimColor : gridColor; ctx.lineWidth = idx === 3 ? 1.8 : 1; ctx.stroke();
-      });
-      ctx.font = '700 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (let d = 0; d < 10; d++) {
-        const ang = (d / 10) * Math.PI * 2 - Math.PI / 2, isCurr = d === activeDigit;
-        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(Math.cos(ang) * R, Math.sin(ang) * R);
-        ctx.strokeStyle = isCurr ? (isBp ? 'rgba(253,224,71,0.36)' : 'rgba(245,158,11,0.35)') : gridColor;
-        ctx.lineWidth = isCurr ? 1.4 : 0.9; ctx.stroke();
-        ctx.fillStyle = isCurr ? activeAccent : lblColor;
-        ctx.fillText(String(d), Math.cos(ang) * (R + 15), Math.sin(ang) * (R + 15));
-      }
+    let stopsHex;
+    if (isBp) {
+      stopsHex = [0x1d4ed8, 0x00e5ff, 0x818cf8, 0xf472b6, 0xfde047];
+    } else if (preset === 'matrix') {
+      stopsHex = [0x064e3b, 0x059669, 0x10b981, 0x2bff6e, 0xe8ff6a];
+    } else if (preset === 'synth') {
+      stopsHex = [0x6d28d9, 0x22e8ff, 0xf472b6, 0xff2ec4, 0xffd23f];
+    } else if (preset === 'botanical') {
+      stopsHex = [0x14532d, 0x0f766e, 0x0284c7, 0xb58932, 0xd97706];
+    } else if (preset === 'champagne') {
+      stopsHex = [0x4a2c18, 0x7c2d12, 0xb45309, 0xc98b55, 0x9b5e2e];
+    } else if (isDark) {
+      stopsHex = [0x1d4ed8, 0x38bdf8, 0xa855f7, 0xf43f5e, 0xfbbf24];
     } else {
-      const half = R * 0.88, cells = 10, cellStep = (half * 2) / cells;
-      ctx.strokeStyle = gridColor; ctx.lineWidth = 1;
-      for (let i = 0; i <= cells; i++) {
-        const p = -half + i * cellStep;
-        ctx.beginPath(); ctx.moveTo(p, -half); ctx.lineTo(p, half); ctx.stroke();
-        ctx.beginPath(); ctx.moveTo(-half, p); ctx.lineTo(half, p); ctx.stroke();
-      }
-      const off = 15;
-      ctx.strokeStyle = isBp ? 'rgba(0, 229, 255, 0.25)' : 'rgba(217, 155, 38, 0.24)';
-      ctx.strokeRect(-half + off, -half - off, half * 2, half * 2);
-      [[-half, -half], [half, -half], [-half, half], [half, half]].forEach(([bx, by]) => {
-        ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + off, by - off); ctx.stroke();
-      });
-      ctx.strokeStyle = rimColor; ctx.lineWidth = 1.8; ctx.strokeRect(-half, -half, half * 2, half * 2);
-      ctx.font = '700 10.5px "JetBrains Mono", monospace'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      for (let d = 0; d < 10; d++) {
-        const ang = (d / 10) * Math.PI * 2 - Math.PI / 2;
-        ctx.fillStyle = d === activeDigit ? activeAccent : lblColor;
-        ctx.fillText(String(d), Math.cos(ang) * (half + 16), Math.sin(ang) * (half + 16));
-      }
+      stopsHex = [0x1e3a8a, 0x0284c7, 0x0d9488, 0x6d28d9, 0xc6770a];
     }
 
-    const tipX = currX + (nextX - currX) * segProgress, tipY = currY + (nextY - currY) * segProgress, totalSegs = points.length;
-    ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-    for (let i = 1; i < totalSegs; i++) {
-      const p0 = points[i - 1], p1 = points[i], prog = i / Math.max(1, totalSegs);
-      const [r, gCol, b] = samplePaletteColor(prog, isBp ? 'blueprint' : preset, isDark);
-      ctx.beginPath(); ctx.moveTo(p0.x * R, p0.y * R); ctx.lineTo(p1.x * R, p1.y * R);
-      ctx.strokeStyle = `rgba(${r}, ${gCol}, ${b}, ${0.20 + prog * 0.80})`; ctx.lineWidth = 1.4 + prog * 1.8; ctx.stroke();
-      if (i >= totalSegs - 16) {
-        ctx.beginPath(); ctx.arc(p1.x * R, p1.y * R, 1.8 + prog * 1.1, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${r}, ${gCol}, ${b}, ${0.55 + prog * 0.45})`; ctx.fill();
-      }
-    }
-    if (points.length >= 1) {
-      const lastPt = points[points.length - 1];
-      ctx.beginPath(); ctx.moveTo(lastPt.x * R, lastPt.y * R); ctx.lineTo(tipX * R, tipY * R);
-      ctx.strokeStyle = activeAccent; ctx.lineWidth = 3.1; ctx.stroke();
-    }
-    ctx.beginPath(); ctx.arc(0, 0, 3.8, 0, Math.PI * 2); ctx.fillStyle = rimColor; ctx.fill();
+    const stopsRgb = stopsHex.map(hex => [(hex >> 16) & 255, (hex >> 8) & 255, hex & 255]);
+    const cageHex = isBp ? 0x00e5ff : (preset === 'matrix' ? 0x2bff6e : (preset === 'synth' ? 0xff2ec4 : (preset === 'botanical' ? 0x174e3b : (preset === 'champagne' ? 0x7a411a : (isDark ? 0xd4a024 : 0x1e3a5f)))));
+    const cageSecHex = isBp ? 0xfde047 : (preset === 'botanical' ? 0xb58932 : (preset === 'champagne' ? 0xc98b55 : (isDark ? 0x38bdf8 : 0x0284c7)));
+    const activeHex = isBp ? 0xfde047 : (preset === 'matrix' ? 0x2bff6e : (preset === 'botanical' ? 0xb58932 : (isDark ? 0xf3c65f : 0xc6770a)));
 
-    const hx = tipX * R, hy = tipY * R, halo = ctx.createRadialGradient(hx, hy, 1, hx, hy, 22);
-    halo.addColorStop(0, isBp ? 'rgba(0, 229, 255, 0.72)' : 'rgba(251, 191, 36, 0.68)');
-    halo.addColorStop(1, 'rgba(0, 229, 255, 0)');
-    ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(hx, hy, 22, 0, Math.PI * 2); ctx.fill();
-    ctx.beginPath(); ctx.arc(hx, hy, 5, 0, Math.PI * 2); ctx.fillStyle = '#ffffff'; ctx.fill();
-    ctx.lineWidth = 2.2; ctx.strokeStyle = activeAccent; ctx.stroke();
-    ctx.font = '700 11px "JetBrains Mono", monospace'; ctx.fillStyle = activeAccent;
-    ctx.fillText(`[${activeDigit}]`, hx + 15, hy - 11);
-    ctx.restore();
+    return { preset, isDark, isBp, stopsHex, stopsRgb, cageHex, cageSecHex, activeHex };
   }
 
-  function shouldRun() { return isActiveViz && isHomeActive && isInViewport && !paused && !document.hidden; }
-  function stopLoop() { if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; } lastTs = null; }
-  function syncLoop() { if (shouldRun()) { if (rafId === null) { lastTs = null; rafId = requestAnimationFrame(tick); } } else stopLoop(); }
+  function makeCircleLoopGeo(radius, segs = 96, plane = 'xz') {
+    const pts = [];
+    for (let i = 0; i < segs; i++) {
+      const a = (i / segs) * Math.PI * 2;
+      const c = Math.cos(a) * radius;
+      const s = Math.sin(a) * radius;
+      if (plane === 'xz') pts.push(c, 0, s);
+      else if (plane === 'xy') pts.push(c, s, 0);
+      else pts.push(0, c, s);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(pts, 3));
+    return geo;
+  }
+
+  function createGlowTexture() {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const cx = c.getContext('2d');
+    const g = cx.createRadialGradient(64, 64, 2, 64, 64, 62);
+    g.addColorStop(0.0, 'rgba(255,255,255,1.0)');
+    g.addColorStop(0.18, 'rgba(255,255,255,0.62)');
+    g.addColorStop(0.45, 'rgba(255,255,255,0.14)');
+    g.addColorStop(1.0, 'rgba(255,255,255,0.0)');
+    cx.fillStyle = g;
+    cx.fillRect(0, 0, 128, 128);
+    const tex = new THREE.CanvasTexture(c);
+    if ('colorSpace' in tex && THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
+    return tex;
+  }
+
+  function create3DRibbon(maxVerts) {
+    const positions = new Float32Array(maxVerts * 2 * 3);
+    const uvs = new Float32Array(maxVerts * 2 * 2);
+    const progress = new Float32Array(maxVerts * 2);
+    const indices = new Uint16Array((maxVerts - 1) * 6);
+
+    for (let i = 0; i < maxVerts - 1; i++) {
+      const v0 = i * 2, v1 = v0 + 1, v2 = v0 + 2, v3 = v0 + 3;
+      const idx = i * 6;
+      indices[idx] = v0; indices[idx + 1] = v1; indices[idx + 2] = v2;
+      indices[idx + 3] = v1; indices[idx + 4] = v3; indices[idx + 5] = v2;
+    }
+
+    const geometry = new THREE.BufferGeometry();
+    const posAttr = new THREE.BufferAttribute(positions, 3);
+    const uvAttr = new THREE.BufferAttribute(uvs, 2);
+    const progAttr = new THREE.BufferAttribute(progress, 1);
+    posAttr.setUsage(THREE.DynamicDrawUsage);
+    uvAttr.setUsage(THREE.DynamicDrawUsage);
+    progAttr.setUsage(THREE.DynamicDrawUsage);
+
+    geometry.setAttribute('position', posAttr);
+    geometry.setAttribute('uv', uvAttr);
+    geometry.setAttribute('aProgress', progAttr);
+    geometry.setIndex(new THREE.BufferAttribute(indices, 1));
+    geometry.setDrawRange(0, 0);
+
+    const material = new THREE.ShaderMaterial({
+      uniforms: {
+        uStop0: { value: new THREE.Color(0x1d4ed8) },
+        uStop1: { value: new THREE.Color(0x00e5ff) },
+        uStop2: { value: new THREE.Color(0x818cf8) },
+        uStop3: { value: new THREE.Color(0xf472b6) },
+        uStop4: { value: new THREE.Color(0xfde047) },
+        uOpacity: { value: 0.92 },
+        uGlowMix: { value: 0.85 }
+      },
+      vertexShader: `
+        attribute float aProgress;
+        varying vec2 vUv;
+        varying float vProgress;
+        void main() {
+          vUv = uv;
+          vProgress = aProgress;
+          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uStop0;
+        uniform vec3 uStop1;
+        uniform vec3 uStop2;
+        uniform vec3 uStop3;
+        uniform vec3 uStop4;
+        uniform float uOpacity;
+        uniform float uGlowMix;
+        varying vec2 vUv;
+        varying float vProgress;
+
+        vec3 sample5(float t) {
+          float c = clamp(t, 0.0, 1.0) * 4.0;
+          if (c < 1.0) return mix(uStop0, uStop1, c);
+          if (c < 2.0) return mix(uStop1, uStop2, c - 1.0);
+          if (c < 3.0) return mix(uStop2, uStop3, c - 2.0);
+          return mix(uStop3, uStop4, c - 3.0);
+        }
+
+        void main() {
+          float dist = abs(vUv.x - 0.5) * 2.0;
+          float edgeFade = smoothstep(1.0, 0.14, dist);
+          float core = exp(-dist * dist * 8.0);
+          float aura = pow(max(0.0, 1.0 - dist), 2.2);
+
+          vec3 baseCol = sample5(vProgress);
+          vec3 hotCore = mix(baseCol, vec3(1.0), 0.72 * core * vProgress);
+          vec3 finalCol = mix(baseCol, hotCore, uGlowMix);
+
+          float tailFade = 0.08 + 0.92 * pow(clamp(vProgress, 0.0, 1.0), 1.35);
+          float alpha = tailFade * (aura * 0.42 + core * 0.94) * edgeFade * uOpacity;
+
+          if (alpha < 0.004) discard;
+          gl_FragColor = vec4(finalCol, alpha);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide
+    });
+
+    const mesh = new THREE.Mesh(geometry, material);
+    mesh.frustumCulled = false;
+    return { mesh, geometry, material, posAttr, uvAttr, progAttr, positions, uvs, progress, maxVerts };
+  }
+
+  function createCoreFilament(maxVerts) {
+    const pos = new Float32Array(maxVerts * 3);
+    const col = new Float32Array(maxVerts * 4);
+    const geo = new THREE.BufferGeometry();
+    const posAttr = new THREE.BufferAttribute(pos, 3);
+    const colAttr = new THREE.BufferAttribute(col, 4);
+    posAttr.setUsage(THREE.DynamicDrawUsage);
+    colAttr.setUsage(THREE.DynamicDrawUsage);
+    geo.setAttribute('position', posAttr);
+    geo.setAttribute('color', colAttr);
+    geo.setDrawRange(0, 0);
+
+    const mat = new THREE.LineBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      depthWrite: false
+    });
+    const line = new THREE.Line(geo, mat);
+    line.frustumCulled = false;
+    return { line, geo, mat, posAttr, colAttr, pos, col, maxVerts };
+  }
+
+  function createVertexConstellation(maxPts) {
+    const pos = new Float32Array(maxPts * 3);
+    const prog = new Float32Array(maxPts);
+    const geo = new THREE.BufferGeometry();
+    const posAttr = new THREE.BufferAttribute(pos, 3);
+    const progAttr = new THREE.BufferAttribute(prog, 1);
+    posAttr.setUsage(THREE.DynamicDrawUsage);
+    progAttr.setUsage(THREE.DynamicDrawUsage);
+    geo.setAttribute('position', posAttr);
+    geo.setAttribute('aProg', progAttr);
+    geo.setDrawRange(0, 0);
+
+    const mat = new THREE.ShaderMaterial({
+      uniforms: {
+        uColTail: { value: new THREE.Color(0x38bdf8) },
+        uColHead: { value: new THREE.Color(0xfde047) },
+        uOpacity: { value: 0.72 }
+      },
+      vertexShader: `
+        attribute float aProg;
+        varying float vProg;
+        void main() {
+          vProg = aProg;
+          vec4 mv = modelViewMatrix * vec4(position, 1.0);
+          gl_PointSize = (5.0 + 11.0 * pow(aProg, 2.2)) / max(1.0, -mv.z);
+          gl_Position = projectionMatrix * mv;
+        }
+      `,
+      fragmentShader: `
+        uniform vec3 uColTail;
+        uniform vec3 uColHead;
+        uniform float uOpacity;
+        varying float vProg;
+        void main() {
+          vec2 c = gl_PointCoord - vec2(0.5);
+          float d = length(c) * 2.0;
+          if (d > 1.0) discard;
+          float g = exp(-d * d * 5.0);
+          vec3 col = mix(uColTail, uColHead, vProg);
+          gl_FragColor = vec4(col, g * (0.15 + 0.85 * vProg) * uOpacity);
+        }
+      `,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending
+    });
+
+    const ptsMesh = new THREE.Points(geo, mat);
+    ptsMesh.frustumCulled = false;
+    return { ptsMesh, geo, mat, posAttr, progAttr, pos, prog, maxPts };
+  }
+
+  function disposeGroupChildren(grp) {
+    if (!grp) return;
+    while (grp.children.length > 0) {
+      const ch = grp.children.pop();
+      ch.traverse(obj => {
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) obj.material.forEach(m => m.dispose());
+          else obj.material.dispose();
+        }
+      });
+    }
+  }
+
+  function rebuildCage3D(shapeId) {
+    if (!cageGroup || typeof THREE === 'undefined') return;
+    disposeGroupChildren(cageGroup);
+    tesseractWire = null;
+    tesseractNodes = null;
+
+    const pal = getActivePalette();
+    const mainOp = pal.isDark ? 0.50 : 0.42;
+    const secOp = pal.isDark ? 0.20 : 0.16;
+    const accentOp = pal.isDark ? 0.85 : 0.78;
+
+    const edgeMat = new THREE.LineBasicMaterial({ color: pal.cageHex, transparent: true, opacity: mainOp });
+    const secMat = new THREE.LineBasicMaterial({ color: pal.cageSecHex, transparent: true, opacity: secOp });
+    const accentMat = new THREE.LineBasicMaterial({ color: pal.activeHex, transparent: true, opacity: accentOp });
+    const nodeMat = new THREE.MeshBasicMaterial({ color: pal.activeHex, transparent: true, opacity: 0.90 });
+
+    function addEdges(geo, mat) {
+      const eg = new THREE.EdgesGeometry(geo);
+      cageGroup.add(new THREE.LineSegments(eg, mat));
+      geo.dispose();
+    }
+
+    function addMicroNodes(coords, r = 0.015) {
+      const sg = new THREE.SphereGeometry(r, 10, 10);
+      const im = new THREE.InstancedMesh(sg, nodeMat, coords.length);
+      const dummy = new THREE.Object3D();
+      coords.forEach(([x, y, z], idx) => {
+        dummy.position.set(x, y, z);
+        dummy.updateMatrix();
+        im.setMatrixAt(idx, dummy.matrix);
+      });
+      im.instanceMatrix.needsUpdate = true;
+      cageGroup.add(im);
+    }
+
+    if (shapeId === 'cube') {
+      const H = 0.78;
+      addEdges(new THREE.BoxGeometry(H * 2, H * 2, H * 2), edgeMat);
+
+      const brPts = [];
+      const bLen = 0.15;
+      const corners = [];
+      for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+        const cx = sx * H, cy = sy * H, cz = sz * H;
+        corners.push([cx, cy, cz]);
+        brPts.push(cx, cy, cz, cx - sx * bLen, cy, cz);
+        brPts.push(cx, cy, cz, cx, cy - sy * bLen, cz);
+        brPts.push(cx, cy, cz, cx, cy, cz - sz * bLen);
+      }
+      const brGeo = new THREE.BufferGeometry();
+      brGeo.setAttribute('position', new THREE.Float32BufferAttribute(brPts, 3));
+      cageGroup.add(new THREE.LineSegments(brGeo, accentMat));
+
+      const eqRing = new THREE.LineLoop(makeCircleLoopGeo(H * 0.88, 96, 'xz'), secMat);
+      eqRing.position.y = -H;
+      cageGroup.add(eqRing);
+      addMicroNodes(corners, 0.014);
+
+    } else if (shapeId === 'tesseract') {
+      const H = 0.84;
+      addEdges(new THREE.BoxGeometry(H * 2, H * 2, H * 2), secMat);
+
+      const tessPos = new Float32Array(TESS_EDGES_4D.length * 2 * 3);
+      const tessGeo = new THREE.BufferGeometry();
+      tessGeo.setAttribute('position', new THREE.BufferAttribute(tessPos, 3));
+      tesseractWire = new THREE.LineSegments(tessGeo, accentMat);
+      cageGroup.add(tesseractWire);
+
+      const sg = new THREE.SphereGeometry(0.014, 10, 10);
+      tesseractNodes = new THREE.InstancedMesh(sg, nodeMat, 16);
+      cageGroup.add(tesseractNodes);
+
+    } else if (shapeId === 'sphere') {
+      const R = 0.88;
+      cageGroup.add(new THREE.LineLoop(makeCircleLoopGeo(R, 112, 'xz'), edgeMat));
+      cageGroup.add(new THREE.LineLoop(makeCircleLoopGeo(R, 112, 'xy'), edgeMat));
+      cageGroup.add(new THREE.LineLoop(makeCircleLoopGeo(R, 112, 'yz'), secMat));
+
+      const ecl = new THREE.LineLoop(makeCircleLoopGeo(R * 0.995, 112, 'xz'), accentMat);
+      ecl.rotation.set(0.55, 0, 0.35);
+      cageGroup.add(ecl);
+
+      [-0.5, 0.5].forEach(lat => {
+        const y = R * lat;
+        const rLat = Math.sqrt(R * R - y * y);
+        const latRing = new THREE.LineLoop(makeCircleLoopGeo(rLat, 72, 'xz'), secMat);
+        latRing.position.y = y;
+        cageGroup.add(latRing);
+      });
+
+      addMicroNodes([[R,0,0],[-R,0,0],[0,R,0],[0,-R,0],[0,0,R],[0,0,-R]], 0.016);
+
+    } else if (shapeId === 'octahedron') {
+      const R = 1.03;
+      addEdges(new THREE.OctahedronGeometry(R, 0), edgeMat);
+      const eq = new THREE.LineLoop(makeCircleLoopGeo(R * 0.52, 64, 'xz'), secMat);
+      cageGroup.add(eq);
+      addMicroNodes([[R,0,0],[-R,0,0],[0,R,0],[0,-R,0],[0,0,R],[0,0,-R]], 0.018);
+
+    } else if (shapeId === 'dodecahedron') {
+      const R = 0.94;
+      const dodGeo = new THREE.DodecahedronGeometry(R, 0);
+      const pos = dodGeo.attributes.position;
+      const uniq = [];
+      for (let i = 0; i < pos.count; i++) {
+        const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
+        if (!uniq.some(u => Math.hypot(u[0]-vx, u[1]-vy, u[2]-vz) < 0.01)) uniq.push([vx, vy, vz]);
+      }
+      addEdges(dodGeo, edgeMat);
+      addMicroNodes(uniq, 0.013);
+
+    } else if (shapeId === 'torus') {
+      const R0 = 0.74, r0 = 0.34;
+      for (let i = 0; i < 20; i++) {
+        const phi = (i / 20) * Math.PI * 2;
+        const hoop = new THREE.LineLoop(makeCircleLoopGeo(r0, 40, 'xy'), i % 5 === 0 ? accentMat : secMat);
+        hoop.position.set(Math.cos(phi) * R0, 0, Math.sin(phi) * R0);
+        hoop.rotation.y = -phi;
+        cageGroup.add(hoop);
+      }
+      [0, Math.PI * 0.5, Math.PI, Math.PI * 1.5].forEach((theta, idx) => {
+        const rRing = R0 + Math.cos(theta) * r0;
+        const yRing = Math.sin(theta) * r0;
+        const stream = new THREE.LineLoop(makeCircleLoopGeo(rRing, 112, 'xz'), idx % 2 === 0 ? edgeMat : secMat);
+        stream.position.y = yRing;
+        cageGroup.add(stream);
+      });
+
+    } else if (shapeId === 'cylinder') {
+      const R = 0.68, H = 0.82;
+      [H, -H].forEach(y => {
+        const rOuter = new THREE.LineLoop(makeCircleLoopGeo(R, 96, 'xz'), edgeMat);
+        rOuter.position.y = y;
+        const rInner = new THREE.LineLoop(makeCircleLoopGeo(R * 0.92, 96, 'xz'), secMat);
+        rInner.position.y = y;
+        cageGroup.add(rOuter, rInner);
+      });
+      const midRing = new THREE.LineLoop(makeCircleLoopGeo(R, 96, 'xz'), secMat);
+      cageGroup.add(midRing);
+
+      const ribPts = [];
+      const topBottomPins = [];
+      for (let i = 0; i < 8; i++) {
+        const a = (i / 8) * Math.PI * 2;
+        const x = Math.cos(a) * R, z = Math.sin(a) * R;
+        ribPts.push(x, -H, z, x, H, z);
+        if (i % 2 === 0) topBottomPins.push([x, H, z], [x, -H, z]);
+      }
+      const ribGeo = new THREE.BufferGeometry();
+      ribGeo.setAttribute('position', new THREE.Float32BufferAttribute(ribPts, 3));
+      cageGroup.add(new THREE.LineSegments(ribGeo, secMat));
+      addMicroNodes(topBottomPins, 0.015);
+    }
+  }
+
+  function apply3DTheme() {
+    if (!glInitDone || !scene3d) return;
+    const pal = getActivePalette();
+
+    if (ribbon3d) {
+      const u = ribbon3d.material.uniforms;
+      u.uStop0.value.setHex(pal.stopsHex[0]);
+      u.uStop1.value.setHex(pal.stopsHex[1]);
+      u.uStop2.value.setHex(pal.stopsHex[2]);
+      u.uStop3.value.setHex(pal.stopsHex[3]);
+      u.uStop4.value.setHex(pal.stopsHex[4]);
+      u.uOpacity.value = pal.isDark ? 0.92 : 0.86;
+      u.uGlowMix.value = pal.isDark ? 0.88 : 0.16;
+      const targetBlend = pal.isDark ? THREE.AdditiveBlending : THREE.NormalBlending;
+      if (ribbon3d.material.blending !== targetBlend) {
+        ribbon3d.material.blending = targetBlend;
+        ribbon3d.material.needsUpdate = true;
+      }
+    }
+
+    if (coreLine3d) {
+      coreLine3d.mat.opacity = pal.isDark ? 0.72 : 0.88;
+    }
+
+    if (nodePoints) {
+      nodePoints.mat.uniforms.uColTail.value.setHex(pal.stopsHex[1]);
+      nodePoints.mat.uniforms.uColHead.value.setHex(pal.stopsHex[4]);
+      nodePoints.mat.uniforms.uOpacity.value = pal.isDark ? 0.80 : 0.55;
+      const targetBlend = pal.isDark ? THREE.AdditiveBlending : THREE.NormalBlending;
+      if (nodePoints.mat.blending !== targetBlend) {
+        nodePoints.mat.blending = targetBlend;
+        nodePoints.mat.needsUpdate = true;
+      }
+    }
+
+    if (walkerCoreMat) walkerCoreMat.emissive.setHex(pal.activeHex);
+    if (walkerShellMat) walkerShellMat.color.setHex(pal.cageSecHex);
+    if (walkerHaloMat) {
+      walkerHaloMat.color.setHex(pal.activeHex);
+      walkerHaloMat.opacity = pal.isDark ? 0.62 : 0.28;
+    }
+    if (walkerLight) {
+      walkerLight.color.setHex(pal.activeHex);
+      walkerLight.intensity = pal.isDark ? 1.45 : 0.65;
+    }
+    if (aimLine) aimLine.material.color.setHex(pal.activeHex);
+
+    ripplePool.forEach(rp => {
+      rp.mat.color.setHex(pal.activeHex);
+    });
+
+    if (isShape3D()) rebuildCage3D(boundary);
+  }
+
+  function syncWebGLSize() {
+    if (!glInitDone || !renderer3d || !camera3d) return false;
+    const rect = container.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+    const nextDpr = Math.min(window.devicePixelRatio || 1, rect.width <= 768 ? 1.5 : 2);
+    if (Math.abs(rect.width - glW) > 0.5 || Math.abs(rect.height - glH) > 0.5 || nextDpr !== glDpr) {
+      glW = rect.width;
+      glH = rect.height;
+      glDpr = nextDpr;
+      renderer3d.setPixelRatio(glDpr);
+      renderer3d.setSize(glW, glH, false);
+      camera3d.aspect = glW / glH;
+      camera3d.updateProjectionMatrix();
+    }
+    return true;
+  }
+
+  function ensure3DInitialized() {
+    if (glInitDone || !webglAvailable || !canvas3d) return glInitDone;
+    try {
+      renderer3d = new THREE.WebGLRenderer({
+        canvas: canvas3d,
+        antialias: true,
+        alpha: true,
+        powerPreference: 'high-performance',
+        preserveDrawingBuffer: true
+      });
+    } catch (_) {
+      webglAvailable = false;
+      return false;
+    }
+
+    renderer3d.setClearColor(0x000000, 0);
+    if ('outputColorSpace' in renderer3d && THREE.SRGBColorSpace) {
+      renderer3d.outputColorSpace = THREE.SRGBColorSpace;
+    }
+
+    scene3d = new THREE.Scene();
+    camera3d = new THREE.PerspectiveCamera(36, 1, 0.1, 40);
+
+    const amb = new THREE.AmbientLight(0xffffff, 0.78);
+    const key = new THREE.DirectionalLight(0xfff4d6, 1.4);
+    key.position.set(3.5, 5.0, 4.5);
+    const rim = new THREE.DirectionalLight(0x38bdf8, 1.0);
+    rim.position.set(-4.0, -2.5, -3.5);
+    scene3d.add(amb, key, rim);
+
+    rootGroup = new THREE.Group();
+    scene3d.add(rootGroup);
+
+    cageGroup = new THREE.Group();
+    rootGroup.add(cageGroup);
+
+    glowTex3d = createGlowTexture();
+    ribbon3d = create3DRibbon(MAX_RIBBON_VERTS);
+    coreLine3d = createCoreFilament(MAX_RIBBON_VERTS);
+    nodePoints = createVertexConstellation(MAX_POINTS_3D + 2);
+    rootGroup.add(ribbon3d.mesh, coreLine3d.line, nodePoints.ptsMesh);
+
+    walkerGroup = new THREE.Group();
+    walkerCoreMat = new THREE.MeshStandardMaterial({
+      color: 0xffffff, emissive: 0xfde047, emissiveIntensity: 2.0, roughness: 0.15
+    });
+    walkerShellMat = new THREE.MeshPhysicalMaterial({
+      color: 0x38bdf8, transparent: true, opacity: 0.45, roughness: 0.08, metalness: 0.1, clearcoat: 1.0
+    });
+    const innerOrb = new THREE.Mesh(new THREE.SphereGeometry(0.028, 22, 22), walkerCoreMat);
+    const outerOrb = new THREE.Mesh(new THREE.SphereGeometry(0.048, 24, 24), walkerShellMat);
+    walkerGyro = new THREE.LineLoop(
+      makeCircleLoopGeo(0.070, 48, 'xz'),
+      new THREE.LineBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.65 })
+    );
+    walkerGyro.rotation.x = 0.68;
+
+    walkerHaloMat = new THREE.SpriteMaterial({
+      map: glowTex3d, color: 0xfde047, transparent: true, opacity: 0.62, blending: THREE.AdditiveBlending, depthWrite: false
+    });
+    const haloSprite = new THREE.Sprite(walkerHaloMat);
+    haloSprite.scale.set(0.28, 0.28, 1);
+    walkerLight = new THREE.PointLight(0xfde047, 1.45, 2.8, 1.8);
+    walkerGroup.add(innerOrb, outerOrb, walkerGyro, haloSprite, walkerLight);
+    rootGroup.add(walkerGroup);
+
+    const aimGeo = new THREE.BufferGeometry();
+    aimGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(6), 3));
+    aimLine = new THREE.Line(aimGeo, new THREE.LineBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0.55 }));
+    rootGroup.add(aimLine);
+
+    const rLoopGeo = makeCircleLoopGeo(0.036, 48, 'xy');
+    for (let i = 0; i < 14; i++) {
+      const rMat = new THREE.LineBasicMaterial({ color: 0xfde047, transparent: true, opacity: 0 });
+      const rLoop = new THREE.LineLoop(rLoopGeo, rMat);
+      rLoop.visible = false;
+      rootGroup.add(rLoop);
+      ripplePool.push({ mesh: rLoop, mat: rMat, age: 1, active: false });
+    }
+
+    canvas3d.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      glCtxLost = true;
+      stopLoop();
+    });
+    canvas3d.addEventListener('webglcontextrestored', () => {
+      glCtxLost = false;
+      glW = 0; glH = 0;
+      apply3DTheme();
+      syncWebGLSize();
+      draw(0);
+      syncLoop();
+    });
+
+    canvas3d.addEventListener('pointerdown', (e) => {
+      if (!isActiveViz || !isShape3D()) return;
+      if (e.button === 0 || e.pointerType === 'touch') {
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        if (e.pointerType === 'touch') {
+          touchIntentPending = true;
+        } else {
+          isOrbiting = true;
+          if (!userOrbited) {
+            targetAz = currentAz;
+            targetPol = currentPol;
+            userOrbited = true;
+            updateCamBtnState();
+          }
+          try { canvas3d.setPointerCapture(e.pointerId); } catch (_) {}
+          canvas3d.classList.add('is-orbiting');
+          settleFrames = Math.max(settleFrames, 24);
+          syncLoop();
+        }
+      }
+    });
+
+    window.addEventListener('pointermove', (e) => {
+      if (!isActiveViz || !isShape3D() || (!isOrbiting && !touchIntentPending)) return;
+      if (touchIntentPending) {
+        const adx = Math.abs(e.clientX - lastPtrX);
+        const ady = Math.abs(e.clientY - lastPtrY);
+        if (adx < 8 && ady < 8) return;
+        touchIntentPending = false;
+        if (adx >= ady) {
+          isOrbiting = true;
+          if (!userOrbited) {
+            targetAz = currentAz;
+            targetPol = currentPol;
+            userOrbited = true;
+            updateCamBtnState();
+          }
+          canvas3d.classList.add('is-orbiting');
+        } else {
+          return;
+        }
+      }
+      if (isOrbiting) {
+        const dx = e.clientX - lastPtrX;
+        const dy = e.clientY - lastPtrY;
+        lastPtrX = e.clientX;
+        lastPtrY = e.clientY;
+        targetAz -= dx * 0.009;
+        targetPol = Math.max(0.28, Math.min(Math.PI - 0.28, targetPol - dy * 0.007));
+        settleFrames = Math.max(settleFrames, 30);
+        syncLoop();
+      }
+    });
+
+    const endOrbit = (e) => {
+      touchIntentPending = false;
+      if (isOrbiting) {
+        isOrbiting = false;
+        canvas3d.classList.remove('is-orbiting');
+        try { canvas3d.releasePointerCapture(e.pointerId); } catch (_) {}
+        settleFrames = Math.max(settleFrames, 24);
+      }
+    };
+    window.addEventListener('pointerup', endOrbit);
+    window.addEventListener('pointercancel', endOrbit);
+    canvas3d.addEventListener('dblclick', recenterCamera);
+    canvas3d.addEventListener('wheel', (e) => {
+      if (!isActiveViz || !isShape3D()) return;
+      e.preventDefault();
+      zoomMult = Math.max(0.65, Math.min(1.75, zoomMult + e.deltaY * 0.001));
+      settleFrames = Math.max(settleFrames, 20);
+      syncLoop();
+    }, { passive: false });
+
+    glInitDone = true;
+    // Immediately synchronize WebGL size & aspect on first initialization (prevents 300x150 blur!)
+    syncWebGLSize();
+    apply3DTheme();
+    return true;
+  }
+
+  function spawnRipple(hit) {
+    if (!glInitDone || !hit || !ripplePool.length) return;
+    const item = ripplePool[rippleCursor % ripplePool.length];
+    rippleCursor++;
+    item.active = true;
+    item.age = 0;
+    item.mesh.visible = true;
+    item.mesh.position.set(
+      hit.x + hit.nx * 0.006,
+      hit.y + hit.ny * 0.006,
+      hit.z + hit.nz * 0.006
+    );
+    TMP_V1.set(hit.nx, hit.ny, hit.nz).normalize();
+    item.mesh.quaternion.setFromUnitVectors(TMP_Z, TMP_V1);
+    item.mesh.scale.setScalar(1);
+    item.mat.opacity = 0.72;
+  }
+
+  function buildChamferedPath(settledPoints, tipX, tipY, tipZ) {
+    const rawCount = Math.min(settledPoints.length, MAX_POINTS_3D);
+    chamferedBuf.length = 0;
+    if (rawCount === 0) return chamferedBuf;
+
+    const getRaw = (i) => (i < rawCount ? settledPoints[i] : { x: tipX, y: tipY, z: tipZ });
+    const totalRaw = rawCount + 1;
+
+    chamferedBuf.push(getRaw(0));
+    for (let i = 1; i < totalRaw - 1; i++) {
+      const pPrev = getRaw(i - 1);
+      const pCurr = getRaw(i);
+      const pNext = getRaw(i + 1);
+      const d1 = Math.hypot(pCurr.x - pPrev.x, pCurr.y - pPrev.y, pCurr.z - pPrev.z);
+      const d2 = Math.hypot(pNext.x - pCurr.x, pNext.y - pCurr.y, pNext.z - pCurr.z);
+      if (d1 > 0.02 && d2 > 0.02) {
+        const f = 0.18;
+        chamferedBuf.push({
+          x: pCurr.x + (pPrev.x - pCurr.x) * f,
+          y: pCurr.y + (pPrev.y - pCurr.y) * f,
+          z: pCurr.z + (pPrev.z - pCurr.z) * f
+        });
+        chamferedBuf.push({
+          x: pPrev.x * 0.07 + pCurr.x * 0.86 + pNext.x * 0.07,
+          y: pPrev.y * 0.07 + pCurr.y * 0.86 + pNext.y * 0.07,
+          z: pPrev.z * 0.07 + pCurr.z * 0.86 + pNext.z * 0.07
+        });
+        chamferedBuf.push({
+          x: pCurr.x + (pNext.x - pCurr.x) * f,
+          y: pCurr.y + (pNext.y - pCurr.y) * f,
+          z: pCurr.z + (pNext.z - pCurr.z) * f
+        });
+      } else {
+        chamferedBuf.push(pCurr);
+      }
+    }
+    chamferedBuf.push(getRaw(totalRaw - 1));
+    return chamferedBuf;
+  }
+
+  function update3DPathGeometry(tipX, tipY, tipZ) {
+    if (!ribbon3d || !coreLine3d || !nodePoints) return;
+    const path = buildChamferedPath(points, tipX, tipY, tipZ);
+    const total = Math.min(path.length, MAX_RIBBON_VERTS);
+
+    if (total < 2) {
+      ribbon3d.geometry.setDrawRange(0, 0);
+      coreLine3d.geo.setDrawRange(0, 0);
+      nodePoints.geo.setDrawRange(0, 0);
+      return;
+    }
+
+    const pal = getActivePalette();
+    const camPos = camera3d.position;
+    const { positions, uvs, progress } = ribbon3d;
+    const lPos = coreLine3d.pos;
+    const lCol = coreLine3d.col;
+
+    for (let i = 0; i < total; i++) {
+      const p = path[i];
+      const pPrev = path[i > 0 ? i - 1 : 0];
+      const pNext = path[i < total - 1 ? i + 1 : total - 1];
+
+      let tx = pNext.x - pPrev.x, ty = pNext.y - pPrev.y, tz = pNext.z - pPrev.z;
+      const tLen = Math.hypot(tx, ty, tz);
+      if (tLen > 1e-6) { tx /= tLen; ty /= tLen; tz /= tLen; }
+      else { tx = 1; ty = 0; tz = 0; }
+
+      let vx = camPos.x - p.x, vy = camPos.y - p.y, vz = camPos.z - p.z;
+      const vLen = Math.hypot(vx, vy, vz) || 1;
+      vx /= vLen; vy /= vLen; vz /= vLen;
+
+      let sx = ty * vz - tz * vy, sy = tz * vx - tx * vz, sz = tx * vy - ty * vx;
+      const sLen = Math.hypot(sx, sy, sz);
+      if (sLen > 1e-5) { sx /= sLen; sy /= sLen; sz /= sLen; }
+      else { sx = 0; sy = 1; sz = 0; }
+
+      const u = i / (total - 1);
+      const hw = 0.0042 + 0.0098 * Math.pow(u, 0.85);
+
+      const vIdx = i * 6;
+      positions[vIdx]     = p.x - sx * hw; positions[vIdx + 1] = p.y - sy * hw; positions[vIdx + 2] = p.z - sz * hw;
+      positions[vIdx + 3] = p.x + sx * hw; positions[vIdx + 4] = p.y + sy * hw; positions[vIdx + 5] = p.z + sz * hw;
+
+      const uIdx = i * 4;
+      uvs[uIdx] = 0; uvs[uIdx + 1] = u; uvs[uIdx + 2] = 1; uvs[uIdx + 3] = u;
+
+      const pIdx = i * 2;
+      progress[pIdx] = u; progress[pIdx + 1] = u;
+
+      const lIdx = i * 3;
+      lPos[lIdx] = p.x; lPos[lIdx + 1] = p.y; lPos[lIdx + 2] = p.z;
+
+      const [r, gC, b] = samplePaletteRgb(u, pal);
+      const cIdx = i * 4;
+      lCol[cIdx]     = r / 255;
+      lCol[cIdx + 1] = gC / 255;
+      lCol[cIdx + 2] = b / 255;
+      lCol[cIdx + 3] = 0.12 + 0.88 * Math.pow(u, 1.1);
+    }
+
+    ribbon3d.posAttr.needsUpdate = true;
+    ribbon3d.uvAttr.needsUpdate = true;
+    ribbon3d.progAttr.needsUpdate = true;
+    ribbon3d.geometry.setDrawRange(0, (total - 1) * 6);
+
+    coreLine3d.posAttr.needsUpdate = true;
+    coreLine3d.colAttr.needsUpdate = true;
+    coreLine3d.geo.setDrawRange(0, total);
+
+    const nCount = Math.min(points.length, MAX_POINTS_3D);
+    const nPos = nodePoints.pos;
+    const nProg = nodePoints.prog;
+    for (let i = 0; i < nCount; i++) {
+      const pt = points[i];
+      nPos[i * 3] = pt.x; nPos[i * 3 + 1] = pt.y; nPos[i * 3 + 2] = pt.z;
+      nProg[i] = i / Math.max(1, nCount - 1);
+    }
+    nodePoints.posAttr.needsUpdate = true;
+    nodePoints.progAttr.needsUpdate = true;
+    nodePoints.geo.setDrawRange(0, nCount);
+  }
+
+  function draw3D(dtReal = 0) {
+    if (!ensure3DInitialized() || glCtxLost) {
+      draw3DFallbackOn2D(dtReal);
+      return;
+    }
+    if (!syncWebGLSize()) return;
+
+    const aspect = glW / glH;
+    const dist = (5.45 * zoomMult) / Math.min(1, aspect * 0.88);
+
+    let goalAz = targetAz;
+    let goalPol = targetPol;
+    if (!userOrbited && !isOrbiting) {
+      if (!paused && dtReal > 0) autoAz += dtReal * AUTO_ROT_SPEED;
+      goalAz = autoAz;
+      goalPol = HERO_POL + Math.sin(elapsed3D * 0.32) * 0.08;
+    }
+    const camAlpha = dtReal > 0 ? (1 - Math.exp(-9.0 * dtReal)) : 1;
+    currentAz += (goalAz - currentAz) * camAlpha;
+    currentPol += (goalPol - currentPol) * camAlpha;
+
+    const sinPol = Math.sin(currentPol);
+    camera3d.position.set(
+      dist * sinPol * Math.sin(currentAz),
+      dist * Math.cos(currentPol),
+      dist * sinPol * Math.cos(currentAz)
+    );
+    camera3d.lookAt(0, 0, 0);
+
+    const tipX = currPos.x + (nextPos.x - currPos.x) * segProgress;
+    const tipY = currPos.y + (nextPos.y - currPos.y) * segProgress;
+    const tipZ = currPos.z + (nextPos.z - currPos.z) * segProgress;
+
+    if (walkerGroup) {
+      walkerGroup.position.set(tipX, tipY, tipZ);
+      if (dtReal > 0 && walkerGyro) {
+        walkerGyro.rotation.y += dtReal * 2.4;
+        walkerGyro.rotation.z += dtReal * 1.1;
+      }
+    }
+
+    const str = getConstantDigits(constantId);
+    const activeDigit = parseInt(str[stepIndex] || '0', 10);
+    const dir = DIRS_3D[activeDigit];
+    if (aimLine) {
+      const ap = aimLine.geometry.attributes.position.array;
+      ap[0] = tipX; ap[1] = tipY; ap[2] = tipZ;
+      ap[3] = tipX + dir.x * 0.18; ap[4] = tipY + dir.y * 0.18; ap[5] = tipZ + dir.z * 0.18;
+      aimLine.geometry.attributes.position.needsUpdate = true;
+    }
+
+    if (boundary === 'tesseract' && tesseractWire && tesseractNodes) {
+      const aXW = elapsed3D * 0.55;
+      const aZW = elapsed3D * 0.34;
+      const cosA = Math.cos(aXW), sinA = Math.sin(aXW);
+      const cosB = Math.cos(aZW), sinB = Math.sin(aZW);
+      const projected = new Array(16);
+      const dummy = new THREE.Object3D();
+
+      for (let i = 0; i < 16; i++) {
+        let [x, y, z, wt] = TESS_VERTS_4D[i];
+        const nx = x * cosA - wt * sinA;
+        const nw = x * sinA + wt * cosA;
+        const nz = z * cosB - nw * sinB;
+        const fw = z * sinB + nw * cosB;
+        const scale = 0.88 / (2.55 - fw);
+        const px = nx * scale, py = y * scale, pz = nz * scale;
+        projected[i] = [px, py, pz];
+        dummy.position.set(px, py, pz);
+        dummy.updateMatrix();
+        tesseractNodes.setMatrixAt(i, dummy.matrix);
+      }
+      tesseractNodes.instanceMatrix.needsUpdate = true;
+
+      const arr = tesseractWire.geometry.attributes.position.array;
+      for (let e = 0; e < TESS_EDGES_4D.length; e++) {
+        const [a, b] = TESS_EDGES_4D[e];
+        const pa = projected[a], pb = projected[b];
+        const idx = e * 6;
+        arr[idx]     = pa[0]; arr[idx + 1] = pa[1]; arr[idx + 2] = pa[2];
+        arr[idx + 3] = pb[0]; arr[idx + 4] = pb[1]; arr[idx + 5] = pb[2];
+      }
+      tesseractWire.geometry.attributes.position.needsUpdate = true;
+    }
+
+    for (let i = 0; i < ripplePool.length; i++) {
+      const rp = ripplePool[i];
+      if (!rp.active) continue;
+      rp.age += Math.max(0.016, dtReal) * 1.5;
+      if (rp.age >= 1) {
+        rp.active = false;
+        rp.mesh.visible = false;
+      } else {
+        rp.mesh.scale.setScalar(1 + rp.age * 4.2);
+        rp.mat.opacity = (1 - rp.age) * 0.65;
+      }
+    }
+
+    update3DPathGeometry(tipX, tipY, tipZ);
+    renderer3d.render(scene3d, camera3d);
+  }
+
+  function draw3DFallbackOn2D(dtReal = 0) {
+    if (!w || !h) { if (!resize()) return; }
+    ctx2d.clearRect(0, 0, w, h);
+    if (!paused && dtReal > 0) autoAz += dtReal * 0.35;
+    const cx = w * 0.5, cy = h * 0.50, sc = (Math.min(w, h) * 0.22) / zoomMult;
+    const ca = Math.cos(autoAz), sa = Math.sin(autoAz), cp = Math.cos(0.42), sp = Math.sin(0.42);
+    const proj = (x, y, z) => {
+      const x1 = x * ca - z * sa, z1 = x * sa + z * ca;
+      const y2 = y * cp - z1 * sp, z2 = y * sp + z1 * cp;
+      const persp = 3.2 / (3.2 - z2 * 0.5);
+      return [cx + x1 * sc * persp, cy - y2 * sc * persp];
+    };
+
+    const pal = getActivePalette();
+    ctx2d.strokeStyle = pal.isDark ? 'rgba(0, 229, 255, 0.42)' : 'rgba(15, 23, 42, 0.32)';
+    ctx2d.lineWidth = 1.2;
+    const H = 0.78;
+    const verts = [[-H,-H,-H],[H,-H,-H],[H,H,-H],[-H,H,-H],[-H,-H,H],[H,-H,H],[H,H,H],[-H,H,H]].map(v => proj(...v));
+    [[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]].forEach(([a, b]) => {
+      ctx2d.beginPath(); ctx2d.moveTo(...verts[a]); ctx2d.lineTo(...verts[b]); ctx2d.stroke();
+    });
+
+    const total = points.length;
+    for (let i = 1; i < total; i++) {
+      const p0 = proj(points[i - 1].x, points[i - 1].y, points[i - 1].z);
+      const p1 = proj(points[i].x, points[i].y, points[i].z);
+      const t = i / total;
+      const [r, gC, b] = samplePaletteRgb(t, pal);
+      ctx2d.beginPath(); ctx2d.moveTo(...p0); ctx2d.lineTo(...p1);
+      ctx2d.strokeStyle = `rgba(${r},${gC},${b},${0.16 + t * 0.84})`;
+      ctx2d.lineWidth = 1.4 + t * 1.8;
+      ctx2d.stroke();
+    }
+    const tipX = currPos.x + (nextPos.x - currPos.x) * segProgress;
+    const tipY = currPos.y + (nextPos.y - currPos.y) * segProgress;
+    const tipZ = currPos.z + (nextPos.z - currPos.z) * segProgress;
+    const [hx, hy] = proj(tipX, tipY, tipZ);
+    ctx2d.beginPath(); ctx2d.arc(hx, hy, 4.5, 0, Math.PI * 2);
+    ctx2d.fillStyle = '#ffffff'; ctx2d.fill();
+  }
+
+  function lerpRgb(c1, c2, t) {
+    return [
+      Math.round(c1[0] + (c2[0] - c1[0]) * t),
+      Math.round(c1[1] + (c2[1] - c1[1]) * t),
+      Math.round(c1[2] + (c2[2] - c1[2]) * t)
+    ];
+  }
+
+  function samplePaletteRgb(t, pal) {
+    const stops = pal.stopsRgb;
+    const scaled = Math.max(0, Math.min(1, t)) * (stops.length - 1);
+    const idx = Math.min(stops.length - 2, Math.floor(scaled));
+    return lerpRgb(stops[idx], stops[idx + 1], scaled - idx);
+  }
+
+  function draw2DCircle() {
+    if (!w || !h) { if (!resize()) return; }
+    ctx2d.clearRect(0, 0, w, h);
+
+    const cx = w * 0.5, cy = h * 0.48, R = Math.min(w, h) * 0.32;
+    const pal = getActivePalette();
+    const rimColor = pal.isBp ? 'rgba(0, 229, 255, 0.78)' : (pal.isDark ? 'rgba(243, 198, 95, 0.78)' : 'rgba(15, 23, 42, 0.45)');
+    const gridColor = pal.isBp ? 'rgba(0, 229, 255, 0.14)' : (pal.isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.08)');
+    const lblColor = pal.isBp ? 'rgba(186, 230, 253, 0.70)' : (pal.isDark ? 'rgba(203, 213, 225, 0.65)' : 'rgba(51, 65, 85, 0.68)');
+    const activeAccent = pal.isBp ? '#fde047' : (pal.isDark ? '#f3c65f' : '#c6770a');
+    const str = getConstantDigits(constantId);
+    const activeDigit = parseInt(str[stepIndex] || '0', 10);
+
+    ctx2d.save();
+    ctx2d.translate(cx, cy);
+
+    [0.25, 0.5, 0.75, 1.0].forEach((mult, idx) => {
+      ctx2d.beginPath();
+      ctx2d.arc(0, 0, R * mult, 0, Math.PI * 2);
+      ctx2d.strokeStyle = idx === 3 ? rimColor : gridColor;
+      ctx2d.lineWidth = idx === 3 ? 1.8 : 1;
+      ctx2d.stroke();
+    });
+
+    ctx2d.font = '700 10.5px "JetBrains Mono", monospace';
+    ctx2d.textAlign = 'center';
+    ctx2d.textBaseline = 'middle';
+    for (let d = 0; d < 10; d++) {
+      const ang = (d / 10) * Math.PI * 2 - Math.PI / 2;
+      const isCurr = d === activeDigit;
+      ctx2d.beginPath();
+      ctx2d.moveTo(0, 0);
+      ctx2d.lineTo(Math.cos(ang) * R, Math.sin(ang) * R);
+      ctx2d.strokeStyle = isCurr ? (pal.isBp ? 'rgba(253,224,71,0.36)' : 'rgba(245,158,11,0.35)') : gridColor;
+      ctx2d.lineWidth = isCurr ? 1.4 : 0.9;
+      ctx2d.stroke();
+      ctx2d.fillStyle = isCurr ? activeAccent : lblColor;
+      ctx2d.fillText(String(d), Math.cos(ang) * (R + 15), Math.sin(ang) * (R + 15));
+    }
+
+    const tipX = currPos.x + (nextPos.x - currPos.x) * segProgress;
+    const tipY = currPos.y + (nextPos.y - currPos.y) * segProgress;
+    const totalSegs = points.length;
+
+    ctx2d.lineCap = 'round';
+    ctx2d.lineJoin = 'round';
+    for (let i = 1; i < totalSegs; i++) {
+      const p0 = points[i - 1], p1 = points[i], prog = i / Math.max(1, totalSegs);
+      const [r, gCol, b] = samplePaletteRgb(prog, pal);
+      ctx2d.beginPath();
+      ctx2d.moveTo(p0.x * R, p0.y * R);
+      ctx2d.lineTo(p1.x * R, p1.y * R);
+      ctx2d.strokeStyle = `rgba(${r}, ${gCol}, ${b}, ${0.18 + prog * 0.82})`;
+      ctx2d.lineWidth = 1.4 + prog * 1.8;
+      ctx2d.stroke();
+      if (i >= totalSegs - 16) {
+        ctx2d.beginPath();
+        ctx2d.arc(p1.x * R, p1.y * R, 1.8 + prog * 1.1, 0, Math.PI * 2);
+        ctx2d.fillStyle = `rgba(${r}, ${gCol}, ${b}, ${0.55 + prog * 0.45})`;
+        ctx2d.fill();
+      }
+    }
+
+    if (points.length >= 1) {
+      const lastPt = points[points.length - 1];
+      ctx2d.beginPath();
+      ctx2d.moveTo(lastPt.x * R, lastPt.y * R);
+      ctx2d.lineTo(tipX * R, tipY * R);
+      ctx2d.strokeStyle = activeAccent;
+      ctx2d.lineWidth = 3.0;
+      ctx2d.stroke();
+    }
+
+    ctx2d.beginPath();
+    ctx2d.arc(0, 0, 3.6, 0, Math.PI * 2);
+    ctx2d.fillStyle = rimColor;
+    ctx2d.fill();
+
+    const hx = tipX * R, hy = tipY * R;
+    const halo = ctx2d.createRadialGradient(hx, hy, 1, hx, hy, 22);
+    halo.addColorStop(0, pal.isBp ? 'rgba(0, 229, 255, 0.72)' : 'rgba(251, 191, 36, 0.68)');
+    halo.addColorStop(1, 'rgba(0, 229, 255, 0)');
+    ctx2d.fillStyle = halo;
+    ctx2d.beginPath();
+    ctx2d.arc(hx, hy, 22, 0, Math.PI * 2);
+    ctx2d.fill();
+
+    ctx2d.beginPath();
+    ctx2d.arc(hx, hy, 4.8, 0, Math.PI * 2);
+    ctx2d.fillStyle = '#ffffff';
+    ctx2d.fill();
+    ctx2d.lineWidth = 2.2;
+    ctx2d.strokeStyle = activeAccent;
+    ctx2d.stroke();
+
+    ctx2d.font = '700 11px "JetBrains Mono", monospace';
+    ctx2d.fillStyle = activeAccent;
+    ctx2d.fillText(`[${activeDigit}]`, hx + 15, hy - 11);
+    ctx2d.restore();
+  }
+
+  function draw(dtReal = 0) {
+    if (isShape3D()) draw3D(dtReal);
+    else draw2DCircle();
+  }
+
+  function advanceOneStep() {
+    const str = getConstantDigits(constantId);
+    if (stepIndex >= str.length - 2) {
+      reset();
+      return;
+    }
+    stepIndex++;
+    currPos = { ...nextPos };
+    points.push({ x: currPos.x, y: currPos.y, z: currPos.z, digit: parseInt(str[stepIndex], 10), step: stepIndex });
+    const cap = isShape3D() ? MAX_POINTS_3D : MAX_POINTS_2D;
+    if (points.length > cap) points.shift();
+    if (pendingHit) {
+      spawnRipple(pendingHit);
+      pendingHit = null;
+    }
+    const nxt = computeNextTarget(currPos, parseInt(str[stepIndex + 1], 10));
+    nextPos = nxt.pos;
+    pendingHit = nxt.hit;
+    updateHud();
+  }
+
+  function updateCamBtnState() {
+    const camBtn = document.getElementById('simCamBtn');
+    if (camBtn && isActiveViz) {
+      camBtn.classList.toggle('is-custom-view', isShape3D() && (userOrbited || Math.abs(zoomMult - 1.0) > 0.02));
+    }
+  }
+
+  function syncDropdownActiveClasses() {
+    document.querySelectorAll('#piShapeMenu [data-set-pishape]').forEach(el => {
+      el.classList.toggle('active', el.dataset.setPishape === boundary);
+    });
+    document.querySelectorAll('#piConstMenu [data-set-piconst]').forEach(el => {
+      el.classList.toggle('active', el.dataset.setPiconst === constantId);
+    });
+  }
+
+  function syncDropdownMenus(forceRebuild = false) {
+    const lang = currentLang === 'en' ? 'en' : 'ge';
+    const dict = i18n[lang] || i18n.ge;
+
+    if (forceRebuild || renderedMenuLang !== lang) {
+      renderedMenuLang = lang;
+
+      const shapeMenu = document.getElementById('piShapeMenu');
+      if (shapeMenu) {
+        shapeMenu.innerHTML = WALK_SHAPES.map(s => `
+          <button type="button" class="viz-dd-item ${s.id === boundary ? 'active' : ''}" data-set-pishape="${s.id}">
+            <span class="viz-dd-left">
+              <span class="viz-dd-ico">${s.ico}</span>
+              <span class="viz-dd-text">
+                <span class="viz-dd-name">${dict[s.labelKey] || s.id}</span>
+                <span class="viz-dd-sub">${s.sub[lang]}</span>
+              </span>
+            </span>
+            <span class="viz-dd-badge">${s.dim}</span>
+          </button>
+        `).join('');
+      }
+
+      const constMenu = document.getElementById('piConstMenu');
+      if (constMenu) {
+        constMenu.innerHTML = WALK_CONSTANTS.map(c => `
+          <button type="button" class="viz-dd-item ${c.id === constantId ? 'active' : ''}" data-set-piconst="${c.id}">
+            <span class="viz-dd-left">
+              <span class="viz-dd-ico">${c.sym}</span>
+              <span class="viz-dd-text">
+                <span class="viz-dd-name">${dict[c.labelKey] || c.short}</span>
+                <span class="viz-dd-sub">${c.preview}</span>
+              </span>
+            </span>
+            <span class="viz-dd-badge">${c.short}</span>
+          </button>
+        `).join('');
+      }
+    } else {
+      syncDropdownActiveClasses();
+    }
+  }
+
+  function updateHud() {
+    const dict = i18n[currentLang] || i18n.ge;
+    const cMeta = getConstantMeta();
+    const sMeta = getShapeMeta();
+    const str = getConstantDigits(constantId);
+    const d = parseInt(str[stepIndex] || '0', 10);
+
+    const vizSym = document.getElementById('vizConstSym');
+    const cBtnSym = document.getElementById('piConstSym');
+    const cBtnLbl = document.getElementById('piConstLbl');
+    const eqEl = document.getElementById('piRibbonEq');
+    if (vizSym) vizSym.textContent = cMeta.sym;
+    if (cBtnSym) cBtnSym.textContent = cMeta.sym;
+    if (cBtnLbl) cBtnLbl.textContent = cMeta.short;
+    if (eqEl) eqEl.textContent = `${cMeta.sym} =`;
+
+    const shIco = document.getElementById('piShapeIco');
+    const shLbl = document.getElementById('piShapeLbl');
+    if (shIco) shIco.textContent = sMeta.ico;
+    if (shLbl) shLbl.textContent = dict[sMeta.labelKey] || sMeta.id;
+
+    const spdLbl = document.getElementById('simSpeedLbl');
+    const spdBtn = document.getElementById('simSpeedBtn');
+    if (spdLbl) spdLbl.textContent = SPEED_LEVELS[speedIdx].label;
+    if (spdBtn) {
+      spdBtn.setAttribute('aria-label', dict.viz_speed_title || 'Speed');
+      spdBtn.setAttribute('title', dict.viz_speed_title || 'Speed');
+    }
+
+    const modeEl = document.getElementById('piModeLabel');
+    const stepEl = document.getElementById('piStepReadout');
+    const streamEl = document.getElementById('piDigitsStream');
+
+    if (modeEl) {
+      const shName = (dict[sMeta.labelKey] || sMeta.id).toUpperCase();
+      modeEl.textContent = (dict.pi_walk_hud_fmt || '{sym} WALK // {dim} {shape}')
+        .replace('{sym}', cMeta.sym)
+        .replace('{dim}', sMeta.dim)
+        .replace('{shape}', shName);
+    }
+
+    if (stepEl) {
+      if (isShape3D()) {
+        const dir = DIRS_3D[d];
+        stepEl.textContent = `STEP #${String(stepIndex).padStart(4, '0')} • DIGIT: ${d} • (${dir.azDeg}°, ${dir.elDeg >= 0 ? '+' : ''}${dir.elDeg}°) • ${SPEED_LEVELS[speedIdx].label}`;
+      } else {
+        stepEl.textContent = `STEP #${String(stepIndex).padStart(4, '0')} • DIGIT: ${d} • θ = ${d * 36}° • ${SPEED_LEVELS[speedIdx].label}`;
+      }
+    }
+
+    if (streamEl) {
+      const start = Math.max(0, stepIndex - 5);
+      const end = Math.min(str.length, stepIndex + 14);
+      let html = '';
+      for (let i = start; i < end; i++) {
+        const ch = i === 0 ? `${str[i]}.` : str[i];
+        html += i === stepIndex
+          ? `<span class="pi-d-curr">${ch}</span>`
+          : (i < stepIndex ? `<span class="pi-d-past">${ch}</span>` : `<span class="pi-d-next">${ch}</span>`);
+      }
+      streamEl.innerHTML = html;
+    }
+
+    if (renderedMenuLang !== (currentLang === 'en' ? 'en' : 'ge')) {
+      syncDropdownMenus(true);
+    }
+  }
+
+  function reset() {
+    const str = getConstantDigits(constantId);
+    const origin = getSpawnOrigin(boundary);
+    stepIndex = 0;
+    currPos = { ...origin };
+    const nxt = computeNextTarget(currPos, parseInt(str[1] || '1', 10));
+    nextPos = nxt.pos;
+    pendingHit = nxt.hit;
+    segProgress = 0;
+    points = [{ x: origin.x, y: origin.y, z: origin.z, digit: parseInt(str[0], 10), step: 0 }];
+    ripplePool.forEach(rp => { rp.active = false; rp.mesh.visible = false; });
+    if (isShape3D() && glInitDone) rebuildCage3D(boundary);
+    syncDropdownActiveClasses();
+    updateHud();
+    if (isActiveViz) draw(0);
+  }
+
+  function recenterCamera() {
+    if (!isShape3D()) return;
+    const twoPi = Math.PI * 2;
+    const cycles = Math.round((currentAz - HERO_AZ) / twoPi);
+    const nearest = HERO_AZ + cycles * twoPi;
+    userOrbited = false;
+    zoomMult = 1.0;
+    autoAz = nearest;
+    targetAz = nearest;
+    targetPol = HERO_POL;
+    updateCamBtnState();
+    settleFrames = Math.max(settleFrames, 45);
+    syncLoop();
+  }
+
+  function resize() {
+    const rect = container.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return false;
+    dpr = Math.min(window.devicePixelRatio || 1, rect.width <= 768 ? 1.5 : 2);
+    w = rect.width;
+    h = rect.height;
+
+    canvas2d.width = Math.round(w * dpr);
+    canvas2d.height = Math.round(h * dpr);
+    ctx2d.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    syncWebGLSize();
+    return true;
+  }
+
+  function shouldRun() {
+    return isActiveViz && isHomeActive && isInViewport && !document.hidden && (!paused || settleFrames > 0);
+  }
+
+  function stopLoop() {
+    if (rafId !== null) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    lastTs = null;
+  }
+
+  function syncLoop() {
+    if (shouldRun()) {
+      if (rafId === null) {
+        lastTs = null;
+        rafId = requestAnimationFrame(tick);
+      }
+    } else {
+      stopLoop();
+    }
+  }
+
   function tick(ts) {
-    if (!shouldRun()) { stopLoop(); return; }
+    if (!shouldRun()) {
+      stopLoop();
+      return;
+    }
     if (lastTs === null) lastTs = ts;
-    const dt = Math.max(0, Math.min((ts - lastTs) / 1000, 0.05)); lastTs = ts;
-    segProgress += dt * SPEED_LEVELS[speedIdx].rate * (window.__vfxMode === 'chronos' ? 0.25 : 1.0);
-    while (segProgress >= 1.0) { segProgress -= 1.0; advanceOneStep(); }
-    draw(); rafId = requestAnimationFrame(tick);
+    const rawDt = Math.max(0, Math.min((ts - lastTs) / 1000, 0.05));
+    lastTs = ts;
+
+    if (!paused) {
+      const rateScale = window.__vfxMode === 'chronos' ? 0.25 : 1.0;
+      elapsed3D += rawDt * rateScale;
+      segProgress += rawDt * SPEED_LEVELS[speedIdx].rate * rateScale;
+      while (segProgress >= 1.0) {
+        segProgress -= 1.0;
+        advanceOneStep();
+      }
+    } else if (settleFrames > 0) {
+      settleFrames--;
+    }
+
+    draw(rawDt);
+    rafId = requestAnimationFrame(tick);
   }
 
   if ('IntersectionObserver' in window) {
-    new IntersectionObserver(entries => { isInViewport = entries[0] ? entries[0].isIntersecting : true; syncLoop(); }, { rootMargin: '80px 0px' }).observe(container);
+    new IntersectionObserver(entries => {
+      isInViewport = entries[0] ? entries[0].isIntersecting : true;
+      syncLoop();
+    }, { rootMargin: '80px 0px' }).observe(container);
   }
-  window.addEventListener('resize', () => { if (isActiveViz && resize()) draw(); }, { passive: true });
+  window.addEventListener('resize', () => {
+    if (isActiveViz && resize()) draw(0);
+  }, { passive: true });
   document.addEventListener('visibilitychange', syncLoop);
 
+  syncDropdownMenus(true);
+
   piWalkController = {
-    setActive: active => { isActiveViz = Boolean(active); },
-    setActiveView: active => { isHomeActive = Boolean(active); if (isHomeActive && isActiveViz) { resize(); draw(); } syncLoop(); },
+    is3D: () => isShape3D(),
+    getBoundary: () => boundary,
+    getConstant: () => constantId,
+    setActive: active => {
+      isActiveViz = Boolean(active);
+      if (isActiveViz && points.length === 0) reset();
+    },
+    setActiveView: active => {
+      isHomeActive = Boolean(active);
+      if (isHomeActive && isActiveViz) {
+        resize();
+        draw(0);
+      }
+      syncLoop();
+    },
     setBoundary: shape => {
-      boundary = shape === 'cube' ? 'cube' : 'circle';
-      document.getElementById('piCircleBtn')?.classList.toggle('active', boundary === 'circle');
-      document.getElementById('piCubeBtn')?.classList.toggle('active', boundary === 'cube');
+      const valid = WALK_SHAPES.some(s => s.id === shape);
+      boundary = valid ? shape : 'circle';
+      if (typeof syncHeroVisualizer === 'function') syncHeroVisualizer();
+      reset();
+    },
+    setConstant: cid => {
+      if (!WALK_CONSTANTS.some(c => c.id === cid)) return;
+      constantId = cid;
       reset();
     },
     togglePause: () => {
       paused = !paused;
-      const ico = document.getElementById('simToggleIcon'), btn = document.getElementById('simToggleBtn');
+      const ico = document.getElementById('simToggleIcon');
+      const btn = document.getElementById('simToggleBtn');
       if (ico) ico.className = paused ? 'fa-solid fa-play' : 'fa-solid fa-pause';
       if (btn) btn.setAttribute('aria-pressed', String(paused));
       syncLoop();
     },
-    cycleSpeed: () => { speedIdx = (speedIdx + 1) % SPEED_LEVELS.length; updateHud(); },
+    cycleSpeed: () => {
+      speedIdx = (speedIdx + 1) % SPEED_LEVELS.length;
+      updateHud();
+    },
+    recenterCamera,
     isPaused: () => paused,
-    reset, resize, draw, syncLoop,
-    redraw: () => { if (isActiveViz) draw(); },
-    updateHud
+    reset,
+    resize,
+    draw,
+    syncLoop,
+    redraw: () => {
+      apply3DTheme();
+      if (isActiveViz) draw(0);
+    },
+    updateHud: () => {
+      syncDropdownMenus(false);
+      updateHud();
+    },
+    destroy: () => {
+      stopLoop();
+      if (renderer3d) renderer3d.dispose();
+    }
   };
   return piWalkController;
 }
 
 /* ============================================================================
-   4. UNIFIED HERO VISUALIZER SWITCHER (2D Pendulum | 3D Pendulum | π Walk)
+   4. UNIFIED HERO VISUALIZER SWITCHER (2D Pendulum | 3D Pendulum | 2D/3D Walk)
    ============================================================================ */
 function syncHeroVisualizer() {
   const isPi = window.__showcaseMode === 'piwalk';
-  const is3d = !isPi && window.__pendulumDim === '3d';
-  const is2d = !isPi && window.__pendulumDim === '2d';
+  const isPi3D = isPi && Boolean(piWalkController?.is3D());
+  const isPi2D = isPi && !isPi3D;
+  const isPend3d = !isPi && window.__pendulumDim === '3d';
+  const isPend2d = !isPi && window.__pendulumDim === '2d';
 
-  const p2dCanvas = document.getElementById('pendulum2dCanvas'), chaosCanvas = document.getElementById('chaosCanvas');
-  const piCanvas = document.getElementById('piWalkCanvas'), piHud = document.getElementById('piWalkHud'), piRibbon = document.getElementById('piDigitsRibbon');
-  const dimGroup = document.getElementById('pendulumDimGroup'), piBounds = document.getElementById('piBoundaryGroup'), container = document.getElementById('chaosContainer');
-  const btnPend = document.getElementById('vizPendulumBtn'), btnPi = document.getElementById('vizPiWalkBtn');
-  const btn2d = document.getElementById('pendulum2dBtn'), btn3d = document.getElementById('pendulum3dBtn');
-  const camIcon = document.getElementById('simCamIcon'), camBtn = document.getElementById('simCamBtn');
-  const toggleIcon = document.getElementById('simToggleIcon'), toggleBtn = document.getElementById('simToggleBtn');
+  const p2dCanvas = document.getElementById('pendulum2dCanvas');
+  const chaosCanvas = document.getElementById('chaosCanvas');
+  const pi2dCanvas = document.getElementById('piWalkCanvas');
+  const pi3dCanvas = document.getElementById('piWalk3dCanvas');
+  const piHud = document.getElementById('piWalkHud');
+  const piRibbon = document.getElementById('piDigitsRibbon');
+  const dimGroup = document.getElementById('pendulumDimGroup');
+  const piBounds = document.getElementById('piBoundaryGroup');
+  const container = document.getElementById('chaosContainer');
+
+  const btnPend = document.getElementById('vizPendulumBtn');
+  const btnPi = document.getElementById('vizPiWalkBtn');
+  const btn2d = document.getElementById('pendulum2dBtn');
+  const btn3d = document.getElementById('pendulum3dBtn');
+  const camIcon = document.getElementById('simCamIcon');
+  const camBtn = document.getElementById('simCamBtn');
+  const speedBtn = document.getElementById('simSpeedBtn');
+  const toggleIcon = document.getElementById('simToggleIcon');
+  const toggleBtn = document.getElementById('simToggleBtn');
 
   if (btnPend) btnPend.classList.toggle('active', !isPi);
   if (btnPi) btnPi.classList.toggle('active', isPi);
-  if (btn2d) btn2d.classList.toggle('active', is2d);
-  if (btn3d) btn3d.classList.toggle('active', is3d);
+  if (btn2d) btn2d.classList.toggle('active', isPend2d);
+  if (btn3d) btn3d.classList.toggle('active', isPend3d);
   if (dimGroup) dimGroup.hidden = isPi;
   if (piBounds) piBounds.hidden = !isPi;
 
-  if (p2dCanvas) p2dCanvas.hidden = !is2d;
-  if (chaosCanvas) chaosCanvas.hidden = !is3d;
-  if (piCanvas) piCanvas.hidden = !isPi;
+  if (p2dCanvas) p2dCanvas.hidden = !isPend2d;
+  if (chaosCanvas) chaosCanvas.hidden = !isPend3d;
+
+  const canUseWebGL = typeof THREE !== 'undefined';
+  if (pi2dCanvas) pi2dCanvas.hidden = !(isPi2D || (isPi3D && !canUseWebGL));
+  if (pi3dCanvas) pi3dCanvas.hidden = !(isPi3D && canUseWebGL);
+
   if (piHud) piHud.hidden = !isPi;
   if (piRibbon) piRibbon.hidden = !isPi;
-  if (container && !is2d) container.classList.remove('tilt');
+  if (speedBtn) speedBtn.hidden = !isPi;
+
+  if (container) {
+    container.classList.toggle('is-pi-3d', isPi3D);
+    container.classList.toggle('is-pi-2d', isPi2D);
+    if (!isPend2d) container.classList.remove('tilt');
+  }
+
+  const dict = i18n[currentLang] || i18n.ge;
 
   if (isPi) {
-    if (camIcon) camIcon.className = 'fa-solid fa-gauge-high';
-    if (camBtn) camBtn.classList.remove('is-custom-view');
+    if (isPi3D) {
+      if (camBtn) {
+        camBtn.hidden = false;
+        camBtn.title = dict.viz_cam_3d || 'Reset 3D View';
+        camBtn.setAttribute('aria-label', camBtn.title);
+      }
+      if (camIcon) camIcon.className = 'fa-solid fa-cube';
+    } else {
+      if (camBtn) {
+        camBtn.hidden = true;
+        camBtn.classList.remove('is-custom-view');
+      }
+    }
     pendulum2dController?.syncLoop();
     chaosController?.setActiveView(false);
-    piWalkController?.setActive(true); piWalkController?.reset(); piWalkController?.resize(); piWalkController?.updateHud(); piWalkController?.syncLoop();
+    piWalkController?.setActive(true);
+    piWalkController?.resize();
+    piWalkController?.updateHud();
+    piWalkController?.draw(0);
+    piWalkController?.syncLoop();
     const p = piWalkController?.isPaused() || false;
     if (toggleIcon) toggleIcon.className = p ? 'fa-solid fa-play' : 'fa-solid fa-pause';
     if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(p));
-  } else if (is3d) {
+  } else if (isPend3d) {
+    if (camBtn) {
+      camBtn.hidden = false;
+      camBtn.title = dict.sim_cam || 'Reset 3D View';
+      camBtn.setAttribute('aria-label', camBtn.title);
+    }
     if (camIcon) camIcon.className = 'fa-solid fa-cube';
     pendulum2dController?.syncLoop();
-    piWalkController?.setActive(false); piWalkController?.syncLoop();
+    piWalkController?.setActive(false);
+    piWalkController?.syncLoop();
     chaosController?.setActiveView(currentView === 'home');
     chaosController?.updateHud();
   } else {
+    if (camBtn) {
+      camBtn.hidden = false;
+      camBtn.title = dict.sim_cam || 'Perspective Tilt';
+      camBtn.setAttribute('aria-label', camBtn.title);
+      camBtn.classList.toggle('is-custom-view', Boolean(pendulum2dController?.isTilted()));
+    }
     if (camIcon) camIcon.className = 'fa-solid fa-layer-group';
     if (container && pendulum2dController?.isTilted()) container.classList.add('tilt');
-    if (camBtn) camBtn.classList.toggle('is-custom-view', Boolean(pendulum2dController?.isTilted()));
     chaosController?.setActiveView(false);
-    piWalkController?.setActive(false); piWalkController?.syncLoop();
-    pendulum2dController?.resize(); pendulum2dController?.draw(); pendulum2dController?.syncLoop();
+    piWalkController?.setActive(false);
+    piWalkController?.syncLoop();
+    pendulum2dController?.resize();
+    pendulum2dController?.draw();
+    pendulum2dController?.syncLoop();
     const p = pendulum2dController?.isPaused() || false;
     if (toggleIcon) toggleIcon.className = p ? 'fa-solid fa-play' : 'fa-solid fa-pause';
     if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(p));
@@ -12069,13 +13879,90 @@ document.addEventListener('DOMContentLoaded', () => {
   syncVfxAndVizLanguage();
   syncHeroVisualizer();
 
-  document.getElementById('vizPendulumBtn')?.addEventListener('click', () => { window.__showcaseMode = 'pendulum'; syncHeroVisualizer(); });
-  document.getElementById('vizPiWalkBtn')?.addEventListener('click', () => { window.__showcaseMode = 'piwalk'; syncHeroVisualizer(); });
-  document.getElementById('pendulum2dBtn')?.addEventListener('click', () => { window.__showcaseMode = 'pendulum'; window.__pendulumDim = '2d'; syncHeroVisualizer(); });
-  document.getElementById('pendulum3dBtn')?.addEventListener('click', () => { window.__showcaseMode = 'pendulum'; window.__pendulumDim = '3d'; syncHeroVisualizer(); });
-  document.getElementById('piCircleBtn')?.addEventListener('click', () => { piWalkController?.setBoundary('circle'); });
-  document.getElementById('piCubeBtn')?.addEventListener('click', () => { piWalkController?.setBoundary('cube'); });
+  document.getElementById('vizPendulumBtn')?.addEventListener('click', () => {
+    window.__showcaseMode = 'pendulum';
+    syncHeroVisualizer();
+  });
+  document.getElementById('vizPiWalkBtn')?.addEventListener('click', () => {
+    window.__showcaseMode = 'piwalk';
+    syncHeroVisualizer();
+  });
+  document.getElementById('pendulum2dBtn')?.addEventListener('click', () => {
+    window.__showcaseMode = 'pendulum';
+    window.__pendulumDim = '2d';
+    syncHeroVisualizer();
+  });
+  document.getElementById('pendulum3dBtn')?.addEventListener('click', () => {
+    window.__showcaseMode = 'pendulum';
+    window.__pendulumDim = '3d';
+    syncHeroVisualizer();
+  });
 
+  const shapeDd = document.getElementById('piShapeDropdown');
+  const shapeBtn = document.getElementById('piShapeBtn');
+  const shapeMenu = document.getElementById('piShapeMenu');
+  const constDd = document.getElementById('piConstDropdown');
+  const constBtn = document.getElementById('piConstBtn');
+  const constMenu = document.getElementById('piConstMenu');
+
+  function closeAllVizDropdowns() {
+    [shapeDd, constDd].forEach((dd, idx) => {
+      if (!dd) return;
+      dd.classList.remove('open');
+      const trig = idx === 0 ? shapeBtn : constBtn;
+      if (trig) trig.setAttribute('aria-expanded', 'false');
+    });
+  }
+
+  shapeBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = !shapeDd.classList.contains('open');
+    closeAllVizDropdowns();
+    document.getElementById('themeDropdown')?.classList.remove('open');
+    if (willOpen) {
+      shapeDd.classList.add('open');
+      shapeBtn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  constBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const willOpen = !constDd.classList.contains('open');
+    closeAllVizDropdowns();
+    document.getElementById('themeDropdown')?.classList.remove('open');
+    if (willOpen) {
+      constDd.classList.add('open');
+      constBtn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  shapeMenu?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const item = e.target.closest('[data-set-pishape]');
+    if (!item) return;
+    piWalkController?.setBoundary(item.dataset.setPishape);
+    closeAllVizDropdowns();
+  });
+
+  constMenu?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const item = e.target.closest('[data-set-piconst]');
+    if (!item) return;
+    piWalkController?.setConstant(item.dataset.setPiconst);
+    closeAllVizDropdowns();
+  });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.viz-dd-wrap')) closeAllVizDropdowns();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeAllVizDropdowns();
+  });
+
+  document.getElementById('simSpeedBtn')?.addEventListener('click', () => {
+    if (window.__showcaseMode === 'piwalk') piWalkController?.cycleSpeed();
+  });
   document.getElementById('simToggleBtn')?.addEventListener('click', () => {
     if (window.__showcaseMode === 'piwalk') piWalkController?.togglePause();
     else if (window.__pendulumDim === '2d') pendulum2dController?.togglePause();
@@ -12085,10 +13972,14 @@ document.addEventListener('DOMContentLoaded', () => {
     else if (window.__pendulumDim === '2d') pendulum2dController?.reset();
   });
   document.getElementById('simCamBtn')?.addEventListener('click', () => {
-    if (window.__showcaseMode === 'piwalk') piWalkController?.cycleSpeed();
-    else if (window.__pendulumDim === '2d') pendulum2dController?.toggleTilt();
+    if (window.__showcaseMode === 'piwalk') {
+      if (piWalkController?.is3D()) piWalkController.recenterCamera();
+    } else if (window.__pendulumDim === '2d') {
+      pendulum2dController?.toggleTilt();
+    }
   });
 });
+/* === PI_WALK_3D_JS_END === */
 /* === BLUEPRINT_CHRONOS_PI_JS_END === */
 
 /* === FUTURE_ORACLE_JS_START === */

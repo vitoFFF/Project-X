@@ -425,7 +425,7 @@
                   <span data-viz-i18n="viz_pendulum">ორმაგი ქანქარა</span>
                 </button>
                 <button type="button" id="vizPiWalkBtn" class="viz-pill" data-viz="piwalk">
-                  <span class="viz-pi-sym" aria-hidden="true">π</span>
+                  <span class="viz-pi-sym" id="vizConstSym" aria-hidden="true">π</span>
                   <span data-viz-i18n="viz_piwalk">ციფრების ხეტიალი</span>
                 </button>
               </div>
@@ -435,35 +435,48 @@
                 <button type="button" id="pendulum3dBtn" class="viz-pill" data-pdim="3d">3D</button>
               </div>
 
-              <div class="viz-pill-group pi-boundary-group" id="piBoundaryGroup" hidden role="group" aria-label="Container Shape">
-                <button type="button" id="piCircleBtn" class="viz-pill active" data-pi-shape="circle">
-                  <span aria-hidden="true">◯</span>
-                  <span data-viz-i18n="viz_circle">წრე</span>
-                </button>
-                <button type="button" id="piCubeBtn" class="viz-pill" data-pi-shape="cube">
-                  <span aria-hidden="true">▢</span>
-                  <span data-viz-i18n="viz_cube">კუბი</span>
-                </button>
+              <div class="viz-pill-group pi-boundary-group" id="piBoundaryGroup" hidden role="group" aria-label="Constant Walk Controls">
+                <div class="viz-dd-wrap" id="piShapeDropdown">
+                  <button type="button" id="piShapeBtn" class="viz-pill viz-dd-trigger" aria-expanded="false" aria-haspopup="true">
+                    <span id="piShapeIco" aria-hidden="true">◆</span>
+                    <span id="piShapeLbl" data-viz-i18n="shape_octahedron">ოქტაედრი</span>
+                    <i class="fa-solid fa-chevron-down viz-chev" aria-hidden="true"></i>
+                  </button>
+                  <div class="viz-dd-menu" id="piShapeMenu" role="menu"></div>
+                </div>
+
+                <div class="viz-dd-wrap" id="piConstDropdown">
+                  <button type="button" id="piConstBtn" class="viz-pill viz-dd-trigger" aria-expanded="false" aria-haspopup="true">
+                    <span id="piConstSym" class="viz-pi-sym" aria-hidden="true">π</span>
+                    <span id="piConstLbl">Pi</span>
+                    <i class="fa-solid fa-chevron-down viz-chev" aria-hidden="true"></i>
+                  </button>
+                  <div class="viz-dd-menu viz-dd-menu-right" id="piConstMenu" role="menu"></div>
+                </div>
               </div>
             </div>
 
-            <div class="surface-card chaos-stage" aria-label="Interactive Physics &amp; Math Visualizer">
+            <div class="surface-card chaos-stage" id="chaosStageCard" aria-label="Interactive Physics &amp; Math Visualizer">
               <div class="chaos-visual" id="chaosContainer">
                 <canvas id="pendulum2dCanvas" class="pendulum-2d-canvas"></canvas>
                 <canvas id="chaosCanvas" hidden></canvas>
                 <canvas id="piWalkCanvas" class="pi-walk-canvas" hidden></canvas>
+                <canvas id="piWalk3dCanvas" class="pi-walk-canvas pi-walk-3d-canvas" hidden></canvas>
 
                 <div id="piWalkHud" class="pi-walk-hud" hidden>
-                  <span id="piModeLabel" class="pi-hud-mode">π STOCHASTIC WALK // CIRCLE LATTICE</span>
-                  <span id="piStepReadout" class="pi-hud-step">STEP #0000 • DIGIT: 3 • θ = 108° • 1.0×</span>
+                  <span id="piModeLabel" class="pi-hud-mode">π STOCHASTIC WALK // 2D CIRCLE</span>
+                  <span id="piStepReadout" class="pi-hud-step">STEP #0000 • DIGIT: 3 • θ = 108° • 1×</span>
                 </div>
 
                 <div id="piDigitsRibbon" class="pi-digits-ribbon" hidden aria-hidden="true">
-                  <span class="pi-ribbon-eq">π =</span>
+                  <span class="pi-ribbon-eq" id="piRibbonEq">π =</span>
                   <div id="piDigitsStream" class="pi-digits-stream"></div>
                 </div>
 
                 <div class="chaos-controls-float">
+                  <button type="button" id="simSpeedBtn" class="sim-icon-btn sim-speed-btn" hidden aria-label="Simulation Speed" title="Simulation Speed">
+                    <span id="simSpeedLbl">1×</span>
+                  </button>
                   <button type="button" id="simCamBtn" class="sim-icon-btn" aria-label="პერსპექტიული დახრა / ხედი" title="პერსპექტიული დახრა / ხედი">
                     <i id="simCamIcon" class="fa-solid fa-layer-group"></i>
                   </button>
