@@ -5,8 +5,8 @@
 const allSkills = [
   { id: "sk1", track: "foundation", accent: "gold", icon: "∑", status: "rnd", pill: { ge: "ფუნდამენტური ბაზისი", en: "Core Foundation" }, title: { ge: "მათემატიკა & ფორმალური ლოგიკა", en: "Mathematics & Formal Reasoning" }, desc: { ge: "ფორმალური ლოგიკა, რაოდენობრივი მოდელირება, ლის თეორია და ამოცანების დეკომპოზიცია.", en: "Formal reasoning, quantitative modeling, Lie theory, and problem decomposition." }, tags: ["Calculus", "Linear algebra", "Abstract algebra", "Lie algebras", "Galois theory", "Number theory", "Differential equations (ODEs/PDEs)", "Dynamical systems", "Nonlinear dynamics", "Chaos theory", "Fourier analysis", "Wavelets", "Probability & Statistics", "Stochastic processes", "Bayesian inference", "Optimization", "Numerical analysis", "Topology", "Information theory", "Combinatorics", "Mathematical logic", "Wolfram Mathematica"] },
   { id: "sk2", track: "foundation", accent: "gold", icon: "✧", status: "rnd", pill: { ge: "ფუნდამენტი / კვლევა", en: "Core Foundation / Research" }, title: { ge: "ფიზიკა & მეცნიერული მოდელირება", en: "Physics & Scientific Modeling" }, desc: { ge: "ფიზიკური ინტუიცია, გამოთვლითი დინამიკა, ლაგრანჟის მექანიკა და ასტროფიზიკა.", en: "Physical intuition, computational dynamics, Lagrangian mechanics, and astrophysics." }, tags: ["Classical mechanics", "Lagrangian mechanics", "Newtonian dynamics", "Oscillations & waves", "Electrodynamics", "Thermodynamics", "Optics", "Quantum mechanics", "General Relativity", "Astrophysics", "Cosmology", "Orbital mechanics", "Runge-Kutta simulation", "NumPy / SciPy", "Model validation"] },
-  { id: "sk3", track: "software", accent: "emerald", icon: "✳", status: "active", pill: { ge: "გამოყენებითი / წარმოება", en: "Applied / Production" }, title: { ge: "ხელოვნური ინტელექტტი & ML", en: "Artificial Intelligence & ML" }, desc: { ge: "LLM ინტეგრაცია, ავტონომიური მრავალაგენტიანი სისტემები, RAG და მოდელების შეფასება.", en: "LLM integration, autonomous multi-agent pipelines, RAG, and model evaluation." }, tags: ["LLM APIs", "Prompt engineering", "RAG architecture", "Embeddings", "Vector search", "Multi-agent systems", "LangGraph", "CrewAI", "Agent Zero", "Hermes agent", "Tool calling", "Worker / verifier patterns", "Local LLMs", "Quantization", "PyTorch", "TensorFlow", "Reinforcement learning", "OpenRouter / Groq"] },
-  { id: "sk4", track: "software", accent: "blue", icon: "◉", status: "prototype", pill: { ge: "პროტოტიპი / გამოყენებითი", en: "Prototype / Applied" }, title: { ge: "კომპიუტერული ხედვა & ვიდეოანალიტიკა", en: "Computer Vision & Video Analytics" }, desc: { ge: "ვიზუალური აღქმის მილსადენები, ობიექტების დევნება და CCTV რეალურ დროში ანალიზი.", en: "Visual perception pipelines, object tracking, and real-time CCTV analysis." }, tags: ["OpenCV", "YOLOv8 / YOLOv11", "MediaPipe", "DeepSORT", "Object detection", "Pose estimation", "Face mesh", "Hand tracking", "Semantic segmentation", "RTSP parsing", "Camera occupancy", "Edge vision (Jetson)"] },
+  { id: "sk3", track: "software", accent: "emerald", icon: "✳", status: "active", pill: { ge: "გამოყენებითი / წარმოება", en: "Applied / Production" }, title: { ge: "ხელოვნური ინტელექტტი & ML", en: "Artificial Intelligence & ML" }, desc: { ge: "LLM ინტეგრაცია, ავტონომიური მრავალაგენტიანი სისტემები, RAG და მოდელების შეფასება.", en: "LLM integration, autonomous multi-agent pipelines, RAG, and model evaluation." }, tags: ["LLM APIs", "Prompt engineering", "RAG architecture", "Embeddings", "Vector search", "Multi-agent systems", "LangGraph", "CrewAI", "Agent Zero", "Hermes agent", "Tool calling", "Worker / verifier patterns", "Local LLMs", "Quantization", "PyTorch", "TensorFlow", "Reinforcement learning", "OpenRouter / Groq", "NVIDIA VSS 3", "Qwen 3.5 VLM", "Plan-Act-Reflect", "Adaptive EVS"] },
+  { id: "sk4", track: "software", accent: "blue", icon: "◉", status: "prototype", pill: { ge: "პროტოტიპი / გამოყენებითი", en: "Prototype / Applied" }, title: { ge: "კომპიუტერული ხედვა & ვიდეოანალიტიკა", en: "Computer Vision & Video Analytics" }, desc: { ge: "ვიზუალური აღქმის მილსადენები, ობიექტების დევნება და CCTV რეალურ დროში ანალიზი.", en: "Visual perception pipelines, object tracking, and real-time CCTV analysis." }, tags: ["OpenCV", "YOLOv8 / YOLOv11", "MediaPipe", "DeepSORT", "Object detection", "Pose estimation", "Face mesh", "Hand tracking", "Semantic segmentation", "RTSP parsing", "Camera occupancy", "Edge vision (Jetson)", "NVIDIA VSS 3", "Cosmos Embed", "SigLIP2 / C-RADIO", "Elasticsearch KNN", "Zero-Egress NVR"] },
   { id: "sk5", track: "software", accent: "blue", icon: "⌘", status: "active", pill: { ge: "პრაქტიკული დეველოპმენტი", en: "Practical Development" }, title: { ge: "პროგრამირების ენები", en: "Programming Languages" }, desc: { ge: "მრავალპარადიგმული პროგრამული ინჟინერია დაბალი დონის C++-დან ასინქრონულ ღრუბლოვან აპლიკაციებამდე.", en: "Cross-paradigm software engineering from bare-metal C++ to asynchronous cloud apps." }, tags: ["Python", "C / C++ (Embedded)", "TypeScript", "JavaScript", "Bash / Shell", "SQL", "C#", "Go", "PHP", "HTML5 / CSS3", "Rust"] },
   { id: "sk6", track: "software", accent: "blue", icon: "▣", status: "active", pill: { ge: "Full-Stack დანერგვა", en: "Full-Stack Delivery" }, title: { ge: "ვებ და Full-Stack სისტემები", en: "Web & Full-Stack Systems" }, desc: { ge: "მაღალმწარმოებლური ინტერფეისები, ტელემეტრიის მართვის პანელები და API სისტემები.", en: "High-performance reactive user interfaces, telemetry dashboards, and API engines." }, tags: ["Next.js", "React", "Node.js", "Express", "Flask", "REST APIs", "WebSockets", "PWA architectures", "Tailwind CSS", "Three.js", "p5.js", "Admin dashboards", "React Native (Concept)"] },
   { id: "sk7", track: "software", accent: "emerald", icon: "◫", status: "active", pill: { ge: "მონაცემთა ინჟინერია", en: "Data Engineering" }, title: { ge: "მონაცემთა ბაზები, ETL & ავტომატიზაცია", en: "Databases, ETL & Workflow Ops" }, desc: { ge: "მონაცემთა შეგროვება, რელაციური სქემები, ვექტორული ბაზები და განმეორებადი ავტომატური პროცესები.", en: "Data acquisition, relational schemas, vector databases, and repeatable automated flows." }, tags: ["PostgreSQL", "Supabase", "SQLite", "pgvector", "Chroma", "MySQL", "n8n Automation", "ETL pipelines", "Web scraping", "Google Maps workflows", "Data enrichment"] },
@@ -340,8 +340,8 @@ const allProjects = [
     ],
     "demo": "Demo/AgTech/06-vine-mind-chkhaveri-vineyard.html",
     "detail": {
-      "ge": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">„სადაც 20-წლიანი გურული ჩხავერის ტრადიცია ხვდება 4D სივრცით ინტელექტს.“</div> <p class=\"vm-quote-sub\">ვენახის ცოცხალი ციფრული მოდელი, რომელიც რეალურ გარემოს ზომავს, ცვლილებებს დროში აღრიცხავს და აგრონომიულ გადაწყვეტილებებს გაზომვადი მონაცემებით ამყარებს.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ლოკაცია</span><span class=\"vm-stat-v\">ბახვი, გურია</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ფართობი</span><span class=\"vm-stat-v\">5–6 ჰა</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">სულ ვაზი</span><span class=\"vm-stat-v\">~10,000 ძირი</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ინტერფეისი</span><span class=\"vm-stat-v\">4D ციფრული ტყუპი</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 ვირუსული ჰუკი &amp; ლუქს პოზიციონირება</div> <ul class=\"vm-list\"> <li><b>ვირუსული ეფექტი:</b> გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკის ზონა მომდევნო 72 საათის რისკის ჰორიზონტზე — საველე დაკვირვებებით გადამოწმებით.</li> <li><b>ფსიქოლოგიური ბერკეტი:</b> მემკვიდრეობის დაცვა &amp; ტერუარის პრესტიჟი — კოლექციური ღვინის ბოთლზე QR-ით მიბმული სეზონის ციფრული პასპორტი ამყარებს მიკვლევადობასა და პრემიუმ ბრენდის ნდობას დადასტურებული მონაცემებით.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 ბიზნეს მოდელი &amp; წებოვნება (Moat)</div> <ul class=\"vm-list\"> <li><b>ვინ იხდის &amp; რამდენს:</b> ექსპორტზე ორიენტირებული მარნები და აგრო-გრანტები ($4,500–$12,000 სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).</li> <li><b>Moat:</b> ველზე დამონტაჟებული LoRa კვანძები, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.</li> </ul> </div> </div> <!-- VINE-MIND-DEAL --><div class=\"vm-two-col\"><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">🎯 ვირუსული ჰუკი &amp; ლუქს პოზიციონირება</div><ul class=\"vm-list\"><li><b>ვირუსული მომენტი:</b> გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკი მომდევნო 72 საათის რისკის ჰორიზონტზე — საველე დაკვირვებებით გადამოწმებით.</li><li><b>ფსიქოლოგიური ბერკეტი:</b> მემკვიდრეობის დაცვა &amp; ტერუარის პრესტიჟი — სეზონის ციფრული პასპორტი ზრდის კოლექციური ღვინის ექსპორტის ფასს.</li></ul></div><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">💰 ბიზნეს მოდელი &amp; წებოვნება (Moat)</div><ul class=\"vm-list\"><li><b>ვინ იხდის &amp; ფასი:</b> პრემიუმ მარნები &amp; აგრო-გრანტები ($4.5k–$12k სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).</li><li><b>Moat:</b> საველე LoRa ქსელი, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.</li></ul></div></div> <div class=\"vm-block\"> <div class=\"vm-section-title\">ვაზის ჯიშური სტრუქტურა &amp; სრული კონტექსტი</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>ჩხავერი</strong><span>~5,000 ძირი</span><em>ძირითადი არსებული მასივი</em></div> <div class=\"vm-var\"><strong>ცოლიკოური</strong><span>~4,000 ძირი</span><em>ახალი ნარგაობა</em></div> <div class=\"vm-var\"><strong>ციცქა</strong><span>~1,000 ძირი</span><em>ახალი ნარგაობა</em></div> </div> <p class=\"vm-body-text\">ენერგოეფექტური სენსორული კვანძები და მეტეოსადგურები უწყვეტად აგროვებს გარემოსა და ნიადაგის პარამეტრებს. <b>LoRa (ESP32 + SX1262)</b> რადიოქსელი აკავშირებს ველის კვანძებს, ხოლო ცენტრალური პლატფორმა ტელემეტრიას აერთიანებს დრონის ორთოფოტოებთან, რელიეფის მოდელებთან (DSM/DTM) და 3D რეკონსტრუქციასთან.</p> <p class=\"vm-note-muted\">გრძელვადიან ხედვაში გათვალისწინებულია ჩხავერის მასივის გაფართოება ~10,000 ძირამდე (არ ცვლის მიმდინარე ~10,000 ჯამურ საბაზისო მოცულობას).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფენიანი ტექნიკური არქიტექტურა</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>საველე სენსორები &amp; მეტეოსადგურები</h5><p>ჰაერის ტემპერატურა და ტენიანობა (RH), ფოთლის სისველე, ნალექი, ქარი, მზის რადიაცია, ნიადაგის ტემპერატურა და ტენიანობა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge კვანძები &amp; LoRa ქსელი</h5><p>ESP32 + SX1262, მზის პანელი + BMS აკუმულატორი, IP67 კორპუსი. დაგეგმილი საწყისი ბადე: <code>2.5 m × 1.5 m</code> (საველე RF ტესტით გადასამოწმებელი).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>დრონით კარტოგრაფირება &amp; 3D</h5><p>გეორეფერენსირებული ორთოფოტო, DSM/DTM რელიეფის მოდელები, 3D წერტილოვანი ღრუბელი/მეში და ბლოკ-რიგების რუკა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>დაავადებების პროგნოზული ფენა</h5><p>ზონირებული ალბათური მოდელები და ახსნადი რისკ-ფაქტორები: <b>ჭრაქი</b> (<i>P. viticola</i>), <b>ნაცარი</b> (<i>E. necator</i>) და <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>ინტერაქტიული 4D ციფრული ტყუპი</h5><p>სივრცე + დრო: რელიეფი, ვაზის რიგები, სენსორების ფენა, მიკროკლიმატის ველები, დროითი სლაიდერი და რისკის სითბური რუკები.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>გადაწყვეტილების მხარდაჭერა</h5><p>საველე შემოწმებების პრიორიტეტიზაცია, ადრეული გაფრთხილებები და პრევენციული ღონისძიებების დაგეგმვა ადამიანის დამტკიცებით.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">გურიის სპეციფიკური გამოწვევები</div> <ul class=\"vm-list\"> <li>მაღალი ტენიანობა და ხშირი შემოდგომის ნალექები</li> <li>ჭრაქის, ნაცრისა და Botrytis-ის მაღალი რისკი</li> <li>მკვრივი ვარჯი და ლოკალური მიკროკლიმატური ჯიბეები</li> <li>რელიეფითა და რიგებით გამოწვეული RF დაფარვის ცვალებადობა</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa ტოპოლოგია &amp; BOM სტრუქტურა</div> <ul class=\"vm-list\"> <li><b>ტოპოლოგია:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN ტესტირების ეტაპზე)</li> <li><b>მდგრადობა:</b> Store-and-forward კავშირის წყვეტისას, მზის ავტონომია და კვანძების დიაგნოსტიკა</li> <li><b>BOM ჯგუფები:</b> სენსორული კვანძები · მზის კვება · მეტეოსადგურები · კარიბჭე/Backhaul · დრონი &amp; სერვერი</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფაზიანი განვითარების გზამკვლევი</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>საველე აზომვა</strong><small>საზღვრები, რელიეფი, რიგები და საბაზისო ორთოფოტო</small></div> <div class=\"vm-step\"><span>02</span><strong>სენსორული პილოტი</strong><small>ESP32/SX1262 კვანძები, მეტეო და LoRa დაფარვის ტესტი</small></div> <div class=\"vm-step\"><span>03</span><strong>ტელემეტრიის ბირთვი</strong><small>დროითი შენახვა, QC და მოწყობილობების მონიტორინგი</small></div> <div class=\"vm-step\"><span>04</span><strong>რისკის მოდელები</strong><small>ლოკალური კალიბრაცია, ზონები და ადრეული გაფრთხილებები</small></div> <div class=\"vm-step\"><span>05</span><strong>4D ციფრული ტყუპი</strong><small>3D მოდელი, დროითი სლაიდერი და სითბური რუკები</small></div> <div class=\"vm-step\"><span>06</span><strong>რობოტიკის ინტეგრაცია</strong><small>დრონისა და სახმელეთო როვერის ავტონომიური აღქმა</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">საიმედოობა ავტონომიურობაზე წინ</span> <span class=\"vm-pr-pill\">ლოკალური კალიბრაცია</span> <span class=\"vm-pr-pill\">ახსნადი რისკ-ფაქტორები</span> <span class=\"vm-pr-pill\">მოდულური მასშტაბირება</span> <span class=\"vm-pr-pill\">ადამიანის საბოლოო კონტროლი</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>საინჟინრო პრინციპი:</b> პროგნოზული მოდელები წარმოადგენს აგრონომიული გადაწყვეტილების მხარდაჭერას და არა ლაბორატორიულ დიაგნოზს ან ავტომატური შეწამვლის ბრძანებას.</span> </div> </div>",
-      "en": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">“Where 20-year heritage Chkhaveri terroir meets 4D spatial intelligence.”</div> <p class=\"vm-quote-sub\">A living digital model of the vineyard that measures field conditions, tracks change across time, and grounds viticultural decisions in explainable data.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Location</span><span class=\"vm-stat-v\">Bakhvi, Guria</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Scale</span><span class=\"vm-stat-v\">5–6 Hectares</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Vine Count</span><span class=\"vm-stat-v\">~10,000 Vines</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Interface</span><span class=\"vm-stat-v\">4D Digital Twin</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 Viral Hook &amp; Luxury Positioning</div> <ul class=\"vm-list\"> <li><b>Viral Moment:</b> Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red across a forecast horizon validated against field observations.</li> <li><b>Dark Psych Angle:</b> Heritage Fear &amp; Terroir Prestige—supports traceability and premium brand trust when backed by verified records.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 Business Model &amp; Sticky Moat</div> <ul class=\"vm-list\"> <li><b>Who Pays &amp; Pricing:</b> Export wineries, luxury estates &amp; agri-grants ($4,500–$12,000 hardware kit + $350–$850/mo 4D Twin SaaS).</li> <li><b>Moat:</b> Physical LoRa mesh, custom DSM/DTM topography, and multi-season locally calibrated fungal curves.</li> </ul> </div> </div> <!-- VINE-MIND-DEAL --><div class=\"vm-two-col\"><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">🎯 Viral Hook &amp; Luxury Positioning</div><ul class=\"vm-list\"><li><b>Viral Moment:</b> Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red across a 72-hour risk horizon, validated against field observations.</li><li><b>Dark Psych Angle:</b> Heritage Fear &amp; Terroir Prestige—digital vintage provenance turns rare bottles into higher-margin exports.</li></ul></div><div class=\"vm-mini-panel\"><div class=\"vm-section-title\">💰 Business Model &amp; Sticky Moat</div><ul class=\"vm-list\"><li><b>Who Pays &amp; Pricing:</b> Luxury wineries, estates &amp; agri-grants ($4.5k–$12k hardware kit + $350–$850/mo 4D Twin SaaS).</li><li><b>Moat:</b> Physical LoRa mesh, custom DSM/DTM terrain geometry, and multi-season locally calibrated pathogen curves.</li></ul></div></div> <div class=\"vm-block\"> <div class=\"vm-section-title\">Varietal Footprint &amp; System Context</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>Chkhaveri</strong><span>~5,000 vines</span><em>Main established heritage block</em></div> <div class=\"vm-var\"><strong>Tsolikouri</strong><span>~4,000 vines</span><em>Newer planting</em></div> <div class=\"vm-var\"><strong>Tsitska</strong><span>~1,000 vines</span><em>Newer planting</em></div> </div> <p class=\"vm-body-text\">Low-power field nodes and weather stations continuously capture air, canopy, and soil telemetry. An <b>ESP32 + SX1262 LoRa</b> radio network links micro-zones across the terrain, fusing sensor streams with drone orthomosaics, DSM/DTM elevation surfaces, and 3D reconstruction inside a spatio-temporal 4D twin.</p> <p class=\"vm-note-muted\">Long-term expansion considers scaling the Chkhaveri block toward ~10,000 vines (baseline footprint remains ~10,000 vines total across all three varieties).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Layer Technical Architecture</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>Field Sensors &amp; Weather Stations</h5><p>Air temperature, relative humidity, leaf wetness, rainfall, wind speed/direction, solar radiation, and soil temperature/moisture.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge Nodes &amp; LoRa Network</h5><p>ESP32 + SX1262 transceiver, solar + BMS autonomy, IP67 enclosures. Earlier layout parameter: <code>2.5 m × 1.5 m</code> (pending on-site RF validation).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>Drone Mapping &amp; 3D Reconstruction</h5><p>Georeferenced orthomosaic, Digital Surface/Terrain Models (DSM/DTM), 3D point cloud/mesh, and row-level block geometry.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>Predictive Disease Modeling</h5><p>Zonal probabilistic forecasts &amp; explainable drivers for <b>Downy Mildew</b> (<i>P. viticola</i>), <b>Powdery Mildew</b> (<i>E. necator</i>), and <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>Interactive 4D Digital Twin</h5><p>3D terrain &amp; vine rows + time slider: live/historical telemetry timelines, microclimate fields, and spatial disease-risk heatmaps.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>Agronomic Decision Support</h5><p>Prioritized field scouting, early-warning notifications, and preventive intervention planning under human oversight.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">Guria Site-Specific Challenges</div> <ul class=\"vm-list\"> <li>High ambient humidity &amp; frequent autumn rainfall</li> <li>Elevated pressure from downy mildew, powdery mildew &amp; Botrytis</li> <li>Dense canopy creating distinct internal microclimate pockets</li> <li>Terrain &amp; vine-row geometry impacting RF link budgets</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa Topology &amp; 5-Group BOM Scope</div> <ul class=\"vm-list\"> <li><b>Topology:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN selected after site RF survey)</li> <li><b>Resilience:</b> Store-and-forward outage buffering, solar autonomy &amp; per-node health monitoring</li> <li><b>BOM Scope:</b> Sensor Nodes · Solar/Battery Power · Weather Stations · Gateways/Backhaul · Drone &amp; Central Compute</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Phase Development Roadmap</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>Site Survey</strong><small>Boundaries, terrain, row map &amp; baseline orthomosaic</small></div> <div class=\"vm-step\"><span>02</span><strong>Network Pilot</strong><small>ESP32/SX1262 pilot nodes, weather station &amp; RF map</small></div> <div class=\"vm-step\"><span>03</span><strong>Data Platform</strong><small>Time-series ingestion, QC &amp; hardware health dashboards</small></div> <div class=\"vm-step\"><span>04</span><strong>Risk Models</strong><small>Locally calibrated probability zones &amp; early warnings</small></div> <div class=\"vm-step\"><span>05</span><strong>4D Digital Twin</strong><small>3D spatial twin, time slider &amp; risk heatmaps</small></div> <div class=\"vm-step\"><span>06</span><strong>Field Robotics</strong><small>Drone &amp; ground-rover perception feeding twin updates</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">Reliability before autonomy</span> <span class=\"vm-pr-pill\">Local-data calibration</span> <span class=\"vm-pr-pill\">Explainable risk factors</span> <span class=\"vm-pr-pill\">Modular scaling</span> <span class=\"vm-pr-pill\">Human oversight</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>Safety Guardrail:</b> Predictive models provide agronomic decision support—they are not laboratory diagnoses or autonomous spraying commands.</span> </div> </div>"
+      "ge": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">„სადაც 20-წლიანი გურული ჩხავერის ტრადიცია ხვდება 4D სივრცით ინტელექტს.“</div> <p class=\"vm-quote-sub\">ვენახის ცოცხალი ციფრული მოდელი, რომელიც რეალურ გარემოს ზომავს, ცვლილებებს დროში აღრიცხავს და აგრონომიულ გადაწყვეტილებებს გაზომვადი მონაცემებით ამყარებს.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ლოკაცია</span><span class=\"vm-stat-v\">ბახვი, გურია</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ფართობი</span><span class=\"vm-stat-v\">5–6 ჰა</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">სულ ვაზი</span><span class=\"vm-stat-v\">~10,000 ძირი</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">ინტერფეისი</span><span class=\"vm-stat-v\">4D ციფრული ტყუპი</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 ვირუსული ჰუკი &amp; ლუქს პოზიციონირება</div> <ul class=\"vm-list\"> <li><b>ვირუსული ეფექტი:</b> გაასრიალე დროის სლაიდერი 3D ვენახზე და ნახე როგორ წითლდება ჭრაქის რისკის ზონა მომდევნო 72 საათის რისკის ჰორიზონტზე — საველე დაკვირვებებით გადამოწმებით.</li> <li><b>ფსიქოლოგიური ბერკეტი:</b> მემკვიდრეობის დაცვა &amp; ტერუარის პრესტიჟი — კოლექციური ღვინის ბოთლზე QR-ით მიბმული სეზონის ციფრული პასპორტი ამყარებს მიკვლევადობასა და პრემიუმ ბრენდის ნდობას დადასტურებული მონაცემებით.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 ბიზნეს მოდელი &amp; წებოვნება (Moat)</div> <ul class=\"vm-list\"> <li><b>ვინ იხდის &amp; რამდენს:</b> ექსპორტზე ორიენტირებული მარნები და აგრო-გრანტები ($4,500–$12,000 სენსორული პაკეტი + $350–$850/თვე 4D Twin SaaS).</li> <li><b>Moat:</b> ველზე დამონტაჟებული LoRa კვანძები, დრონის 3D DSM/DTM რუკა და მრავალსეზონური ლოკალური კალიბრაცია.</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">ვაზის ჯიშური სტრუქტურა &amp; სრული კონტექსტი</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>ჩხავერი</strong><span>~5,000 ძირი</span><em>ძირითადი არსებული მასივი</em></div> <div class=\"vm-var\"><strong>ცოლიკოური</strong><span>~4,000 ძირი</span><em>ახალი ნარგაობა</em></div> <div class=\"vm-var\"><strong>ციცქა</strong><span>~1,000 ძირი</span><em>ახალი ნარგაობა</em></div> </div> <p class=\"vm-body-text\">ენერგოეფექტური სენსორული კვანძები და მეტეოსადგურები უწყვეტად აგროვებს გარემოსა და ნიადაგის პარამეტრებს. <b>LoRa (ESP32 + SX1262)</b> რადიოქსელი აკავშირებს ველის კვანძებს, ხოლო ცენტრალური პლატფორმა ტელემეტრიას აერთიანებს დრონის ორთოფოტოებთან, რელიეფის მოდელებთან (DSM/DTM) და 3D რეკონსტრუქციასთან.</p> <p class=\"vm-note-muted\">გრძელვადიან ხედვაში გათვალისწინებულია ჩხავერის მასივის გაფართოება ~10,000 ძირამდე (არ ცვლის მიმდინარე ~10,000 ჯამურ საბაზისო მოცულობას).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფენიანი ტექნიკური არქიტექტურა</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>საველე სენსორები &amp; მეტეოსადგურები</h5><p>ჰაერის ტემპერატურა და ტენიანობა (RH), ფოთლის სისველე, ნალექი, ქარი, მზის რადიაცია, ნიადაგის ტემპერატურა და ტენიანობა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge კვანძები &amp; LoRa ქსელი</h5><p>ESP32 + SX1262, მზის პანელი + BMS აკუმულატორი, IP67 კორპუსი. დაგეგმილი საწყისი ბადე: <code>2.5 m × 1.5 m</code> (საველე RF ტესტით გადასამოწმებელი).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>დრონით კარტოგრაფირება &amp; 3D</h5><p>გეორეფერენსირებული ორთოფოტო, DSM/DTM რელიეფის მოდელები, 3D წერტილოვანი ღრუბელი/მეში და ბლოკ-რიგების რუკა.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>დაავადებების პროგნოზული ფენა</h5><p>ზონირებული ალბათური მოდელები და ახსნადი რისკ-ფაქტორები: <b>ჭრაქი</b> (<i>P. viticola</i>), <b>ნაცარი</b> (<i>E. necator</i>) და <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>ინტერაქტიული 4D ციფრული ტყუპი</h5><p>სივრცე + დრო: რელიეფი, ვაზის რიგები, სენსორების ფენა, მიკროკლიმატის ველები, დროითი სლაიდერი და რისკის სითბური რუკები.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>გადაწყვეტილების მხარდაჭერა</h5><p>საველე შემოწმებების პრიორიტეტიზაცია, ადრეული გაფრთხილებები და პრევენციული ღონისძიებების დაგეგმვა ადამიანის დამტკიცებით.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">გურიის სპეციფიკური გამოწვევები</div> <ul class=\"vm-list\"> <li>მაღალი ტენიანობა და ხშირი შემოდგომის ნალექები</li> <li>ჭრაქის, ნაცრისა და Botrytis-ის მაღალი რისკი</li> <li>მკვრივი ვარჯი და ლოკალური მიკროკლიმატური ჯიბეები</li> <li>რელიეფითა და რიგებით გამოწვეული RF დაფარვის ცვალებადობა</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa ტოპოლოგია &amp; BOM სტრუქტურა</div> <ul class=\"vm-list\"> <li><b>ტოპოლოგია:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN ტესტირების ეტაპზე)</li> <li><b>მდგრადობა:</b> Store-and-forward კავშირის წყვეტისას, მზის ავტონომია და კვანძების დიაგნოსტიკა</li> <li><b>BOM ჯგუფები:</b> სენსორული კვანძები · მზის კვება · მეტეოსადგურები · კარიბჭე/Backhaul · დრონი &amp; სერვერი</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-ფაზიანი განვითარების გზამკვლევი</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>საველე აზომვა</strong><small>საზღვრები, რელიეფი, რიგები და საბაზისო ორთოფოტო</small></div> <div class=\"vm-step\"><span>02</span><strong>სენსორული პილოტი</strong><small>ESP32/SX1262 კვანძები, მეტეო და LoRa დაფარვის ტესტი</small></div> <div class=\"vm-step\"><span>03</span><strong>ტელემეტრიის ბირთვი</strong><small>დროითი შენახვა, QC და მოწყობილობების მონიტორინგი</small></div> <div class=\"vm-step\"><span>04</span><strong>რისკის მოდელები</strong><small>ლოკალური კალიბრაცია, ზონები და ადრეული გაფრთხილებები</small></div> <div class=\"vm-step\"><span>05</span><strong>4D ციფრული ტყუპი</strong><small>3D მოდელი, დროითი სლაიდერი და სითბური რუკები</small></div> <div class=\"vm-step\"><span>06</span><strong>რობოტიკის ინტეგრაცია</strong><small>დრონისა და სახმელეთო როვერის ავტონომიური აღქმა</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">საიმედოობა ავტონომიურობაზე წინ</span> <span class=\"vm-pr-pill\">ლოკალური კალიბრაცია</span> <span class=\"vm-pr-pill\">ახსნადი რისკ-ფაქტორები</span> <span class=\"vm-pr-pill\">მოდულური მასშტაბირება</span> <span class=\"vm-pr-pill\">ადამიანის საბოლოო კონტროლი</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>საინჟინრო პრინციპი:</b> პროგნოზული მოდელები წარმოადგენს აგრონომიული გადაწყვეტილების მხარდაჭერას და არა ლაბორატორიულ დიაგნოზს ან ავტომატური შეწამვლის ბრძანებას.</span> </div> </div>",
+      "en": "<div class=\"vm-dossier\"> <div class=\"vm-quote\"> <div class=\"vm-quote-tag\">VINE-MIND-06 • TERROIR INTELLIGENCE</div> <div class=\"vm-quote-main\">“Where 20-year heritage Chkhaveri terroir meets 4D spatial intelligence.”</div> <p class=\"vm-quote-sub\">A living digital model of the vineyard that measures field conditions, tracks change across time, and grounds viticultural decisions in explainable data.</p> </div> <div class=\"vm-stats-grid\"> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Location</span><span class=\"vm-stat-v\">Bakhvi, Guria</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Scale</span><span class=\"vm-stat-v\">5–6 Hectares</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Vine Count</span><span class=\"vm-stat-v\">~10,000 Vines</span></div> <div class=\"vm-stat\"><span class=\"vm-stat-k\">Interface</span><span class=\"vm-stat-v\">4D Digital Twin</span></div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">🎯 Viral Hook &amp; Luxury Positioning</div> <ul class=\"vm-list\"> <li><b>Viral Moment:</b> Scrub the 4D timeline across 3D vine rows and watch downy-mildew risk glow red across a forecast horizon validated against field observations.</li> <li><b>Dark Psych Angle:</b> Heritage Fear &amp; Terroir Prestige—supports traceability and premium brand trust when backed by verified records.</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">💰 Business Model &amp; Sticky Moat</div> <ul class=\"vm-list\"> <li><b>Who Pays &amp; Pricing:</b> Export wineries, luxury estates &amp; agri-grants ($4,500–$12,000 hardware kit + $350–$850/mo 4D Twin SaaS).</li> <li><b>Moat:</b> Physical LoRa mesh, custom DSM/DTM topography, and multi-season locally calibrated fungal curves.</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">Varietal Footprint &amp; System Context</div> <div class=\"vm-varieties\"> <div class=\"vm-var\"><strong>Chkhaveri</strong><span>~5,000 vines</span><em>Main established heritage block</em></div> <div class=\"vm-var\"><strong>Tsolikouri</strong><span>~4,000 vines</span><em>Newer planting</em></div> <div class=\"vm-var\"><strong>Tsitska</strong><span>~1,000 vines</span><em>Newer planting</em></div> </div> <p class=\"vm-body-text\">Low-power field nodes and weather stations continuously capture air, canopy, and soil telemetry. An <b>ESP32 + SX1262 LoRa</b> radio network links micro-zones across the terrain, fusing sensor streams with drone orthomosaics, DSM/DTM elevation surfaces, and 3D reconstruction inside a spatio-temporal 4D twin.</p> <p class=\"vm-note-muted\">Long-term expansion considers scaling the Chkhaveri block toward ~10,000 vines (baseline footprint remains ~10,000 vines total across all three varieties).</p> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Layer Technical Architecture</div> <div class=\"vm-arch-grid\"> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">01 // FIELD SENSING</span><h5>Field Sensors &amp; Weather Stations</h5><p>Air temperature, relative humidity, leaf wetness, rainfall, wind speed/direction, solar radiation, and soil temperature/moisture.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">02 // EDGE &amp; LORA</span><h5>Edge Nodes &amp; LoRa Network</h5><p>ESP32 + SX1262 transceiver, solar + BMS autonomy, IP67 enclosures. Earlier layout parameter: <code>2.5 m × 1.5 m</code> (pending on-site RF validation).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">03 // DRONE 3D</span><h5>Drone Mapping &amp; 3D Reconstruction</h5><p>Georeferenced orthomosaic, Digital Surface/Terrain Models (DSM/DTM), 3D point cloud/mesh, and row-level block geometry.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">04 // PREDICTIVE AI</span><h5>Predictive Disease Modeling</h5><p>Zonal probabilistic forecasts &amp; explainable drivers for <b>Downy Mildew</b> (<i>P. viticola</i>), <b>Powdery Mildew</b> (<i>E. necator</i>), and <b>Botrytis</b> (<i>B. cinerea</i>).</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">05 // 4D DIGITAL TWIN</span><h5>Interactive 4D Digital Twin</h5><p>3D terrain &amp; vine rows + time slider: live/historical telemetry timelines, microclimate fields, and spatial disease-risk heatmaps.</p></div> <div class=\"vm-arch-card\"><span class=\"vm-arch-num\">06 // AGRONOMY OPS</span><h5>Agronomic Decision Support</h5><p>Prioritized field scouting, early-warning notifications, and preventive intervention planning under human oversight.</p></div> </div> </div> <div class=\"vm-two-col\"> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">Guria Site-Specific Challenges</div> <ul class=\"vm-list\"> <li>High ambient humidity &amp; frequent autumn rainfall</li> <li>Elevated pressure from downy mildew, powdery mildew &amp; Botrytis</li> <li>Dense canopy creating distinct internal microclimate pockets</li> <li>Terrain &amp; vine-row geometry impacting RF link budgets</li> </ul> </div> <div class=\"vm-mini-panel\"> <div class=\"vm-section-title\">LoRa Topology &amp; 5-Group BOM Scope</div> <ul class=\"vm-list\"> <li><b>Topology:</b> Multi-gateway star / star-of-stars (P2P vs LoRaWAN selected after site RF survey)</li> <li><b>Resilience:</b> Store-and-forward outage buffering, solar autonomy &amp; per-node health monitoring</li> <li><b>BOM Scope:</b> Sensor Nodes · Solar/Battery Power · Weather Stations · Gateways/Backhaul · Drone &amp; Central Compute</li> </ul> </div> </div> <div class=\"vm-block\"> <div class=\"vm-section-title\">6-Phase Development Roadmap</div> <div class=\"vm-roadmap-grid\"> <div class=\"vm-step\"><span>01</span><strong>Site Survey</strong><small>Boundaries, terrain, row map &amp; baseline orthomosaic</small></div> <div class=\"vm-step\"><span>02</span><strong>Network Pilot</strong><small>ESP32/SX1262 pilot nodes, weather station &amp; RF map</small></div> <div class=\"vm-step\"><span>03</span><strong>Data Platform</strong><small>Time-series ingestion, QC &amp; hardware health dashboards</small></div> <div class=\"vm-step\"><span>04</span><strong>Risk Models</strong><small>Locally calibrated probability zones &amp; early warnings</small></div> <div class=\"vm-step\"><span>05</span><strong>4D Digital Twin</strong><small>3D spatial twin, time slider &amp; risk heatmaps</small></div> <div class=\"vm-step\"><span>06</span><strong>Field Robotics</strong><small>Drone &amp; ground-rover perception feeding twin updates</small></div> </div> </div> <div class=\"vm-principles\"> <span class=\"vm-pr-pill\">Reliability before autonomy</span> <span class=\"vm-pr-pill\">Local-data calibration</span> <span class=\"vm-pr-pill\">Explainable risk factors</span> <span class=\"vm-pr-pill\">Modular scaling</span> <span class=\"vm-pr-pill\">Human oversight</span> </div> <div class=\"vm-safety-note\"> <i class=\"fa-solid fa-shield-halved\"></i> <span><b>Safety Guardrail:</b> Predictive models provide agronomic decision support—they are not laboratory diagnoses or autonomous spraying commands.</span> </div> </div>"
     },
     "demoLive": true,
     "dossier": {
@@ -473,7 +473,8 @@ const allProjects = [
       "BoT-SORT",
       "Pose Estimation",
       "Waiter PWA",
-      "Privacy Blur"
+      "Privacy Blur",
+      "VSS 3 Visual Memory"
     ],
     "demo": "Demo/Computer-Vision/63-smart-view-spatial-hospitality.html",
     "dossier": {
@@ -3668,7 +3669,8 @@ const allProjects = [
       "MedGemma 2 Offline",
       "Diagram + PDF Vision",
       "Air-Gapped Security",
-      "Zero Cloud Egress"
+      "Zero Cloud Egress",
+      "NVIDIA VSS 3 On-Prem"
     ],
     "demo": "Demo/Apps-Platforms/80-sovereign-ai-appliance.html",
     "dossier": {
@@ -4612,6 +4614,909 @@ const allProjects = [
       }
     },
     "demoLive": false
+  },
+  {
+    "id": "92",
+    "cat": "vision",
+    "s": "prototype",
+    "flagship": true,
+    "echelon": "cashflow",
+    "n": {
+      "ge": "CUSTODY-VAULT VSS — ცივი ჯაჭვის & საბაჟო დაზღვევის ორაკული",
+      "en": "CUSTODY-VAULT VSS — Cold-Chain Chain-of-Custody & Insurance Arbiter"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • Logistics",
+      "en": "NVIDIA VSS 3 • Logistics"
+    },
+    "tagline": {
+      "ge": "როცა $250k-იანი გაყინული ტვირთი ფუჭდება, ყველა ერთმანეთს აბრალებს — VSS აგენერირებს სასამართლო ვიდეო-დოსიეს წამების სიზუსტით.",
+      "en": "When a $250k reefer container spoils, everyone points fingers—Zero-Egress VSS proves exact thermal & handling custody down to the second."
+    },
+    "highlights": {
+      "ge": [
+        "პორტები / აგრო-ექსპორტი / ფარმა",
+        "$4.5k–$15k/თვე + Audit Pass",
+        "Zero-Egress + Cosmos Critique"
+      ],
+      "en": [
+        "Ports / Pharma / Cold Chains",
+        "$4.5k–$15k/mo + Audit Pass",
+        "Zero-Egress + Cosmos Critique"
+      ]
+    },
+    "d": {
+      "ge": "მრავალკამერიანი 3D ტრეკინგი + NVIDIA VSS 3 აკვირდება პალეტებს გადმოტვირთვიდან მაცივრამდე: ითვლის თბილ ზონაში დაყოვნებას, შეფუთვის დაზიანებას და აწყობს სადაზღვევო პაკეტს ლოკალურად.",
+      "en": "Zero-egress multi-camera spatial tracking paired with NVIDIA VSS 3 dual-embeddings and VLM Critique: tracks pallet dwell time outside chill zones, impact damage, and compiles signed insurance evidence locally."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "Cosmos Embed",
+      "SigLIP2 / C-RADIO",
+      "Qwen 3.5 Critique",
+      "Zero-Egress NVR",
+      "Elasticsearch KNN"
+    ],
+    "demo": "Demo/Computer-Vision/92-custody-vault-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "ცივი ტერმინალები / პორტები / ფარმა-ექსპორტიორები",
+        "en": "Cold-Storage Terminals / Ports / Pharma & Agro Exporters"
+      },
+      "ticket": {
+        "ge": "$4,500–$15,000/თვე + კონტეინერის აუდიტი",
+        "en": "$4,500–$15,000/mo + Per-Container Audit"
+      },
+      "moat": {
+        "ge": "Zero-Egress On-Prem NVR + სადაზღვევო მტკიცებულებების ბაზა",
+        "en": "Zero-Egress On-Prem Appliance + Signed Insurance Ledger"
+      },
+      "hook": {
+        "ge": "ჩაწერე „Pallet #412 damage or warm dock dwell > 10m“ — 6 წამში VSS გაძლევს 3 დადასტურებულ ვიდეო-კლიპს ყველა კამერიდან მზა სადაზღვევო დასკვნით.",
+        "en": "Query 'Pallet #412 warm dock exposure or impact'—in 6s VSS retrieves Confirmed multi-cam clips and exports an insurer-ready custody dossier."
+      },
+      "psych": {
+        "ge": "დავებისგან აბსოლუტური იმუნიტეტი — ერთი მოგებული $200k პრეტენზია მთელი წლის სისტემას 10-ჯერ იხდის.",
+        "en": "Dispute Immunity—winning a single $200k spoiled-cargo claim pays for the system ten times over."
+      },
+      "luxury": {
+        "ge": "სუვერენული საბაჟო და ლოგისტიკური არბიტრი ექსპორტზე ორიენტირებული ტერმინალებისთვის.",
+        "en": "Sovereign Chain-of-Custody Arbiter engineered for high-value cold chains."
+      },
+      "mech": {
+        "ge": "C-RADIO/SigLIP2 პალეტისა და ბეჭდის ატრიბუტებისთვის + Cosmos Embed მოქმედებებისთვის + Qwen 3.5 Critique (Confirmed/Rejected) + #67 AGRO-EXPORT QA QR პასპორტი.",
+        "en": "C-RADIO/SigLIP2 attribute indexing + Cosmos Embed temporal action vectors + Qwen 3.5 Critique verification synced with #67 Lot Passports."
+      },
+      "edge": {
+        "ge": "საბაჟო და ფარმა-ტერმინალები კრძალავენ ვიდეოს ღრუბელში გატანას; სრული Zero-Egress ლოკალური კვანძი ხსნის რეგულატორულ ბარიერს.",
+        "en": "Customs and pharma depots reject cloud video uploads; Zero-Egress on-prem processing eliminates compliance friction completely."
+      },
+      "guard": {
+        "ge": "ნედლი ვიდეო არასდროს ტოვებს ობიექტს; გადის მხოლოდ დამოწმებული კლიპები და JSON/PDF აუდიტ-რეპორტი ოპერატორის დასტურით.",
+        "en": "Raw video never exits the facility; only human-approved JSON custody logs and verified evidence clips are exported."
+      }
+    }
+  },
+  {
+    "id": "93",
+    "cat": "vision",
+    "s": "prototype",
+    "flagship": false,
+    "echelon": "physical",
+    "n": {
+      "ge": "NEAR-MISS ORACLE // მშენებლობის & ენერგო-ობიექტების 60-წამიანი ფორენზიკა",
+      "en": "NEAR-MISS ORACLE // Site Handover & Silent Near-Miss Forensic Engine"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • HSE Safety",
+      "en": "NVIDIA VSS 3 • HSE Safety"
+    },
+    "tagline": {
+      "ge": "ყოველ მძიმე ავარიას წინ უსწრებს 50 შეუმჩნეველი „თითქმის ინციდენტი“ — დილის 06:00 ცვლაზე ინჟინერს ხვდება ზუსტი 60-წამიანი ვიდეო-ბრიფი.",
+      "en": "Every catastrophic site accident is preceded by 50 invisible close calls—every 6 AM shift handover opens with a 60s VLM-verified Near-Miss Brief."
+    },
+    "highlights": {
+      "ge": [
+        "ჰესები / მშენებლობა / ქარხნები",
+        "$3.5k–$12k/თვე ობიექტზე",
+        "Cosmos Actions + Morning Brief"
+      ],
+      "en": [
+        "Construction / Hydro / Energy",
+        "$3.5k–$12k/mo per Site",
+        "Cosmos Actions + Morning Brief"
+      ]
+    },
+    "d": {
+      "ge": "უწყვეტი Cosmos Embed + Qwen 3.5 VLM ინდექსი პოულობს near-miss ეპიზოდებს (ტექნიკის სახიფათო მიახლოება, დაუმაგრებელი ტვირთი, დაზღვევის გარეშე სიმაღლეზე ასვლა) და აწყობს ცვლის გადაბარების ბრიფს.",
+      "en": "Continuous video-embedding index detecting high-risk near-misses (forklift proximity, unharnessed climbs, suspended load swings) and assembling multi-camera shift handover briefings."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "Cosmos Embed",
+      "Adaptive EVS",
+      "Near-Miss Graph",
+      "HSE Compliance"
+    ],
+    "demo": "Demo/Computer-Vision/93-near-miss-oracle-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "მსხვილი სამშენებლო კომპანიები / ჰესები / საწარმოები",
+        "en": "EPC Contractors / Hydro Plants / Heavy Industry"
+      },
+      "ticket": {
+        "ge": "$3,500–$12,000/თვე საინჟინრო ობიექტზე",
+        "en": "$3,500–$12,000/mo per Active Site"
+      },
+      "moat": {
+        "ge": "ინდუსტრიული Near-Miss ვექტორული ტაქსონომია",
+        "en": "Proprietary Near-Miss Vector Taxonomy"
+      },
+      "hook": {
+        "ge": "06:00 საათზე უსაფრთხოების ინჟინერი ხსნის 3 კლიპს: „ბრმა ზონაში კინაღამ დაჯახება“ — რასაც ვერცერთი ჟურნალი ვერ ჩაიწერდა.",
+        "en": "At 6:00 AM the foreman plays 3 Confirmed close-call clips from yesterday—catching fatal habits weeks before an accident."
+      },
+      "psych": {
+        "ge": "პრემიის დაზოგვა და დირექტორის სიმშვიდე — სადაზღვევოები 15–25%-ით ამცირებენ ტარიფს დადასტურებულ Near-Miss აუდიტზე.",
+        "en": "Liability Shield & Insurance Arbitrage—underwriters discount site premiums 15–25% for verified near-miss logging."
+      },
+      "luxury": {
+        "ge": "პრევენციული ინდუსტრიული HSE ორაკული კრიტიკული ინფრასტრუქტურისთვის.",
+        "en": "Proactive Industrial HSE Forensics Engine."
+      },
+      "mech": {
+        "ge": "Adaptive EVS ამცირებს VLM ტოკენებს 80%-ით; Cosmos Embed პოულობს მოძრაობით კონფლიქტებს, Qwen 3.5 აგებს ქრონოლოგიას.",
+        "en": "Adaptive EVS cuts VLM tokens ~80%; Cosmos Embed flags kinetic proximity hazards while Qwen 3.5 compiles shift timelines."
+      },
+      "edge": {
+        "ge": "ჩვეულებრივი PPE კამერა მხოლოდ ჩაფხუტს ხედავს; VSS ხედავს დროით დინამიკას — რა მოხდა დაცემამდე ან დარტყმამდე.",
+        "en": "Basic PPE cameras check hardhats; VSS understands temporal causality—catching dangerous sequences before impact."
+      },
+      "guard": {
+        "ge": "გამოიყენება პრევენციული ტრენინგისა და ცვლის უსაფრთხოებისთვის Zero-Cloud კონფიდენციალობით.",
+        "en": "Zero-cloud on-site deployment scoped strictly to hazard prevention and shift handover training."
+      }
+    }
+  },
+  {
+    "id": "94",
+    "cat": "vision",
+    "s": "active",
+    "flagship": false,
+    "echelon": "cashflow",
+    "n": {
+      "ge": "LOST-DEAL AUTOPSY // ლუქს-შოურუმის კონვერსიის & გაშვებული გაყიდვების AI",
+      "en": "LOST-DEAL AUTOPSY // Luxury Showroom Conversion & Missed-Sale Reconstructor"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • Luxury Retail",
+      "en": "NVIDIA VSS 3 • Luxury Retail"
+    },
+    "tagline": {
+      "ge": "სახის ამოცნობის გარეშე ნახე გუშინდელი 5 მომენტი, როცა $80k-იანი მყიდველი შოურუმში სტენდთან იდგა, კონსულტანტი ვერ იპოვა და წავიდა.",
+      "en": "Zero facial ID: watch the exact 5 clips from yesterday where an $80k buyer inspected merchandise, waited unassisted, and walked out."
+    },
+    "highlights": {
+      "ge": [
+        "ავტო-ცენტრები / ლუქს-ბუტიკები",
+        "$1.8k–$5k/თვე შოურუმზე",
+        "Zero-Face + Hesitation Critique"
+      ],
+      "en": [
+        "Auto Dealers / Luxury Boutiques",
+        "$1.8k–$5k/mo per Showroom",
+        "Zero-Face + Hesitation Critique"
+      ]
+    },
+    "d": {
+      "ge": "Zero-Egress multi-camera ტრეკინგი + SigLIP2 აერთიანებს მყიდველის მარშრუტს შოურუმში, ხოლო Qwen 3.5 Critique აფასებს კონსულტანტის დაგვიანებას და გაშვებული გარიგების მიზეზს.",
+      "en": "Zero-egress multi-cam journey stitching + SigLIP2 product engagement + Qwen 3.5 Critique exposing high-intent unassisted buyer walkouts without biometric ID."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "SigLIP2 Attributes",
+      "Zero-Face Privacy",
+      "Conversion Journey",
+      "RTSP NVR"
+    ],
+    "demo": "Demo/Computer-Vision/94-lost-deal-autopsy-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "ლუქს ავტო-სალონები / საათების & იუველირიის ბუტიკები / პრემიუმ მოლები",
+        "en": "Luxury Auto Dealerships / Watch & Jewelry Flagships"
+      },
+      "ticket": {
+        "ge": "$1,800–$5,000/თვე ფილიალზე",
+        "en": "$1,800–$5,000/mo per Showroom"
+      },
+      "moat": {
+        "ge": "Zero-Biometric შოურუმის კონვერსიის გრაფი",
+        "en": "Zero-Biometric Showroom Funnel Graph"
+      },
+      "hook": {
+        "ge": "ერთი გადარჩენილი $75k მანქანის ან საათის გაყიდვა იხდის სისტემის 3 წლის ღირებულებას — რეტროფიტისა და ახალი კამერების გარეშე.",
+        "en": "Plugs into legacy ceiling cameras—saving a single $75k auto or timepiece walkout funds three years of software."
+      },
+      "psych": {
+        "ge": "ხელმძღვანელის დაუყოვნებელი გაოცება — მფლობელებს ეზიზღებათ მდიდარი კლიენტის უყურადღებოდ გაშვება.",
+        "en": "Executive Revenue Pride—luxury GMs cannot tolerate high-net-worth browsers walking out ignored."
+      },
+      "luxury": {
+        "ge": "უხილავი კომერციული კონსიერჟ-ანალიტიკა ელიტური რითეილისთვის.",
+        "en": "White-Glove Retail Conversion Forensics."
+      },
+      "mech": {
+        "ge": "მრავალკამერიანი ანონიმური რე-იდენტიფიკაცია ზონებში + SigLIP2 („ტყავის სალონის/ვიტრინის დათვალიერება“) + Cosmos ყოყმანის დეტექცია.",
+        "en": "Anonymous multi-zone trajectory stitching + SigLIP2 product-touch detection + Cosmos hesitation scoring."
+      },
+      "edge": {
+        "ge": "მუშაობს არსებულ IP კამერებზე ლოკალურად — ნულოვანი ღრუბლოვანი ატვირთვა და სრული GDPR შესაბამისობა.",
+        "en": "Zero-retrofit deployment on existing NVRs with strict on-premise GDPR anonymity."
+      },
+      "guard": {
+        "ge": "სისტემა არ ინახავს სახეებს და არ აკეთებს ბიომეტრიულ იდენტიფიკაციას; აფასებს მხოლოდ მომსახურების SLA-ს.",
+        "en": "Zero facial recognition or customer profiling—strictly measures service dwell and consultant coverage."
+      }
+    }
+  },
+  {
+    "id": "95",
+    "cat": "vision",
+    "s": "prototype",
+    "flagship": false,
+    "echelon": "cashflow",
+    "n": {
+      "ge": "ASK THE MATCH // სპორტის & მედია-პროდაქშენის სემანტიკური ვიდეო-ინდექსერი",
+      "en": "ASK THE MATCH // Broadcast & Tactical Event Semantic Video Indexer"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • Sports & Media",
+      "en": "NVIDIA VSS 3 • Sports & Media"
+    },
+    "tagline": {
+      "ge": "სწორედ შენს სქრინშოტზე ნაჩვენები სუპერ-ძალა: მწვრთნელი ან რეჟისორი კითხულობს „როდის დაიწყო პრესინგი #2?“ და 4 წამში იღებს ჭრად კლიპებს.",
+      "en": "Built directly on the exact dual-space football search in VSS 3: ask in plain text and assemble multi-cam tactical cuts or broadcast highlights in 4s."
+    },
+    "highlights": {
+      "ge": [
+        "კლუბები / ტელევიზიები / სტუდიები",
+        "$1.5k–$6k/თვე + API",
+        "XML/EDL Cut + Reasoning"
+      ],
+      "en": [
+        "Pro Clubs / Broadcasters",
+        "$1.5k–$6k/mo + API",
+        "Instant XML/EDL + Q&A"
+      ]
+    },
+    "d": {
+      "ge": "მრავალკამერიანი მატჩისა და მედია-არქივის სემანტიკური ძიება: SigLIP2 ცნობს ფორმებსა და ტაბლოს, Cosmos Embed პოულობს ტაქტიკურ მანევრებს, ხოლო Qwen 3.5 აზუსტებს ვინ გაიტანა და აწყობს XML კლიპ-პაკს.",
+      "en": "Multi-cam sports & broadcast indexer fusing SigLIP2 jersey/scoreboard attributes with Cosmos Embed action sequences and Qwen 3.5 VLM critique to output verified clips and NLE timelines."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "SigLIP2 + Cosmos",
+      "Tactical Search",
+      "NLE XML Export",
+      "KINETIX Synergy"
+    ],
+    "demo": "Demo/Computer-Vision/95-ask-the-match-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "საფეხბურთო/საკალათბურთო აკადემიები / სპორტული მედია / პოდკასტ სტუდიები",
+        "en": "Sports Clubs / Broadcast Networks / Media Production"
+      },
+      "ticket": {
+        "ge": "$1,500–$6,000/თვე სტუდია/კლუბზე",
+        "en": "$1,500–$6,000/mo per Club or Studio"
+      },
+      "moat": {
+        "ge": "ტაქტიკური ვექტორული არქივი + #59 KINETIX ჩონჩხის მონაცემები",
+        "en": "Multi-Season Tactical Vector Vault + #59 KINETIX Fusion"
+      },
+      "hook": {
+        "ge": "ჩაწერე „Blue team player scores a goal + celebration“ — 5 წამში სისტემა ფილტრავს ათობით ფუჭ ეპიზოდს, გიტოვებს Confirmed გოლს და წერს ზუსტ ანგარიშს (2–1).",
+        "en": "Search 'Blue team player scores a goal'—VSS rejects near-misses, Confirms the real goal clips, and answers which player scored off the live scoreboard."
+      },
+      "psych": {
+        "ge": "10 საათიანი ხელით ჭრის სიკვდილი — ანალიტიკოსი და მემონტაჟე წამებში აწყობს მზა დაიჯესტს.",
+        "en": "Eliminates 10-Hour Scrubbing Hell—turns overnight video cutting into an instant conversational query."
+      },
+      "luxury": {
+        "ge": "ახალი თაობის სემანტიკური Broadcast & Tactical Command Studio.",
+        "en": "Next-Gen Semantic Broadcast & Tactical Command Engine."
+      },
+      "mech": {
+        "ge": "C-RADIO/SigLIP2 ფორმის ფერსა და ანგარიშის ტაბლოზე + Cosmos Embed მოძრაობაზე + Qwen 3.5 Critique + Premiere/DaVinci XML ექსპორტი.",
+        "en": "C-RADIO/SigLIP2 kit/scoreboard parsing + Cosmos action retrieval + Qwen 3.5 Critique + DaVinci/Premiere EDL export."
+      },
+      "edge": {
+        "ge": "სრული სინერგია `#59 KINETIX EDGE`-თან — ერთ სივრცეში გაქვს როგორც მატჩის სემანტიკური ძიება, ისე ბიომექანიკური პროფილები.",
+        "en": "Tight integration with `#59 KINETIX EDGE`—uniting natural-language match search with 3D player biomechanics."
+      },
+      "guard": {
+        "ge": "ყოველი ნაპოვნი ეპიზოდი შეიცავს დარწმუნების სტატუსს (Confirmed/Rejected) და ზუსტ ტაიმკოდებს.",
+        "en": "Every retrieved play carries explicit Confirmed/Rejected critique status and frame-accurate timecodes."
+      }
+    }
+  },
+  {
+    "id": "96",
+    "cat": "vision",
+    "s": "prototype",
+    "flagship": false,
+    "echelon": "physical",
+    "n": {
+      "ge": "PERIMETER-JUDGE VSS // კრიტიკული ინფრასტრუქტურის ნულოვანი ცრუ-განგაშის ფარი",
+      "en": "PERIMETER-JUDGE VSS // Critical Infrastructure Zero-False-Alarm Triage"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • Infra Security",
+      "en": "NVIDIA VSS 3 • Infra Security"
+    },
+    "tagline": {
+      "ge": "ძველი კამერები ქარზე, ძაღლზე და ჩრდილზე 1,000-ჯერ ყვირიან — Qwen 3.5 მოსამართლე არჩევს სპეც-ტანსაცმლიან ტექნიკოსს ღამის შემჭრელისგან.",
+      "en": "Legacy motion detectors cry wolf 1,000 times a week on wind and dogs—on-prem VLM Critique separates authorized techs from actual fence breaches."
+    },
+    "highlights": {
+      "ge": [
+        "ქვესადგურები / წყალი / მზის ფერმები",
+        "$2.5k–$9k/თვე ობიექტზე",
+        "Trajectory + Intent Judge"
+      ],
+      "en": [
+        "Substations / Solar / Depots",
+        "$2.5k–$9k/mo per Perimeter",
+        "Trajectory + Intent Judge"
+      ]
+    },
+    "d": {
+      "ge": "მრავალკამერიანი ტრეკინგი იჭერს პერიმეტრის დარღვევას ან უჩვეულო დაყოვნებას, ხოლო ლოკალური VLM აგენტი ამოწმებს კანდიდატ-კადრის რეალურ კონტექსტს და აცილებს ოპერატორს ცრუ სიგნალებს.",
+      "en": "Zero-egress perimeter engine combining multi-camera trajectory anomaly triggers with local VLM Critique so control rooms only escalate verified real threats."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "Multi-Cam Tracking",
+      "Qwen 3.5 Critique",
+      "Zero-Egress Edge",
+      "SIEM Webhook"
+    ],
+    "demo": "Demo/Computer-Vision/96-perimeter-judge-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "ენერგო-ქვესადგურები / წყალმომარაგება / საწარმოო საწყობები / მამულები",
+        "en": "Power Substations / Water Utilities / Industrial Parks"
+      },
+      "ticket": {
+        "ge": "$2,500–$9,000/თვე + Edge სერვერი",
+        "en": "$2,500–$9,000/mo + Edge Box"
+      },
+      "moat": {
+        "ge": "ორსაფეხურიანი Trajectory × Intent ვერიფიკაცია",
+        "en": "Two-Stage Trajectory × Intent Judge"
+      },
+      "hook": {
+        "ge": "გაათენე ღამე 120 კამერიან ქვესადგურზე — 400 მოძრაობის ტრიგერიდან ოპერატორთან მივიდა მხოლოდ 1: „უცხო პირი ღობესთან ინსტრუმენტით“.",
+        "en": "Across 120 perimeter cameras overnight, 400 motion triggers shrink to 1 Confirmed escalation with full context."
+      },
+      "psych": {
+        "ge": "ოპერატორის სიფხიზლის გადარჩენა — როცა ცრუ სიგნალები 99%-ით მცირდება, ნამდვილ თავდასხმას აღარავინ გამოტოვებს.",
+        "en": "Alert Fatigue Elimination—killing 99% of false alarms restores instant human response on real threats."
+      },
+      "luxury": {
+        "ge": "ავტონომიური პერიმეტრის მოსამართლე კრიტიკული ინფრასტრუქტურისთვის.",
+        "en": "Autonomous Perimeter Triage Judge for Critical Assets."
+      },
+      "mech": {
+        "ge": "Sparse4D/ტრაექტორიის გეოფენსინგი ამოჭრის კანდიდატ-ვიდეოს → VLM Critique ამოწმებს ობიექტს, იარაღს/ფორმას, ტრაექტორიას.",
+        "en": "Spatial geofence triggers clip candidate segments → local VLM Critique audits attire, tools, and intent before alerting."
+      },
+      "edge": {
+        "ge": "მუშაობს დახურულ ქსელში ინტერნეტის გაწყვეტის დროსაც (`#10 AirNet` + `#90 SKY-MESH` თავსებადობა).",
+        "en": "Air-gapped resilience compatible with `#10 AirNet` hardware relays and off-grid field links."
+      },
+      "guard": {
+        "ge": "მხოლოდ ტრიაჟის დამხმარე აგენტი; განგაშის დადასტურება და რეაგირება რჩება დაცვის ოპერატორის ხელში.",
+        "en": "Decision-support triage only; final security dispatch remains strictly human-authorized."
+      }
+    }
+  },
+  {
+    "id": "97",
+    "cat": "ai",
+    "s": "prototype",
+    "flagship": true,
+    "echelon": "cashflow",
+    "n": {
+      "ge": "CLAIMS-PROOF VSS // ავტომატური „Box-Pack“ ჩარჯბექებისა და თაღლითობის მკვლელი",
+      "en": "CLAIMS-PROOF VSS // Automated Box-Pack Forensic Receipts & Chargeback Killer"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • Instant ROI",
+      "en": "NVIDIA VSS 3 • Instant ROI"
+    },
+    "tagline": {
+      "ge": "„ცარიელი ყუთი ჩამოვიდა“ — Stripe-ის და ბანკების ყოველ დავაზე 8 წამში აბრუნებს 12-წამიან ვიდეო-მტკიცებულებას სერიული ნომრის შეფუთვით.",
+      "en": "'The box arrived empty'—automatically answers every Stripe/bank chargeback in 8s with a 12-second VLM-verified packing video receipt."
+    },
+    "highlights": {
+      "ge": [
+        "E-Commerce / იუველირია / 3PL",
+        "$990/თვე + 15% Recovered",
+        "Barcode Sync + Pack Critique"
+      ],
+      "en": [
+        "E-Commerce / Luxury / 3PL",
+        "$990/mo + 15% Recovered",
+        "Barcode Sync + Pack Critique"
+      ]
+    },
+    "d": {
+      "ge": "უკავშირებს საწყობის შეფუთვის მაგიდების კამერებს შეკვეთის შტრიხკოდს: დავის შემოსვლისას VSS პოულობს ზუსტ კლიპს, ამოწმებს ნივთის ჩადებას და აგენერირებს საბანკო ვიდეო-მტკიცებულებას.",
+      "en": "Links packing-bench CCTV with order barcode scans: on chargeback webhook, VSS retrieves the exact clip, verifies item insertion & seal via VLM Critique, and compiles dispute packets."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "Order-Scan Sync",
+      "SigLIP2 Seal Audit",
+      "Stripe Dispute API",
+      "Zero-Egress NVR"
+    ],
+    "demo": "Demo/AI-Automation/97-claims-proof-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "ძვირადღირებული E-Commerce / ელექტრონიკა / 3PL საწყობები",
+        "en": "High-Ticket E-Commerce / Electronics / 3PL Warehouses"
+      },
+      "ticket": {
+        "ge": "$990/თვე + მოგებული დავების 15%",
+        "en": "$990/mo + 15% of Recovered Chargebacks"
+      },
+      "moat": {
+        "ge": "შტრიხკოდის × ვიდეო-ემბედინგის სინქრონიზაცია",
+        "en": "Order-ID × Video-Embedding Forensic Graph"
+      },
+      "hook": {
+        "ge": "ჩაწერე დავის ნომერი `#ORD-88412` — 6 წამში ეკრანზე გადის კლიპი: „ოქროს საათი + სერიული ბარათი ჩაიდო ყუთში და დაილუქა 14:22:08-ზე“.",
+        "en": "Enter `#ORD-88412`—in 6s VSS serves the exact verified clip proving item insertion, weight check, and tamper tape seal."
+      },
+      "psych": {
+        "ge": "პირველივე დღიდან ნაღდი ფულის დაბრუნება — კომპანიები პრაქტიკულად ყიდულობენ სისტემას, რომელიც საკუთარ ფასს მაშინვე უკან აბრუნებს.",
+        "en": "Day-One Cash Recovery—finance teams greenlight immediately because recovered fraud directly funds the subscription."
+      },
+      "luxury": {
+        "ge": "ავტონომიური საბანკო და სავაჭრო დავების ფორენზიკული ორაკული.",
+        "en": "Autonomous Fulfillment Forensics & Chargeback Shield."
+      },
+      "mech": {
+        "ge": "შტრიხკოდის ტრიგერი აინდექსებს შეფუთვის ფანჯარას → SigLIP2/Qwen 3.5 ამოწმებს SKU-ს ჩადებას, დამცავ ბეჭედს და წონის დაფიქსირებას.",
+        "en": "Barcode webhook indexes packing window → SigLIP2/Qwen 3.5 Critique confirms SKU match, padding, and tamper-seal closure."
+      },
+      "edge": {
+        "ge": "კონკურენტები უბრალოდ იწერენ უზარმაზარ ვიდეო-ფაილებს; ჩვენ ვაწარმოებთ ავტომატურ, მტკიცებულებით დამუხტულ საბანკო PDF+MP4 პასუხებს.",
+        "en": "Others archive raw video; we automatically extract and verify winning dispute packets in seconds."
+      },
+      "guard": {
+        "ge": "შეკვეთის აიდის მიბმა ვიდეოზე ინარჩუნებს მომხმარებლის მონაცემთა დაცვის წესებს; დავების გაგზავნა მოწმდება მენეჯერის მიერ.",
+        "en": "PII-minimized metadata; final chargeback submission passes human finance approval."
+      }
+    }
+  },
+  {
+    "id": "98",
+    "cat": "apps",
+    "s": "concept",
+    "flagship": false,
+    "echelon": "cashflow",
+    "n": {
+      "ge": "CHRONICLE CINEMA // ლუქს-იახტების, კურორტების & ქორწილების მეორე დილის AI კინო",
+      "en": "CHRONICLE CINEMA // Ultra-HNW Same-Night Memory Search & Cinema Concierge"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • Luxury HNW",
+      "en": "NVIDIA VSS 3 • Luxury HNW"
+    },
+    "tagline": {
+      "ge": "სტუმრები 4 თვეს ელოდებიან 4TB ვიდეოს მონტაჟს — ღამეში VSS ინდექსავს ყველა კამერას და საუზმეზე სტუმარი ბუნებრივ ენაზე პოულობს საკუთარ მომენტებს.",
+      "en": "Guests hate waiting 4 months for 4TB event edits—overnight local VSS indexes multi-cam & drone reels so VIPs search memories by breakfast."
+    },
+    "highlights": {
+      "ge": [
+        "5★ კურორტები / იახტები / ქორწილები",
+        "$2.5k–$12k ივენთზე",
+        "Memory Vault + Instant Reels"
+      ],
+      "en": [
+        "5★ Resorts / Yachts / Weddings",
+        "$2.5k–$12k per Charter/Event",
+        "Memory Vault + Instant Reels"
+      ]
+    },
+    "d": {
+      "ge": "ღამეში ლოკალურ GPU კვანძზე ამუშავებს ტერაბაიტობით იახტის, სათხილამურო ან საქორწილო გადაღებებს, რაც სტუმარს აძლევს პირად „Google Search“-ს თავის მოგონებებზე და წამიერ ჰაილაით-რილს.",
+      "en": "Overnight on-site NVIDIA VSS appliance turning terabytes of multi-cam, drone, and GoPro resort/yacht footage into a private natural-language memory vault and curated highlight reel by morning."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "Multi-Cam Sync",
+      "Cosmos Memory Search",
+      "Luxury Concierge UI",
+      "Air-Gapped Privacy"
+    ],
+    "demo": "Demo/Apps-Platforms/98-chronicle-cinema-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "5★ ლუქს-კურორტები / იახტ-ბროკერები / ელიტური ივენთ-სტუდიები",
+        "en": "5★ Luxury Resorts / Superyacht Charters / Wedding Studios"
+      },
+      "ticket": {
+        "ge": "$2,500–$12,000 ლუქს-პაკეტზე (90% მარჟა)",
+        "en": "$2,500–$12,000 per Event/Charter (90% Margin)"
+      },
+      "moat": {
+        "ge": "მეორე დილის მომენტალური პრივატული კინო-საცავი",
+        "en": "Same-Morning Private Memory Vault UX"
+      },
+      "hook": {
+        "ge": "სტუმარი საუზმეზე ტელეფონში წერს: „მზის ჩასვლა გემბანზე შამპანურით“ და 3 წამში იღებს მზა 4K მონტაჟს VIP ბრენდირებით.",
+        "en": "At breakfast, a guest types 'Sunset champagne toast on upper deck' and downloads a curated 4K highlight reel in 3 seconds."
+      },
+      "psych": {
+        "ge": "ემოციური ფუფუნება და სტატუსი — უმდიდრესი კლიენტები ფასზე არ ვაჭრობენ მყისიერი დაუვიწყარი ემოციის სანაცვლოდ.",
+        "en": "Emotional Luxury—ultra-HNW guests pay massive premiums for instant, intensely personal shareable cinema."
+      },
+      "luxury": {
+        "ge": "პირადი AI კინო-არქივი სუპერ-იახტების, ალპური შალეებისა და VIP ქორწილებისთვის.",
+        "en": "Bespoke Private Cinema Concierge for Ultra-Luxury Hospitality."
+      },
+      "mech": {
+        "ge": "4K RAW/ProRes პროქსი ინგესტი → SigLIP2 + Cosmos Embed ღამის ინდექსაცია → Qwen 3.5 ესთეტიკური რეიტინგი + FFmpeg ავტო-შეკერვა.",
+        "en": "Overnight multi-cam proxy ingestion → SigLIP2 + Cosmos indexing → Qwen 3.5 aesthetic curation + instant FFmpeg reel assembly."
+      },
+      "edge": {
+        "ge": "იგივე Zero-Egress ყუთი უზრუნველყოფს VIP სტუმრების სრულ საიდუმლოებას — კადრი არასდროს იტვირთება გარე ღრუბელში.",
+        "en": "VIP privacy guaranteed via on-premise appliance—intimate celebration footage never touches public clouds."
+      },
+      "guard": {
+        "ge": "ყველა არქივი იშიფრება პერსონალური სტუმრის გასაღებით და იშლება სასტუმროდან დასრულებისთანავე.",
+        "en": "Encrypted guest vaults auto-purge from resort hardware after verified guest download."
+      }
+    }
+  },
+  {
+    "id": "99",
+    "cat": "robotics",
+    "s": "prototype",
+    "flagship": false,
+    "echelon": "physical",
+    "n": {
+      "ge": "FACTORY TIME-MACHINE // საწარმოო ხაზის „გაჩერებამდე 20 წამის“ Root-Cause აგენტი",
+      "en": "FACTORY TIME-MACHINE // Ask-the-Line PLC Pre-Failure Visual Debugger"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • Smart Factory",
+      "en": "NVIDIA VSS 3 • Smart Factory"
+    },
+    "tagline": {
+      "ge": "PLC ლოგი გეუბნება „Error 408“ — მაგრამ არასოდეს გეუბნება ფიზიკურად რატომ გაიჭედა ხაზი. VSS ადარებს ყოველი გაჩერების წინა 20 წამს.",
+      "en": "PLC logs scream 'Error 408' yet never tell you physically why—VSS clusters the 20 seconds BEFORE every jam to expose hidden mechanical root causes."
+    },
+    "highlights": {
+      "ge": [
+        "ჩამომსხმელი / ფარმა / ქარხნები",
+        "$3.5k–$12k/თვე + Edge",
+        "SCADA Sync + Pre-Jam Diff"
+      ],
+      "en": [
+        "Bottling / Pharma / Factories",
+        "$3.5k–$12k/mo + Edge",
+        "SCADA Sync + Pre-Jam Diff"
+      ]
+    },
+    "d": {
+      "ge": "Modbus/SCADA გაჩერების სიგნალების სინქრონიზაცია მაღალსიჩქარიან კამერებთან: ინჟინერი ეკითხება აგენტს და ხედავს ვიზუალურად რა მეორდება ყოველი ავარიული გაჩერების წინ.",
+      "en": "Synchronizes PLC/SCADA stop codes with VSS 3 action embeddings so engineers query pre-fault windows and let Qwen 3.5 Critique identify repeating mechanical/operator root causes."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "SCADA / Modbus Sync",
+      "Cosmos Action Diff",
+      "Root-Cause AI",
+      "Zero Downtime"
+    ],
+    "demo": "Demo/Robotics-Hardware/99-factory-time-machine-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "ღვინის/წყლის ჩამომსხმელი ხაზები / ფარმაცევტული ქარხნები / კვების წარმოება",
+        "en": "Bottling Lines / Pharma Packaging / Automated Plants"
+      },
+      "ticket": {
+        "ge": "$3,500–$12,000/თვე საწარმოო ხაზზე",
+        "en": "$3,500–$12,000/mo per Production Line"
+      },
+      "moat": {
+        "ge": "PLC ტელემეტრია × ვიზუალური Pre-Failure კორპუსი",
+        "en": "SCADA Fault Codes × Visual Pre-Failure Corpus"
+      },
+      "hook": {
+        "ge": "„მიჩვენე 15 წამი Reject #4-ის ყოველი ტრიგერის წინ“ — VSS პოულობს, რომ 5-დან 4 გაჩერება ხდება ეტიკეტის რულონის დაჭიმვის გარეშე გადაბმის შემდეგ.",
+        "en": "'Show 15s before every Reject #4 fault'—VSS clusters 4 of 5 jams back to a slack label-roll splice."
+      },
+      "psych": {
+        "ge": "OEE და გაჩერების პანიკა — ჩამომსხმელ ქარხანაში ერთი 4-საათიანი გაჩერების აცილება $40,000-ს ზოგავს.",
+        "en": "Downtime Terror—preventing a single 4-hour bottling stoppage immediately saves $40,000+."
+      },
+      "luxury": {
+        "ge": "კაუზალური დროის მანქანა ინდუსტრიული ინჟინერიისთვის.",
+        "en": "Causal Visual Time-Machine for High-Speed Manufacturing."
+      },
+      "mech": {
+        "ge": "PLC Webhook/Modbus მარკერები + მაღალი FPS რინგ-ბუფერი + Cosmos Embed + Qwen 3.5 შედარებითი ანალიზი.",
+        "en": "PLC fault markers + rolling high-FPS buffer + Cosmos Embed + comparative Qwen 3.5 visual root-cause reasoning."
+      },
+      "edge": {
+        "ge": "იგივე ხაზები მარტივად ერთიანდება `#10 AirNet`-თან და `#82 THERMO-GRID`-თან ერთიან ქარხნის პანელში.",
+        "en": "Integrates seamlessly with `#10 AirNet` sensor buses and `#82 THERMO-GRID` facility dashboards."
+      },
+      "guard": {
+        "ge": "მხოლოდ Read-Only PLC სინქრონიზაცია და დიაგნოსტიკა — სისტემა არ ცვლის საწარმოო კონტროლერის ბრძანებებს.",
+        "en": "Read-only SCADA telemetry ingestion; never writes autonomous commands to active industrial PLCs."
+      }
+    }
+  },
+  {
+    "id": "100",
+    "cat": "vision",
+    "s": "concept",
+    "flagship": false,
+    "echelon": "cashflow",
+    "n": {
+      "ge": "SLIGHT-OF-HAND VSS // კაზინოების, სალაროებისა & ვალუტის შიდა დანაკარგის აუდიტორი",
+      "en": "SLIGHT-OF-HAND VSS // High-Value Cash-Cage & POS Internal Shrinkage Auditor"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • FinSec",
+      "en": "NVIDIA VSS 3 • FinSec"
+    },
+    "tagline": {
+      "ge": "კომპანიების 80% ზარალი მოდის არა ღამის ძარცვაზე, არამედ დღის პიკში გაუქმებულ ჩეკებსა და დამალულ ქეშზე — VSS აუდიტს უკეთებს POS ანომალიებს.",
+      "en": "80% of cash/casino shrinkage happens via subtle daytime sleight-of-hand, void tricks, and unlogged swaps—VSS audits POS voids automatically."
+    },
+    "highlights": {
+      "ge": [
+        "კაზინოები / საცვლელები / ლუქს-POS",
+        "$4k–$18k/თვე ობიექტზე",
+        "POS Void × Cosmos Critique"
+      ],
+      "en": [
+        "Casinos / Exchanges / High-Value POS",
+        "$4k–$18k/mo per Venue",
+        "POS Void × Cosmos Critique"
+      ]
+    },
+    "d": {
+      "ge": "სალაროს ტრანზაქციების (Void, No-Sale, Manual Discount) სინქრონიზაცია SigLIP2 + Cosmos Embed კამერებთან: 1,000 საათიდან ღამეში გამოაქვს მხოლოდ 3 რეალური ანომალია სრული დასაბუთებით.",
+      "en": "Cross-indexes POS exceptions (voids, no-sale drawer opens) with SigLIP2 object embeddings and Cosmos hand-motion vectors, surfacing only Qwen 3.5 Confirmed shrinkage alerts."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "POS Exception Sync",
+      "Cosmos Micro-Motion",
+      "Zero-Egress Security",
+      "Audit Trace"
+    ],
+    "demo": "Demo/Computer-Vision/100-slight-of-hand-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "კაზინოები / ბანკების სალაროები / ვალუტის ქსელები / ლუქს-ქსელები",
+        "en": "Casinos / Currency Cages / Bank Vaults / Luxury Chains"
+      },
+      "ticket": {
+        "ge": "$4,000–$18,000/თვე",
+        "en": "$4,000–$18,000/mo per Venue"
+      },
+      "moat": {
+        "ge": "Zero-Egress ფინანსური × ვიზუალური კორელაცია",
+        "en": "Zero-Egress POS-to-Pixel Correlation"
+      },
+      "hook": {
+        "ge": "POS-ზე ფიქსირდება ჩეკის გაუქმება → 10 წამში VSS აფასებს: „კლიენტმა გადასცა ნივთი, თანხა არ შევიდა სალაროში — Confirmed“.",
+        "en": "POS logs a void → VSS audits the 30s window and confirms whether goods or chips switched hands off-ledger."
+      },
+      "psych": {
+        "ge": "პირდაპირი შიდა გაჟონვის შეჩერება — უსაფრთხოების დირექტორი იღებს ფარული ზარალის რენტგენს.",
+        "en": "Invisible Bleed X-Ray—security directors instantly spot systematic shrinkage without hiring 10 extra auditors."
+      },
+      "luxury": {
+        "ge": "მაღალი ნდობის ფინანსური სალაროების კრიპტოგრაფიული აუდიტორი.",
+        "en": "High-Trust Cash-Cage & POS Forensic Engine."
+      },
+      "mech": {
+        "ge": "POS webhook ფილტრი + ზედა მაგიდის კამერის Cosmos Embed + Qwen 3.5 ორმაგი შემოწმება.",
+        "en": "POS anomaly triggers + overhead counter Cosmos Embed + Qwen 3.5 multi-step reasoning trace."
+      },
+      "edge": {
+        "ge": "მხოლოდ ლოკალურად გაშვებული სისტემა იცავს საბანკო/სათამაშო საიდუმლოებას და `#78 AGENT-LOCK`-ით იცავს აუდიტ-წვდომას.",
+        "en": "Air-gapped execution protects gaming/financial secrecy and enforces `#78 AGENT-LOCK` access controls."
+      },
+      "guard": {
+        "ge": "ყველა მონიშნული კლიპი წარმოადგენს მხოლოდ აუდიტის სიგნალს, რომელიც საჭიროებს უსაფრთხოების ოფიცრის გადამოწმებას.",
+        "en": "Strictly an audit flag requiring human compliance officer review before any HR action."
+      }
+    }
+  },
+  {
+    "id": "101",
+    "cat": "apps",
+    "s": "prototype",
+    "flagship": true,
+    "echelon": "frontier",
+    "n": {
+      "ge": "CHRONO-LEGAL VSS // Air-Gapped Bodycam, Dashcam & სასამართლო მტკიცებულებების ძრავა",
+      "en": "CHRONO-LEGAL VSS // Air-Gapped Bodycam & Litigation Discovery Truth Extractor"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • LegalTech",
+      "en": "NVIDIA VSS 3 • LegalTech"
+    },
+    "tagline": {
+      "ge": "საქმეზე 400 საათი ვიდეო მოდის, იურისტები კი საათში $350-ს ხარჯავენ ძებნაში — ლოკალური VSS წამებში პოულობს მოწმის ჩვენებასთან წინააღმდეგობებს.",
+      "en": "Law firms spend $350/hr scrubbing 400h of bodycams & dashcams—this air-gapped box surfaces contradictions and exhibit timelines in seconds."
+    },
+    "highlights": {
+      "ge": [
+        "იურიდიული ფირმები / დაზღვევა",
+        "$3.5k–$15k / საქმე ან თვე",
+        "Air-Gapped Privilege + Citations"
+      ],
+      "en": [
+        "Law Firms / Insurance Defense",
+        "$3.5k–$15k / Case or Mo",
+        "Air-Gapped Privilege + Exhibits"
+      ]
+    },
+    "d": {
+      "ge": "სრულად ოფლაინ/Air-Gapped NVIDIA VSS + ლოკალური Qwen კომპლექტი ადვოკატებისთვის: ეძებს წინააღმდეგობებს მრავალ-საათიან bodycam, dashcam და ქუჩის CCTV ჩანაწერებში სასამართლო ტაიმკოდებით.",
+      "en": "Air-gapped legal discovery engine combining VSS 3 video-audio indexing with local Qwen reasoning to cross-examine witness claims across hundreds of hours of bodycam and dashcam exhibits."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "Air-Gapped Legal",
+      "Bodycam / Dashcam",
+      "Exhibit JSON",
+      "Privilege Vault"
+    ],
+    "demo": "Demo/Apps-Platforms/101-chrono-legal-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "სასამართლო ადვოკატურები / სადაზღვევო დავები / კორპორაციული კომპლაენსი",
+        "en": "Litigation Law Firms / Insurance Defense / Compliance"
+      },
+      "ticket": {
+        "ge": "$3,500–$15,000 მსხვილ საქმეზე ან $3k/თვე",
+        "en": "$3,500–$15,000 per Case or $3k/mo Retainer"
+      },
+      "moat": {
+        "ge": "Attorney-Client Air-Gapped სუვერენიტეტი",
+        "en": "Air-Gapped Attorney-Client Privilege Box"
+      },
+      "hook": {
+        "ge": "ჩააგდე 14 პოლიციის ბოდიკამი და ქუჩის კამერა ოფისის ოფლაინ ყუთში — ჰკითხე: „მუხრუჭის შუქი აინთო თუ არა შეჯახებამდე?“ და მიიღე Confirmed ტაიმკოდები.",
+        "en": "Load 14 bodycams and street feeds offline—ask 'Did brake lights illuminate prior to impact?' and export Confirmed court timestamps."
+      },
+      "psych": {
+        "ge": "საქმის მომგები „ვერცხლის ტყვიის“ პოვნა — ადვოკატი ვერ დაკარგავს 3-წამიან გადამწყვეტ კადრს 400 საათიან დისკზე.",
+        "en": "Smoking-Gun Discovery—attorneys pay effortlessly to guarantee they never miss the decisive 3-second frame."
+      },
+      "luxury": {
+        "ge": "სუვერენული იურიდიული ვიდეო-ექსპერტიზის ტერმინალი (`#80 Sovereign Appliance` ბაზაზე).",
+        "en": "Sovereign Legal Discovery Terminal built on `#80 Sovereign Appliance`."
+      },
+      "mech": {
+        "ge": "მრავალ-ფაილიანი ვიდეო+სუბტიტრების სინქრონიზაცია → SigLIP2 + Cosmos Embed → Qwen 3.5 ადვერსარიული კროს-შემოწმება.",
+        "en": "Multi-source video+transcript alignment → SigLIP2 + Cosmos indexing → Qwen 3.5 cross-examination critique."
+      },
+      "edge": {
+        "ge": "ღრუბლოვანი SaaS-ები იურიდიული ეთიკით აკრძალულია; ჩვენი ყუთი 100% ოფლაინ მუშაობს ადვოკატის კაბინეტში.",
+        "en": "Cloud AI violates evidentiary confidentiality; our air-gapped box stays 100% inside the firm's vault."
+      },
+      "guard": {
+        "ge": "ყველა პასუხი მიბმულია ორიგინალ SHA-256 ვიდეო ჰეშზე და ზუსტ კადრ-ტაიმკოდზე; ადვოკატი ამოწმებს ნედლ კლიპს.",
+        "en": "Every output anchors to raw SHA-256 exhibit hashes and frame-exact verification."
+      }
+    }
+  },
+  {
+    "id": "102",
+    "cat": "2027",
+    "s": "rnd",
+    "flagship": false,
+    "echelon": "physical",
+    "n": {
+      "ge": "EDGE-CASE FOUNDRY // მკვდარი CCTV არქივებიდან VLA/რობოტიკის იშვიათი ფიზიკის მაღარო",
+      "en": "EDGE-CASE FOUNDRY // Rare-Physics & Anomaly Video Miner for Robotics/VLA"
+    },
+    "statusLabel": {
+      "ge": "NVIDIA VSS 3 • Physical AI Data",
+      "en": "NVIDIA VSS 3 • Physical AI Data"
+    },
+    "tagline": {
+      "ge": "ფაბრიკებსა და ვენახებს პეტაბაიტობით „მკვდარი“ ვიდეო უდევთ — VSS ამოაქვს ის 0.01% იშვიათი ფიზიკური შეცდომები, რაშიც რობოტიკის ლაბები $100k-ს იხდიან.",
+      "en": "Warehouses & farms sit on petabytes of idle CCTV—VSS mines the rare 0.01% physics edge cases that Physical AI labs pay $25k–$120k to train VLA models."
+    },
+    "highlights": {
+      "ge": [
+        "Robotics Labs / World Models",
+        "$25k–$120k Dataset Pack",
+        "Cosmos Embed + VLM Captioning"
+      ],
+      "en": [
+        "Robotics Labs / World Models",
+        "$25k–$120k Dataset Pack",
+        "Cosmos Embed + Auto-Caption"
+      ]
+    },
+    "d": {
+      "ge": "ავტონომიური მონაცემთა მაღარო: VSS 3 სკანირებს მასიურ საწყობო, საველე და როვერის ვიდეო-არქივებს, პოულობს იშვიათ ფიზიკურ ანომალიებს და აფუთავს LeRobot/Cosmos სავარჯიშო კორპუსად (`#81` & `#85` სინერგია).",
+      "en": "Automated Physical AI dataset refinery: runs NVIDIA VSS 3 across idle warehouse, farm, and fleet archives to extract rare-physics failures and package dense VLM-captioned VLA training packs."
+    },
+    "t": [
+      "NVIDIA VSS 3",
+      "Cosmos Embed",
+      "VLA Training Data",
+      "Rare-Event Mining",
+      "LeRobot / RLDS"
+    ],
+    "demo": "Demo/2027/102-edge-case-foundry-vss.html",
+    "demoLive": true,
+    "dossier": {
+      "buyer": {
+        "ge": "Foundation Robotics / Physical AI ლაბები / ავტონომიური ტექნიკის OEM",
+        "en": "Robotics Foundation Labs / Physical AI VCs / AMR OEMs"
+      },
+      "ticket": {
+        "ge": "$25,000–$120,000 კურირებული Dataset პაკეტი",
+        "en": "$25,000–$120,000 Curated Edge-Case Dataset"
+      },
+      "moat": {
+        "ge": "უნიკალური არასტანდარტული ფიზიკური ანომალიების არქივი",
+        "en": "Rare Real-World Physics Anomaly Vault"
+      },
+      "hook": {
+        "ge": "მიუშვი VSS 3 საწყობის 50,000 საათიან არქივზე — ღამეში მოგცემს 800 უიშვიათეს კლიპს: დატვირთვის დაცურება, სველ იატაკზე მოცურება, შეჯახების არიდება.",
+        "en": "Run VSS 3 over 50,000h of boring warehouse footage—wake up to 800 rare physics failure episodes impossible to stage in labs."
+      },
+      "psych": {
+        "ge": "მონაცემების შიმშილი & ნულოვანი ნარჩენი — მკვდარი ვიდეო იქცევა ოქროს ინტელექტუალურ საკუთრებად.",
+        "en": "Monetizing Dead Archives—turns sunk CCTV storage costs into high-margin Physical AI intellectual property."
+      },
+      "luxury": {
+        "ge": "ფიზიკური AI-ს სასწავლო ანომალიების ფაბრიკა (`#81` და `#85` ეკოსისტემის ძრავა).",
+        "en": "Rare-Physics Refinery powering `#81` & `#85` Physical AI."
+      },
+      "mech": {
+        "ge": "Cosmos Embed ენტროპიული დინამიკის ძიება → Qwen 3.5 VLM კადრული ანოტაცია → JSON/MP4 ექსპორტი LeRobot ფორმატში.",
+        "en": "Cosmos Embed high-entropy motion search → Qwen 3.5 dense temporal captions → LeRobot/RLDS training bundle export."
+      },
+      "edge": {
+        "ge": "არ საჭიროებს ძვირადღირებულ რობოტების დადგმას — მომხმარებლის არსებული კამერები ქმნიან უნიკალურ სავარჯიშო კორპუსს.",
+        "en": "Zero extra robotics teleop rigs needed—harvests genuine real-world complexity from existing cameras."
+      },
+      "guard": {
+        "ge": "ექსპორტამდე ყველა სახე და მაიდენტიფიცირებელი დეტალი ავტომატურად იბლარება ანონიმიზაციის კონვეიერში.",
+        "en": "Automated PII scrubbing & face-blur anonymization enforced before dataset licensing."
+      }
+    }
   }
 ];
 
@@ -5467,7 +6372,18 @@ const PROJECT_MEDIA_MAP = {
   "91": {
     "img": "https://images.unsplash.com/photo-1746981374544-4d90d477aa92?fm=jpg&q=80&w=1400&auto=format&fit=crop",
     "cap": "GHOST-MESH · 5S SEISMIC SURROGATE"
-  }
+  },
+  "92": {"img": "https://images.unsplash.com/photo-1770351927348-ad884075c417?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 CUSTODY · ZERO-EGRESS REEFER"},
+  "93": {"img": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 FORENSICS · SILENT NEAR-MISS"},
+  "94": {"img": "https://images.unsplash.com/photo-1517840901100-8179e982acb7?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 LUXURY · ZERO-FACE FUNNEL"},
+  "95": {"img": "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 SPORTS · ASK THE MATCH"},
+  "96": {"img": "https://images.unsplash.com/photo-1640955785023-1854685dae05?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 SENTINEL · INTENT TRIAGE"},
+  "97": {"img": "https://images.unsplash.com/photo-1695654403915-875c83caf3a2?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 CLAIMS · PACK PROOF API"},
+  "98": {"img": "https://images.unsplash.com/photo-1549294413-26f19527c928?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 CINEMA · SAME-NIGHT VAULT"},
+  "99": {"img": "https://images.unsplash.com/photo-1485827404703-89b55fcc595e?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 FACTORY · PRE-STOP CAUSAL"},
+  "100": {"img": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 FINSEC · POS VOID AUDIT"},
+  "101": {"img": "https://images.unsplash.com/photo-1782330301154-2e030564dc0d?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 LEGAL · AIR-GAPPED EXHIBITS"},
+  "102": {"img": "https://images.unsplash.com/photo-1746981374544-4d90d477aa92?fm=jpg&q=80&w=1400&auto=format&fit=crop", "cap": "VSS 3 FOUNDRY · RARE VLA PHYSICS"}
 };
 
 const CATEGORY_SVG_ICONS = {
@@ -5725,6 +6641,9 @@ function applyLanguage(lang) {
   else dirtyViews.projects = true;
   if (currentView === 'future' && typeof renderFuturePage === 'function') { renderFuturePage(); dirtyViews.future = false; } else dirtyViews.future = true;
   if (currentOpenProjectId) openModal(currentOpenProjectId);
+  if (currentView === 'toy' && typeof renderToyCatalog === 'function') { renderToyCategoryTabs(); renderToyCatalog(); dirtyViews.toy = false; }
+  else dirtyViews.toy = true;
+  if (typeof currentOpenToyIdx === 'number' && document.getElementById('toyModal')?.classList.contains('open')) openToyModal(currentOpenToyIdx);
 }
 
 /* ---------------- CAPABILITIES RENDER ---------------- */
@@ -14289,7 +15208,8 @@ const DEFAULT_FUTURE_PREDICTIONS = [
     criteria: { ge: "დადასტურებული 2026 წლის ფაქტი: Lean 4 ფორმალურად ამოწმებს მასობრივ მტკიცებებს, თუმცა ადამიანური კომპრესია აუცილებელი რჩება.", en: "Confirmed 2026 baseline: multi-million-line Lean 4 proofs emerged, creating acute demand for human comprehension engines." },
     defaultProb: 92, status: "correct",
     userBet: { prob: 90, side: "yes", stake: 100, lockedAt: "2026-11-20", settledPnl: 11 }
-  }
+  },,
+  {"id": "fp13", "date": "2027-11-30", "cat": "vision", "thinker": "lecun", "topic": "arch", "title": {"ge": "Zero-Egress აგენტური ვიდეო-ძიება (VSS + VLM Critique) ხდება პორტებისა და ქარხნების სტანდარტი", "en": "Zero-Egress Agentic Video Search (VSS + VLM Critique) Becomes Standard Across Ports & Factories"}, "criteria": {"ge": "2027 წლის ბოლომდე წამყვანი ლოგისტიკური ტერმინალები და ჩამომსხმელი ხაზები გადადიან დუალ-ემბედინგ ვიდეო-ინდექსაციაზე ცრუ-განგაშების 90%-იანი კლებით.", "en": "Major ports, cold-storage terminals, and bottling plants adopt local dual-embedding + VLM critique pipelines cutting false alarms ≥90%."}, "defaultProb": 81, "status": "pending", "userBet": null}
 ];
 
 let futureFilter = "all";

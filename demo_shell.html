@@ -317,6 +317,32 @@
   footer { padding:30px 0 calc(30px + env(safe-area-inset-bottom,0px)); border-top:1px solid var(--line); font-family:var(--mono); font-size:11.5px; color:var(--muted); }
   .foot-inner { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
   @media (max-width:640px){ .twin-viewport{ display:flex; flex-direction:column; min-height:0; } #stage-canvas-host{ position:relative; width:100%; height:360px; flex-shrink:0; } .inspect-toast{ position:static; width:100%; border-radius:0; border-left:0; border-right:0; border-bottom:0; border-top:2px solid var(--accent); } #compass-pill{ display:none; } }
+
+  /* === VSS_BLUEPRINT_MVP_STYLE_START === */
+  .vss-dual-bar { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:6px; }
+  .vss-chip { padding:4px 9px; border-radius:8px; font-family:var(--mono); font-size:10px; font-weight:700; background:var(--bg-elevated); border:1px solid var(--line); color:var(--text-soft); }
+  .vss-chip.attr { border-color:rgba(251,146,60,0.45); color:#fb923c; }
+  .vss-chip.act  { border-color:rgba(167,139,250,0.45); color:#a78bfa; }
+  .vss-chip.vlm  { border-color:rgba(52,211,153,0.45); color:var(--accent); }
+  .vss-clips-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  @media (max-width:600px){ .vss-clips-grid{ grid-template-columns:1fr; } }
+  .vss-clip { padding:11px 12px; border-radius:12px; background:var(--bg-elevated); border:1px solid var(--line); text-align:left; display:flex; flex-direction:column; gap:6px; transition:all .2s; cursor:pointer; }
+  .vss-clip.confirmed { border-color:rgba(52,211,153,0.45); }
+  .vss-clip.rejected  { border-color:rgba(244,63,94,0.38); opacity:.82; }
+  .vss-clip.unverified{ border-color:rgba(251,191,36,0.42); }
+  .vss-clip.active    { box-shadow:0 0 0 1.5px var(--gold-b), var(--shadow); transform:translateY(-2px); opacity:1; }
+  .vss-clip-top { display:flex; justify-content:space-between; align-items:center; gap:6px; font-family:var(--mono); font-size:10px; font-weight:700; }
+  .vss-verdict { padding:2px 7px; border-radius:999px; font-size:9.5px; }
+  .vss-verdict.confirmed { background:rgba(52,211,153,0.16); color:#34d399; }
+  .vss-verdict.rejected  { background:rgba(244,63,94,0.16); color:#fb7185; }
+  .vss-verdict.unverified{ background:rgba(251,191,36,0.16); color:#fbbf24; }
+  .vss-sim-bar { height:4px; border-radius:99px; background:var(--line); overflow:hidden; }
+  .vss-sim-fill { height:100%; background:var(--btn-active-bg); }
+  .vss-trace { padding:10px 12px; border-radius:10px; background:var(--tele-bg); border:1px solid var(--line); font-family:var(--mono); font-size:10.5px; color:var(--text-soft); line-height:1.5; }
+  .vss-chat-box { display:flex; gap:6px; margin-top:4px; }
+  .vss-chat-inp { flex:1; height:34px; padding:0 12px; border-radius:999px; background:var(--bg-elevated); border:1px solid var(--line-strong); font-size:12px; color:var(--text); }
+  /* === VSS_BLUEPRINT_MVP_STYLE_END === */
+
 </style>
 </head>
 <body>
@@ -1088,6 +1114,100 @@
   }
 
   function renderMvpWorkbench(root) {
+
+  /* === VSS_BLUEPRINT_MVP_JS_START === */
+  var vssUiState = { queryIdx: 0, clipIdx: 0, zeroEgress: true, agentAnswer: "" };
+  function renderVssBlueprintWorkbench(root) {
+    if (mvpRafId !== null) { cancelAnimationFrame(mvpRafId); mvpRafId = null; }
+    var isGe = lang === "ge";
+    var cfg = (PAYLOAD.mvp && PAYLOAD.mvp.vss) || {};
+    var queries = cfg.queries || [
+      { label: isGe ? "დადასტურებული მოვლენები" : "Confirmed Events", prompt: "Search Confirmed spatiotemporal anomalies", clips: [
+        { cam: "CAM-01 Main", time: "00:02:14 - 00:02:38", sim: 0.91, status: "confirmed", noteGe: "✓ SigLIP2 + Cosmos Embed დაადასტურა სცენა", noteEn: "✓ Confirmed by Qwen 3.5 Critique against dual-space vector index" },
+        { cam: "CAM-03 Dock", time: "00:14:02 - 00:14:21", sim: 0.84, status: "confirmed", noteGe: "✓ მეორე კამერიდან გადამოწმებული ტრაექტორია", noteEn: "✓ Multi-camera trajectory corroborated" },
+        { cam: "CAM-02 Hall", time: "00:28:40 - 00:29:05", sim: 0.49, status: "rejected",  noteGe: "✕ VLM-მა უარყო (ჩრდილი / ფონური მოძრაობა)", noteEn: "✕ Rejected by VLM Critique (ambient background motion)" },
+        { cam: "CAM-04 Gate", time: "00:41:10 - 00:41:28", sim: 0.62, status: "unverified",noteGe: "? ოკლუზია — ითხოვს ოპერატორის შემოწმებას", noteEn: "? Partial occlusion — flagged for human verification" }
+      ]}
+    ];
+    var curQ = queries[vssUiState.queryIdx] || queries[0];
+    var clips = curQ.clips || [];
+    var curC = clips[vssUiState.clipIdx] || clips[0] || {};
+
+    var sec = el("section", "mvp-sec"); sec.id = "mvp-workbench";
+    var wrap = el("div", "wrap");
+    wrap.appendChild(el("span", "kicker", "00 // NVIDIA VSS BLUEPRINT // PLAN → ACT → REFLECT"));
+    wrap.appendChild(el("h2", "sec-title", isGe ? "ინტერაქტიული NVIDIA VSS 3 ვიდეო-ძიების & VLM აგენტის სტენდი" : "Interactive NVIDIA VSS 3 Agentic Video Search & Critique Workbench"));
+
+    var shell = el("div", "panel mvp-shell");
+    var head = el("div", "mvp-head");
+    head.appendChild(el("span", "ecard-code", "ELASTICSEARCH KNN · SIGLIP2 + COSMOS EMBED · QWEN 3.5 CRITIQUE"));
+    head.appendChild(el("span", "status-chip", vssUiState.zeroEgress ? "ZERO-EGRESS ON-PREM" : "HYBRID ARCHIVE"));
+    shell.appendChild(head);
+
+    var grid = el("div", "mvp-grid");
+    var leftCol = el("div", "mvp-controls-col");
+    var rightCol = el("div", "mvp-canvas-col");
+
+    leftCol.appendChild(el("div", "sb-head", isGe ? "ბუნებრივი ენით ძიება (VIDEO AGENT)" : "AGENTIC QUERY PRESETS"));
+    var qTabs = el("div", "tab-bar"); qTabs.style.marginBottom = "4px";
+    queries.forEach(function (q, qi) {
+      var qb = el("button", "tab-btn" + (qi === vssUiState.queryIdx ? " active" : ""), q.label); qb.type = "button";
+      qb.onclick = function () { vssUiState.queryIdx = qi; vssUiState.clipIdx = 0; vssUiState.agentAnswer = ""; playTick(); renderEditorialWebsite(); };
+      qTabs.appendChild(qb);
+    });
+    leftCol.appendChild(qTabs);
+
+    var dualBar = el("div", "vss-dual-bar");
+    dualBar.innerHTML = "<span class='vss-chip attr'>Attributes: C-RADIO / SigLIP2</span><span class='vss-chip act'>Actions: Cosmos Embed</span><span class='vss-chip vlm'>Critique: Qwen 3.5 VLM</span>";
+    leftCol.appendChild(dualBar);
+
+    var egBtn = el("button", "ctrl-btn" + (vssUiState.zeroEgress ? " on" : ""), vssUiState.zeroEgress ? (isGe ? "🔒 Zero-Egress On-Premise: ნედლი ვიდეო არ გადის გარეთ" : "🔒 Zero-Egress On-Premise: Raw Video Stays Local") : (isGe ? "☁ Cloud Hybrid Mode" : "☁ Cloud Hybrid Mode"));
+    egBtn.type = "button";
+    egBtn.onclick = function () { vssUiState.zeroEgress = !vssUiState.zeroEgress; playInspectChime(); renderEditorialWebsite(); };
+    leftCol.appendChild(egBtn);
+
+    leftCol.appendChild(el("div", "sb-head", isGe ? "ჰკითხე VISION AGENT-ს" : "ASK VISION AGENT"));
+    var chatRow = el("div", "vss-chat-box");
+    var chatInp = document.createElement("input"); chatInp.type = "text"; chatInp.className = "vss-chat-inp";
+    chatInp.placeholder = curQ.prompt || (isGe ? "მაგ. ვინ დაარღვია პროტოკოლი?" : "Ask about timestamped events...");
+    var askBtn = el("button", "pill-btn gold", isGe ? "ძიება" : "Reflect"); askBtn.type = "button";
+    askBtn.onclick = function () {
+      var qTxt = (chatInp.value || curQ.prompt || "").trim();
+      vssUiState.agentAnswer = "[Plan → Act → Reflect] Query: '" + qTxt + "' → Retrieved " + clips.length + " KNN hits; Top Confirmed: " + (curC.cam || "CAM-01") + " (" + (curC.time || "00:02:14") + ") — " + ((isGe ? curC.noteGe : curC.noteEn) || "");
+      playInspectChime(); renderEditorialWebsite();
+    };
+    chatRow.appendChild(chatInp); chatRow.appendChild(askBtn); leftCol.appendChild(chatRow);
+
+    var traceText = vssUiState.agentAnswer || ("[Reasoning Trace] " + ((isGe ? curC.noteGe : curC.noteEn) || "Ready") + " | JSON: { "cam": "" + (curC.cam || "") + "", "time": "" + (curC.time || "") + "", "status": "" + (curC.status || "confirmed") + "", "similarity": " + (curC.sim || 0.9) + " }");
+    leftCol.appendChild(el("div", "vss-trace", traceText));
+
+    rightCol.appendChild(el("div", "sb-head", isGe ? "ნაპოვნი კლიპები & VLM ვერიფიკაცია (დააკლიკეთ 3D ფოკუსისთვის)" : "RETRIEVED CLIPS & CRITIQUE TRACE (CLICK TO FOCUS 3D)"));
+    var cGrid = el("div", "vss-clips-grid");
+    clips.forEach(function (cl, ci) {
+      var card = el("button", "vss-clip " + (cl.status || "confirmed") + (ci === vssUiState.clipIdx ? " active" : "")); card.type = "button";
+      var top = el("div", "vss-clip-top");
+      top.appendChild(el("span", "", cl.cam + " • " + cl.time));
+      top.appendChild(el("span", "vss-verdict " + (cl.status || "confirmed"), (cl.status || "confirmed").toUpperCase()));
+      card.appendChild(top);
+      card.appendChild(el("div", "ecard-desc", (isGe ? cl.noteGe : cl.noteEn) || ""));
+      var simBar = el("div", "vss-sim-bar"), simFill = el("div", "vss-sim-fill");
+      simFill.style.width = Math.round((cl.sim || 0.75) * 100) + "%";
+      simBar.appendChild(simFill); card.appendChild(simBar);
+      card.appendChild(el("span", "ecard-code", "Similarity: " + Number(cl.sim || 0.75).toFixed(2)));
+      card.onclick = function () {
+        vssUiState.clipIdx = ci;
+        if (inspectables.length) focusInspectable(inspectables[ci % inspectables.length], ci);
+        renderEditorialWebsite();
+      };
+      cGrid.appendChild(card);
+    });
+    rightCol.appendChild(cGrid);
+
+    grid.appendChild(leftCol); grid.appendChild(rightCol); shell.appendChild(grid); wrap.appendChild(shell); sec.appendChild(wrap); root.appendChild(sec);
+  }
+  /* === VSS_BLUEPRINT_MVP_JS_END === */
+
+  if (PAYLOAD.mvp && PAYLOAD.mvp.type === "nvidia-vss") { renderVssBlueprintWorkbench(root); return; }
     if (isNeoBroker) { renderNeoBrokerTerminal(root); return; }
     if (mvpRafId !== null) { cancelAnimationFrame(mvpRafId); mvpRafId = null; }
 
