@@ -580,7 +580,7 @@
 
             <div class="stats">
                 <div class="stat-card">
-                    <span class="stat-number">56</span>
+                    <span class="stat-number">25</span>
                     <span class="stat-label">Acquisitions</span>
                 </div>
                 <div class="stat-card">
@@ -595,14 +595,14 @@
         </header>
 
         <div class="filters">
-            <button class="filter-btn category-filter active" onclick="filterCategory('all')">All Collections</button>
-            <button class="filter-btn category-filter" onclick="filterCategory('Tech toys and gadgets')">Tech &
+            <button class="filter-btn category-filter active" onclick=\"filterCategory('all', this)\">All Collections</button>
+            <button class="filter-btn category-filter" onclick=\"filterCategory('Tech toys and gadgets', this)\">Tech &
                 Gadgets</button>
-            <button class="filter-btn category-filter" onclick="filterCategory('Smart Home')">Smart Home</button>
-            <button class="filter-btn category-filter" onclick="filterCategory('Home Decor')">Home Décor</button>
-            <button class="filter-btn category-filter" onclick="filterCategory('Educational')">Educational</button>
-            <button class="filter-btn category-filter" onclick="filterCategory('Plants & Nature')">Botanicals</button>
-            <button class="filter-btn category-filter" onclick="filterCategory('SciToy')">Scientific</button>
+            <button class="filter-btn category-filter" onclick=\"filterCategory('Smart Home', this)\">Smart Home</button>
+            <button class="filter-btn category-filter" onclick=\"filterCategory('Home Decor', this)\">Home Décor</button>
+            <button class="filter-btn category-filter" onclick=\"filterCategory('Educational', this)\">Educational</button>
+            <button class="filter-btn category-filter" onclick=\"filterCategory('Plants & Nature', this)\">Botanicals</button>
+            <button class="filter-btn category-filter" onclick=\"filterCategory('SciToy', this)\">Scientific</button>
         </div>
 
         <div class="products-grid" id="productsGrid"></div>
@@ -616,57 +616,382 @@
 
     <script>
         const products = [
-            { rank: 1, name: "Meditation Sandscape", tier: "S", score: 10, category: "Tech toys and gadgets", description: "An exquisite autonomous kinetic sculpture that transforms meditation into art. Premium hardwood craftsmanship houses precision robotics that orchestrate eternal sand patterns—each session creating unique mandalas controlled via your executive device. Curated for corner offices and private sanctuaries where tranquility commands premium value.", cost: "$360", revenue: "$??/month", ltv: "$??/year", highlight: "Recurring revenue + simplest manufacturing", details: "Unique in market with no direct competitors. Best for making BIG money through subscription model.", imageUrl: "images/product_111.webp" },
-            { rank: 2, name: "Kinetic Art", tier: "S", score: 10, category: "Tech toys and gadgets", description: "Museum-grade kinetic sculpture that translates acoustic energy into mesmerizing liquid architecture. Bespoke hardwood framing encloses patented ferrofluid choreography—a living artwork that responds to your environment, voice, or curated soundscapes. The definitive statement piece for collectors who demand innovation meets artisanship.", cost: "$360", revenue: "$??/month", ltv: "$??/year", highlight: "Recurring revenue + simplest manufacturing", details: "Unique in market with no direct competitors. Best for making BIG money through subscription model.", imageUrl: "images/product_222.webp" },
-            { rank: 52, name: "Automated Drawing Machine", tier: "B", score: 8.5, category: "SciToy", description: "Precision CNC artistry at your command. This robotic drawing platform executes algorithmic masterpieces with sub-millimeter accuracy—from intricate mandalas to parametric designs. A convergence of computational creativity and mechanical precision, ideal for design studios and innovation spaces where art meets engineering excellence.", cost: "$58", revenue: "$199", ltv: "Single purchase", highlight: "STEM education and entertainment", details: "Creates intricate designs automatically. Great for education and content creation.", imageUrl: "images/product_52.webp" },
-            { rank: 26, name: "Magnetic Levitation", tier: "S", score: 9.5, category: "SciToy", description: "Defy convention with this electromagnetic levitation display platform. Precision-engineered magnetic suspension creates weightless product showcases or displays your most treasured objects in mid-air. Silent operation, exhibition-grade stability, and commanding presence make this essential for luxury retail environments and executive showrooms.", cost: "$45", revenue: "$189", ltv: "Single purchase", highlight: "High wow factor, perfect for viral content", details: "Visually stunning, works great for product displays and demonstrations.", imageUrl: "images/product_66.webp" },
-            { rank: 555, name: "The Nebula Core", tier: "A", score: 9, category: "SciToy", description: "Premium dark-walnut woodcraft meets advanced ESP32 robotics in this stunning self-built kinetic art installation. Watch a wirelessly glowing orb float silently on a visible column of ultrasonic mist, locked in place by millimeter-precise PID stabilization. Command gravity via mobile app to sync levitation to your music's beat, or adjust hover height using touchless hand gestures. Experience the exclusive Zen Mode where sensors read your real-time heart rate and synchronize the ball's floating rhythm to your breathing. Far more than a model kit—this is a sophisticated, programmable display of code and mechanics that redefines luxury desk decor.", cost: "$52", revenue: "$179", ltv: "Single purchase", highlight: "Fascinating mechanical demonstration", details: "The Nebula Core elevates the standard Bernoulli air-suspension experiment into a sophisticated, luxury IoT device. By integrating an ESP32 microcontroller with industrial-grade sensors and a mobile application, this device transforms a floating ball into an interactive display of physics, data, and biology. It features millimeter-precision stability via PID algorithms, wireless power transmission for a glowing sphere, atmospheric mist generation, and bio-metric feedback", imageUrl: "images/product_555.webp" },
-            { rank: 27, name: "Perpetual Machine Simulator", tier: "A", score: 9, category: "SciToy", description: "Engineering philosophy crystallized in kinetic sculpture. This perpetual motion demonstrator features precision bearings and balanced momentum transfer that appears to defy thermodynamics—a mesmerizing testament to energy conservation principles. Exhibition-quality construction makes this essential for executive spaces celebrating the intersection of science and art.", cost: "$52", revenue: "$179", ltv: "Single purchase", highlight: "Fascinating mechanical demonstration", details: "Beautiful desktop sculpture that demonstrates energy conservation principles.", imageUrl: "images/product_27.webp" },
-            { rank: 51, name: "Deep Time - Time to Death of Sun", tier: "A", score: 9, category: "SciToy", description: "Contemplate cosmic timescales through precision horology. Astronomical gear ratios visualize the 5-billion-year countdown to solar extinction—each rotation representing epochs beyond human comprehension. A philosophical timepiece for visionaries and thought leaders who measure success against universal timelines, not quarterly earnings.", cost: "$52", revenue: "$189", ltv: "Single purchase", highlight: "Philosophical and scientific appeal", details: "Gear ratios demonstrate astronomical time scales. Unique concept with viral potential.", imageUrl: "images/product_51.webp" },
-            { rank: 34, name: "Electromagnetic Coil Accelerator", tier: "A", score: 9.5, category: "SciToy", description: "Witness electromagnetic physics in dramatic action. This precision coilgun demonstration harnesses sequential magnetic fields to accelerate projectiles with measurable force—a tangible display of electromagnetic induction principles. Engineered for technical demonstrations where theoretical physics demands visceral proof.", cost: "$58", revenue: "$199", ltv: "Single purchase", highlight: "High-tech physics demonstration", details: "Shows electromagnetic induction and projectile acceleration principles.", imageUrl: "images/product_34.webp" },
-            { rank: 54, name: "Infinite Mirror", tier: "B", score: 8, category: "SciToy", description: "Optical infinity through precision mirror architecture. Parallel reflective surfaces create endless depth illusions—transforming limited space into dimensional portals. Enhanced with architectural lighting, this classic effect becomes sophisticated ambient art for contemporary interiors valuing visual intrigue.", cost: "$35", revenue: "$129", ltv: "Single purchase", highlight: "Popular optical effect", details: "Creates infinite depth illusion. Common but still popular optical effect.", imageUrl: "images/product_54.webp" },
-            { rank: 30, name: "Ball Balance on the Plane", tier: "A", score: 9, category: "SciToy", description: "Real-time control systems engineering made visible. This active balancing platform employs PID algorithms and precision servo motors to maintain sphere equilibrium on a dynamic plane—demonstrating the feedback control principles that govern everything from aerospace to industrial automation. Essential for technical demonstrations demanding hands-on systems engineering education.", cost: "$42", revenue: "$159", ltv: "Single purchase", highlight: "Engineering education tool", details: "Demonstrates control systems and robotics principles in real-time.", imageUrl: "images/product_30.webp" },
-            { rank: 57, name: "Algorithmic String Art", tier: "A", score: 9, category: "Home Decor", description: "Computational geometry woven into physical reality. A single continuous thread, kilometers long, traverses thousands of anchor points to render photorealistic portraits and geometric abstractions. Driven by complex algorithms, this piece represents the convergence of digital code and analog craftsmanship—a sophisticated statement for interiors that value mathematical beauty.", cost: "$45", revenue: "$189", ltv: "Single purchase", highlight: "High perceived value + art niche", details: "Generated by algorithm, woven by robot or hand. Unique aesthetic.", imageUrl: "images/product_57.webp" },
-            { rank: 38, name: "Newton Cradle", tier: "B", score: 8, category: "SciToy", description: "Timeless physics elegance in premium materials. Precision-balanced spheres demonstrate conservation of momentum and energy through satisfying kinetic rhythm—a desk sculpture that bridges executive tradition with scientific principle. Premium construction ensures this classic demonstration piece commands lasting presence.", cost: "$28", revenue: "$99", ltv: "Single purchase", highlight: "Timeless desk accessory", details: "Demonstrates conservation of momentum and energy. Classic executive toy.", imageUrl: "images/product_38.webp" },
-            { rank: 1, name: "Connected Woodworks Monthly Club", tier: "S", score: 10, category: "Tech toys and gadgets", description: "An exclusive members-only collection delivering premium IoT experiences monthly. Each delivery combines artisan woodcraft with cutting-edge smart technology—curated projects that elevate your living spaces while mastering emerging innovations. For the executive who values continuous refinement and technological sophistication.", cost: "$8/kit", revenue: "$29.99/month", ltv: "$180-360/year", highlight: "Recurring revenue + simplest manufacturing", details: "Unique in market with no direct competitors. Best for making BIG money through subscription model.", imageUrl: "images/product_1.webp" },
-            { rank: 2, name: "EdgeLit World Map", tier: "S", score: 10, category: "Home Decor", description: "Illuminate your global achievements with this architectural world map featuring 300+ precision-edge LEDs. Hand-crafted from premium hardwood with laser-etched continental details, each territory glows to mark your journeys, conquests, or corporate expansions. A sophisticated chronicle of ambition for the globally-minded executive.", cost: "$38-95", revenue: "$179-499", ltv: "Single purchase", highlight: "300 LEDs + TikTok-friendly + influencer potential", details: "Perfect for Airbnb décor, gifts, luxury wall art. Massive creator potential. Can go viral instantly.", imageUrl: "images/product_2.webp" },
-            { rank: 3, name: "RetroFlip Clock", tier: "S", score: 10, category: "Tech toys and gadgets", description: "Where timeless elegance meets mechanical precision. This handcrafted timepiece features authentic flip-card animation paired with custom wood cabinetry—each minute announced with the satisfying mechanics of a bygone era, elevated by contemporary design. The executive's choice for offices where heritage and innovation converge.", cost: "$48", revenue: "$179", ltv: "Single purchase", highlight: "Mechanical ASMR + memes + daily viral moments", details: "Zero competition in wooden flip-clock niche. Guaranteed viral category leader.", imageUrl: "images/product_3.webp" },
-            { rank: 4, name: "FireFly Jar Swarm", tier: "S", score: 10, category: "Home Decor", description: "Capture ethereal magic with this set of six synchronized illumination vessels. Each handblown glass dome houses intelligent LED choreography that mimics nature's nocturnal ballet—creating ambient swarms that transform private spaces into enchanted landscapes. Sophisticated ambiance for luxury residences and boutique hospitality.", cost: "$38", revenue: "$149", ltv: "Single purchase", highlight: "Group behavior = WOW factor", details: "Photogenic + very easy to mass produce. Fastest to sell 10,000 units.", imageUrl: "images/product_4.webp" },
-            { rank: 5, name: "LunaDream Lamp", tier: "A", score: 9.5, category: "Smart Home", description: "Your personal lunar companion, expertly crafted from premium materials with AI-powered sleep intelligence. This sophisticated bedside sentinel analyzes your circadian rhythms, curates ambient soundscapes, and whispers bedtime narratives tailored to your preferences. The ultimate sleep concierge for those who recognize rest as performance optimization.", cost: "$32", revenue: "$149", ltv: "App upsell", highlight: "High TikTok shareability", details: "Sleep products sell extremely well. Moon watching you sleep concept. AI stories = recurring revenue.", imageUrl: "images/product_5.webp" },
-            { rank: 6, name: "PlantPal", tier: "A", score: 9.5, category: "Plants & Nature", description: "Biophilic design meets digital companionship in this intelligent planter system. Precision moisture sensors and LED expression panels give your botanical investments personality and voice—ensuring your greenery thrives while adding character to minimalist interiors. For the discerning plant enthusiast who expects technology to enhance nature, not replace it.", cost: "$28", revenue: "$119", ltv: "Single purchase", highlight: "Gen Z target + guaranteed viral", details: "Plant niche is huge. Meme marketing engine potential.", imageUrl: "images/product_6.webp" },
-            { rank: 8, name: "MoodMirror", tier: "A", score: 9, category: "Smart Home", description: "An AI-enhanced vanity experience housed in artisan hardwood framing. Advanced facial analysis delivers personalized affirmations, skincare insights, and emotional intelligence—transforming your daily routine into a moment of self-recognition. Sophisticated technology for those who view personal development as an investment, not indulgence.", cost: "$38", revenue: "$169", ltv: "Single purchase", highlight: "Strong viral hook", details: "Perfect TikTok before-after mood detection content.", imageUrl: "images/product_8.webp" },
-            { rank: 9, name: "Modular Smart Home Command Center", tier: "A", score: 9, category: "Smart Home", description: "Your residence deserves unified command. This modular control architecture combines premium wood cabinetry with expandable smart home integration—climate, security, entertainment, all orchestrated from one elegant touchpoint. Each module seamlessly extends your domain's intelligence. The executive dashboard for sophisticated living environments.", cost: "$79 base", revenue: "$79 + modules", ltv: "$15-20/module", highlight: "Modular expansions = infinite revenue", details: "Wood aesthetic + practical utility. Smart home market grows yearly.", imageUrl: "images/product_9.webp" },
-            { rank: 11, name: "EchoWood Levitating Speaker", tier: "B", score: 8.5, category: "Tech toys and gadgets", description: "Acoustic excellence suspended in mid-air. This precision-engineered speaker orb floats weightlessly above its hardwood base, delivering 360-degree audiophile-grade sound through electromagnetic levitation. A gravity-defying conversation piece that transforms audio into art—crafted for spaces where every detail commands attention.", cost: "$62", revenue: "$229", ltv: "Single purchase", highlight: "Luxury price point", details: "Very premium, strong gifting product. Harder manufacturing with magnets.", imageUrl: "images/product_11.webp" },
-            { rank: 12, name: "Factory-in-a-Box", tier: "B", score: 8.5, category: "Educational", description: "Miniature industrial automation in exquisite detail. This precision-engineered educational system replicates modern manufacturing—robotic arms, conveyor logic, sensor feedback—all choreographed through programmable controllers. A sophisticated teaching instrument for engineering education and corporate training centers seeking tangible industry 4.0 demonstrations.", cost: "$45", revenue: "$169", ltv: "Single purchase", highlight: "Strong for schools & YouTube", details: "Requires precise CNC gears. Great educational tool.", imageUrl: "images/product_12.webp" },
-            { rank: 13, name: "Mars Mission Control Rover", tier: "B", score: 8, category: "Tech toys and gadgets", description: "Command interplanetary exploration from your desk. This precision-crafted rover features advanced suspension geometry, real-time telemetry, and authentic mission protocols—offering hands-on aerospace engineering education wrapped in premium materials. For space enthusiasts and engineering minds who refuse to compromise on technical authenticity.", cost: "$68", revenue: "$199", ltv: "Single purchase", highlight: "Space niche is hot", details: "Slightly harder with mechanics + suspension requirements.", imageUrl: "images/product_13.webp" },
-            { rank: 14, name: "Biodiversity Guardian", tier: "B", score: 8, category: "Plants & Nature", description: "Wildlife conservation meets intelligent design. This weather-sealed habitat features HD monitoring, species identification AI, and environmental data logging—creating a living observatory that connects your property to the natural world. For estates and institutions committed to ecological stewardship through sophisticated technology.", cost: "$48", revenue: "$139", ltv: "Single purchase", highlight: "Schools & nature lovers", details: "Weatherproofing increases complexity. Educational market.", imageUrl: "images/product_14.webp" },
-            { rank: 15, name: "Kinetic Sound Bloom", tier: "B", score: 8, category: "Home Decor", description: "Music becomes sculpture with this responsive kinetic installation. Precision-machined petals choreograph to acoustic frequencies, transforming sound waves into elegant mechanical ballet. From classical crescendos to contemporary beats, your audio collection gains physical dimension. Essential for audiophile environments and creative studios.", cost: "$42", revenue: "$119", ltv: "Single purchase", highlight: "Music-reactive = content creator niche", details: "Beautiful and viral. Strong for musicians and creators.", imageUrl: "images/product_15.webp" },
-            { rank: 16, name: "Infinite Calendar Clock", tier: "B", score: 8, category: "Home Decor", description: "Mechanical engineering meets timeless design in this perpetual calendar timepiece. Precision gears orchestrate the daily reveal—each date announced through satisfying mechanical rotation. Housed in premium materials with exhibition-grade finishing, it commands desk presence while honoring the artisanship of mechanical horology.", cost: "$35", revenue: "$149", ltv: "Single purchase", highlight: "Mechanical flipping = ASMR", details: "Mass appeal as executive gift. Timeless product.", imageUrl: "images/product_16.webp" },
-            { rank: 17, name: "Living Clock Smart Planter", tier: "C", score: 7.5, category: "Plants & Nature", description: "Botanical chronometry reimagined. This intelligent planter visualizes time through living growth patterns—bio-rhythms made visible as your plants mark hours and seasons. A contemplative fusion of horticulture and horology for spaces celebrating the intersection of nature's patience and human innovation.", cost: "$38", revenue: "$119", ltv: "Single purchase", highlight: "Time-lapse videos shareable", details: "Niche but trending. Strong visual content potential.", imageUrl: "images/product_17.webp" },
-            { rank: 18, name: "Data Crystal Weather Sculpture", tier: "C", score: 7.5, category: "Home Decor", description: "Meteorological data transformed into crystalline art. Real-time atmospheric conditions materialize as geometric light patterns within precision-crafted forms—ambient intelligence that converts invisible weather systems into contemplative visual displays for discerning minimalist interiors.", cost: "$18", revenue: "$99", ltv: "Single purchase", highlight: "Cheap to build", details: "Moderate retail. Beautiful aesthetic piece.", imageUrl: "images/product_18.webp" },
-            { rank: 19, name: "Crypto Grove Portfolio Forest", tier: "C", score: 7, category: "Tech toys and gadgets", description: "Digital wealth visualized through living ecosystems. Your cryptocurrency holdings manifest as dynamic forest growth—each asset a tree whose vitality reflects real-time market performance. A philosophical take on portfolio monitoring for the crypto-native investor who values organic metaphors over sterile spreadsheets.", cost: "$28", revenue: "$129", ltv: "Single purchase", highlight: "Trend-dependent", details: "Crypto markets fluctuate. Needs strong bull market.", imageUrl: "images/product_19.webp" },
-            { rank: 20, name: "Smart Growth Hydroponic Tower", tier: "C", score: 7, category: "Plants & Nature", description: "Vertical agriculture for the sophisticated urban dweller. This automated hydroponic system delivers restaurant-quality produce through precision nutrient delivery and environmental control—transforming kitchen corners into productive gardens. Sustainable luxury for those viewing self-sufficiency as the ultimate status symbol.", cost: "$65", revenue: "$199", ltv: "Seed refills", highlight: "Slower to scale", details: "Requires water management. Strong long-term but complex.", imageUrl: "images/product_20.webp" },
-            { rank: 21, name: "Story Engine NFC Tokens", tier: "C", score: 7, category: "Educational", description: "Physical storytelling reimagined through elegant wooden tokens. Each handcrafted piece unlocks curated narratives via near-field technology—transforming children's literature into tangible collections. A refined educational system for families valuing screen-free learning wrapped in artisan craftsmanship.", cost: "$15", revenue: "$79", ltv: "Story packs", highlight: "Great for schools", details: "Requires writing children's content. Medium viral potential.", imageUrl: "images/product_21.webp" },
-            { rank: 22, name: "AI Plant Guardian", tier: "D", score: 6.5, category: "Educational", description: "Neural networks meet botanical care in this educational AI system. Students train machine learning models using real plant health data—merging computer science with living biology. A practical STEM tool for progressive educational institutions prioritizing hands-on artificial intelligence education.", cost: "$25", revenue: "$69", ltv: "Single purchase", highlight: "More educational than viral", details: "Low retail price ceiling. STEM education focus.", imageUrl: "images/product_22.webp" },
-            { rank: 23, name: "Climate Crisis Detector", tier: "D", score: 6, category: "Educational", description: "Environmental consciousness through precision instrumentation. This comprehensive monitoring station tracks air quality, carbon levels, and atmospheric conditions—providing tangible climate data for educational institutions and research-focused organizations committed to evidence-based environmental awareness.", cost: "$35", revenue: "$89", ltv: "Single purchase", highlight: "Great for schools and grants", details: "Hard to sell to general public. Low viral potential.", imageUrl: "images/product_23.webp" },
-            { rank: 24, name: "LED Infinity Mirror Clock", tier: "D", score: 6, category: "Home Decor", description: "Optical depth meets functional timekeeping. Infinite reflections create dimensional intrigue while displaying the hour—a modern interpretation of classic mirror illusions. Accessible luxury for contemporary spaces seeking visual interest without substantial investment.", cost: "$32", revenue: "$99", ltv: "Single purchase", highlight: "Common niche", details: "Many variants online. Hard to differentiate.", imageUrl: "images/product_24.webp" },
-            { rank: 25, name: "Cube Balance", tier: "B", score: 8.5, category: "SciToy", description: "Gyroscopic engineering defying equilibrium expectations. This self-balancing cube employs precision reaction wheels and real-time control algorithms to maintain impossible poses on any corner or edge. A compelling demonstration of modern robotics principles—active stabilization made mesmerizing through elegant mechanical design.", cost: "$35", revenue: "$129", ltv: "Single purchase", highlight: "Mesmerizing physics demonstration", details: "Great educational tool showing gyroscopic principles and balance.", imageUrl: "images/product_25.webp" },
-            { rank: 28, name: "Magnetic Locks and Latches", tier: "B", score: 8, category: "SciToy", description: "Security engineering through invisible force. This demonstration system showcases electromagnetic locking mechanisms—revealing how magnetic field manipulation creates access control. Educational excellence for technical environments exploring physics applications in modern security architecture.", cost: "$28", revenue: "$99", ltv: "Single purchase", highlight: "Practical and educational", details: "Demonstrates magnetic field applications in security systems.", imageUrl: "images/product_28.webp" },
-            { rank: 29, name: "Kinetic wave generator", tier: "B", score: 8.5, category: "SciToy", description: "Mathematical beauty rendered in perpetual motion. Precision-machined elements create flowing sine and cosine wave patterns—transforming abstract trigonometry into hypnotic visual poetry. An elegant teaching instrument for technical environments where mathematics deserves to be experienced, not merely calculated.", cost: "$38", revenue: "$139", ltv: "Single purchase", highlight: "STEM education excellence", details: "Creates mesmerizing sine and cosine wave patterns, perfect for math education.", imageUrl: "images/product_29.webp" },
-            { rank: 35, name: "Taser Gun Demo", tier: "C", score: 6.5, category: "SciToy", description: "High-voltage physics commanding attention. This demonstration platform visualizes electrical discharge principles through controlled arcing—dramatic proof of voltage gradient behavior. A specialized educational tool for technical audiences exploring electrical engineering fundamentals with memorable visual impact.", cost: "$28", revenue: "$89", ltv: "Single purchase", highlight: "Attention-grabbing electrical display", details: "Demonstrates high voltage principles. Safety considerations limit market.", imageUrl: "images/product_35.webp" },
-            { rank: 36, name: "Relativity Watch/Wall Clock", tier: "B", score: 8.5, category: "SciToy", description: "Einstein's theory translated into functional artistry. Multiple clock faces display time at different relativistic velocities—visualizing how speed warps temporal perception. A conversation-commanding timepiece for intellectually curious spaces where physics serves as both education and elegant provocation.", cost: "$45", revenue: "$169", ltv: "Single purchase", highlight: "Unique physics-themed timepiece", details: "Shows time at different relativistic speeds, great conversation starter.", imageUrl: "images/product_36.webp" },
-            { rank: 39, name: "ESP32 Deauther & Hacking Tools", tier: "C", score: 6, category: "SciToy", description: "Cybersecurity education through ethical exploration. This programmable platform demonstrates WiFi protocol vulnerabilities and network security principles—hands-on learning for technical professionals and security researchers. Specialized knowledge tools for those understanding that true security requires understanding attack vectors.", cost: "$18", revenue: "$69", ltv: "Single purchase", highlight: "Niche security enthusiast market", details: "Educational tool for understanding WiFi protocols. Limited mainstream appeal.", imageUrl: "images/product_39.webp" },
-            { rank: 40, name: "Solar Tracker", tier: "B", score: 8, category: "SciToy", description: "Renewable energy engineering in miniature. This autonomous solar array demonstrates photovoltaic efficiency optimization through real-time sun tracking—precision sensors and servo control maximizing energy capture. An elegant demonstration of sustainable technology principles for environmentally conscious technical spaces.", cost: "$38", revenue: "$139", ltv: "Single purchase", highlight: "Renewable energy education", details: "Demonstrates solar efficiency and automated tracking systems.", imageUrl: "images/product_40.webp" },
-            { rank: 42, name: "Ultrasonic Levitation", tier: "S", score: 10, category: "SciToy", description: "Acoustic physics achieving the impossible. Precision-phased ultrasonic transducers create standing wave fields that suspend objects in mid-air through pure sound pressure—no magnets, no tricks, just advanced wave mechanics made visible. The ultimate demonstration piece for innovation labs and executive spaces that demand conversation-commanding presence.", cost: "$68", revenue: "$249", ltv: "Single purchase", highlight: "Mind-blowing acoustic demonstration", details: "Uses standing sound waves to levitate objects. Extremely viral potential.", imageUrl: "images/product_42.webp" },
-            { rank: 43, name: "Geometric Shadow Mapper", tier: "A", score: 9, category: "SciToy", description: "Topology and cartography unified through light. This precision instrument projects 3D geometric forms onto 2D planes—demonstrating how map projections inevitably distort reality. An elegant educational tool for spaces valuing the intersection of mathematics, geography, and visual design thinking.", cost: "$35", revenue: "$149", ltv: "Single purchase", highlight: "Mathematical art meets science", details: "Projects sphere onto plane, demonstrates map projections and topology.", imageUrl: "images/product_43.webp" },
-            { rank: 44, name: "Vortex Lamp", tier: "A", score: 9.5, category: "SciToy", description: "Fluid dynamics transformed into living illumination. Precision airflow engineering generates perpetual atmospheric vortices—mesmerizing tornado simulations that visualize turbulent flow patterns with hypnotic beauty. Premium materials and architectural lighting create an ambient centerpiece for sophisticated environments demanding both science and aesthetics.", cost: "$48", revenue: "$179", ltv: "Single purchase", highlight: "Beautiful fluid dynamics display", details: "Creates mesmerizing vortex patterns. High visual appeal for viral content.", imageUrl: "images/product_44.webp" },
-            { rank: 45, name: "Kinetic Display", tier: "S", score: 10, category: "SciToy", description: "Electromagnetic choreography creating dimensional art. Hundreds of precision-controlled metal pins rise and fall in perfect synchronization, transforming digital data into tactile 3D sculptures—waves, portraits, animations all rendered in physical space. Museum-caliber kinetic installation for corporate lobbies and private collections demanding unparalleled visual impact.", cost: "$85", revenue: "$299", ltv: "Single purchase", highlight: "Ultra-premium kinetic art", details: "Metal rods controlled by electromagnets create 3D displays. Extremely viral.", imageUrl: "images/product_45.webp" },
-            { rank: 46, name: "Double Pendulum Chaotic Spinner", tier: "A", score: 9, category: "SciToy", description: "Chaos theory made beautifully tangible. This double-pendulum system demonstrates deterministic unpredictability—identical launches yielding wildly different trajectories, visualizing how small variations cascade into chaos. Precision bearings and balanced construction create an elegant demonstration piece for those fascinated by complexity science and nonlinear dynamics.", cost: "$32", revenue: "$129", ltv: "Single purchase", highlight: "Chaos theory visualization", details: "Beautiful demonstration of deterministic chaos and sensitive dependence.", imageUrl: "images/product_46.webp" },
-            { rank: 47, name: "Magic Drinking Bird", tier: "C", score: 7.5, category: "SciToy", description: "Classic thermodynamics through nostalgic charm. This heritage demonstration toy visualizes heat engine principles via perpetual drinking motion—accessible physics education wrapped in vintage appeal. An affordable conversation starter celebrating the enduring elegance of simple scientific principles.", cost: "$8", revenue: "$29", ltv: "Single purchase", highlight: "Low cost, nostalgic appeal", details: "Classic toy demonstrating thermodynamics. Saturated market but cheap to produce.", imageUrl: "images/product_47.webp" },
-            { rank: 49, name: "Constant Width Shapes", tier: "C", score: 7.5, category: "SciToy", description: "Geometric curiosity in precision-machined form. Reuleaux triangles and constant-width curves demonstrate unexpected mathematical properties—shapes that roll with perfect circularity despite non-circular profiles. An elegant desk curiosity for mathematically-minded spaces appreciating geometric elegance.", cost: "$18", revenue: "$69", ltv: "Single purchase", highlight: "Mathematical curiosity", details: "Demonstrates Reuleaux triangle and other constant-width curves.", imageUrl: "images/product_49.webp" },
-            { rank: 56, name: "Smart Home Control Hub", tier: "A", score: 9, category: "SciToy", description: "Centralized intelligence for the connected residence. This expandable automation hub orchestrates your smart ecosystem—lighting, climate, security—all managed through elegant tactile controls. Modular architecture ensures your control system evolves with emerging technologies. The command center for discerning technical living environments.", cost: "$55", revenue: "$199", ltv: "Module expansions", highlight: "Growing smart home market", details: "Central hub for home automation. Recurring revenue through add-ons.", imageUrl: "images/product_56.webp" },
-            { rank: 31, name: "Ultrasonic Cleaner", tier: "C", score: 7.5, category: "SciToy", description: "High-frequency precision meets practical utility. Ultrasonic cavitation technology delivers laboratory-grade cleaning through sound wave physics—demonstrating wave mechanics while providing genuine functionality for delicate items. Science made useful for those appreciating engineering elegance in everyday tools.", cost: "$35", revenue: "$119", ltv: "Single purchase", highlight: "Useful and educational", details: "Demonstrates ultrasonic wave applications with practical cleaning utility.", imageUrl: "images/product_31.webp" }
-        ];
+  {
+    "rank": 1,
+    "name": "Meditation Sandscape",
+    "tier": "S",
+    "score": 10,
+    "category": "Tech toys and gadgets",
+    "description": "An exquisite autonomous kinetic sculpture that transforms meditation into art. Premium hardwood craftsmanship houses precision robotics that orchestrate eternal sand patterns—each session creating unique mandalas controlled via your executive device. Curated for corner offices and private sanctuaries where tranquility commands premium value.",
+    "cost": "$360",
+    "revenue": "$??/month",
+    "ltv": "$??/year",
+    "highlight": "Recurring revenue + simplest manufacturing",
+    "details": "Unique in market with no direct competitors. Best for making BIG money through subscription model.",
+    "imageUrl": "images/product_111.webp",
+    "uid": 0
+  },
+  {
+    "rank": 2,
+    "name": "Kinetic Art",
+    "tier": "S",
+    "score": 10,
+    "category": "Tech toys and gadgets",
+    "description": "Museum-grade kinetic sculpture that translates acoustic energy into mesmerizing liquid architecture. Bespoke hardwood framing encloses patented ferrofluid choreography—a living artwork that responds to your environment, voice, or curated soundscapes. The definitive statement piece for collectors who demand innovation meets artisanship.",
+    "cost": "$360",
+    "revenue": "$??/month",
+    "ltv": "$??/year",
+    "highlight": "Recurring revenue + simplest manufacturing",
+    "details": "Unique in market with no direct competitors. Best for making BIG money through subscription model.",
+    "imageUrl": "images/product_222.webp",
+    "uid": 1
+  },
+  {
+    "rank": 3,
+    "name": "Connected Woodworks Monthly Club",
+    "tier": "S",
+    "score": 10,
+    "category": "Tech toys and gadgets",
+    "description": "An exclusive members-only collection delivering premium IoT experiences monthly. Each delivery combines artisan woodcraft with cutting-edge smart technology—curated projects that elevate your living spaces while mastering emerging innovations. For the executive who values continuous refinement and technological sophistication.",
+    "cost": "$8/kit",
+    "revenue": "$29.99/month",
+    "ltv": "$180-360/year",
+    "highlight": "Recurring revenue + simplest manufacturing",
+    "details": "Unique in market with no direct competitors. Best for making BIG money through subscription model.",
+    "imageUrl": "images/product_1.webp",
+    "uid": 2
+  },
+  {
+    "rank": 4,
+    "name": "EdgeLit World Map",
+    "tier": "S",
+    "score": 10,
+    "category": "Home Decor",
+    "description": "Illuminate your global achievements with this architectural world map featuring 300+ precision-edge LEDs. Hand-crafted from premium hardwood with laser-etched continental details, each territory glows to mark your journeys, conquests, or corporate expansions. A sophisticated chronicle of ambition for the globally-minded executive.",
+    "cost": "$38-95",
+    "revenue": "$179-499",
+    "ltv": "Single purchase",
+    "highlight": "300 LEDs + TikTok-friendly + influencer potential",
+    "details": "Perfect for Airbnb décor, gifts, luxury wall art. Massive creator potential. Can go viral instantly.",
+    "imageUrl": "images/product_2.webp",
+    "uid": 3
+  },
+  {
+    "rank": 5,
+    "name": "RetroFlip Clock",
+    "tier": "S",
+    "score": 10,
+    "category": "Tech toys and gadgets",
+    "description": "Where timeless elegance meets mechanical precision. This handcrafted timepiece features authentic flip-card animation paired with custom wood cabinetry—each minute announced with the satisfying mechanics of a bygone era, elevated by contemporary design. The executive's choice for offices where heritage and innovation converge.",
+    "cost": "$48",
+    "revenue": "$179",
+    "ltv": "Single purchase",
+    "highlight": "Mechanical ASMR + memes + daily viral moments",
+    "details": "Zero competition in wooden flip-clock niche. Guaranteed viral category leader.",
+    "imageUrl": "images/product_3.webp",
+    "uid": 4
+  },
+  {
+    "rank": 6,
+    "name": "FireFly Jar Swarm",
+    "tier": "S",
+    "score": 10,
+    "category": "Home Decor",
+    "description": "Capture ethereal magic with this set of six synchronized illumination vessels. Each handblown glass dome houses intelligent LED choreography that mimics nature's nocturnal ballet—creating ambient swarms that transform private spaces into enchanted landscapes. Sophisticated ambiance for luxury residences and boutique hospitality.",
+    "cost": "$38",
+    "revenue": "$149",
+    "ltv": "Single purchase",
+    "highlight": "Group behavior = WOW factor",
+    "details": "Photogenic + very easy to mass produce. Fastest to sell 10,000 units.",
+    "imageUrl": "images/product_4.webp",
+    "uid": 5
+  },
+  {
+    "rank": 7,
+    "name": "Ultrasonic Levitation",
+    "tier": "S",
+    "score": 10,
+    "category": "SciToy",
+    "description": "Acoustic physics achieving the impossible. Precision-phased ultrasonic transducers create standing wave fields that suspend objects in mid-air through pure sound pressure—no magnets, no tricks, just advanced wave mechanics made visible. The ultimate demonstration piece for innovation labs and executive spaces that demand conversation-commanding presence.",
+    "cost": "$68",
+    "revenue": "$249",
+    "ltv": "Single purchase",
+    "highlight": "Mind-blowing acoustic demonstration",
+    "details": "Uses standing sound waves to levitate objects. Extremely viral potential.",
+    "imageUrl": "images/product_42.webp",
+    "uid": 6
+  },
+  {
+    "rank": 8,
+    "name": "Kinetic Display",
+    "tier": "S",
+    "score": 10,
+    "category": "SciToy",
+    "description": "Electromagnetic choreography creating dimensional art. Hundreds of precision-controlled metal pins rise and fall in perfect synchronization, transforming digital data into tactile 3D sculptures—waves, portraits, animations all rendered in physical space. Museum-caliber kinetic installation for corporate lobbies and private collections demanding unparalleled visual impact.",
+    "cost": "$85",
+    "revenue": "$299",
+    "ltv": "Single purchase",
+    "highlight": "Ultra-premium kinetic art",
+    "details": "Metal rods controlled by electromagnets create 3D displays. Extremely viral.",
+    "imageUrl": "images/product_45.webp",
+    "uid": 7
+  },
+  {
+    "rank": 9,
+    "name": "Magnetic Levitation",
+    "tier": "S",
+    "score": 9.5,
+    "category": "SciToy",
+    "description": "Defy convention with this electromagnetic levitation display platform. Precision-engineered magnetic suspension creates weightless product showcases or displays your most treasured objects in mid-air. Silent operation, exhibition-grade stability, and commanding presence make this essential for luxury retail environments and executive showrooms.",
+    "cost": "$45",
+    "revenue": "$189",
+    "ltv": "Single purchase",
+    "highlight": "High wow factor, perfect for viral content",
+    "details": "Visually stunning, works great for product displays and demonstrations.",
+    "imageUrl": "images/product_66.webp",
+    "uid": 8
+  },
+  {
+    "rank": 10,
+    "name": "Electromagnetic Coil Accelerator",
+    "tier": "A",
+    "score": 9.5,
+    "category": "SciToy",
+    "description": "Witness electromagnetic physics in dramatic action. This precision coilgun demonstration harnesses sequential magnetic fields to accelerate projectiles with measurable force—a tangible display of electromagnetic induction principles. Engineered for technical demonstrations where theoretical physics demands visceral proof.",
+    "cost": "$58",
+    "revenue": "$199",
+    "ltv": "Single purchase",
+    "highlight": "High-tech physics demonstration",
+    "details": "Shows electromagnetic induction and projectile acceleration principles.",
+    "imageUrl": "images/product_34.webp",
+    "uid": 9
+  },
+  {
+    "rank": 11,
+    "name": "LunaDream Lamp",
+    "tier": "A",
+    "score": 9.5,
+    "category": "Smart Home",
+    "description": "Your personal lunar companion, expertly crafted from premium materials with AI-powered sleep intelligence. This sophisticated bedside sentinel analyzes your circadian rhythms, curates ambient soundscapes, and whispers bedtime narratives tailored to your preferences. The ultimate sleep concierge for those who recognize rest as performance optimization.",
+    "cost": "$32",
+    "revenue": "$149",
+    "ltv": "App upsell",
+    "highlight": "High TikTok shareability",
+    "details": "Sleep products sell extremely well. Moon watching you sleep concept. AI stories = recurring revenue.",
+    "imageUrl": "images/product_5.webp",
+    "uid": 10
+  },
+  {
+    "rank": 12,
+    "name": "PlantPal",
+    "tier": "A",
+    "score": 9.5,
+    "category": "Plants & Nature",
+    "description": "Biophilic design meets digital companionship in this intelligent planter system. Precision moisture sensors and LED expression panels give your botanical investments personality and voice—ensuring your greenery thrives while adding character to minimalist interiors. For the discerning plant enthusiast who expects technology to enhance nature, not replace it.",
+    "cost": "$28",
+    "revenue": "$119",
+    "ltv": "Single purchase",
+    "highlight": "Gen Z target + guaranteed viral",
+    "details": "Plant niche is huge. Meme marketing engine potential.",
+    "imageUrl": "images/product_6.webp",
+    "uid": 11
+  },
+  {
+    "rank": 13,
+    "name": "Vortex Lamp",
+    "tier": "A",
+    "score": 9.5,
+    "category": "SciToy",
+    "description": "Fluid dynamics transformed into living illumination. Precision airflow engineering generates perpetual atmospheric vortices—mesmerizing tornado simulations that visualize turbulent flow patterns with hypnotic beauty. Premium materials and architectural lighting create an ambient centerpiece for sophisticated environments demanding both science and aesthetics.",
+    "cost": "$48",
+    "revenue": "$179",
+    "ltv": "Single purchase",
+    "highlight": "Beautiful fluid dynamics display",
+    "details": "Creates mesmerizing vortex patterns. High visual appeal for viral content.",
+    "imageUrl": "images/product_44.webp",
+    "uid": 12
+  },
+  {
+    "rank": 14,
+    "name": "The Nebula Core",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Premium dark-walnut woodcraft meets advanced ESP32 robotics in this stunning self-built kinetic art installation. Watch a wirelessly glowing orb float silently on a visible column of ultrasonic mist, locked in place by millimeter-precise PID stabilization. Command gravity via mobile app to sync levitation to your music's beat, or adjust hover height using touchless hand gestures. Experience the exclusive Zen Mode where sensors read your real-time heart rate and synchronize the ball's floating rhythm to your breathing. Far more than a model kit—this is a sophisticated, programmable display of code and mechanics that redefines luxury desk decor.",
+    "cost": "$52",
+    "revenue": "$179",
+    "ltv": "Single purchase",
+    "highlight": "Fascinating mechanical demonstration",
+    "details": "The Nebula Core elevates the standard Bernoulli air-suspension experiment into a sophisticated, luxury IoT device. By integrating an ESP32 microcontroller with industrial-grade sensors and a mobile application, this device transforms a floating ball into an interactive display of physics, data, and biology. It features millimeter-precision stability via PID algorithms, wireless power transmission for a glowing sphere, atmospheric mist generation, and bio-metric feedback",
+    "imageUrl": "images/product_555.webp",
+    "uid": 13
+  },
+  {
+    "rank": 15,
+    "name": "Perpetual Machine Simulator",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Engineering philosophy crystallized in kinetic sculpture. This perpetual motion demonstrator features precision bearings and balanced momentum transfer that appears to defy thermodynamics—a mesmerizing testament to energy conservation principles. Exhibition-quality construction makes this essential for executive spaces celebrating the intersection of science and art.",
+    "cost": "$52",
+    "revenue": "$179",
+    "ltv": "Single purchase",
+    "highlight": "Fascinating mechanical demonstration",
+    "details": "Beautiful desktop sculpture that demonstrates energy conservation principles.",
+    "imageUrl": "images/product_27.webp",
+    "uid": 14
+  },
+  {
+    "rank": 16,
+    "name": "Deep Time - Time to Death of Sun",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Contemplate cosmic timescales through precision horology. Astronomical gear ratios visualize the 5-billion-year countdown to solar extinction—each rotation representing epochs beyond human comprehension. A philosophical timepiece for visionaries and thought leaders who measure success against universal timelines, not quarterly earnings.",
+    "cost": "$52",
+    "revenue": "$189",
+    "ltv": "Single purchase",
+    "highlight": "Philosophical and scientific appeal",
+    "details": "Gear ratios demonstrate astronomical time scales. Unique concept with viral potential.",
+    "imageUrl": "images/product_51.webp",
+    "uid": 15
+  },
+  {
+    "rank": 17,
+    "name": "Ball Balance on the Plane",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Real-time control systems engineering made visible. This active balancing platform employs PID algorithms and precision servo motors to maintain sphere equilibrium on a dynamic plane—demonstrating the feedback control principles that govern everything from aerospace to industrial automation. Essential for technical demonstrations demanding hands-on systems engineering education.",
+    "cost": "$42",
+    "revenue": "$159",
+    "ltv": "Single purchase",
+    "highlight": "Engineering education tool",
+    "details": "Demonstrates control systems and robotics principles in real-time.",
+    "imageUrl": "images/product_30.webp",
+    "uid": 16
+  },
+  {
+    "rank": 18,
+    "name": "Algorithmic String Art",
+    "tier": "A",
+    "score": 9,
+    "category": "Home Decor",
+    "description": "Computational geometry woven into physical reality. A single continuous thread, kilometers long, traverses thousands of anchor points to render photorealistic portraits and geometric abstractions. Driven by complex algorithms, this piece represents the convergence of digital code and analog craftsmanship—a sophisticated statement for interiors that value mathematical beauty.",
+    "cost": "$45",
+    "revenue": "$189",
+    "ltv": "Single purchase",
+    "highlight": "High perceived value + art niche",
+    "details": "Generated by algorithm, woven by robot or hand. Unique aesthetic.",
+    "imageUrl": "images/product_57.webp",
+    "uid": 17
+  },
+  {
+    "rank": 19,
+    "name": "MoodMirror",
+    "tier": "A",
+    "score": 9,
+    "category": "Smart Home",
+    "description": "An AI-enhanced vanity experience housed in artisan hardwood framing. Advanced facial analysis delivers personalized affirmations, skincare insights, and emotional intelligence—transforming your daily routine into a moment of self-recognition. Sophisticated technology for those who view personal development as an investment, not indulgence.",
+    "cost": "$38",
+    "revenue": "$169",
+    "ltv": "Single purchase",
+    "highlight": "Strong viral hook",
+    "details": "Perfect TikTok before-after mood detection content.",
+    "imageUrl": "images/product_8.webp",
+    "uid": 18
+  },
+  {
+    "rank": 20,
+    "name": "Modular Smart Home Command Center",
+    "tier": "A",
+    "score": 9,
+    "category": "Smart Home",
+    "description": "Your residence deserves unified command. This modular control architecture combines premium wood cabinetry with expandable smart home integration—climate, security, entertainment, all orchestrated from one elegant touchpoint. Each module seamlessly extends your domain's intelligence. The executive dashboard for sophisticated living environments.",
+    "cost": "$79 base",
+    "revenue": "$79 + modules",
+    "ltv": "$15-20/module",
+    "highlight": "Modular expansions = infinite revenue",
+    "details": "Wood aesthetic + practical utility. Smart home market grows yearly.",
+    "imageUrl": "images/product_9.webp",
+    "uid": 19
+  },
+  {
+    "rank": 21,
+    "name": "Geometric Shadow Mapper",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Topology and cartography unified through light. This precision instrument projects 3D geometric forms onto 2D planes—demonstrating how map projections inevitably distort reality. An elegant educational tool for spaces valuing the intersection of mathematics, geography, and visual design thinking.",
+    "cost": "$35",
+    "revenue": "$149",
+    "ltv": "Single purchase",
+    "highlight": "Mathematical art meets science",
+    "details": "Projects sphere onto plane, demonstrates map projections and topology.",
+    "imageUrl": "images/product_43.webp",
+    "uid": 20
+  },
+  {
+    "rank": 22,
+    "name": "Double Pendulum Chaotic Spinner",
+    "tier": "A",
+    "score": 9,
+    "category": "SciToy",
+    "description": "Chaos theory made beautifully tangible. This double-pendulum system demonstrates deterministic unpredictability—identical launches yielding wildly different trajectories, visualizing how small variations cascade into chaos. Precision bearings and balanced construction create an elegant demonstration piece for those fascinated by complexity science and nonlinear dynamics.",
+    "cost": "$32",
+    "revenue": "$129",
+    "ltv": "Single purchase",
+    "highlight": "Chaos theory visualization",
+    "details": "Beautiful demonstration of deterministic chaos and sensitive dependence.",
+    "imageUrl": "images/product_46.webp",
+    "uid": 21
+  },
+  {
+    "rank": 23,
+    "name": "Cube Balance",
+    "tier": "B",
+    "score": 8.5,
+    "category": "SciToy",
+    "description": "Gyroscopic engineering defying equilibrium expectations. This self-balancing cube employs precision reaction wheels and real-time control algorithms to maintain impossible poses on any corner or edge. A compelling demonstration of modern robotics principles—active stabilization made mesmerizing through elegant mechanical design.",
+    "cost": "$35",
+    "revenue": "$129",
+    "ltv": "Single purchase",
+    "highlight": "Mesmerizing physics demonstration",
+    "details": "Great educational tool showing gyroscopic principles and balance.",
+    "imageUrl": "images/product_25.webp",
+    "uid": 22
+  },
+  {
+    "rank": 24,
+    "name": "Kinetic wave generator",
+    "tier": "B",
+    "score": 8.5,
+    "category": "SciToy",
+    "description": "Mathematical beauty rendered in perpetual motion. Precision-machined elements create flowing sine and cosine wave patterns—transforming abstract trigonometry into hypnotic visual poetry. An elegant teaching instrument for technical environments where mathematics deserves to be experienced, not merely calculated.",
+    "cost": "$38",
+    "revenue": "$139",
+    "ltv": "Single purchase",
+    "highlight": "STEM education excellence",
+    "details": "Creates mesmerizing sine and cosine wave patterns, perfect for math education.",
+    "imageUrl": "images/product_29.webp",
+    "uid": 23
+  },
+  {
+    "rank": 25,
+    "name": "Relativity Watch/Wall Clock",
+    "tier": "B",
+    "score": 8.5,
+    "category": "SciToy",
+    "description": "Einstein's theory translated into functional artistry. Multiple clock faces display time at different relativistic velocities—visualizing how speed warps temporal perception. A conversation-commanding timepiece for intellectually curious spaces where physics serves as both education and elegant provocation.",
+    "cost": "$45",
+    "revenue": "$169",
+    "ltv": "Single purchase",
+    "highlight": "Unique physics-themed timepiece",
+    "details": "Shows time at different relativistic speeds, great conversation starter.",
+    "imageUrl": "images/product_36.webp",
+    "uid": 24
+  }
+];
 
         let currentCategory = 'all';
 
@@ -701,10 +1026,10 @@
             });
         }
 
-        function filterCategory(category) {
+        function filterCategory(category, btnEl) {
             const buttons = document.querySelectorAll('.category-filter');
-            buttons.forEach(btn => btn.classList.remove('active'));
-            event.target.classList.add('active');
+            buttons.forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
             currentCategory = category;
             applyFilters();
         }
@@ -722,10 +1047,7 @@
         function showModal(product) {
             const modal = document.getElementById('productModal');
             const content = document.getElementById('modalContent');
-
-            const margin = ((parseFloat(product.revenue.replace(/[^0-9.]/g, '')) - parseFloat(product.cost.replace(/[^0-9.]/g, ''))) / parseFloat(product.revenue.replace(/[^0-9.]/g, '')) * 100).toFixed(0);
-
-            content.innerHTML = `
+content.innerHTML = `
                 <span class="close-modal" onclick="closeModal()">&times;</span>
                 <div class="modal-image">
                     ${product.imageUrl ? `<img src="${product.imageUrl}" alt="${product.name}" style="width: 100%; height: 100%; object-fit: cover;" onerror="this.style.display='none'">` : ''}

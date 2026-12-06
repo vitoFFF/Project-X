@@ -106,6 +106,9 @@
         <a href="#/toy" class="nav-link" data-route="toy">
           <span data-i18n="nav_toy">სათამაშოები</span>
         </a>
+        <a href="#/future" class="nav-link" data-route="future">
+          <span data-i18n="nav_future">მომავალი</span>
+        </a>
         <a href="#/engineering" class="nav-link" data-route="engineering">
           <span data-i18n="nav_eng">ხედვა &amp; კაპიტალი</span>
         </a>
@@ -115,176 +118,186 @@
         <button id="langToggle" class="icon-btn" type="button" aria-label="Switch language">
           <span id="langEmoji">🇬🇪</span>
         </button>
-
-        <!-- THEME_DROPDOWN_START -->
+        <!-- THEME_DROPDOWN_START (UNIFIED STUDIO: THEMES + FX LAB) -->
         <div class="theme-dropdown-wrap" id="themeDropdown">
-          <button id="themeToggle" class="icon-btn theme-trigger" type="button" aria-label="Theme &amp; Style Selector" aria-expanded="false" aria-haspopup="true">
+          <button id="themeToggle" class="icon-btn theme-trigger" type="button" aria-label="Appearance &amp; FX Studio" aria-expanded="false" aria-haspopup="true">
             <i id="themeIcon" class="fa-solid fa-sun"></i>
-            <span id="themeCurrentLabel" class="theme-trigger-label">Obsidian</span>
+            <span id="themeCurrentLabel" class="theme-trigger-label">Blueprint CAD</span>
+            <span id="vfxToggle" class="studio-fx-chip" aria-hidden="true">
+              <span id="vfxTriggerIcon" class="vfx-trigger-ico">🧪</span>
+              <span id="vfxTriggerLabel" class="studio-fx-lbl">FX</span>
+            </span>
             <i class="fa-solid fa-chevron-down theme-chevron" aria-hidden="true"></i>
           </button>
 
-          <div class="theme-menu" id="themeMenu" role="menu">
-            <div class="tm-group-label">
-              <span data-tm-i18n="tm_light_lbl">ნათელი თემები · LIGHT</span>
-              <span>3</span>
-            </div>
-            <div class="tm-preset-list">
-              <button type="button" class="tm-preset-btn" data-set-theme="botanical" data-default-style="left-bleed">
-                <div class="tm-preset-info">
-                  <span class="tm-preset-title">01 · Royal Botanical Emerald</span>
-                  <span class="tm-preset-sub" data-tm-i18n="tm_botanical_sub">ალპური ზურმუხტი &amp; ოქრო</span>
-                </div>
-                <div class="tm-swatches">
-                  <span class="tm-dot" style="background:#eaefe9"></span>
-                  <span class="tm-dot" style="background:#113d2e"></span>
-                  <span class="tm-dot" style="background:#d8b25d"></span>
-                </div>
+          <div class="theme-menu studio-unified-menu" id="themeMenu" role="menu">
+            <div class="studio-tabs" role="tablist">
+              <button type="button" class="studio-tab active" data-studio-tab="themes">
+                <span>🎨</span>
+                <span data-tm-i18n="tm_tab_themes">თემები &amp; სტილი</span>
               </button>
-
-              <button type="button" class="tm-preset-btn" data-set-theme="champagne" data-default-style="corner-inset">
-                <div class="tm-preset-info">
-                  <span class="tm-preset-title">02 · Champagne Haute Couture</span>
-                  <span class="tm-preset-sub" data-tm-i18n="tm_champagne_sub">აბრეშუმის ბრინჯაო &amp; კრემი</span>
-                </div>
-                <div class="tm-swatches">
-                  <span class="tm-dot" style="background:#f8efe4"></span>
-                  <span class="tm-dot" style="background:#c98b55"></span>
-                  <span class="tm-dot" style="background:#2c1d13"></span>
-                </div>
-              </button>
-
-              <button type="button" class="tm-preset-btn" data-set-theme="glacier" data-default-style="right-inset">
-                <div class="tm-preset-info">
-                  <span class="tm-preset-title">03 · Arctic Frosted Glass</span>
-                  <span class="tm-preset-sub" data-tm-i18n="tm_glacier_sub">მინისებრი პრემიუმი &amp; ციანი</span>
-                </div>
-                <div class="tm-swatches">
-                  <span class="tm-dot" style="background:#edf3f8"></span>
-                  <span class="tm-dot" style="background:#0ea5e9"></span>
-                  <span class="tm-dot" style="background:#0d9488"></span>
-                </div>
+              <button type="button" class="studio-tab" data-studio-tab="fxlab">
+                <span>🧪</span>
+                <span data-tm-i18n="tm_tab_fx">FX ლაბორატორია</span>
               </button>
             </div>
 
-            <div class="tm-divider"></div>
+            <!-- PANEL 1: THEMES & CARD LAYOUTS -->
+            <div class="studio-panel active" id="studioPanelThemes" data-studio-panel="themes">
+              <div class="tm-group-label">
+                <span data-tm-i18n="tm_light_lbl">ნათელი თემები · LIGHT</span>
+                <span>3</span>
+              </div>
+              <div class="tm-preset-list">
+                <button type="button" class="tm-preset-btn" data-set-theme="botanical" data-default-style="left-bleed">
+                  <div class="tm-preset-info">
+                    <span class="tm-preset-title">01 · Royal Botanical Emerald</span>
+                    <span class="tm-preset-sub" data-tm-i18n="tm_botanical_sub">ალპური ზურმუხტი &amp; ოქრო</span>
+                  </div>
+                  <div class="tm-swatches">
+                    <span class="tm-dot" style="background:#eaefe9"></span>
+                    <span class="tm-dot" style="background:#113d2e"></span>
+                    <span class="tm-dot" style="background:#d8b25d"></span>
+                  </div>
+                </button>
 
-            <div class="tm-group-label">
-              <span data-tm-i18n="tm_dark_lbl">მუქი თემები · DARK</span>
-              <span>4</span>
+                <button type="button" class="tm-preset-btn" data-set-theme="champagne" data-default-style="corner-inset">
+                  <div class="tm-preset-info">
+                    <span class="tm-preset-title">02 · Champagne Haute Couture</span>
+                    <span class="tm-preset-sub" data-tm-i18n="tm_champagne_sub">აბრეშუმის ბრინჯაო &amp; კრემი</span>
+                  </div>
+                  <div class="tm-swatches">
+                    <span class="tm-dot" style="background:#f8efe4"></span>
+                    <span class="tm-dot" style="background:#c98b55"></span>
+                    <span class="tm-dot" style="background:#2c1d13"></span>
+                  </div>
+                </button>
+
+                <button type="button" class="tm-preset-btn" data-set-theme="glacier" data-default-style="right-inset">
+                  <div class="tm-preset-info">
+                    <span class="tm-preset-title">03 · Arctic Frosted Glass</span>
+                    <span class="tm-preset-sub" data-tm-i18n="tm_glacier_sub">მინისებრი პრემიუმი &amp; ციანი</span>
+                  </div>
+                  <div class="tm-swatches">
+                    <span class="tm-dot" style="background:#edf3f8"></span>
+                    <span class="tm-dot" style="background:#0ea5e9"></span>
+                    <span class="tm-dot" style="background:#0d9488"></span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="tm-divider"></div>
+
+              <div class="tm-group-label">
+                <span data-tm-i18n="tm_dark_lbl">მუქი თემები · DARK</span>
+                <span>4</span>
+              </div>
+              <div class="tm-preset-list">
+                <button type="button" class="tm-preset-btn" data-set-theme="obsidian" data-default-style="left-bleed">
+                  <div class="tm-preset-info">
+                    <span class="tm-preset-title">04 · Obsidian Sovereign</span>
+                    <span class="tm-preset-sub" data-tm-i18n="tm_obsidian_sub">ორიგინალი ლაქშერი ოქრო</span>
+                  </div>
+                  <div class="tm-swatches">
+                    <span class="tm-dot" style="background:#06080e"></span>
+                    <span class="tm-dot" style="background:#d4a024"></span>
+                    <span class="tm-dot" style="background:#38bdf8"></span>
+                  </div>
+                </button>
+
+                <button type="button" class="tm-preset-btn" data-set-theme="emerald-noir" data-default-style="left-bleed">
+                  <div class="tm-preset-info">
+                    <span class="tm-preset-title">05 · Emerald Sovereign Noir</span>
+                    <span class="tm-preset-sub" data-tm-i18n="tm_emnoir_sub">24K ღამის ზურმუხტი</span>
+                  </div>
+                  <div class="tm-swatches">
+                    <span class="tm-dot" style="background:#070b09"></span>
+                    <span class="tm-dot" style="background:#ebd07e"></span>
+                    <span class="tm-dot" style="background:#34d399"></span>
+                  </div>
+                </button>
+
+                <button type="button" class="tm-preset-btn" data-set-theme="arctic-noir" data-default-style="right-inset">
+                  <div class="tm-preset-info">
+                    <span class="tm-preset-title">06 · Arctic Midnight Glass</span>
+                    <span class="tm-preset-sub" data-tm-i18n="tm_arcnoir_sub">მუქი კრიო-მინა &amp; ფირუზი</span>
+                  </div>
+                  <div class="tm-swatches">
+                    <span class="tm-dot" style="background:#050b14"></span>
+                    <span class="tm-dot" style="background:#38bdf8"></span>
+                    <span class="tm-dot" style="background:#2dd4bf"></span>
+                  </div>
+                </button>
+
+                <button type="button" class="tm-preset-btn" data-set-theme="blueprint" data-default-style="right-inset">
+                  <div class="tm-preset-info">
+                    <span class="tm-preset-title">07 · Blueprint CAD Hologram</span>
+                    <span class="tm-preset-sub" data-tm-i18n="tm_blueprint_sub">კად-ჰოლოგრამა &amp; ციანი</span>
+                  </div>
+                  <div class="tm-swatches">
+                    <span class="tm-dot" style="background:#041526"></span>
+                    <span class="tm-dot" style="background:#00e5ff"></span>
+                    <span class="tm-dot" style="background:#fde047"></span>
+                  </div>
+                </button>
+              </div>
+
+              <div class="tm-divider"></div>
+
+              <div class="tm-group-label">
+                <span data-tm-i18n="tm_style_lbl">ბარათების სტილი · STYLE MODE</span>
+                <span>3 MODES</span>
+              </div>
+              <div class="tm-style-pills" id="styleModePills">
+                <button type="button" class="tm-style-pill" data-set-style="left-bleed" data-tm-i18n="tm_st_left">მარცხნივ · Bleed</button>
+                <button type="button" class="tm-style-pill" data-set-style="right-inset" data-tm-i18n="tm_st_right">მარჯვნივ · Inset</button>
+                <button type="button" class="tm-style-pill" data-set-style="corner-inset" data-tm-i18n="tm_st_corner">კუთხე · Grand</button>
+              </div>
             </div>
-            <div class="tm-preset-list">
-              <button type="button" class="tm-preset-btn" data-set-theme="obsidian" data-default-style="left-bleed">
-                <div class="tm-preset-info">
-                  <span class="tm-preset-title">04 · Obsidian Sovereign</span>
-                  <span class="tm-preset-sub" data-tm-i18n="tm_obsidian_sub">ორიგინალი ლაქშერი ოქრო</span>
-                </div>
-                <div class="tm-swatches">
-                  <span class="tm-dot" style="background:#06080e"></span>
-                  <span class="tm-dot" style="background:#d4a024"></span>
-                  <span class="tm-dot" style="background:#38bdf8"></span>
-                </div>
-              </button>
 
-              <button type="button" class="tm-preset-btn" data-set-theme="emerald-noir" data-default-style="left-bleed">
-                <div class="tm-preset-info">
-                  <span class="tm-preset-title">05 · Emerald Sovereign Noir</span>
-                  <span class="tm-preset-sub" data-tm-i18n="tm_emnoir_sub">24K ღამის ზურმუხტი</span>
+            <!-- PANEL 2: FX LAB (STYLES, MODES & TRAILS) -->
+            <div class="studio-panel" id="studioPanelFx" data-studio-panel="fxlab" hidden>
+              <div class="studio-fx-inner" id="vfxMenu">
+                <div class="fxlab-head">
+                  <div class="fxlab-title-row">
+                    <span class="fxlab-badge">FX LAB</span>
+                    <span class="vfx-realtime-badge">REALTIME</span>
+                  </div>
+                  <button type="button" id="fxMenuResetBtn" class="fxlab-reset-btn" title="Restore default">
+                    <i class="fa-solid fa-rotate-left"></i>
+                    <span data-vfx-i18n="fx_reset_btn">Reset</span>
+                  </button>
                 </div>
-                <div class="tm-swatches">
-                  <span class="tm-dot" style="background:#070b09"></span>
-                  <span class="tm-dot" style="background:#ebd07e"></span>
-                  <span class="tm-dot" style="background:#34d399"></span>
-                </div>
-              </button>
 
-              <button type="button" class="tm-preset-btn" data-set-theme="arctic-noir" data-default-style="right-inset">
-                <div class="tm-preset-info">
-                  <span class="tm-preset-title">06 · Arctic Midnight Glass</span>
-                  <span class="tm-preset-sub" data-tm-i18n="tm_arcnoir_sub">მუქი კრიო-მინა &amp; ფირუზი</span>
+                <div class="fxlab-tabs" role="tablist">
+                  <button type="button" class="fxlab-tab active" data-fxtab="styles" data-vfx-i18n="fx_tab_styles">Styles</button>
+                  <button type="button" class="fxlab-tab" data-fxtab="modes" data-vfx-i18n="fx_tab_modes">Modes</button>
+                  <button type="button" class="fxlab-tab" data-fxtab="trails" data-vfx-i18n="fx_tab_trails">Trails</button>
                 </div>
-                <div class="tm-swatches">
-                  <span class="tm-dot" style="background:#050b14"></span>
-                  <span class="tm-dot" style="background:#38bdf8"></span>
-                  <span class="tm-dot" style="background:#2dd4bf"></span>
-                </div>
-              </button>
 
-              <button type="button" class="tm-preset-btn" data-set-theme="blueprint" data-default-style="right-inset">
-                <div class="tm-preset-info">
-                  <span class="tm-preset-title">07 · Blueprint CAD Hologram</span>
-                  <span class="tm-preset-sub" data-tm-i18n="tm_blueprint_sub">კად-ჰოლოგრამა &amp; ციანი</span>
+                <div class="fxlab-panel active" id="fxPanelStyles" data-fxpanel="styles">
+                  <div id="fxStyleList" class="fxlab-list"></div>
                 </div>
-                <div class="tm-swatches">
-                  <span class="tm-dot" style="background:#041526"></span>
-                  <span class="tm-dot" style="background:#00e5ff"></span>
-                  <span class="tm-dot" style="background:#fde047"></span>
+
+                <div class="fxlab-panel" id="fxPanelModes" data-fxpanel="modes" hidden>
+                  <div class="fxlab-power-row">
+                    <span class="fxlab-power-lbl" data-vfx-i18n="vfx_power">Power</span>
+                    <input id="fxPowerRange" class="vfx-power-range" type="range" min="0.4" max="2" step="0.1" value="1" />
+                    <span id="fxPowerVal" class="fxlab-power-val">1.0×</span>
+                  </div>
+                  <div id="fxModeList" class="fxlab-list"></div>
                 </div>
-              </button>
-            </div>
 
-            <div class="tm-divider"></div>
+                <div class="fxlab-panel" id="fxPanelTrails" data-fxpanel="trails" hidden>
+                  <div id="fxTrailList" class="fxlab-list"></div>
+                </div>
 
-            <div class="tm-group-label">
-              <span data-tm-i18n="tm_style_lbl">ბარათების სტილი · STYLE MODE</span>
-              <span>3 MODES</span>
-            </div>
-            <div class="tm-style-pills" id="styleModePills">
-              <button type="button" class="tm-style-pill" data-set-style="left-bleed" data-tm-i18n="tm_st_left">მარცხნივ · Bleed</button>
-              <button type="button" class="tm-style-pill" data-set-style="right-inset" data-tm-i18n="tm_st_right">მარჯვნივ · Inset</button>
-              <button type="button" class="tm-style-pill" data-set-style="corner-inset" data-tm-i18n="tm_st_corner">კუთხე · Grand</button>
+                <div id="fxHint" class="fxlab-hint"></div>
+              </div>
             </div>
           </div>
         </div>
         <!-- THEME_DROPDOWN_END -->
-
-        <!-- VFX_DROPDOWN_START -->
-        <div class="theme-dropdown-wrap vfx-dropdown-wrap" id="vfxDropdown">
-          <button id="vfxToggle" class="icon-btn theme-trigger vfx-trigger" type="button" aria-label="FX Lab — Styles, Modes &amp; Trails" aria-expanded="false" aria-haspopup="true">
-            <span id="vfxTriggerIcon" class="vfx-trigger-ico" aria-hidden="true">🧪</span>
-            <span id="vfxTriggerLabel" class="theme-trigger-label">FX Lab</span>
-            <i class="fa-solid fa-chevron-down theme-chevron" aria-hidden="true"></i>
-          </button>
-
-          <div class="theme-menu fx-lab-menu" id="vfxMenu" role="menu">
-            <div class="fxlab-head">
-              <div class="fxlab-title-row">
-                <span class="fxlab-badge">FX LAB</span>
-                <span class="vfx-realtime-badge">REALTIME</span>
-              </div>
-              <button type="button" id="fxMenuResetBtn" class="fxlab-reset-btn" title="Restore default">
-                <i class="fa-solid fa-rotate-left"></i>
-                <span data-vfx-i18n="fx_reset_btn">Reset</span>
-              </button>
-            </div>
-
-            <div class="fxlab-tabs" role="tablist">
-              <button type="button" class="fxlab-tab active" data-fxtab="styles" data-vfx-i18n="fx_tab_styles">Styles</button>
-              <button type="button" class="fxlab-tab" data-fxtab="modes" data-vfx-i18n="fx_tab_modes">Modes</button>
-              <button type="button" class="fxlab-tab" data-fxtab="trails" data-vfx-i18n="fx_tab_trails">Trails</button>
-            </div>
-
-            <div class="fxlab-panel active" id="fxPanelStyles" data-fxpanel="styles">
-              <div id="fxStyleList" class="fxlab-list"></div>
-            </div>
-
-            <div class="fxlab-panel" id="fxPanelModes" data-fxpanel="modes" hidden>
-              <div class="fxlab-power-row">
-                <span class="fxlab-power-lbl" data-vfx-i18n="vfx_power">Power</span>
-                <input id="fxPowerRange" class="vfx-power-range" type="range" min="0.4" max="2" step="0.1" value="1" />
-                <span id="fxPowerVal" class="fxlab-power-val">1.0×</span>
-              </div>
-              <div id="fxModeList" class="fxlab-list"></div>
-            </div>
-
-            <div class="fxlab-panel" id="fxPanelTrails" data-fxpanel="trails" hidden>
-              <div id="fxTrailList" class="fxlab-list"></div>
-            </div>
-
-            <div id="fxHint" class="fxlab-hint"></div>
-          </div>
-        </div>
-        <!-- VFX_DROPDOWN_END -->
 
         <button id="pwaInstallBtn" class="icon-btn pwa-install-btn" type="button" hidden aria-label="Install Web App">
           <i class="fa-solid fa-download" aria-hidden="true"></i>
@@ -313,6 +326,10 @@
         </a>
         <a href="#/toy" class="mobile-nav-link" data-route="toy">
           <span data-i18n="nav_toy">სათამაშოები</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#/future" class="mobile-nav-link" data-route="future">
+          <span data-i18n="nav_future">მომავალი</span>
           <i class="fa-solid fa-arrow-right"></i>
         </a>
         <a href="#/engineering" class="mobile-nav-link" data-route="engineering">
@@ -361,13 +378,13 @@
             </h1>
 
             <p class="hero-desc" data-i18n="hero_desc">
-              ჩემი პერსონალური R&amp;D ეკოსისტემა, 56 ინტელექტუალური პროექტი და გარღვევითი იდეა — თეორიული საზღვრების დასარღვევად, რეალური სამყაროს ავტომატიზაციისთვის და ექსპონენციალური კაპიტალის შესაქმნელად.
+              ჩემი პერსონალური R&amp;D ეკოსისტემა, 55 ინტელექტუალური პროექტი და გარღვევითი იდეა — თეორიული საზღვრების დასარღვევად, რეალური სამყაროს ავტომატიზაციისთვის და ექსპონენციალური კაპიტალის შესაქმნელად.
             </p>
 
             <div class="hero-ctas">
               <a href="#/projects" class="btn-primary" data-route="projects">
                 <i class="fa-solid fa-microchip"></i>
-                <span data-i18n="hero_btn_proj">ვენჩურები &amp; პროექტები (56)</span>
+                <span data-i18n="hero_btn_proj">ვენჩურები &amp; პროექტები (55)</span>
               </a>
               <a href="#/capabilities" class="btn-secondary" data-route="capabilities">
                 <i class="fa-solid fa-layer-group"></i>
@@ -385,7 +402,7 @@
                 <span class="hero-metric-lbl" data-i18n="m1_lbl">სამეცნიერო &amp; AI დომენი</span>
               </button>
               <button type="button" class="hero-metric clickable" onclick="navigateTo('projects')">
-                <span class="hero-metric-val" id="metricProjectCount">56</span>
+                <span class="hero-metric-val" id="metricProjectCount">55</span>
                 <span class="hero-metric-lbl" data-i18n="m2_lbl">პროექტი, იდეა &amp; IP</span>
               </button>
               <div class="hero-metric">
@@ -572,7 +589,7 @@
         <div class="wrap">
           <div class="section-header">
             <h2 class="section-title reveal" data-i18n="fl_title">ფლაგმანი ინიციატივები — მზად საინვესტიციო მასშტაბირებისთვის.</h2>
-            <p class="section-desc reveal" data-i18n="fl_desc">შერჩეული გარღვევითი პროექტები ჩემი 56-პროექტიანი პორტფოლიოდან. დააჭირეთ სრული არქიტექტურული დოსიეს გასახსნელად.</p>
+            <p class="section-desc reveal" data-i18n="fl_desc">შერჩეული გარღვევითი პროექტები ჩემი 55-პროექტიანი პორტფოლიოდან. დააჭირეთ სრული არქიტექტურული დოსიეს გასახსნელად.</p>
           </div>
 
           <div class="grid-4">
@@ -589,14 +606,14 @@
               </div>
             </button>
 
-            <button type="button" class="surface-card interactive flagship-card reveal" onclick="openModal('46')">
+            <button type="button" class="surface-card interactive flagship-card reveal" onclick="openModal('63')">
               <div class="project-card-top">
-                <span class="status-pill rnd" data-i18n="fl2_badge">DeepTech R&amp;D</span>
-                <span class="project-id">#46</span>
+                <span class="status-pill active" data-i18n="fl2_badge">10x ROI • აქტიური სისტემა</span>
+                <span class="project-id">#63</span>
               </div>
-              <h3 class="project-title" data-i18n="fl2_t">ავტონომიური AI კომპანია (Agent Swarm)</h3>
-              <p class="project-desc" data-i18n="fl2_d">Scout, Scientist, Builder, Verifier აგენტების სინთეზი, რომელიც პოულობს ბაზრის ნიშებს, აგებს პროტოტიპს და აწარმოებს გაყიდვებს.</p>
-              <div class="project-card-foot" style="color: var(--blue);">
+              <h3 class="project-title" data-i18n="fl2_t">Smart View — რესტორნის სივრცითი AI</h3>
+              <p class="project-desc" data-i18n="fl2_d">7+ კამერის რეალურ დროში ანალიზი არსებულ CCTV-ზე: მისალმების SLA, მაგიდების ბრუნი და Waiter PWA.</p>
+              <div class="project-card-foot" style="color: var(--cyan);">
                 <span data-i18n="fl_open">დოსიეს ნახვა</span>
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </div>
@@ -604,26 +621,26 @@
 
             <button type="button" class="surface-card interactive flagship-card reveal" onclick="openModal('03')">
               <div class="project-card-top">
-                <span class="status-pill concept" data-i18n="fl3_badge">სამეცნიერო ბირთვი</span>
+                <span class="status-pill rnd" data-i18n="fl3_badge">ფორმალური AI &amp; მათემატიკა</span>
                 <span class="project-id">#03</span>
               </div>
-              OM→10 პოსტ-RH მათემატიკის კომპრესორი</h3>
-              <p class="project-desc" data-i18n="fl3_d">OpenAI-ს 730-ხელნაწერიანი და Nov 2026-ის 17M-ხაზიანი Lean 4 RH/GRH მტკიცების შეკუმშვა ადამიანურ ინტუიციამდე + 4,000 წიგნის კორპუსი.</p>
+              <h3 class="project-title" data-i18n="fl3_t">17M→10 პოსტ-RH &amp; Smart-Contract აუდიტორი</h3>
+              <p class="project-desc" data-i18n="fl3_d">AI-მტკიცებებისა და Rust/Lean 4 კოდის შეკუმშვა ადამიანურ ინტუიციამდე + 4,000 წიგნის კორპუსი.</p>
               <div class="project-card-foot" style="color: var(--violet);">
                 <span data-i18n="fl_open">დოსიეს ნახვა</span>
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </div>
             </button>
 
-            <button type="button" class="surface-card interactive flagship-card reveal" onclick="openModal('57')">
+            <button type="button" class="surface-card interactive flagship-card reveal" onclick="openModal('74')">
               <div class="project-card-top">
-                <span class="status-pill concept" data-i18n="fl4_badge">სოციალური Impact</span>
-                <span class="project-id">#57</span>
+                <span class="status-pill concept" data-i18n="fl4_badge">Space Mining &amp; Defense</span>
+                <span class="project-id">#74</span>
               </div>
-              <h3 class="project-title" data-i18n="fl4_t">SmartPlay AI — Privacy-First უსაფრთხოება</h3>
-              <p class="project-desc" data-i18n="fl4_d">Edge AI პლატფორმა სკოლებისა და ბაღებისთვის: კონფლიქტებისა და საფრთხეების პრევენცია ნედლი ვიდეოს გარეშე.</p>
-              <div class="project-card-foot" style="color: var(--cyan);">
-                <span data-i18n="fl_open">დოსიეს &amp; დემოს ნახვა</span>
+              <h3 class="project-title" data-i18n="fl4_t">NEO BROKER — ასტეროიდების ტერმინალი</h3>
+              <p class="project-desc" data-i18n="fl4_d">Roman/Rubin ნაკადებიდან 300,000+ ასტეროიდის 100-წლიანი რისკისა და სპექტრული რესურსების 3D ტერმინალი.</p>
+              <div class="project-card-foot" style="color: var(--indigo);">
+                <span data-i18n="fl_open">დოსიეს ნახვა</span>
                 <i class="fa-solid fa-arrow-up-right-from-square"></i>
               </div>
             </button>
@@ -655,7 +672,7 @@
               <div class="portal-top">
                 <span class="portal-arrow"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
               </div>
-              <h3 class="portal-title" data-i18n="pt_proj_t">56 პროექტი, იდეა &amp; პროტოტიპი</h3>
+              <h3 class="portal-title" data-i18n="pt_proj_t">55 პროექტი, იდეა &amp; პროტოტიპი</h3>
               <p class="skill-desc" data-i18n="pt_proj_d">AgTech, AI ავტომატიზაცია, კომპიუტერული ხედვა, რობოტიკა, მეცნიერება, პლატფორმები და ნეიროტექნოლოგია — გახსენით ცალკე გვერდზე.</p>
               <div class="portal-foot">
                 <span data-i18n="pt_proj_cta">პროექტების გახსნა</span>
@@ -724,7 +741,7 @@
       <section class="section page-section">
         <div class="wrap">
           <div class="section-header proj-header compact-header">
-            <h1 class="section-title proj-page-title" data-i18n="pr_title">პროტოტიპები &amp; 56 იდეა.</h1>
+            <h1 class="section-title proj-page-title" data-i18n="pr_title">პროტოტიპები &amp; 55 იდეა.</h1>
             <p class="section-desc" data-i18n="pr_desc">საინვესტიციოდ სტრუქტურირებული პროექტები, მოქმედი პროტოტიპები და DeepTech კონცეფციები ზუსტი აგროტექნოლოგიიდან და კომპიუტერული ხედვიდან ავტონომიურ AI კომპანიებამდე.</p>
           </div>
 
@@ -735,6 +752,9 @@
               <div class="filter-strip wrap-strip" id="projStatusStrip">
                 <button class="filter-pill active" type="button" data-status="all" data-i18n="btn_all_status">ყველა სტატუსი</button>
                 <button class="filter-pill" type="button" data-status="flagship" data-i18n="btn_flagship">★ ფლაგმანები</button>
+                <button class="filter-pill echelon-pill" type="button" data-status="cashflow" data-i18n="btn_cashflow">⚡ სწრაფი B2B</button>
+                <button class="filter-pill echelon-pill" type="button" data-status="physical" data-i18n="btn_physical">⚙ Physical AI</button>
+                <button class="filter-pill echelon-pill" type="button" data-status="frontier" data-i18n="btn_frontier">🚀 Frontier IP</button>
                 <button class="filter-pill" type="button" data-status="active" data-i18n="btn_act">აქტიური</button>
                 <button class="filter-pill" type="button" data-status="prototype" data-i18n="btn_pro">პროტოტიპი</button>
                 <button class="filter-pill" type="button" data-status="concept" data-i18n="btn_con">კონცეფცია</button>
@@ -767,7 +787,7 @@
 
           <div class="hero-metrics toy-metrics">
             <div class="hero-metric">
-              <span class="hero-metric-val" id="toyMetricCount">50</span>
+              <span class="hero-metric-val" id="toyMetricCount">25</span>
               <span class="hero-metric-lbl" data-i18n="toy_stat_items">შერჩეული პროდუქტი</span>
             </div>
             <div class="hero-metric">
@@ -793,8 +813,6 @@
                 <button class="filter-pill" type="button" data-toy-tier="S">Tier S</button>
                 <button class="filter-pill" type="button" data-toy-tier="A">Tier A</button>
                 <button class="filter-pill" type="button" data-toy-tier="B">Tier B</button>
-                <button class="filter-pill" type="button" data-toy-tier="C">Tier C</button>
-                <button class="filter-pill" type="button" data-toy-tier="D">Tier D</button>
               </div>
 
               <div class="search-box proj-search-box">
@@ -827,7 +845,7 @@
               </div>
               <h2 class="pillar-title" style="font-size: 21px; margin-bottom: 6px;" data-i18n="fb_title">დამფუძნებლის ხედვა, მიზნები და საინვესტიციო პარტნიორობა</h2>
               <p class="skill-desc" style="max-width: 780px;" data-i18n="fb_desc">
-                მე ვქმნი სისტემებს იქ, სადაც ფუნდამენტური მათემატიკა ხვდება Physical AI-სა და რეალურ ეკონომიკურ ძალას. ეს პლატფორმა აერთიანებს ჩემს 56 კონცეფციასა და პროტოტიპს — სრულად მზად ინვესტორებთან, პილოტურ პარტნიორებთან და სტრატეგიულ კაპიტალთან სამუშაოდ.
+                მე ვქმნი სისტემებს იქ, სადაც ფუნდამენტური მათემატიკა ხვდება Physical AI-სა და რეალურ ეკონომიკურ ძალას. ეს პლატფორმა აერთიანებს ჩემს 55 კონცეფციასა და პროტოტიპს — სრულად მზად ინვესტორებთან, პილოტურ პარტნიორებთან და სტრატეგიულ კაპიტალთან სამუშაოდ.
               </p>
             </div>
             <button type="button" id="engInvestorBtn" class="btn-primary" style="flex-shrink: 0;">
@@ -961,6 +979,162 @@
                 <p class="skill-desc" style="font-size: 12.5px;" data-i18n="rm4_d">ავტონომიური Physical AI ინფრასტრუქტურის სტანდარტი და ექსპონენციალური ვენჩურული კაპიტალიზაცია.</p>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= VIEW 6: FUTURE ORACLE, GREAT MINDS & BETS ================= -->
+    <div id="view-future" class="page-view" data-view="future">
+      <section class="section page-section">
+        <div class="wrap">
+          <!-- MAIN HERO SECTION: WHAT THE WORLD'S TOP MINDS ARGUE -->
+          <div class="section-header compact-header">
+            <span class="kicker" data-fut-i18n="fut_thinkers_k">THE GREAT MINDS // 2026–2030 CORE DEBATE ARENA</span>
+            <h1 class="section-title" data-fut-i18n="fut_thinkers_t">რას ამბობენ მსოფლიოს წამყვანი მოაზროვნეები მთავარ კითხვებზე.</h1>
+            <p class="section-desc" data-fut-i18n="fut_thinkers_d">6 უდიდესი გონების რეალური 2025–2026 პოზიციები AGI-ზე, World Models-ზე, უსაფრთხოებასა და მათემატიკის საზღვრებზე. შეაჯახე ნებისმიერი ორი მოაზროვნე დუელში და გაფილტრე პროგნოზები.</p>
+          </div>
+
+          <!-- CORE QUESTION SWITCHER -->
+          <div class="surface-card proj-control-dock" style="margin-bottom: 20px;">
+            <div class="filter-strip wrap-strip" id="thinkerTopicStrip">
+              <button class="filter-pill active" type="button" data-fut-topic="agi" data-fut-i18n="fut_q_agi">⚡ AGI ვადა</button>
+              <button class="filter-pill" type="button" data-fut-topic="arch" data-fut-i18n="fut_q_arch">🧠 LLM vs World Models</button>
+              <button class="filter-pill" type="button" data-fut-topic="risk" data-fut-i18n="fut_q_risk">🛡 უსაფრთხოება &amp; კრიზისი</button>
+              <button class="filter-pill" type="button" data-fut-topic="math" data-fut-topic-key="math" data-fut-i18n="fut_q_math">∑ მათემატიკა &amp; სირთულე</button>
+              <button class="filter-pill" type="button" data-fut-topic="all" data-fut-i18n="fut_q_all">ყველა თეზისი</button>
+            </div>
+          </div>
+
+          <!-- MIND-BENDING COLLISION DUEL ARENA -->
+          <div class="surface-card duel-arena-card" id="futureDuelArena">
+            <div class="duel-arena-top">
+              <div class="duel-arena-badge">
+                <span class="pulse-dot"></span>
+                <span data-fut-i18n="fut_duel_k">IDEOLOGICAL COLLISION ARENA // HEAD-TO-HEAD</span>
+              </div>
+              <div class="duel-controls">
+                <select id="duelSelectA" class="pred-stake-sel" aria-label="Thinker A"></select>
+                <span class="duel-vs-mini">VS</span>
+                <select id="duelSelectB" class="pred-stake-sel" aria-label="Thinker B"></select>
+                <button type="button" id="duelRandomBtn" class="pill-btn thinker-filter-btn" data-fut-i18n="fut_duel_rand">🎲 შემთხვევითი შეჯახება</button>
+              </div>
+            </div>
+            <div id="duelArenaBody" class="duel-arena-body"></div>
+          </div>
+
+          <!-- 6 PORTRAIT THINKER CARDS -->
+          <div id="futureThinkersGrid" class="thinkers-grid"></div>
+
+          <!-- SECONDARY SECTION: PREDICTIONS & CALIBRATED BETS -->
+          <div class="section-header" style="margin-top: 52px;">
+            <span class="kicker" data-fut-i18n="fut_preds_k">LIVE CONVICTION EXCHANGE // VERIFIABLE TIMELINE</span>
+            <h2 class="section-title" data-fut-i18n="fut_preds_t">პროგნოზების ბირჟა, ფსონები &amp; სიზუსტის ჟურნალი</h2>
+            <p class="section-desc" data-fut-i18n="fut_desc">დააფიქსირე იდეა ან პროგნოზი, ჩაკეტე ალბათობითი ფსონი (π-Credits) და მონიშნე რეალური შედეგი Brier Score სიზუსტის გასაზომად.</p>
+          </div>
+
+          <div class="hero-metrics future-metrics">
+            <div class="hero-metric">
+              <span class="hero-metric-val" id="futureMetricTotal">12</span>
+              <span class="hero-metric-lbl" data-fut-i18n="fut_m1_lbl">აქტიური პროგნოზები</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-val" id="futureMetricAccuracy">—</span>
+              <span class="hero-metric-lbl" data-fut-i18n="fut_m2_lbl">ვერიფიცირებული სიზუსტე</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-val" id="futureMetricBrier">—</span>
+              <span class="hero-metric-lbl" data-fut-i18n="fut_m3_lbl">Brier Score (0.00 = იდეალი)</span>
+            </div>
+            <div class="hero-metric">
+              <span class="hero-metric-val" id="futureMetricBankroll">1000 πC</span>
+              <span class="hero-metric-lbl" data-fut-i18n="fut_m4_lbl">π-Credits ბალანსი</span>
+            </div>
+          </div>
+
+          <div class="surface-card proj-control-dock">
+            <div class="toolbar-top" style="margin-bottom: 2px;">
+              <div class="future-tl-actions">
+                <button type="button" id="futureToggleAddBtn" class="btn-primary modal-btn" data-fut-i18n="fut_add_toggle">+ ახალი პროგნოზის / იდეის დამატება</button>
+                <button type="button" id="futureExportBtn" class="btn-secondary modal-btn" data-fut-i18n="fut_exp_btn">JSON ექსპორტი</button>
+                <button type="button" id="futureImportBtn" class="btn-secondary modal-btn" data-fut-i18n="fut_imp_btn">იმპორტი</button>
+                <button type="button" id="futureResetBtn" class="btn-secondary modal-btn" data-fut-i18n="fut_reset_btn">განულება</button>
+                <input type="file" id="futureImportInput" accept=".json,application/json" hidden />
+              </div>
+            </div>
+
+            <div class="proj-subbar">
+              <div class="filter-strip wrap-strip" id="futureFilterStrip">
+                <button class="filter-pill active" type="button" data-fut-filter="all" data-fut-i18n="fut_f_all">ყველა</button>
+                <button class="filter-pill" type="button" data-fut-filter="pending" data-fut-i18n="fut_f_pending">მიმდინარე</button>
+                <button class="filter-pill" type="button" data-fut-filter="resolved" data-fut-i18n="fut_f_resolved">შემოწმებული</button>
+                <button class="filter-pill" type="button" data-fut-filter="mybets" data-fut-i18n="fut_f_mybets">ჩემი ფსონები</button>
+              </div>
+              <div class="search-box proj-search-box">
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                <input type="text" id="futureSearch" class="search-input" placeholder="მოძებნე პროგნოზი, მოაზროვნე, წელი..." />
+                <button type="button" id="futureSearchClear" class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div id="futureAddPanel" class="surface-card future-add-card" hidden>
+            <form id="futureAddForm" class="future-form-grid">
+              <div class="future-field full">
+                <label for="futInpTitle" data-fut-i18n="fut_lbl_title">პროგნოზის / იდეის სათაური</label>
+                <input id="futInpTitle" class="search-input" type="text" required placeholder="მაგ. MedGemma 2 ინერგება ქართულ კლინიკაში..." />
+              </div>
+              <div class="future-field">
+                <label for="futInpCat" data-fut-i18n="fut_lbl_cat">სფერო</label>
+                <select id="futInpCat" class="search-input">
+                  <option value="2027">2027 Moonshots</option>
+                  <option value="ai">AI &amp; AGI</option>
+                  <option value="science">Science &amp; Math</option>
+                  <option value="robotics">Physical AI / Robotics</option>
+                  <option value="neuro">NeuroTech / BCI</option>
+                  <option value="agtech">AgTech &amp; Climate</option>
+                </select>
+              </div>
+              <div class="future-field">
+                <label for="futInpDate" data-fut-i18n="fut_lbl_date">ვერიფიკაციის თარიღი</label>
+                <input id="futInpDate" class="search-input" type="date" value="2027-12-31" required />
+              </div>
+              <div class="future-field">
+                <label for="futInpThinker" data-fut-i18n="fut_lbl_thinker">მიბმული მოაზროვნე</label>
+                <select id="futInpThinker" class="search-input">
+                  <option value="self">π × ARCHITECT (Self)</option>
+                  <option value="wolfram">Stephen Wolfram</option>
+                  <option value="hinton">Geoffrey Hinton</option>
+                  <option value="lecun">Yann LeCun</option>
+                  <option value="bengio">Yoshua Bengio</option>
+                  <option value="hassabis">Demis Hassabis</option>
+                  <option value="sutskever">Ilya Sutskever</option>
+                </select>
+              </div>
+              <div class="future-field">
+                <label for="futInpProb" data-fut-i18n="fut_lbl_prob">შენი ალბათობა (%)</label>
+                <input id="futInpProb" class="search-input" type="number" min="1" max="99" value="70" required />
+              </div>
+              <div class="future-field">
+                <label for="futInpStake" data-fut-i18n="fut_lbl_stake">ფსონი (πC)</label>
+                <input id="futInpStake" class="search-input" type="number" min="0" max="500" step="25" value="50" />
+              </div>
+              <div class="future-field full">
+                <label for="futInpCriteria" data-fut-i18n="fut_lbl_crit">ზუსტი შემოწმების კრიტერიუმი</label>
+                <input id="futInpCriteria" class="search-input" type="text" required placeholder="კონკრეტული მეტრიკა ან ფაქტი, რითიც გადამოწმდება შედეგი..." />
+              </div>
+              <div class="future-field full" style="display:flex; justify-content:flex-end;">
+                <button type="submit" class="btn-primary" data-fut-i18n="fut_submit_add">დამატება &amp; ფსონის ჩაკეტვა</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="futurePredictionsGrid" class="predictions-grid"></div>
+
+          <div class="surface-card future-log-card">
+            <span class="deeptech-code" data-fut-i18n="fut_log_k">VERIFICATION AUDIT LEDGER</span>
+            <h3 class="pillar-title" style="font-size: 17px; margin: 4px 0 12px;" data-fut-i18n="fut_log_t">შედეგებისა და ფსონების ქრონოლოგია</h3>
+            <div id="futureHistoryLog" class="future-history-list"></div>
           </div>
         </div>
       </section>
@@ -1110,7 +1284,7 @@
         <div class="inv-spec-grid">
           <div class="inv-spec-row">
             <span class="inv-spec-k" data-i18n="inv_r1_k">პორტფოლიოს მოცულობა</span>
-            <span class="inv-spec-v" data-i18n="inv_r1_v">56 პროექტი • 7 ვერტიკალი • 18 დომენი</span>
+            <span class="inv-spec-v" data-i18n="inv_r1_v">55 პროექტი • 9 ვერტიკალი • 18 დომენი</span>
           </div>
           <div class="inv-spec-row">
             <span class="inv-spec-k" data-i18n="inv_r2_k">საინვესტიციო ფოკუსი</span>

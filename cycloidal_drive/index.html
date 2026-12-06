@@ -1,0 +1,2437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Parametric Cycloidal Drive Generator</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0d1117;
+      --panel: #141b24;
+      --panel-2: #192231;
+      --line: #2a3648;
+      --line-strong: #40516b;
+      --text: #eef5ff;
+      --muted: #a4b2c5;
+      --accent: #39c6b7;
+      --accent-2: #ffb84d;
+      --danger: #ff5f66;
+      --rotor-a: #f6a03d;
+      --rotor-b: #4db5ff;
+      --pin: #d8e6f7;
+      --shadow: rgba(0, 0, 0, 0.35);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    body {
+      display: grid;
+      grid-template-columns: minmax(300px, 390px) minmax(0, 1fr);
+    }
+
+    .sidebar {
+      min-width: 0;
+      height: 100vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #121923 0%, #0f141d 100%);
+      border-right: 1px solid var(--line);
+      padding: 22px;
+      box-shadow: 8px 0 32px var(--shadow);
+      z-index: 2;
+    }
+
+    .brand {
+      display: grid;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 24px;
+      line-height: 1.1;
+      letter-spacing: 0;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.45;
+    }
+
+    .warning {
+      display: none;
+      margin: 0 0 16px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 95, 102, 0.65);
+      background: rgba(255, 95, 102, 0.12);
+      color: #ffd2d4;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .warning.visible {
+      display: block;
+    }
+
+    .panel-section {
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      margin-bottom: 16px;
+    }
+
+    .panel-section h2 {
+      margin: 0 0 14px;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #c9d7e8;
+    }
+
+    .control {
+      display: grid;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .control:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: baseline;
+      font-size: 13px;
+      color: var(--text);
+    }
+
+    .control-head output {
+      color: var(--accent-2);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .toggle-row,
+    .export-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .check-control {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .check-control input {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+    }
+
+    details.panel-section summary {
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details.panel-section summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .numeric-input {
+      width: 100%;
+      min-height: 38px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      background: #0f1621;
+      color: var(--text);
+      padding: 8px 10px;
+      font: inherit;
+      font-size: 14px;
+    }
+
+    .calculated-readout {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(57, 198, 183, 0.38);
+      border-radius: 8px;
+      background: rgba(57, 198, 183, 0.08);
+      color: #d8fff9;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #downloadStl {
+      grid-column: 1 / -1;
+    }
+
+    button {
+      min-height: 40px;
+      border: 1px solid var(--line-strong);
+      border-radius: 8px;
+      color: var(--text);
+      background: #202b3b;
+      cursor: pointer;
+      font: inherit;
+      font-size: 14px;
+      transition: border-color 160ms ease, background 160ms ease, transform 80ms ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      background: #26364a;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .primary {
+      background: linear-gradient(180deg, #1f968b 0%, #15746d 100%);
+      border-color: #3fd6c8;
+      color: #061414;
+      font-weight: 800;
+    }
+
+    .primary.paused {
+      background: #2b3547;
+      border-color: var(--line-strong);
+      color: var(--text);
+    }
+
+    #open2d.is-open,
+    #open3d.is-open {
+      border-color: var(--accent);
+      color: #d8fff9;
+      background: rgba(57, 198, 183, 0.14);
+    }
+
+    .spec-list {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    .spec-list strong {
+      color: var(--text);
+      font-weight: 650;
+    }
+
+    .workspace {
+      min-width: 0;
+      height: 100vh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      background:
+        linear-gradient(to right, rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.035) 1px, transparent 1px),
+        radial-gradient(circle at 35% 18%, rgba(57, 198, 183, 0.08), transparent 30%),
+        #0c1119;
+      background-size: 24px 24px, 24px 24px, auto, auto;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line);
+      background: rgba(13, 17, 23, 0.84);
+      backdrop-filter: blur(10px);
+    }
+
+    .topbar-main {
+      display: grid;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-size: 15px;
+      color: #dce8f7;
+    }
+
+    .topbar .readout {
+      color: var(--muted);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .viewer-grid {
+      --split: 54%;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: minmax(220px, var(--split)) 8px minmax(220px, 1fr);
+      gap: 16px;
+      padding: 16px;
+    }
+
+    .viewer-grid.one-pane {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .viewer-grid.max-2d,
+    .viewer-grid.max-3d {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .viewer-grid.max-2d #viewer3d,
+    .viewer-grid.max-3d #viewer2d,
+    .viewer-grid.one-pane .viewer-splitter,
+    .viewer-grid.max-2d .viewer-splitter,
+    .viewer-grid.max-3d .viewer-splitter {
+      display: none;
+    }
+
+    .viewer {
+      min-width: 0;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+      background: rgba(20, 27, 36, 0.82);
+      box-shadow: 0 12px 34px var(--shadow);
+    }
+
+    .window-controls {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .window-controls button {
+      min-height: 28px;
+      min-width: 28px;
+      padding: 0 8px;
+      border-radius: 6px;
+      font-size: 12px;
+      background: rgba(20, 27, 36, 0.85);
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      transition: border-color 160ms ease, background 160ms ease;
+    }
+
+    .window-controls button:hover {
+      border-color: var(--accent);
+      background: rgba(38, 54, 74, 0.95);
+      color: var(--text);
+    }
+
+    .viewer-splitter {
+      min-width: 8px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background:
+        linear-gradient(to bottom, transparent 0, transparent 35%, rgba(216, 230, 247, 0.45) 35%, rgba(216, 230, 247, 0.45) 65%, transparent 65%),
+        rgba(25, 34, 49, 0.72);
+      cursor: col-resize;
+      touch-action: none;
+    }
+
+    .viewer-splitter:hover,
+    .viewer-splitter.dragging {
+      border-color: var(--accent);
+      background-color: rgba(57, 198, 183, 0.14);
+    }
+
+    .viewer-empty {
+      display: none;
+      place-items: center;
+      min-height: 0;
+      border: 1px dashed var(--line-strong);
+      border-radius: 8px;
+      color: var(--muted);
+      background: rgba(20, 27, 36, 0.6);
+      text-align: center;
+      padding: 24px;
+    }
+
+    .viewer-grid.no-viewers {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .viewer-grid.no-viewers .viewer-splitter {
+      display: none;
+    }
+
+    .viewer-grid.no-viewers .viewer-empty {
+      display: grid;
+    }
+
+    .canvas-wrap {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .three-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+      color: var(--muted);
+      background: #111824;
+      line-height: 1.5;
+    }
+
+    .three-fallback.visible {
+      display: grid;
+    }
+
+    @media (max-width: 1020px) {
+      body {
+        overflow: auto;
+        height: auto;
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar,
+      .workspace {
+        height: auto;
+      }
+
+      .viewer-grid {
+        min-height: 920px;
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .sidebar {
+        padding: 16px;
+      }
+
+      .toggle-row,
+      .export-row {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <h1>Parametric Cycloidal Drive Generator</h1>
+      <p>Manufacturing-focused 2D profile generator, kinetic simulation, layered 3D assembly viewer, and CAD export for compact pin-wheel cycloidal reducers.</p>
+    </div>
+
+    <section class="panel-section" hidden>
+      <h2>Calculated Design Metrics</h2>
+      <div class="status-strip">
+        <div class="metric">
+          <span>Reduction Ratio (i)</span>
+          <strong id="ratioMetric">9:1</strong>
+        </div>
+        <div class="metric">
+          <span>Rotor lobes (n)</span>
+          <strong id="rotorLobesMetric">9</strong>
+        </div>
+        <div class="metric">
+          <span>Rolling circle (δ)</span>
+          <strong id="rollingCircleMetric">10.00 mm</strong>
+        </div>
+        <div class="metric">
+          <span>Base circle (d)</span>
+          <strong id="baseCircleMetric">90.00 mm</strong>
+        </div>
+        <div class="metric">
+          <span>d_h required</span>
+          <strong id="metricRotorHoleDiameter">15.05 mm</strong>
+        </div>
+        <div class="metric">
+          <span>Max e limit</span>
+          <strong id="maxEccentricityMetric">3.10 mm</strong>
+        </div>
+        <div class="metric">
+          <span>Min curvature</span>
+          <strong id="curvatureMetric">0.00 mm</strong>
+        </div>
+      </div>
+    </section>
+
+    <div id="warningBanner" class="warning">Validation warning</div>
+
+    <section class="panel-section">
+      <h2>Viewer Controls</h2>
+      <div class="toggle-row">
+        <button id="open2d" class="is-open" type="button" title="Toggle 2D Viewer Window">2D Viewer</button>
+        <button id="open3d" class="is-open" type="button" title="Toggle 3D Viewer Window">3D Viewer</button>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <h2>Drive Parameters</h2>
+      <label class="control" for="ringDiameter">
+        <span class="control-head"><span>D - Housing pin pitch diameter</span><output id="ringDiameterValue">100.0 mm</output></span>
+        <input id="ringDiameter" type="range" min="45" max="160" step="0.1" value="100">
+      </label>
+      <label class="control" for="rollerDiameter">
+        <span class="control-head"><span>d_r - Outer housing roller bearing OD</span><output id="rollerDiameterValue">10.0 mm</output></span>
+        <input id="rollerDiameter" type="range" min="3" max="20" step="0.1" value="10">
+      </label>
+      <label class="control" for="eccentricity">
+        <span class="control-head"><span>e - Eccentricity</span><output id="eccentricityValue">1.50 mm</output></span>
+        <input id="eccentricity" type="range" min="0.3" max="5" step="0.01" value="1.5">
+      </label>
+      <label class="control" for="rollerCount">
+        <span class="control-head"><span>N - Housing outer roller bearings</span><output id="rollerCountValue">10</output></span>
+        <input id="rollerCount" type="range" min="6" max="18" step="1" value="10">
+      </label>
+      <label class="control" for="outputPitchDiameter">
+        <span class="control-head"><span>d_p - Output roller pitch diameter</span><output id="outputPitchDiameterValue">60.0 mm</output></span>
+        <input id="outputPitchDiameter" type="range" min="18" max="90" step="0.1" value="60">
+      </label>
+      <label class="control" for="clearance">
+        <span class="control-head"><span>Manufacturing clearance</span><output id="clearanceValue">0.05 mm</output></span>
+        <input id="clearance" type="range" min="0" max="0.3" step="0.01" value="0.05">
+      </label>
+    </section>
+
+    <details class="panel-section" open>
+      <summary><h2>BEARING SPECIFICATIONS</h2></summary>
+      <label class="control" for="inputBearingOd">
+        <span class="control-head"><span>Input Cam Shaft Bearing OD</span><output id="inputBearingOdValue">24.0 mm</output></span>
+        <input id="inputBearingOd" class="numeric-input" type="number" min="8" max="60" step="0.1" value="24.0">
+      </label>
+      <label class="control" for="inputBearingWidth">
+        <span class="control-head"><span>Input Cam Bearing Width</span><output id="inputBearingWidthValue">5.0 mm</output></span>
+        <input id="inputBearingWidth" class="numeric-input" type="number" min="2" max="20" step="0.1" value="5.0">
+      </label>
+      <label class="control" for="inputShaftDiameter">
+        <span class="control-head"><span>Input Shaft Diameter</span><output id="inputShaftDiameterValue">15.0 mm</output></span>
+        <input id="inputShaftDiameter" class="numeric-input" type="number" min="3" max="40" step="0.1" value="15.0">
+      </label>
+      <label class="control" for="outputBearingOd">
+        <span class="control-head"><span>Output Roller Bearing OD (d_l)</span><output id="outputBearingOdValue">12.0 mm</output></span>
+        <input id="outputBearingOd" class="numeric-input" type="number" min="4" max="30" step="0.1" value="12.0">
+      </label>
+      <label class="control" for="outputBearingWidth">
+        <span class="control-head"><span>Output Roller Bearing Width</span><output id="outputBearingWidthValue">4.0 mm</output></span>
+        <input id="outputBearingWidth" class="numeric-input" type="number" min="2" max="20" step="0.1" value="4.0">
+      </label>
+      <div class="calculated-readout">
+        d_h = d_l + 2e + clearance = <strong id="rotorHoleDiameterValue">15.05 mm</strong>
+        <br>Use a shaft diameter matching the selected input bearing ID. For a 6802 bearing this is typically 15 mm ID, 24 mm OD, 5 mm width. d_p is clamped to a safe pitch circle that clears the center bearing and housing rollers.
+      </div>
+    </details>
+
+    <section class="panel-section">
+      <h2>Simulation</h2>
+      <label class="control" for="speed">
+        <span class="control-head"><span>Animation speed</span><output id="speedValue">1.00x</output></span>
+        <input id="speed" type="range" min="0" max="3" step="0.05" value="1">
+      </label>
+      <label class="control" for="explosion">
+        <span class="control-head"><span>3D layer explosion</span><output id="explosionValue">4.0 mm</output></span>
+        <input id="explosion" type="range" min="0" max="34" step="0.5" value="4">
+      </label>
+      <div class="toggle-row">
+        <button id="playButton" class="primary" type="button">Pause Motion</button>
+        <button id="resetButton" type="button">Reset View</button>
+      </div>
+      <label class="check-control" for="showEnvelope">
+        <input id="showEnvelope" type="checkbox" checked>
+        <span>Show Dynamic Pin Clearance Envelope</span>
+      </label>
+    </section>
+
+    <section class="panel-section">
+      <h2>Production Export</h2>
+      <div class="export-row">
+        <button id="downloadSvg" type="button">Download SVG</button>
+        <button id="downloadDxf" type="button">Download DXF</button>
+        <button id="downloadStl" type="button">Download 3D STL Assembly</button>
+      </div>
+    </section>
+
+    <section class="panel-section">
+      <h2>Standard Components</h2>
+      <ul class="spec-list">
+        <li><strong>Outer ring:</strong> 10 x 10 mm roller bearings on a 100 mm pitch circle.</li>
+        <li><strong>Input shaft:</strong> 6802ZZ bearing, 15 mm ID, 24 mm OD, 5 mm width.</li>
+        <li><strong>Dual cams:</strong> two 6802ZZ eccentric cam bearings, 1.5 mm offset.</li>
+        <li><strong>Output:</strong> 6 x 604ZZ bearing rollers, 4 mm ID, 12 mm OD, 4 mm width.</li>
+      </ul>
+    </section>
+  </aside>
+
+  <main class="workspace">
+    <header class="topbar">
+      <div class="topbar-main">
+        <div id="liveReadout" class="readout"></div>
+      </div>
+    </header>
+    <section id="viewerGrid" class="viewer-grid">
+      <article id="viewer2d" class="viewer">
+        <div class="canvas-wrap">
+          <div class="window-controls">
+            <button type="button" data-viewer-action="maximize" data-viewer-target="2d" title="Maximize 2D viewer">[]</button>
+            <button type="button" data-viewer-action="close" data-viewer-target="2d" title="Close 2D viewer">x</button>
+          </div>
+          <canvas id="simCanvas"></canvas>
+        </div>
+      </article>
+      <div id="viewerSplitter" class="viewer-splitter" title="Drag to resize 2D and 3D viewers"></div>
+      <article id="viewer3d" class="viewer">
+        <div class="canvas-wrap">
+          <div class="window-controls">
+            <button type="button" data-viewer-action="maximize" data-viewer-target="3d" title="Maximize 3D viewer">[]</button>
+            <button type="button" data-viewer-action="close" data-viewer-target="3d" title="Close 3D viewer">x</button>
+          </div>
+          <canvas id="threeCanvas"></canvas>
+          <div id="threeFallback" class="three-fallback">WebGL is unavailable in this browser. The 2D generator and CAD exports are still available.</div>
+        </div>
+      </article>
+      <div id="viewerEmpty" class="viewer-empty">Open a viewer from the toolbar.</div>
+    </section>
+  </main>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module">
+    const PROFILE_SAMPLES = 720;
+    const OUTPUT_PIN_COUNT = 6;
+    const DEFAULT_OUTPUT_BEARING_OD = 12;
+    const OUTPUT_PIN_ID = 4;
+    const DEFAULT_INPUT_BEARING_OD = 24;
+    const DEFAULT_INPUT_SHAFT_DIAMETER = 15;
+    const DEFAULT_INPUT_BEARING_WIDTH = 5;
+    const DEFAULT_OUTPUT_BEARING_WIDTH = 4;
+    const ROTOR_THICKNESS = 4;
+    const OUTPUT_FLANGE_RADIUS = 25;
+    const DEFAULT_OUTPUT_PIN_PCD = 60;
+    const RING_LAYER_FACTOR = -1.65;
+    const ROTOR_LAYER_FACTOR = 0.45;
+    const OUTPUT_LAYER_FACTOR = 1.35;
+
+    const controls = {
+      ringDiameter: document.getElementById("ringDiameter"),
+      rollerDiameter: document.getElementById("rollerDiameter"),
+      eccentricity: document.getElementById("eccentricity"),
+      rollerCount: document.getElementById("rollerCount"),
+      outputPitchDiameter: document.getElementById("outputPitchDiameter"),
+      clearance: document.getElementById("clearance"),
+      speed: document.getElementById("speed"),
+      explosion: document.getElementById("explosion"),
+      inputBearingOd: document.getElementById("inputBearingOd"),
+      inputBearingWidth: document.getElementById("inputBearingWidth"),
+      inputShaftDiameter: document.getElementById("inputShaftDiameter"),
+      outputBearingOd: document.getElementById("outputBearingOd"),
+      outputBearingWidth: document.getElementById("outputBearingWidth")
+    };
+
+    const outputs = {
+      ringDiameter: document.getElementById("ringDiameterValue"),
+      rollerDiameter: document.getElementById("rollerDiameterValue"),
+      eccentricity: document.getElementById("eccentricityValue"),
+      rollerCount: document.getElementById("rollerCountValue"),
+      outputPitchDiameter: document.getElementById("outputPitchDiameterValue"),
+      clearance: document.getElementById("clearanceValue"),
+      speed: document.getElementById("speedValue"),
+      explosion: document.getElementById("explosionValue"),
+      inputBearingOd: document.getElementById("inputBearingOdValue"),
+      inputBearingWidth: document.getElementById("inputBearingWidthValue"),
+      inputShaftDiameter: document.getElementById("inputShaftDiameterValue"),
+      outputBearingOd: document.getElementById("outputBearingOdValue"),
+      outputBearingWidth: document.getElementById("outputBearingWidthValue"),
+      rotorHoleDiameter: document.getElementById("rotorHoleDiameterValue"),
+      metricRotorHoleDiameter: document.getElementById("metricRotorHoleDiameter"),
+      maxEccentricity: document.getElementById("maxEccentricityMetric"),
+      rotorLobes: document.getElementById("rotorLobesMetric"),
+      rollingCircle: document.getElementById("rollingCircleMetric"),
+      baseCircle: document.getElementById("baseCircleMetric"),
+      ratio: document.getElementById("ratioMetric"),
+      curvature: document.getElementById("curvatureMetric"),
+      warning: document.getElementById("warningBanner"),
+      readout: document.getElementById("liveReadout"),
+      pointCount: null
+    };
+
+    const canvas = document.getElementById("simCanvas");
+    const ctx = canvas.getContext("2d", { alpha: false });
+    const threeCanvas = document.getElementById("threeCanvas");
+    const threeFallback = document.getElementById("threeFallback");
+    const playButton = document.getElementById("playButton");
+    const resetButton = document.getElementById("resetButton");
+    const viewerGrid = document.getElementById("viewerGrid");
+    const viewer2d = document.getElementById("viewer2d");
+    const viewer3d = document.getElementById("viewer3d");
+    const viewerSplitter = document.getElementById("viewerSplitter");
+    const open2dButton = document.getElementById("open2d");
+    const open3dButton = document.getElementById("open3d");
+
+    const state = {
+      running: true,
+      alpha: 0,
+      lastTime: performance.now(),
+      profile: [],
+      rawProfile: [],
+      analysis: { minRadius: Infinity, selfIntersects: false },
+      params: readParams(),
+      viewers: { twoD: true, threeD: true, maximized: null, splitPercent: 54, draggingSplitter: false }
+    };
+
+    const threeState = {
+      ready: false,
+      THREE: null,
+      OrbitControls: null,
+      scene: null,
+      camera: null,
+      renderer: null,
+      controls: null,
+      root: null,
+      rotorA: null,
+      rotorB: null,
+      output: null,
+      input: null,
+      ring: null,
+      ringRollers: null,
+      verificationPinSet: null,
+      clearanceEnvelope: null,
+      interferenceLayer: null,
+      animationDirty: true,
+      mode: "none",
+      native: null,
+      interference: { active: false, minMargin: Infinity, hits: [] }
+    };
+
+    const TAU = Math.PI * 2;
+
+    function readParams() {
+      const N = Number(controls.rollerCount.value);
+      const n = N - 1;
+      const i = n / (N - n);
+      const D = Number(controls.ringDiameter.value);
+      const d_r = Number(controls.rollerDiameter.value);
+      const e = Number(controls.eccentricity.value);
+      const manufacturingClearance = Number(controls.clearance.value);
+      const d_l = Number(controls.outputBearingOd.value) || DEFAULT_OUTPUT_BEARING_OD;
+      const d_h = d_l + 2 * e + manufacturingClearance;
+      const delta = D / N;
+      const d = i * delta;
+      const d_p = Number(controls.outputPitchDiameter.value) || DEFAULT_OUTPUT_PIN_PCD;
+      const inputShaftDiameter = Number(controls.inputShaftDiameter.value) || DEFAULT_INPUT_SHAFT_DIAMETER;
+      return {
+        D,
+        Dp: D,
+        d_r,
+        dw: d_r,
+        e,
+        N,
+        n,
+        i,
+        delta,
+        d,
+        d_p,
+        clearance: manufacturingClearance,
+        speed: Number(controls.speed.value),
+        explosion: Number(controls.explosion.value),
+        inputBearingOd: Number(controls.inputBearingOd.value) || DEFAULT_INPUT_BEARING_OD,
+        inputBearingWidth: Number(controls.inputBearingWidth.value) || DEFAULT_INPUT_BEARING_WIDTH,
+        inputShaftDiameter,
+        outputBearingOd: d_l,
+        d_l,
+        d_h,
+        outputBearingWidth: Number(controls.outputBearingWidth.value) || DEFAULT_OUTPUT_BEARING_WIDTH,
+        reduction: i
+      };
+    }
+
+    function maxAllowedEccentricity(params) {
+      return (params.D / params.N) / 2;
+    }
+
+    function isEccentricityValid(params) {
+      return params.e <= maxAllowedEccentricity(params);
+    }
+
+    function outputPitchLimits(params) {
+      const centerClearance = params.inputBearingOd / 2 + params.clearance + 1;
+      const holeRadius = params.d_h / 2;
+      const outerClearance = params.D / 2 - params.d_r / 2 - params.e - params.clearance - 1;
+      return {
+        min: Math.max(10, 2 * (centerClearance + holeRadius)),
+        max: Math.max(12, 2 * (outerClearance - holeRadius))
+      };
+    }
+
+    function clampOutputPitchDiameter(params) {
+      const limits = outputPitchLimits(params);
+      const clamped = Math.min(Math.max(params.d_p, limits.min), limits.max);
+      const input = controls.outputPitchDiameter;
+      input.min = limits.min.toFixed(1);
+      input.max = limits.max.toFixed(1);
+      if (Math.abs(clamped - params.d_p) > 0.001) {
+        params.d_p = clamped;
+        input.value = clamped.toFixed(1);
+      }
+    }
+
+    function updateControlLabels() {
+      const p = state.params;
+      outputs.ringDiameter.textContent = `${p.D.toFixed(1)} mm`;
+      outputs.rollerDiameter.textContent = `${p.d_r.toFixed(1)} mm`;
+      outputs.eccentricity.textContent = `${p.e.toFixed(2)} mm`;
+      outputs.rollerCount.textContent = `${p.N}`;
+      outputs.outputPitchDiameter.textContent = `${p.d_p.toFixed(1)} mm`;
+      outputs.clearance.textContent = `${p.clearance.toFixed(2)} mm`;
+      outputs.speed.textContent = `${p.speed.toFixed(2)}x`;
+      outputs.explosion.textContent = `${p.explosion.toFixed(1)} mm`;
+      outputs.inputBearingOd.textContent = `${p.inputBearingOd.toFixed(1)} mm`;
+      outputs.inputBearingWidth.textContent = `${p.inputBearingWidth.toFixed(1)} mm`;
+      outputs.inputShaftDiameter.textContent = `${p.inputShaftDiameter.toFixed(1)} mm`;
+      outputs.outputBearingOd.textContent = `${p.d_l.toFixed(1)} mm`;
+      outputs.outputBearingWidth.textContent = `${p.outputBearingWidth.toFixed(1)} mm`;
+      outputs.rotorHoleDiameter.textContent = `${p.d_h.toFixed(2)} mm`;
+      outputs.metricRotorHoleDiameter.textContent = `${p.d_h.toFixed(2)} mm`;
+      outputs.maxEccentricity.textContent = `${maxAllowedEccentricity(p).toFixed(2)} mm`;
+      outputs.rotorLobes.textContent = `${p.n}`;
+      outputs.rollingCircle.textContent = `${p.delta.toFixed(2)} mm`;
+      outputs.baseCircle.textContent = `${p.d.toFixed(2)} mm`;
+      outputs.ratio.textContent = `${Number.isInteger(p.i) ? p.i.toFixed(0) : p.i.toFixed(2)}:1`;
+      if (outputs.pointCount) {
+        outputs.pointCount.textContent = `${state.profile.length} profile points`;
+      }
+    }
+
+    function profilePoint(t, params) {
+      const R = params.D / 2;
+      const r = params.d_r / 2;
+      const e = params.e;
+      const N = params.N;
+      const psi = -Math.atan2(
+        Math.sin((1 - N) * t),
+        R / (e * N) - Math.cos((1 - N) * t)
+      );
+      return {
+        x: R * Math.cos(t) - r * Math.cos(t - psi) - e * Math.cos(N * t),
+        y: -R * Math.sin(t) + r * Math.sin(t - psi) + e * Math.sin(N * t)
+      };
+    }
+
+    function polygonCentroid(points) {
+      let signedArea = 0;
+      let cx = 0;
+      let cy = 0;
+      for (let i = 0; i < points.length; i++) {
+        const a = points[i];
+        const b = points[(i + 1) % points.length];
+        const cross = a.x * b.y - b.x * a.y;
+        signedArea += cross;
+        cx += (a.x + b.x) * cross;
+        cy += (a.y + b.y) * cross;
+      }
+      signedArea *= 0.5;
+      if (Math.abs(signedArea) < 1e-8) return { x: 0, y: 0 };
+      return { x: cx / (6 * signedArea), y: cy / (6 * signedArea) };
+    }
+
+    function shrinkProfileAlongNormals(points, clearance) {
+      if (clearance <= 0) return points.map((p) => ({ x: p.x, y: p.y }));
+      const center = polygonCentroid(points);
+      const result = [];
+      for (let i = 0; i < points.length; i++) {
+        const prev = points[(i - 1 + points.length) % points.length];
+        const next = points[(i + 1) % points.length];
+        const tangentX = next.x - prev.x;
+        const tangentY = next.y - prev.y;
+        const len = Math.hypot(tangentX, tangentY) || 1;
+        let nx = -tangentY / len;
+        let ny = tangentX / len;
+        const p = points[i];
+        if ((nx * (p.x - center.x) + ny * (p.y - center.y)) < 0) {
+          nx = -nx;
+          ny = -ny;
+        }
+        result.push({ x: p.x - clearance * nx, y: p.y - clearance * ny });
+      }
+      return result;
+    }
+
+    function generateRotorProfile(params) {
+      const raw = [];
+      for (let i = 0; i < PROFILE_SAMPLES; i++) {
+        raw.push(profilePoint((i / PROFILE_SAMPLES) * TAU, params));
+      }
+      return {
+        raw,
+        cleared: shrinkProfileAlongNormals(raw, params.clearance)
+      };
+    }
+
+    function distance(a, b) {
+      return Math.hypot(a.x - b.x, a.y - b.y);
+    }
+
+    function minRadiusOfCurvature(points) {
+      let minRadius = Infinity;
+      for (let i = 0; i < points.length; i++) {
+        const a = points[(i - 1 + points.length) % points.length];
+        const b = points[i];
+        const c = points[(i + 1) % points.length];
+        const ab = distance(a, b);
+        const bc = distance(b, c);
+        const ca = distance(c, a);
+        const cross = Math.abs((b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x));
+        if (cross < 1e-8) continue;
+        const radius = (ab * bc * ca) / (2 * cross);
+        if (radius < minRadius) minRadius = radius;
+      }
+      return minRadius;
+    }
+
+    function orientation(a, b, c) {
+      const value = (b.y - a.y) * (c.x - b.x) - (b.x - a.x) * (c.y - b.y);
+      if (Math.abs(value) < 1e-9) return 0;
+      return value > 0 ? 1 : 2;
+    }
+
+    function segmentsIntersect(a, b, c, d) {
+      const o1 = orientation(a, b, c);
+      const o2 = orientation(a, b, d);
+      const o3 = orientation(c, d, a);
+      const o4 = orientation(c, d, b);
+      return o1 !== o2 && o3 !== o4;
+    }
+
+    function selfIntersects(points) {
+      const len = points.length;
+      for (let i = 0; i < len; i++) {
+        const a = points[i];
+        const b = points[(i + 1) % len];
+        for (let j = i + 2; j < len; j++) {
+          if (i === 0 && j === len - 1) continue;
+          const c = points[j];
+          const d = points[(j + 1) % len];
+          const maxAx = Math.max(a.x, b.x);
+          const minAx = Math.min(a.x, b.x);
+          const maxAy = Math.max(a.y, b.y);
+          const minAy = Math.min(a.y, b.y);
+          if (Math.max(c.x, d.x) < minAx || Math.min(c.x, d.x) > maxAx) continue;
+          if (Math.max(c.y, d.y) < minAy || Math.min(c.y, d.y) > maxAy) continue;
+          if (segmentsIntersect(a, b, c, d)) return true;
+        }
+      }
+      return false;
+    }
+
+    function analyzeProfile(points) {
+      const minRadius = minRadiusOfCurvature(points);
+      const intersects = selfIntersects(points);
+      return { minRadius, selfIntersects: intersects };
+    }
+
+    function rebuildGeometry() {
+      state.params = readParams();
+      clampOutputPitchDiameter(state.params);
+      const generated = generateRotorProfile(state.params);
+      state.rawProfile = generated.raw;
+      state.profile = generated.cleared;
+      state.analysis = analyzeProfile(state.profile);
+      updateControlLabels();
+      outputs.curvature.textContent = Number.isFinite(state.analysis.minRadius)
+        ? `${state.analysis.minRadius.toFixed(2)} mm`
+        : "flat";
+      const warnings = [];
+      if (state.analysis.selfIntersects) {
+        warnings.push("Undercutting Detected! Reduce eccentricity e or increase outer housing roller bearing OD d_r.");
+      }
+      if (!isEccentricityValid(state.params)) {
+        warnings.push(`Eccentricity limit exceeded: e must be <= (D / N) / 2 = ${maxAllowedEccentricity(state.params).toFixed(2)} mm.`);
+      }
+      const pitchLimits = outputPitchLimits(state.params);
+      if (pitchLimits.min > pitchLimits.max) {
+        warnings.push("No valid d_p range: reduce output roller bearing OD d_l, reduce input bearing OD, or increase D.");
+      } else if (state.params.d_p <= pitchLimits.min + 0.05 || state.params.d_p >= pitchLimits.max - 0.05) {
+        warnings.push(`d_p is constrained to the safe range ${pitchLimits.min.toFixed(1)}-${pitchLimits.max.toFixed(1)} mm to avoid overlap.`);
+      }
+      if (state.params.inputShaftDiameter > state.params.inputBearingOd - 2) {
+        warnings.push("Input shaft diameter is too close to the cam bearing OD. Choose a smaller shaft or a larger bearing OD.");
+      }
+      outputs.warning.textContent = warnings.join(" ");
+      outputs.warning.classList.toggle("visible", warnings.length > 0);
+      if (threeState.mode === "native") rebuildNativeAssembly();
+      else rebuildThreeAssembly();
+    }
+
+    function resizeCanvasToDisplaySize(targetCanvas) {
+      const rect = targetCanvas.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = Math.max(1, Math.floor(rect.width * dpr));
+      const height = Math.max(1, Math.floor(rect.height * dpr));
+      if (targetCanvas.width !== width || targetCanvas.height !== height) {
+        targetCanvas.width = width;
+        targetCanvas.height = height;
+        return true;
+      }
+      return false;
+    }
+
+    function drawCircle(x, y, radius, fill, stroke, lineWidth = 0.4) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, TAU);
+      if (fill) {
+        ctx.fillStyle = fill;
+        ctx.fill();
+      }
+      if (stroke) {
+        ctx.strokeStyle = stroke;
+        ctx.lineWidth = lineWidth;
+        ctx.stroke();
+      }
+    }
+
+    function outputHoleRadius(params) {
+      return params.d_h / 2;
+    }
+
+    function rotorHoleDiameter(params) {
+      return params.d_l + 2 * params.e + params.clearance;
+    }
+
+    function outputRollerStackLength(params) {
+      const outputTop = OUTPUT_LAYER_FACTOR * params.explosion + params.outputBearingWidth / 2;
+      const rotorBottom = -ROTOR_LAYER_FACTOR * params.explosion - ROTOR_THICKNESS / 2;
+      return 2 * Math.max(Math.abs(outputTop), Math.abs(rotorBottom)) + 2;
+    }
+
+    function outputRollerLocalCenterZ(params) {
+      return -OUTPUT_LAYER_FACTOR * params.explosion;
+    }
+
+    function outerHousingRollerLength(params) {
+      return 2 * (ROTOR_LAYER_FACTOR * params.explosion + ROTOR_THICKNESS / 2 + 1);
+    }
+
+    function outputPathwayRadius(params) {
+      return params.d_l / 2 + params.clearance / 2;
+    }
+
+    function outputPinCenters(offsetX = 0) {
+      const pcd = state.params?.d_p || DEFAULT_OUTPUT_PIN_PCD;
+      return Array.from({ length: OUTPUT_PIN_COUNT }, (_, i) => {
+        const a = (i / OUTPUT_PIN_COUNT) * TAU;
+        return {
+          x: (pcd / 2) * Math.cos(a) + offsetX,
+          y: (pcd / 2) * Math.sin(a)
+        };
+      });
+    }
+
+    function rotorOutputHoleCenters(params, phaseSign) {
+      return outputPinCenters();
+    }
+
+    function pinEnvelopeRadius(params) {
+      return (params.d_l + 2 * params.e) / 2;
+    }
+
+    function rotatePoint(point, angle) {
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      return {
+        x: point.x * cos - point.y * sin,
+        y: point.x * sin + point.y * cos
+      };
+    }
+
+    function inverseRotorLocalPoint(worldPoint, rotorCenter, rotation) {
+      return rotatePoint({
+        x: worldPoint.x - rotorCenter.x,
+        y: worldPoint.y - rotorCenter.y
+      }, -rotation);
+    }
+
+    function rotorPose(params, phaseSign) {
+      const phase = phaseSign > 0 ? 0 : Math.PI;
+      const outputAngle = -state.alpha / params.i;
+      return {
+        center: {
+          x: params.e * Math.cos(state.alpha + phase),
+          y: params.e * Math.sin(state.alpha + phase)
+        },
+        rotation: outputAngle + phase,
+        holes: rotorOutputHoleCenters(params, phaseSign),
+        phaseSign
+      };
+    }
+
+    function outputWorldPinCenters(params) {
+      const outputAngle = -state.alpha / params.i;
+      return outputPinCenters().map((center) => rotatePoint(center, outputAngle));
+    }
+
+    function evaluateInterference() {
+      const p = state.params;
+      const pinRadius = p.d_l / 2;
+      const holeRadius = outputHoleRadius(p);
+      const pins = outputWorldPinCenters(p);
+      const rotors = [rotorPose(p, 1), rotorPose(p, -1)];
+      let minMargin = Infinity;
+      const hits = [];
+      for (const rotor of rotors) {
+        for (let i = 0; i < pins.length; i++) {
+          const localPin = inverseRotorLocalPoint(pins[i], rotor.center, rotor.rotation);
+          let centerError = Infinity;
+          for (const hole of rotor.holes) {
+            centerError = Math.min(centerError, Math.hypot(localPin.x - hole.x, localPin.y - hole.y));
+          }
+          const margin = holeRadius - pinRadius - centerError;
+          minMargin = Math.min(minMargin, margin);
+          if (margin < -0.001) {
+            hits.push({
+              pinIndex: i,
+              phaseSign: rotor.phaseSign,
+              margin,
+              world: pins[i]
+            });
+          }
+        }
+      }
+      threeState.interference = { active: hits.length > 0, minMargin, hits };
+      return threeState.interference;
+    }
+
+    function transformPoint(point, center, rotation) {
+      const cos = Math.cos(rotation);
+      const sin = Math.sin(rotation);
+      return {
+        x: center.x + point.x * cos - point.y * sin,
+        y: center.y + point.x * sin + point.y * cos
+      };
+    }
+
+    function drawProfile(points, center, rotation, fill, stroke) {
+      const cos = Math.cos(rotation);
+      const sin = Math.sin(rotation);
+      ctx.beginPath();
+      for (let i = 0; i < points.length; i++) {
+        const p = points[i];
+        const x = center.x + p.x * cos - p.y * sin;
+        const y = center.y + p.x * sin + p.y * cos;
+        if (i === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = fill;
+      ctx.fill();
+      ctx.strokeStyle = stroke;
+      ctx.lineWidth = 0.55;
+      ctx.stroke();
+    }
+
+    function drawOutputPattern(angle) {
+      const bearingRadius = state.params.d_l / 2;
+      const cos = Math.cos(angle);
+      const sin = Math.sin(angle);
+      ctx.strokeStyle = "rgba(57, 198, 183, 0.55)";
+      ctx.lineWidth = 0.45;
+      drawCircle(0, 0, OUTPUT_FLANGE_RADIUS, "rgba(57, 198, 183, 0.08)", "rgba(57, 198, 183, 0.38)", 0.45);
+      for (const center of outputPinCenters()) {
+        const x = center.x * cos - center.y * sin;
+        const y = center.x * sin + center.y * cos;
+        drawCircle(x, y, bearingRadius, "rgba(232, 240, 249, 0.95)", "#223248", 0.4);
+        drawCircle(x, y, OUTPUT_PIN_ID / 2, "#2a3648", null);
+      }
+      ctx.beginPath();
+      ctx.moveTo(-4 * cos, -4 * sin);
+      ctx.lineTo(10 * cos, 10 * sin);
+      ctx.strokeStyle = "#39c6b7";
+      ctx.lineWidth = 0.8;
+      ctx.stroke();
+    }
+
+    function draw2D() {
+      resizeCanvasToDisplaySize(canvas);
+      const width = canvas.width;
+      const height = canvas.height;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.fillStyle = "#0b1018";
+      ctx.fillRect(0, 0, width, height);
+
+      const p = state.params;
+      const R = p.D / 2;
+      const r = p.d_r / 2;
+      const outputAngle = -state.alpha / p.i;
+      const rotorRotation = outputAngle;
+      const rotorCenterA = { x: p.e * Math.cos(state.alpha), y: p.e * Math.sin(state.alpha) };
+      const rotorCenterB = { x: p.e * Math.cos(state.alpha + Math.PI), y: p.e * Math.sin(state.alpha + Math.PI) };
+      const extent = Math.max(p.D + p.d_r + 28, 82);
+      const scale = Math.min(width, height) / extent;
+
+      ctx.translate(width / 2, height / 2);
+      ctx.scale(scale, -scale);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+
+      drawCircle(0, 0, R + r + 5, "rgba(30, 41, 57, 0.92)", "rgba(216, 230, 247, 0.18)", 0.55);
+      drawCircle(0, 0, R - r - 4, "#0b1018", null);
+
+      ctx.save();
+      ctx.setLineDash([1.8, 1.8]);
+      drawCircle(0, 0, R, null, "rgba(164, 178, 197, 0.55)", 0.35);
+      ctx.restore();
+
+      for (let i = 0; i < p.N; i++) {
+        const a = (i / p.N) * TAU;
+        const x = R * Math.cos(a);
+        const y = R * Math.sin(a);
+        drawCircle(x, y, r, "rgba(216, 230, 247, 0.96)", "#41536d", 0.42);
+        drawCircle(x, y, Math.max(0.7, r * 0.38), "#101722", "rgba(255,255,255,0.22)", 0.18);
+      }
+
+      drawOutputPattern(outputAngle);
+      drawProfile(state.profile, rotorCenterB, rotorRotation + Math.PI, "rgba(77, 181, 255, 0.46)", "rgba(118, 205, 255, 0.95)");
+      drawProfile(state.profile, rotorCenterA, rotorRotation, "rgba(246, 160, 61, 0.66)", "rgba(255, 203, 125, 0.95)");
+
+      const holeRadius = outputHoleRadius(p);
+      for (const localCenter of rotorOutputHoleCenters(p, -1)) {
+        const world = transformPoint(localCenter, rotorCenterB, rotorRotation + Math.PI);
+        drawCircle(world.x, world.y, holeRadius, "rgba(11, 16, 24, 0.46)", "rgba(118,205,255,0.36)", 0.25);
+      }
+      for (const localCenter of rotorOutputHoleCenters(p, 1)) {
+        const world = transformPoint(localCenter, rotorCenterA, rotorRotation);
+        drawCircle(world.x, world.y, holeRadius, "rgba(11, 16, 24, 0.58)", "rgba(255,203,125,0.42)", 0.25);
+      }
+      for (const center of outputPinCenters()) {
+        const world = transformPoint(center, { x: 0, y: 0 }, outputAngle);
+        drawCircle(world.x, world.y, outputPathwayRadius(p), "rgba(57, 198, 183, 0.1)", "rgba(57, 198, 183, 0.65)", 0.22);
+      }
+
+      drawCircle(rotorCenterA.x, rotorCenterA.y, p.inputBearingOd / 2 + p.clearance, "rgba(11, 16, 24, 0.88)", "rgba(255,255,255,0.5)", 0.35);
+      drawCircle(rotorCenterB.x, rotorCenterB.y, p.inputBearingOd / 2 + p.clearance, "rgba(11, 16, 24, 0.58)", "rgba(255,255,255,0.28)", 0.28);
+      drawCircle(0, 0, p.inputShaftDiameter / 2, "#111824", "#39c6b7", 0.45);
+
+      // Input shaft rotation pointer (radial arrow line) [2]
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      const indX = (p.inputShaftDiameter / 2) * Math.cos(state.alpha);
+      const indY = (p.inputShaftDiameter / 2) * Math.sin(state.alpha);
+      ctx.lineTo(indX, indY);
+      ctx.strokeStyle = "#ffb84d";
+      ctx.lineWidth = 1.35;
+      ctx.stroke();
+
+      const tipX = (p.inputShaftDiameter / 2 - 0.55) * Math.cos(state.alpha);
+      const tipY = (p.inputShaftDiameter / 2 - 0.55) * Math.sin(state.alpha);
+      drawCircle(tipX, tipY, 0.8, "#ffb84d", null);
+
+      drawCircle(rotorCenterA.x, rotorCenterA.y, 1.1, "#ffcf66", "#111824", 0.25);
+      drawCircle(rotorCenterB.x, rotorCenterB.y, 1.1, "#9bd8ff", "#111824", 0.25);
+    }
+
+    function downloadTextFile(filename, mime, text) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function pointsToSvgPath(points) {
+      return `M ${points.map((p) => `${p.x.toFixed(4)} ${(-p.y).toFixed(4)}`).join(" L ")} Z`;
+    }
+
+    function svgCircle(cx, cy, r, attrs = "") {
+      return `<circle cx="${cx.toFixed(4)}" cy="${(-cy).toFixed(4)}" r="${r.toFixed(4)}" ${attrs}/>`;
+    }
+
+    function generateSvg() {
+      const p = state.params;
+      const R = p.D / 2;
+      const r = p.d_r / 2;
+      const holeRadius = outputHoleRadius(p);
+      const vb = Math.ceil(Math.max(R + r + 8, OUTPUT_FLANGE_RADIUS + p.d_l / 2 + 6) * 2);
+      const profilePath = pointsToSvgPath(state.profile);
+      const rotor2ProfilePath = pointsToSvgPath(state.profile.map((pt) => ({ x: -pt.x, y: -pt.y })));
+      const outputHolesRotor1 = rotorOutputHoleCenters(p, 1).map((center) =>
+        svgCircle(center.x, center.y, holeRadius, `fill="none" stroke="#0066cc" stroke-width="0.18" data-clearance-envelope="pin+2e"`)
+      ).join("\n      ");
+      const outputHolesRotor2 = rotorOutputHoleCenters(p, -1).map((center) =>
+        svgCircle(center.x, center.y, holeRadius, `fill="none" stroke="#0066cc" stroke-width="0.18" data-clearance-envelope="pin+2e"`)
+      ).join("\n      ");
+      const outerPins = Array.from({ length: p.N }, (_, i) => {
+        const a = (i / p.N) * TAU;
+        return svgCircle(R * Math.cos(a), R * Math.sin(a), r, `fill="none" stroke="#444" stroke-width="0.18"`);
+      }).join("\n      ");
+      const outputPins = Array.from({ length: OUTPUT_PIN_COUNT }, (_, i) => {
+        const a = (i / OUTPUT_PIN_COUNT) * TAU;
+        return svgCircle((p.d_p / 2) * Math.cos(a), (p.d_p / 2) * Math.sin(a), p.d_l / 2, `fill="none" stroke="#007060" stroke-width="0.18"`);
+      }).join("\n      ");
+      return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${vb}mm" height="${vb}mm" viewBox="${-vb / 2} ${-vb / 2} ${vb} ${vb}">
+  <metadata>
+    Cycloidal drive generator export. Units are millimeters. N=${p.N}, n=${p.n}, i=${p.i}:1, D=${p.D}, d_r=${p.d_r}, d_l=${p.d_l}, e=${p.e}, d_h=${p.d_h}, manufacturing_clearance=${p.clearance}.
+  </metadata>
+  <g id="Rotor 1" data-thickness-mm="${ROTOR_THICKNESS}" data-output-hole-kinematics="nominal pin centers; rotor orbit radius ${p.e}mm">
+    <path d="${profilePath}" fill="none" stroke="#f6a03d" stroke-width="0.2"/>
+    ${svgCircle(0, 0, p.inputBearingOd / 2 + p.clearance, `fill="none" stroke="#f6a03d" stroke-width="0.18"`)}
+    ${outputHolesRotor1}
+  </g>
+  <g id="Rotor 2" data-thickness-mm="${ROTOR_THICKNESS}" data-output-hole-kinematics="nominal pin centers; rotor orbit radius ${p.e}mm" data-clocked="180deg">
+    <path d="${rotor2ProfilePath}" fill="none" stroke="#4db5ff" stroke-width="0.2"/>
+    ${svgCircle(0, 0, p.inputBearingOd / 2 + p.clearance, `fill="none" stroke="#4db5ff" stroke-width="0.18"`)}
+    ${outputHolesRotor2}
+  </g>
+  <g id="Outer Ring Housing" data-roller-pin-count="${p.N}">
+    ${svgCircle(0, 0, R + r + 5, `fill="none" stroke="#222" stroke-width="0.25"`)}
+    ${svgCircle(0, 0, R - r - 4, `fill="none" stroke="#222" stroke-width="0.25"`)}
+    ${outerPins}
+  </g>
+  <g id="Input Cam">
+    ${svgCircle(0, 0, p.inputShaftDiameter / 2, `fill="none" stroke="#39c6b7" stroke-width="0.18"`)}
+    ${svgCircle(p.e, 0, p.inputBearingOd / 2, `fill="none" stroke="#39c6b7" stroke-width="0.18"`)}
+    ${svgCircle(-p.e, 0, p.inputBearingOd / 2, `fill="none" stroke="#39c6b7" stroke-width="0.18"`)}
+  </g>
+  <g id="Output Flange">
+    ${svgCircle(0, 0, OUTPUT_FLANGE_RADIUS, `fill="none" stroke="#007060" stroke-width="0.22"`)}
+    ${outputPins}
+  </g>
+</svg>`;
+    }
+
+    function dxfHeader() {
+      return [
+        "0", "SECTION", "2", "HEADER",
+        "9", "$INSUNITS", "70", "4",
+        "0", "ENDSEC",
+        "0", "SECTION", "2", "ENTITIES"
+      ];
+    }
+
+    function dxfFooter() {
+      return ["0", "ENDSEC", "0", "EOF"];
+    }
+
+    function dxfCircle(layer, x, y, radius) {
+      return ["0", "CIRCLE", "8", layer, "10", x.toFixed(5), "20", y.toFixed(5), "30", "0", "40", radius.toFixed(5)];
+    }
+
+    function dxfPolyline(layer, points) {
+      const lines = ["0", "LWPOLYLINE", "8", layer, "90", String(points.length), "70", "1"];
+      for (const p of points) {
+        lines.push("10", p.x.toFixed(5), "20", p.y.toFixed(5));
+      }
+      return lines;
+    }
+
+    function generateDxf() {
+      const p = state.params;
+      const R = p.D / 2;
+      const r = p.d_r / 2;
+      const holeRadius = outputHoleRadius(p);
+      const lines = dxfHeader();
+      lines.push(...dxfPolyline("Rotor_1_Profile", state.profile));
+      lines.push(...dxfCircle("Rotor_1_Input_Bearing", 0, 0, p.inputBearingOd / 2 + p.clearance));
+      for (const center of rotorOutputHoleCenters(p, 1)) {
+        lines.push(...dxfCircle("Rotor_1_Output_Clearance_Holes_Nominal_Pin_Axes", center.x, center.y, holeRadius));
+      }
+      lines.push(...dxfPolyline("Rotor_2_Profile", state.profile.map((pt) => ({ x: -pt.x, y: -pt.y }))));
+      lines.push(...dxfCircle("Rotor_2_Input_Bearing", 0, 0, p.inputBearingOd / 2 + p.clearance));
+      for (const center of rotorOutputHoleCenters(p, -1)) {
+        lines.push(...dxfCircle("Rotor_2_Output_Clearance_Holes_Nominal_Pin_Axes", center.x, center.y, holeRadius));
+      }
+      for (let i = 0; i < p.N; i++) {
+        const a = (i / p.N) * TAU;
+        lines.push(...dxfCircle("Outer_Ring_Dowel_Pin_Holes", R * Math.cos(a), R * Math.sin(a), r));
+      }
+      lines.push(...dxfCircle("Outer_Ring_Outer_Profile", 0, 0, R + r + 5));
+      lines.push(...dxfCircle("Outer_Ring_Inner_Profile", 0, 0, R - r - 4));
+      lines.push(...dxfCircle("Input_Cam_Shaft_Bore", 0, 0, p.inputShaftDiameter / 2));
+      lines.push(...dxfCircle("Input_Cam_Bearing_Lobe_A", p.e, 0, p.inputBearingOd / 2));
+      lines.push(...dxfCircle("Input_Cam_Bearing_Lobe_B", -p.e, 0, p.inputBearingOd / 2));
+      lines.push(...dxfCircle("Output_Flange_Profile", 0, 0, OUTPUT_FLANGE_RADIUS));
+      for (let i = 0; i < OUTPUT_PIN_COUNT; i++) {
+        const a = (i / OUTPUT_PIN_COUNT) * TAU;
+        lines.push(...dxfCircle("Output_Flange_Output_Rollers_d_l", (p.d_p / 2) * Math.cos(a), (p.d_p / 2) * Math.sin(a), p.d_l / 2));
+        lines.push(...dxfCircle("Output_Flange_Pin_Bores", (p.d_p / 2) * Math.cos(a), (p.d_p / 2) * Math.sin(a), OUTPUT_PIN_ID / 2));
+      }
+      lines.push(...dxfFooter());
+      return lines.join("\n");
+    }
+
+    function stlVector(x, y, z) {
+      return { x, y, z };
+    }
+
+    function stlNormal(a, b, c) {
+      const ux = b.x - a.x;
+      const uy = b.y - a.y;
+      const uz = b.z - a.z;
+      const vx = c.x - a.x;
+      const vy = c.y - a.y;
+      const vz = c.z - a.z;
+      const nx = uy * vz - uz * vy;
+      const ny = uz * vx - ux * vz;
+      const nz = ux * vy - uy * vx;
+      const length = Math.hypot(nx, ny, nz) || 1;
+      return { x: nx / length, y: ny / length, z: nz / length };
+    }
+
+    function stlFacet(a, b, c) {
+      const n = stlNormal(a, b, c);
+      return [
+        `  facet normal ${n.x.toExponential(7)} ${n.y.toExponential(7)} ${n.z.toExponential(7)}`,
+        "    outer loop",
+        `      vertex ${a.x.toFixed(6)} ${a.y.toFixed(6)} ${a.z.toFixed(6)}`,
+        `      vertex ${b.x.toFixed(6)} ${b.y.toFixed(6)} ${b.z.toFixed(6)}`,
+        `      vertex ${c.x.toFixed(6)} ${c.y.toFixed(6)} ${c.z.toFixed(6)}`,
+        "    endloop",
+        "  endfacet"
+      ].join("\n");
+    }
+
+    function transformM4Point(matrix, x, y, z) {
+      return {
+        x: matrix[0] * x + matrix[4] * y + matrix[8] * z + matrix[12],
+        y: matrix[1] * x + matrix[5] * y + matrix[9] * z + matrix[13],
+        z: matrix[2] * x + matrix[6] * y + matrix[10] * z + matrix[14]
+      };
+    }
+
+    function addNativeMeshStlFacets(facets, componentName, mesh, matrix) {
+      const vertices = mesh.vertices;
+      for (let i = 0; i < vertices.length; i += 21) {
+        const a = transformM4Point(matrix, vertices[i], vertices[i + 1], vertices[i + 2]);
+        const b = transformM4Point(matrix, vertices[i + 7], vertices[i + 8], vertices[i + 9]);
+        const c = transformM4Point(matrix, vertices[i + 14], vertices[i + 15], vertices[i + 16]);
+        facets.push(stlFacet(a, b, c));
+      }
+    }
+
+    function generateNativeStlAssembly() {
+      if (!threeState.native) return "";
+      const facets = ["solid cycloidal_drive_assembly_native"];
+      for (const component of threeState.native.components) {
+        if (["verificationPinSet", "clearanceEnvelope", "interferenceLayer"].includes(component.name)) continue;
+        const matrix = nativeModelMatrix(component.name);
+        for (const mesh of component.meshes) {
+          addNativeMeshStlFacets(facets, component.name, mesh, matrix);
+        }
+      }
+      facets.push("endsolid cycloidal_drive_assembly_native");
+      return facets.join("\n");
+    }
+
+    function generateThreeStlAssembly() {
+      const THREE = threeState.THREE;
+      if (!THREE || !threeState.root) return "";
+      updateThreeKinematics();
+      threeState.root.updateMatrixWorld(true);
+      const facets = ["solid cycloidal_drive_assembly_threejs"];
+      const vertex = new THREE.Vector3();
+      threeState.root.traverse((object) => {
+        if (!object.isMesh || !object.geometry || !object.geometry.attributes.position) return;
+        const parentName = object.parent?.name || object.name || "";
+        if (["verificationPinSet", "Dynamic Pin Clearance Envelope", "Interference Highlight Layer"].includes(parentName)) return;
+        const geometry = object.geometry;
+        const position = geometry.attributes.position;
+        const index = geometry.index;
+        const readVertex = (i) => {
+          vertex.fromBufferAttribute(position, i);
+          vertex.applyMatrix4(object.matrixWorld);
+          return stlVector(vertex.x, vertex.y, vertex.z);
+        };
+        if (index) {
+          for (let i = 0; i < index.count; i += 3) {
+            facets.push(stlFacet(readVertex(index.getX(i)), readVertex(index.getX(i + 1)), readVertex(index.getX(i + 2))));
+          }
+        } else {
+          for (let i = 0; i < position.count; i += 3) {
+            facets.push(stlFacet(readVertex(i), readVertex(i + 1), readVertex(i + 2)));
+          }
+        }
+      });
+      facets.push("endsolid cycloidal_drive_assembly_threejs");
+      return facets.join("\n");
+    }
+
+    function generateStlAssembly() {
+      const stl = threeState.mode === "three" ? generateThreeStlAssembly() : generateNativeStlAssembly();
+      if (stl) return stl;
+      return "solid cycloidal_drive_assembly\nendsolid cycloidal_drive_assembly";
+    }
+
+    function createShapeFromProfile(THREE, points, holes) {
+      const shape = new THREE.Shape();
+      points.forEach((p, index) => {
+        if (index === 0) shape.moveTo(p.x, p.y);
+        else shape.lineTo(p.x, p.y);
+      });
+      shape.closePath();
+      for (const hole of holes) {
+        const path = new THREE.Path();
+        path.absarc(hole.x, hole.y, hole.r, 0, TAU, true);
+        shape.holes.push(path);
+      }
+      return shape;
+    }
+
+    function makeExtrusion(THREE, shape, depth, material) {
+      const geometry = new THREE.ExtrudeGeometry(shape, {
+        depth,
+        bevelEnabled: false,
+        curveSegments: 32,
+        steps: 1
+      });
+      geometry.translate(0, 0, -depth / 2);
+      return new THREE.Mesh(geometry, material);
+    }
+
+    function makeCylinderZ(THREE, radius, depth, material, segments = 64) {
+      const geometry = new THREE.CylinderGeometry(radius, radius, depth, segments);
+      geometry.rotateX(Math.PI / 2);
+      return new THREE.Mesh(geometry, material);
+    }
+
+    function makeBearingVisualZ(THREE, outerRadius, boreRadius, width, outerMaterial, boreMaterial, segments = 64) {
+      const group = new THREE.Group();
+      const outer = makeCylinderZ(THREE, outerRadius, width, outerMaterial, segments);
+      const bore = makeCylinderZ(THREE, boreRadius, width + 0.2, boreMaterial, segments);
+      group.add(outer, bore);
+      const grooveTube = Math.min(Math.max(outerRadius * 0.04, 0.08), 0.32);
+      const grooveInset = Math.min(width * 0.28, Math.max(0.35, grooveTube * 2.5));
+      const grooveRadius = Math.max(boreRadius + grooveTube * 2, outerRadius - grooveTube * 0.8);
+      for (const z of [-width / 2 + grooveInset, width / 2 - grooveInset]) {
+        const groove = new THREE.Mesh(
+          new THREE.TorusGeometry(grooveRadius, grooveTube, 8, Math.max(24, Math.floor(segments * 0.75))),
+          boreMaterial
+        );
+        groove.position.z = z;
+        group.add(groove);
+      }
+      return group;
+    }
+
+    function makeOutputRollerAssemblyZ(THREE, params, length, materials) {
+      const group = new THREE.Group();
+      const postRadius = Math.max(0.8, OUTPUT_PIN_ID / 2);
+      group.add(makeCylinderZ(THREE, postRadius, length + 0.8, materials.pin, 32));
+      const bearingWidth = Math.min(Math.max(params.outputBearingWidth, 1.5), length);
+      const bearingGap = 0.35;
+      const count = Math.max(1, Math.min(4, Math.floor((length + bearingGap) / (bearingWidth + bearingGap))));
+      const totalBearingHeight = count * bearingWidth + (count - 1) * bearingGap;
+      const startZ = -totalBearingHeight / 2 + bearingWidth / 2;
+      for (let i = 0; i < count; i++) {
+        const bearing = makeBearingVisualZ(THREE, params.d_l / 2, OUTPUT_PIN_ID / 2, bearingWidth, materials.pin, materials.bore, 48);
+        bearing.position.z = startZ + i * (bearingWidth + bearingGap);
+        group.add(bearing);
+      }
+      return group;
+    }
+
+    function clearObject(object) {
+      if (!object) return;
+      while (object.children.length) {
+        const child = object.children.pop();
+        clearObject(child);
+        if (child.geometry) child.geometry.dispose();
+        if (child.material) {
+          if (Array.isArray(child.material)) child.material.forEach((m) => m.dispose());
+          else child.material.dispose();
+        }
+      }
+    }
+
+    function rebuildThreeAssembly() {
+      if (!threeState.ready || threeState.mode !== "three") return;
+      const THREE = threeState.THREE;
+      const p = state.params;
+      const R = p.D / 2;
+      const r = p.d_r / 2;
+      const rollerLength = outputRollerStackLength(p);
+      const rollerCenterZ = outputRollerLocalCenterZ(p);
+      const housingRollerLength = outerHousingRollerLength(p);
+      clearObject(threeState.root);
+
+      const materials = {
+        housing: new THREE.MeshStandardMaterial({ color: 0x202b3b, metalness: 0.8, roughness: 0.3 }),
+        recess: new THREE.MeshStandardMaterial({ color: 0x0a0f16, metalness: 0.45, roughness: 0.36 }),
+        pin: new THREE.MeshStandardMaterial({ color: 0xd8e6f7, metalness: 0.86, roughness: 0.22 }),
+        rotorA: new THREE.MeshStandardMaterial({ color: 0xf6a03d, metalness: 0.8, roughness: 0.3, transparent: true, opacity: 0.86 }),
+        rotorB: new THREE.MeshStandardMaterial({ color: 0x4db5ff, metalness: 0.8, roughness: 0.3, transparent: true, opacity: 0.74 }),
+        output: new THREE.MeshStandardMaterial({ color: 0x39c6b7, metalness: 0.8, roughness: 0.3, transparent: true, opacity: 0.82 }),
+        dark: new THREE.MeshStandardMaterial({ color: 0x0b1018, metalness: 0.35, roughness: 0.44 }),
+        bore: new THREE.MeshStandardMaterial({ color: 0x071018, metalness: 0.15, roughness: 0.5 }),
+        cam: new THREE.MeshStandardMaterial({ color: 0xffcf66, metalness: 0.8, roughness: 0.3 }),
+        verification: new THREE.MeshStandardMaterial({ color: 0xffffff, metalness: 0.85, roughness: 0.18 }),
+        envelope: new THREE.MeshStandardMaterial({ color: 0x39c6b7, metalness: 0.2, roughness: 0.24, transparent: true, opacity: 0.22, depthWrite: false }),
+        interference: new THREE.MeshStandardMaterial({ color: 0xff1111, emissive: 0xff0000, emissiveIntensity: 1.5, metalness: 0.1, roughness: 0.22, transparent: true, opacity: 0.92 })
+      };
+
+      const ringShape = new THREE.Shape();
+      ringShape.absarc(0, 0, R + r + 5, 0, TAU, false);
+      const inner = new THREE.Path();
+      inner.absarc(0, 0, R - r - 4, 0, TAU, true);
+      ringShape.holes.push(inner);
+      threeState.ring = new THREE.Group();
+      threeState.ring.name = "Outer Ring Housing";
+      threeState.ring.add(makeExtrusion(THREE, ringShape, 12, materials.housing));
+      for (let i = 0; i < p.N; i++) {
+        const a = (i / p.N) * TAU;
+        const x = R * Math.cos(a);
+        const y = R * Math.sin(a);
+        const recess = makeCylinderZ(THREE, r + 0.65, 12.6, materials.recess, 36);
+        recess.position.set(x, y, 0);
+        threeState.ring.add(recess);
+      }
+      threeState.root.add(threeState.ring);
+
+      threeState.ringRollers = new THREE.Group();
+      threeState.ringRollers.name = "Outer Housing Roller Bearings";
+      for (let i = 0; i < p.N; i++) {
+        const a = (i / p.N) * TAU;
+        const bearing = makeBearingVisualZ(THREE, r, Math.max(0.7, r * 0.38), housingRollerLength, materials.pin, materials.bore, 48);
+        bearing.position.set(R * Math.cos(a), R * Math.sin(a), 0);
+        threeState.ringRollers.add(bearing);
+      }
+      threeState.root.add(threeState.ringRollers);
+
+      const holeRadius = outputHoleRadius(p);
+      const rotorHolesA = [
+        { x: 0, y: 0, r: p.inputBearingOd / 2 + p.clearance },
+        ...rotorOutputHoleCenters(p, 1).map((center) => ({ ...center, r: holeRadius }))
+      ];
+      const rotorHolesB = [
+        { x: 0, y: 0, r: p.inputBearingOd / 2 + p.clearance },
+        ...rotorOutputHoleCenters(p, -1).map((center) => ({ ...center, r: holeRadius }))
+      ];
+      const rotorShapeA = createShapeFromProfile(THREE, state.profile, rotorHolesA);
+      const rotorShapeB = createShapeFromProfile(THREE, state.profile, rotorHolesB);
+      threeState.rotorA = new THREE.Group();
+      threeState.rotorA.name = "Cycloidal Rotor 1";
+      threeState.rotorA.add(makeExtrusion(THREE, rotorShapeA, ROTOR_THICKNESS, materials.rotorA));
+      threeState.root.add(threeState.rotorA);
+
+      threeState.rotorB = new THREE.Group();
+      threeState.rotorB.name = "Cycloidal Rotor 2";
+      const rotorBMesh = makeExtrusion(THREE, rotorShapeB, ROTOR_THICKNESS, materials.rotorB);
+      threeState.rotorB.add(rotorBMesh);
+      threeState.root.add(threeState.rotorB);
+
+      const outputShape = new THREE.Shape();
+      outputShape.absarc(0, 0, OUTPUT_FLANGE_RADIUS, 0, TAU, false);
+      const outputCenter = new THREE.Path();
+      outputCenter.absarc(0, 0, p.inputShaftDiameter / 2, 0, TAU, true);
+      outputShape.holes.push(outputCenter);
+      threeState.output = new THREE.Group();
+      threeState.output.name = "Output Flange";
+      for (let i = 0; i < OUTPUT_PIN_COUNT; i++) {
+        const a = (i / OUTPUT_PIN_COUNT) * TAU;
+        const bearing = makeOutputRollerAssemblyZ(THREE, p, rollerLength, materials);
+        bearing.position.set((p.d_p / 2) * Math.cos(a), (p.d_p / 2) * Math.sin(a), rollerCenterZ);
+        threeState.output.add(bearing);
+      }
+      threeState.root.add(threeState.output);
+
+      threeState.input = new THREE.Group();
+      threeState.input.name = "Input Eccentric Shaft";
+      const shaftLength = Math.max(30, p.inputBearingWidth * 2 + ROTOR_THICKNESS * 2 + p.outputBearingWidth + 8);
+      const shaft = makeCylinderZ(THREE, p.inputShaftDiameter / 2, shaftLength, materials.cam, 48);
+      const shoulderRadius = Math.min(p.inputBearingOd / 2 - 0.7, p.inputShaftDiameter / 2 + 2.6);
+      const shoulder = makeCylinderZ(THREE, Math.max(p.inputShaftDiameter / 2, shoulderRadius), p.inputBearingWidth * 2 + 1.1, materials.cam, 48);
+      threeState.input.add(shaft, shoulder);
+
+      // Contrast rotation indicator block (keyway alignment notch) on input shaft face [2]
+      const indGeom = new THREE.BoxGeometry(p.inputShaftDiameter * 0.4, p.inputShaftDiameter * 0.1, 0.6);
+      indGeom.translate(p.inputShaftDiameter * 0.22, 0, shaftLength / 2 + 0.1);
+      const indMesh = new THREE.Mesh(indGeom, new THREE.MeshStandardMaterial({ color: 0xffb84d, metalness: 0.8, roughness: 0.2 }));
+      threeState.input.add(indMesh);
+
+      const camOffsetZ = p.inputBearingWidth / 2 + 0.35;
+      const camA = makeBearingVisualZ(THREE, p.inputBearingOd / 2, p.inputShaftDiameter / 2, p.inputBearingWidth, materials.cam, materials.bore, 64);
+      camA.position.set(p.e, 0, -camOffsetZ);
+      const camB = makeBearingVisualZ(THREE, p.inputBearingOd / 2, p.inputShaftDiameter / 2, p.inputBearingWidth, materials.cam, materials.bore, 64);
+      camB.position.set(-p.e, 0, camOffsetZ);
+      threeState.input.add(camA, camB);
+      threeState.root.add(threeState.input);
+
+      threeState.verificationPinSet = new THREE.Group();
+      threeState.verificationPinSet.name = "verificationPinSet";
+      for (const center of outputPinCenters()) {
+        const pin = makeCylinderZ(THREE, p.d_l / 2, rollerLength, materials.verification, 48);
+        pin.position.set(center.x, center.y, rollerCenterZ);
+        threeState.verificationPinSet.add(pin);
+      }
+      threeState.root.add(threeState.verificationPinSet);
+
+      threeState.clearanceEnvelope = new THREE.Group();
+      threeState.clearanceEnvelope.name = "Dynamic Pin Clearance Envelope";
+      for (const center of outputPinCenters()) {
+        const envelope = makeCylinderZ(THREE, pinEnvelopeRadius(p), rollerLength, materials.envelope, 64);
+        envelope.position.set(center.x, center.y, rollerCenterZ);
+        threeState.clearanceEnvelope.add(envelope);
+      }
+      threeState.root.add(threeState.clearanceEnvelope);
+
+      threeState.interferenceLayer = new THREE.Group();
+      threeState.interferenceLayer.name = "Interference Highlight Layer";
+      for (const center of outputPinCenters()) {
+        const marker = makeCylinderZ(THREE, p.d_l / 2 + 0.7, rollerLength, materials.interference, 48);
+        marker.position.set(center.x, center.y, rollerCenterZ);
+        marker.visible = false;
+        threeState.interferenceLayer.add(marker);
+      }
+      threeState.root.add(threeState.interferenceLayer);
+
+      positionThreeLayers();
+    }
+
+    function positionThreeLayers() {
+      if (!threeState.ready || !threeState.rotorA) return;
+      const p = state.params;
+      const z = p.explosion;
+      threeState.ring.position.z = RING_LAYER_FACTOR * z;
+      if (threeState.ringRollers) threeState.ringRollers.position.z = 0;
+      threeState.rotorA.position.z = -ROTOR_LAYER_FACTOR * z;
+      threeState.rotorB.position.z = ROTOR_LAYER_FACTOR * z;
+      threeState.output.position.z = OUTPUT_LAYER_FACTOR * z;
+      if (threeState.verificationPinSet) threeState.verificationPinSet.position.z = OUTPUT_LAYER_FACTOR * z;
+      if (threeState.clearanceEnvelope) threeState.clearanceEnvelope.position.z = OUTPUT_LAYER_FACTOR * z;
+      if (threeState.interferenceLayer) threeState.interferenceLayer.position.z = OUTPUT_LAYER_FACTOR * z;
+      threeState.input.position.z = 0;
+    }
+
+    function updateThreeKinematics() {
+      if (!threeState.ready || !threeState.rotorA) return;
+      const p = state.params;
+      const outputAngle = -state.alpha / p.i;
+      threeState.input.rotation.z = state.alpha;
+      if (threeState.ringRollers) threeState.ringRollers.rotation.z = 0;
+      threeState.rotorA.position.x = p.e * Math.cos(state.alpha);
+      threeState.rotorA.position.y = p.e * Math.sin(state.alpha);
+      threeState.rotorA.rotation.z = outputAngle;
+      threeState.rotorB.position.x = p.e * Math.cos(state.alpha + Math.PI);
+      threeState.rotorB.position.y = p.e * Math.sin(state.alpha + Math.PI);
+      threeState.rotorB.rotation.z = outputAngle + Math.PI;
+      threeState.output.rotation.z = outputAngle;
+      if (threeState.verificationPinSet) threeState.verificationPinSet.rotation.z = outputAngle;
+      if (threeState.clearanceEnvelope) threeState.clearanceEnvelope.rotation.z = outputAngle;
+      if (threeState.interferenceLayer) threeState.interferenceLayer.rotation.z = outputAngle;
+      updateThreeVerificationVisuals();
+    }
+
+    function updateThreeVerificationVisuals() {
+      if (threeState.mode !== "three") return;
+      const result = evaluateInterference();
+      const showEnvelope = document.getElementById("showEnvelope").checked;
+      if (threeState.clearanceEnvelope) threeState.clearanceEnvelope.visible = showEnvelope;
+      if (!threeState.interferenceLayer) return;
+      const flash = result.active && Math.sin(performance.now() * 0.018) > -0.25;
+      for (const marker of threeState.interferenceLayer.children) marker.visible = false;
+      if (flash) {
+        const activePins = new Set(result.hits.map((hit) => hit.pinIndex));
+        for (const pinIndex of activePins) {
+          const marker = threeState.interferenceLayer.children[pinIndex];
+          if (marker) marker.visible = true;
+        }
+      }
+    }
+
+    function compileNativeShader(gl, type, source) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, source);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        throw new Error(gl.getShaderInfoLog(shader) || "WebGL shader compilation failed");
+      }
+      return shader;
+    }
+
+    function createNativeProgram(gl) {
+      const vertex = compileNativeShader(gl, gl.VERTEX_SHADER, `
+        attribute vec3 a_position;
+        attribute vec4 a_color;
+        uniform mat4 u_matrix;
+        varying vec4 v_color;
+        void main() {
+          gl_Position = u_matrix * vec4(a_position, 1.0);
+          v_color = a_color;
+        }
+      `);
+      const fragment = compileNativeShader(gl, gl.FRAGMENT_SHADER, `
+        precision mediump float;
+        varying vec4 v_color;
+        void main() {
+          gl_FragColor = v_color;
+        }
+      `);
+      const program = gl.createProgram();
+      gl.attachShader(program, vertex);
+      gl.attachShader(program, fragment);
+      gl.linkProgram(program);
+      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+        throw new Error(gl.getProgramInfoLog(program) || "WebGL program link failed");
+      }
+      return {
+        program,
+        position: gl.getAttribLocation(program, "a_position"),
+        color: gl.getAttribLocation(program, "a_color"),
+        matrix: gl.getUniformLocation(program, "u_matrix")
+      };
+    }
+
+    function nativeColor(hex, alpha = 1, shade = 1) {
+      return [
+        Math.min(((hex >> 16) & 255) / 255 * shade, 1),
+        Math.min(((hex >> 8) & 255) / 255 * shade, 1),
+        Math.min((hex & 255) / 255 * shade, 1),
+        alpha
+      ];
+    }
+
+    function pushNativeVertex(vertices, x, y, z, color) {
+      vertices.push(x, y, z, color[0], color[1], color[2], color[3]);
+    }
+
+    function pushNativeTriangle(vertices, a, b, c, color) {
+      pushNativeVertex(vertices, a.x, a.y, a.z, color);
+      pushNativeVertex(vertices, b.x, b.y, b.z, color);
+      pushNativeVertex(vertices, c.x, c.y, c.z, color);
+    }
+
+    function circlePoints(radius, count = 72, cx = 0, cy = 0) {
+      return Array.from({ length: count }, (_, i) => {
+        const a = (i / count) * TAU;
+        return { x: cx + radius * Math.cos(a), y: cy + radius * Math.sin(a) };
+      });
+    }
+
+    function createNativePrism(points, depth, colorHex, alpha = 1) {
+      const vertices = [];
+      const top = depth / 2;
+      const bottom = -depth / 2;
+      const front = nativeColor(colorHex, alpha, 1);
+      const back = nativeColor(colorHex, alpha, 0.62);
+      const side = nativeColor(colorHex, alpha, 0.78);
+      const center = polygonCentroid(points);
+      const cTop = { x: center.x, y: center.y, z: top };
+      const cBottom = { x: center.x, y: center.y, z: bottom };
+      for (let i = 0; i < points.length; i++) {
+        const p0 = points[i];
+        const p1 = points[(i + 1) % points.length];
+        pushNativeTriangle(vertices, cTop, { x: p0.x, y: p0.y, z: top }, { x: p1.x, y: p1.y, z: top }, front);
+        pushNativeTriangle(vertices, cBottom, { x: p1.x, y: p1.y, z: bottom }, { x: p0.x, y: p0.y, z: bottom }, back);
+        pushNativeTriangle(vertices, { x: p0.x, y: p0.y, z: bottom }, { x: p0.x, y: p0.y, z: top }, { x: p1.x, y: p1.y, z: top }, side);
+        pushNativeTriangle(vertices, { x: p0.x, y: p0.y, z: bottom }, { x: p1.x, y: p1.y, z: top }, { x: p1.x, y: p1.y, z: bottom }, side);
+      }
+      return vertices;
+    }
+
+    function offsetNativeVerticesZ(vertices, zOffset) {
+      const shifted = vertices.slice();
+      for (let i = 2; i < shifted.length; i += 7) shifted[i] += zOffset;
+      return shifted;
+    }
+
+    function createNativeAnnulus(outerRadius, innerRadius, depth, colorHex, alpha = 1, segments = 96) {
+      const vertices = [];
+      const top = depth / 2;
+      const bottom = -depth / 2;
+      const front = nativeColor(colorHex, alpha, 1);
+      const back = nativeColor(colorHex, alpha, 0.58);
+      const side = nativeColor(colorHex, alpha, 0.74);
+      for (let i = 0; i < segments; i++) {
+        const a0 = (i / segments) * TAU;
+        const a1 = ((i + 1) / segments) * TAU;
+        const o0t = { x: outerRadius * Math.cos(a0), y: outerRadius * Math.sin(a0), z: top };
+        const o1t = { x: outerRadius * Math.cos(a1), y: outerRadius * Math.sin(a1), z: top };
+        const i0t = { x: innerRadius * Math.cos(a0), y: innerRadius * Math.sin(a0), z: top };
+        const i1t = { x: innerRadius * Math.cos(a1), y: innerRadius * Math.sin(a1), z: top };
+        const o0b = { ...o0t, z: bottom };
+        const o1b = { ...o1t, z: bottom };
+        const i0b = { ...i0t, z: bottom };
+        const i1b = { ...i1t, z: bottom };
+        pushNativeTriangle(vertices, i0t, o0t, o1t, front);
+        pushNativeTriangle(vertices, i0t, o1t, i1t, front);
+        pushNativeTriangle(vertices, i0b, o1b, o0b, back);
+        pushNativeTriangle(vertices, i0b, i1b, o1b, back);
+        pushNativeTriangle(vertices, o0b, o1b, o1t, side);
+        pushNativeTriangle(vertices, o0b, o1t, o0t, side);
+        pushNativeTriangle(vertices, i0b, i0t, i1t, side);
+        pushNativeTriangle(vertices, i0b, i1t, i1b, side);
+      }
+      return vertices;
+    }
+
+    function makeNativeBuffer(gl, vertices) {
+      const buffer = gl.createBuffer();
+      gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(vertices), gl.STATIC_DRAW);
+      return { buffer, count: vertices.length / 7, vertices };
+    }
+
+    function m4Identity() {
+      return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    }
+
+    function m4Multiply(a, b) {
+      const out = new Array(16);
+      for (let row = 0; row < 4; row++) {
+        for (let col = 0; col < 4; col++) {
+          out[col * 4 + row] =
+            a[0 * 4 + row] * b[col * 4 + 0] +
+            a[1 * 4 + row] * b[col * 4 + 1] +
+            a[2 * 4 + row] * b[col * 4 + 2] +
+            a[3 * 4 + row] * b[col * 4 + 3];
+        }
+      }
+      return out;
+    }
+
+    function m4Translate(x, y, z) {
+      return [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, x, y, z, 1];
+    }
+
+    function m4RotateX(a) {
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      return [1, 0, 0, 0, 0, c, s, 0, 0, -s, c, 0, 0, 0, 0, 1];
+    }
+
+    function m4RotateY(a) {
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      return [c, 0, -s, 0, 0, 1, 0, 0, s, 0, c, 0, 0, 0, 0, 1];
+    }
+
+    function m4RotateZ(a) {
+      const c = Math.cos(a);
+      const s = Math.sin(a);
+      return [c, s, 0, 0, -s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
+    }
+
+    function m4Perspective(fov, aspect, near, far) {
+      const f = 1 / Math.tan(fov / 2);
+      const rangeInv = 1 / (near - far);
+      return [
+        f / aspect, 0, 0, 0,
+        0, f, 0, 0,
+        0, 0, (near + far) * rangeInv, -1,
+        0, 0, near * far * rangeInv * 2, 0
+      ];
+    }
+
+    function nativeModelMatrix(groupName) {
+      const p = state.params;
+      const outputAngle = -state.alpha / p.i;
+      const z = p.explosion;
+      let x = 0;
+      let y = 0;
+      let layerZ = 0;
+      let rotation = 0;
+      if (groupName === "ring") layerZ = RING_LAYER_FACTOR * z;
+      if (groupName === "ringRollers") layerZ = 0;
+      if (groupName === "rotorA") {
+        layerZ = -ROTOR_LAYER_FACTOR * z;
+        x = p.e * Math.cos(state.alpha);
+        y = p.e * Math.sin(state.alpha);
+        rotation = outputAngle;
+      }
+      if (groupName === "rotorB") {
+        layerZ = ROTOR_LAYER_FACTOR * z;
+        x = p.e * Math.cos(state.alpha + Math.PI);
+        y = p.e * Math.sin(state.alpha + Math.PI);
+        rotation = outputAngle + Math.PI;
+      }
+      if (groupName === "output" || groupName === "verificationPinSet" || groupName === "clearanceEnvelope" || groupName === "interferenceLayer") {
+        layerZ = OUTPUT_LAYER_FACTOR * z;
+        rotation = outputAngle;
+      }
+      if (groupName === "input") rotation = state.alpha;
+      return m4Multiply(m4Translate(x, y, layerZ), m4RotateZ(rotation));
+    }
+
+    function rebuildNativeAssembly() {
+      const native = threeState.native;
+      if (!native) return;
+      const gl = native.gl;
+      for (const component of native.components) {
+        for (const mesh of component.meshes) gl.deleteBuffer(mesh.buffer);
+      }
+      const p = state.params;
+      const R = p.D / 2;
+      const r = p.d_r / 2;
+      const rollerLength = outputRollerStackLength(p);
+      const rollerCenterZ = outputRollerLocalCenterZ(p);
+      const housingRollerLength = outerHousingRollerLength(p);
+      const components = [];
+      const ringMeshes = [
+        makeNativeBuffer(gl, createNativeAnnulus(R + r + 5, Math.max(2, R - r - 4), 12, 0x202b3b, 1))
+      ];
+      for (let i = 0; i < p.N; i++) {
+        const a = (i / p.N) * TAU;
+        const x = R * Math.cos(a);
+        const y = R * Math.sin(a);
+        ringMeshes.push(makeNativeBuffer(gl, createNativePrism(circlePoints(r + 0.65, 32, x, y), 12.6, 0x0a0f16, 1)));
+      }
+      components.push({ name: "ring", meshes: ringMeshes });
+
+      const ringRollerMeshes = [];
+      for (let i = 0; i < p.N; i++) {
+        const a = (i / p.N) * TAU;
+        const x = R * Math.cos(a);
+        const y = R * Math.sin(a);
+        ringRollerMeshes.push(makeNativeBuffer(gl, createNativePrism(circlePoints(r, 36, x, y), housingRollerLength, 0xd8e6f7, 1)));
+        ringRollerMeshes.push(makeNativeBuffer(gl, createNativePrism(circlePoints(Math.max(0.7, r * 0.38), 24, x, y), housingRollerLength + 0.2, 0x071018, 0.96)));
+      }
+      components.push({ name: "ringRollers", meshes: ringRollerMeshes });
+
+      const rotorHoleColor = 0x0b1018;
+      const holeRadius = outputHoleRadius(p);
+      function rotorMeshes(colorHex, alpha, phaseSign) {
+        const meshes = [makeNativeBuffer(gl, createNativePrism(state.profile, ROTOR_THICKNESS, colorHex, alpha))];
+        meshes.push(makeNativeBuffer(gl, createNativePrism(circlePoints(p.inputBearingOd / 2 + p.clearance, 48), ROTOR_THICKNESS + 0.15, rotorHoleColor, 0.96)));
+        for (const center of rotorOutputHoleCenters(p, phaseSign)) {
+          meshes.push(makeNativeBuffer(gl, createNativePrism(circlePoints(holeRadius, 36, center.x, center.y), ROTOR_THICKNESS + 0.18, rotorHoleColor, 0.78)));
+        }
+        return meshes;
+      }
+      components.push({ name: "rotorA", meshes: rotorMeshes(0xf6a03d, 0.82, 1) });
+      components.push({ name: "rotorB", meshes: rotorMeshes(0x4db5ff, 0.66, -1) });
+
+      const outputMeshes = [];
+      for (let i = 0; i < OUTPUT_PIN_COUNT; i++) {
+        const a = (i / OUTPUT_PIN_COUNT) * TAU;
+        outputMeshes.push(makeNativeBuffer(gl, offsetNativeVerticesZ(createNativePrism(circlePoints(p.d_l / 2, 36, (p.d_p / 2) * Math.cos(a), (p.d_p / 2) * Math.sin(a)), rollerLength, 0xd8e6f7, 1), rollerCenterZ)));
+      }
+      components.push({ name: "output", meshes: outputMeshes });
+
+      const verificationMeshes = outputPinCenters().map((center) =>
+        makeNativeBuffer(gl, offsetNativeVerticesZ(createNativePrism(circlePoints(p.d_l / 2, 42, center.x, center.y), rollerLength, 0xffffff, 1), rollerCenterZ))
+      );
+      components.push({ name: "verificationPinSet", meshes: verificationMeshes });
+
+      const envelopeMeshes = outputPinCenters().map((center) =>
+        makeNativeBuffer(gl, offsetNativeVerticesZ(createNativePrism(circlePoints(pinEnvelopeRadius(p), 56, center.x, center.y), rollerLength, 0x39c6b7, 0.18), rollerCenterZ))
+      );
+      components.push({ name: "clearanceEnvelope", meshes: envelopeMeshes });
+
+      const interferenceMeshes = outputPinCenters().map((center) =>
+        makeNativeBuffer(gl, offsetNativeVerticesZ(createNativePrism(circlePoints(p.d_l / 2 + 0.7, 42, center.x, center.y), rollerLength, 0xff1111, 0.9), rollerCenterZ))
+      );
+      components.push({ name: "interferenceLayer", meshes: interferenceMeshes });
+
+      const shaftLength = Math.max(30, p.inputBearingWidth * 2 + ROTOR_THICKNESS * 2 + p.outputBearingWidth + 8);
+      const shoulderRadius = Math.min(p.inputBearingOd / 2 - 0.7, p.inputShaftDiameter / 2 + 2.6);
+      const camOffsetZ = p.inputBearingWidth / 2 + 0.35;
+      const inputMeshes = [
+        makeNativeBuffer(gl, createNativePrism(circlePoints(p.inputShaftDiameter / 2, 48), shaftLength, 0xffcf66, 1)),
+        makeNativeBuffer(gl, createNativePrism(circlePoints(Math.max(p.inputShaftDiameter / 2, shoulderRadius), 48), p.inputBearingWidth * 2 + 1.1, 0xffcf66, 0.92)),
+        makeNativeBuffer(gl, offsetNativeVerticesZ(createNativePrism(circlePoints(p.inputBearingOd / 2, 48, p.e, 0), p.inputBearingWidth, 0xffcf66, 0.82), -camOffsetZ)),
+        makeNativeBuffer(gl, offsetNativeVerticesZ(createNativePrism(circlePoints(p.inputBearingOd / 2, 48, -p.e, 0), p.inputBearingWidth, 0xffcf66, 0.82), camOffsetZ))
+      ];
+
+      // Contrast WebGL rotation indicator [2]
+      const indPoints = [
+        { x: 0, y: -0.5 },
+        { x: p.inputShaftDiameter * 0.45, y: -0.5 },
+        { x: p.inputShaftDiameter * 0.45, y: 0.5 },
+        { x: 0, y: 0.5 }
+      ];
+      inputMeshes.push(makeNativeBuffer(gl, offsetNativeVerticesZ(createNativePrism(indPoints, 0.6, 0xffb84d, 1), shaftLength / 2 + 0.1)));
+
+      components.push({ name: "input", meshes: inputMeshes });
+      native.components = components;
+    }
+
+    function initNativeWebGLViewer(loadError) {
+      const gl = threeCanvas.getContext("webgl", { antialias: true, alpha: false });
+      if (!gl || typeof gl.createShader !== "function") {
+        threeFallback.textContent = "WebGL is unavailable in this browser. The 2D generator and CAD exports are still available.";
+        threeFallback.classList.add("visible");
+        return;
+      }
+      const programInfo = createNativeProgram(gl);
+      threeState.mode = "native";
+      threeState.ready = true;
+      threeState.native = {
+        gl,
+        programInfo,
+        components: [],
+        yaw: -0.74,
+        pitch: 0.78,
+        distance: 138,
+        dragging: false,
+        lastX: 0,
+        lastY: 0
+      };
+      threeCanvas.addEventListener("pointerdown", (event) => {
+        const native = threeState.native;
+        native.dragging = true;
+        native.lastX = event.clientX;
+        native.lastY = event.clientY;
+        threeCanvas.setPointerCapture(event.pointerId);
+      });
+      threeCanvas.addEventListener("pointermove", (event) => {
+        const native = threeState.native;
+        if (!native.dragging) return;
+        const dx = event.clientX - native.lastX;
+        const dy = event.clientY - native.lastY;
+        native.lastX = event.clientX;
+        native.lastY = event.clientY;
+        native.yaw += dx * 0.008;
+        native.pitch += dy * 0.006;
+      });
+      threeCanvas.addEventListener("pointerup", (event) => {
+        const native = threeState.native;
+        native.dragging = false;
+        if (threeCanvas.hasPointerCapture(event.pointerId)) threeCanvas.releasePointerCapture(event.pointerId);
+      });
+      threeCanvas.addEventListener("wheel", (event) => {
+        event.preventDefault();
+        const native = threeState.native;
+        native.distance = Math.max(82, Math.min(230, native.distance + event.deltaY * 0.12));
+      }, { passive: false });
+      threeFallback.classList.remove("visible");
+      if (loadError) {
+        console.warn("Three.js CDN unavailable; using native WebGL assembly viewer.", loadError);
+      }
+      rebuildNativeAssembly();
+    }
+
+    function renderNativeWebGL() {
+      const native = threeState.native;
+      if (!native) return;
+      resizeCanvasToDisplaySize(threeCanvas);
+      const gl = native.gl;
+      const info = native.programInfo;
+      gl.viewport(0, 0, threeCanvas.width, threeCanvas.height);
+      gl.clearColor(0.043, 0.063, 0.094, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+      gl.enable(gl.DEPTH_TEST);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      gl.useProgram(info.program);
+      gl.enableVertexAttribArray(info.position);
+      gl.enableVertexAttribArray(info.color);
+      const aspect = threeCanvas.width / Math.max(threeCanvas.height, 1);
+      const projection = m4Perspective(42 * Math.PI / 180, aspect, 0.1, 600);
+      let view = m4Translate(0, 0, -native.distance);
+      view = m4Multiply(view, m4RotateX(native.pitch));
+      view = m4Multiply(view, m4RotateZ(native.yaw));
+      const result = evaluateInterference();
+      const showEnvelope = document.getElementById("showEnvelope").checked;
+      const showInterference = result.active && Math.sin(performance.now() * 0.018) > -0.25;
+      for (const component of native.components) {
+        if (component.name === "clearanceEnvelope" && !showEnvelope) continue;
+        if (component.name === "interferenceLayer" && !showInterference) continue;
+        const model = nativeModelMatrix(component.name);
+        const matrix = m4Multiply(projection, m4Multiply(view, model));
+        gl.uniformMatrix4fv(info.matrix, false, new Float32Array(matrix));
+        for (const mesh of component.meshes) {
+          gl.bindBuffer(gl.ARRAY_BUFFER, mesh.buffer);
+          gl.vertexAttribPointer(info.position, 3, gl.FLOAT, false, 28, 0);
+          gl.vertexAttribPointer(info.color, 4, gl.FLOAT, false, 28, 12);
+          gl.drawArrays(gl.TRIANGLES, 0, mesh.count);
+        }
+      }
+    }
+
+    async function initThree() {
+      try {
+        const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+        const controlsModule = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js");
+        threeState.THREE = THREE;
+        threeState.OrbitControls = controlsModule.OrbitControls;
+        threeState.scene = new THREE.Scene();
+        threeState.scene.background = new THREE.Color(0x0b1018);
+        threeState.camera = new THREE.PerspectiveCamera(42, 1, 0.1, 1000);
+        threeState.camera.position.set(78, -96, 76);
+        threeState.renderer = new THREE.WebGLRenderer({ canvas: threeCanvas, antialias: true });
+        threeState.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+        threeState.renderer.outputColorSpace = THREE.SRGBColorSpace;
+        threeState.renderer.toneMapping = THREE.ACESFilmicToneMapping;
+        threeState.renderer.toneMappingExposure = 1.28;
+        threeState.controls = new threeState.OrbitControls(threeState.camera, threeCanvas);
+        threeState.controls.enableDamping = true;
+        threeState.controls.minPolarAngle = 0;
+        threeState.controls.maxPolarAngle = Math.PI;
+        threeState.controls.enablePan = true;
+        threeState.controls.target.set(0, 0, 0);
+        threeState.root = new THREE.Group();
+        threeState.scene.add(threeState.root);
+        threeState.scene.add(new THREE.AmbientLight(0xffffff, 0.82));
+        const hemi = new THREE.HemisphereLight(0xddeeff, 0x182230, 0.68);
+        threeState.scene.add(hemi);
+        const key = new THREE.DirectionalLight(0xffffff, 1.85);
+        key.position.set(52, -72, 92);
+        threeState.scene.add(key);
+        const fill = new THREE.DirectionalLight(0xb7e8ff, 0.72);
+        fill.position.set(-45, -35, 46);
+        threeState.scene.add(fill);
+        const rim = new THREE.DirectionalLight(0x75ddff, 0.95);
+        rim.position.set(-78, 74, 62);
+        threeState.scene.add(rim);
+        const grid = new THREE.GridHelper(104, 26, 0x40516b, 0x263246);
+        grid.rotation.x = Math.PI / 2;
+        grid.position.z = -28;
+        threeState.scene.add(grid);
+        threeState.ready = true;
+        threeState.mode = "three";
+        threeFallback.classList.remove("visible");
+        rebuildThreeAssembly();
+      } catch (error) {
+        initNativeWebGLViewer(error);
+      }
+    }
+
+    function renderThree() {
+      if (!threeState.ready) return;
+      if (threeState.mode === "native") {
+        renderNativeWebGL();
+        return;
+      }
+      const changed = resizeCanvasToDisplaySize(threeCanvas);
+      const rect = threeCanvas.getBoundingClientRect();
+      if (changed || threeState.camera.aspect !== rect.width / Math.max(rect.height, 1)) {
+        threeState.camera.aspect = rect.width / Math.max(rect.height, 1);
+        threeState.camera.updateProjectionMatrix();
+        threeState.renderer.setSize(rect.width, rect.height, false);
+      }
+      updateThreeKinematics();
+      threeState.controls.update();
+      threeState.renderer.render(threeState.scene, threeState.camera);
+    }
+
+    function updateReadout() {
+      const p = state.params;
+      const inputDeg = ((state.alpha * 180 / Math.PI) % 360 + 360) % 360;
+      const outputDeg = (((-state.alpha / p.i) * 180 / Math.PI) % 360 + 360) % 360;
+      const verification = evaluateInterference();
+      const clearanceText = Number.isFinite(verification.minMargin) ? `${verification.minMargin.toFixed(3)} mm` : "n/a";
+      const status = verification.active ? "INTERFERENCE" : "clear";
+    }
+
+    function tick(now) {
+      const dt = Math.min((now - state.lastTime) / 1000, 0.05);
+      state.lastTime = now;
+      if (state.running) {
+        state.alpha += dt * state.params.speed * TAU * 0.18;
+      }
+      draw2D();
+      renderThree();
+      updateReadout();
+      requestAnimationFrame(tick);
+    }
+
+    function handleControlInput() {
+      rebuildGeometry();
+      positionThreeLayers();
+    }
+
+    for (const input of Object.values(controls)) {
+      input.addEventListener("input", handleControlInput);
+    }
+
+    playButton.addEventListener("click", () => {
+      state.running = !state.running;
+      playButton.textContent = state.running ? "Pause Motion" : "Simulate Motion";
+      playButton.classList.toggle("paused", !state.running);
+    });
+
+    resetButton.addEventListener("click", () => {
+      state.alpha = 0;
+      if (threeState.ready && threeState.mode === "three") {
+        threeState.camera.position.set(78, -96, 76);
+        threeState.controls.target.set(0, 0, 0);
+        threeState.controls.update();
+      } else if (threeState.ready && threeState.mode === "native" && threeState.native) {
+        threeState.native.yaw = -0.74;
+        threeState.native.pitch = 0.78;
+        threeState.native.distance = 138;
+      }
+    });
+
+    document.getElementById("downloadSvg").addEventListener("click", () => {
+      downloadTextFile("cycloidal_drive_layers.svg", "image/svg+xml;charset=utf-8", generateSvg());
+    });
+
+    document.getElementById("downloadDxf").addEventListener("click", () => {
+      downloadTextFile("cycloidal_drive_layers.dxf", "application/dxf;charset=utf-8", generateDxf());
+    });
+
+    document.getElementById("downloadStl").addEventListener("click", () => {
+      downloadTextFile("cycloidal_drive_assembly.stl", "model/stl;charset=utf-8", generateStlAssembly());
+    });
+
+    window.addEventListener("resize", () => {
+      draw2D();
+      renderThree();
+    });
+
+    function updateViewerLayout() {
+      const v = state.viewers;
+      
+      open2dButton.classList.toggle('is-open', v.twoD);
+      open3dButton.classList.toggle('is-open', v.threeD);
+
+      viewer2d.style.display = (v.twoD && v.maximized !== '3d') ? '' : 'none';
+      viewer3d.style.display = (v.threeD && v.maximized !== '2d') ? '' : 'none';
+
+      viewerGrid.classList.remove('one-pane', 'max-2d', 'max-3d', 'no-viewers');
+      
+      if (!v.twoD && !v.threeD) {
+        viewerGrid.classList.add('no-viewers');
+      } else if (v.maximized === '2d') {
+        viewerGrid.classList.add('max-2d');
+      } else if (v.maximized === '3d') {
+        viewerGrid.classList.add('max-3d');
+      } else if (!v.twoD || !v.threeD) {
+        viewerGrid.classList.add('one-pane');
+      } else {
+        viewerGrid.style.setProperty('--split', `${v.splitPercent}%`);
+      }
+
+      const max2dBtn = document.querySelector('[data-viewer-target="2d"][data-viewer-action="maximize"]');
+      const max3dBtn = document.querySelector('[data-viewer-target="3d"][data-viewer-action="maximize"]');
+      if (max2dBtn) {
+        max2dBtn.textContent = v.maximized === '2d' ? '[-]' : '[]';
+        max2dBtn.title = v.maximized === '2d' ? 'Restore 2D viewer' : 'Maximize 2D viewer';
+      }
+      if (max3dBtn) {
+        max3dBtn.textContent = v.maximized === '3d' ? '[-]' : '[]';
+        max3dBtn.title = v.maximized === '3d' ? 'Restore 3D viewer' : 'Maximize 3D viewer';
+      }
+    }
+
+    open2dButton.addEventListener('click', () => {
+      state.viewers.maximized = null;
+      state.viewers.twoD = !state.viewers.twoD;
+      updateViewerLayout();
+    });
+
+    open3dButton.addEventListener('click', () => {
+      state.viewers.maximized = null;
+      state.viewers.threeD = !state.viewers.threeD;
+      updateViewerLayout();
+    });
+
+    document.querySelectorAll('[data-viewer-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const action = btn.getAttribute('data-viewer-action');
+        const target = btn.getAttribute('data-viewer-target');
+        
+        if (action === 'close') {
+          if (target === '2d') state.viewers.twoD = false;
+          if (target === '3d') state.viewers.threeD = false;
+          if (state.viewers.maximized === target) state.viewers.maximized = null;
+        } else if (action === 'maximize') {
+          if (state.viewers.maximized === target) {
+            state.viewers.maximized = null;
+          } else {
+            state.viewers.maximized = target;
+            if (target === '2d') state.viewers.twoD = true;
+            if (target === '3d') state.viewers.threeD = true;
+          }
+        }
+        updateViewerLayout();
+      });
+    });
+
+    viewerSplitter.addEventListener('pointerdown', (e) => {
+      if (window.innerWidth <= 1020) return;
+      state.viewers.draggingSplitter = true;
+      viewerSplitter.classList.add('dragging');
+      viewerSplitter.setPointerCapture(e.pointerId);
+      document.body.style.cursor = 'col-resize';
+      e.preventDefault();
+    });
+
+    viewerSplitter.addEventListener('pointermove', (e) => {
+      if (!state.viewers.draggingSplitter) return;
+      const rect = viewerGrid.getBoundingClientRect();
+      const gridWidth = rect.width - 32;
+      let percent = ((e.clientX - rect.left - 16) / gridWidth) * 100;
+      percent = Math.max(15, Math.min(85, percent));
+      state.viewers.splitPercent = percent;
+      viewerGrid.style.setProperty('--split', `${percent}%`);
+    });
+
+    const stopDrag = (e) => {
+      if (!state.viewers.draggingSplitter) return;
+      state.viewers.draggingSplitter = false;
+      viewerSplitter.classList.remove('dragging');
+      viewerSplitter.releasePointerCapture(e.pointerId);
+      document.body.style.cursor = '';
+    };
+    
+    viewerSplitter.addEventListener('pointerup', stopDrag);
+    viewerSplitter.addEventListener('pointercancel', stopDrag);
+
+    updateViewerLayout();
+
+    rebuildGeometry();
+    initThree();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>

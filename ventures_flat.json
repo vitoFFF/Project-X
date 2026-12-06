@@ -46,52 +46,6 @@
     "prompt_filename": "01-ai-opportunity-lead-intelligence.prompt.md"
   },
   {
-    "id": "02",
-    "slug": "02-vertical-lead-demo-factory",
-    "cat": "ai",
-    "category_meta": {
-      "icon": "🤖",
-      "ge": "AI & Automation",
-      "en": "AI & Automation"
-    },
-    "accent_hex": "#38bdf8",
-    "status": "prototype",
-    "status_label": {
-      "ge": "მოქმედი პროტოტიპი",
-      "en": "Working Prototype"
-    },
-    "title": {
-      "ge": "ვერტიკალური დემოების ფაბრიკა — მყისიერი კონვერსიის მანქანა",
-      "en": "Vertical Lead & Demo Factory — Instant Conversion Engine"
-    },
-    "summary": {
-      "ge": "აანალიზებს სამიზნე კომპანიის ციფრულ ნაკვალევს და 60 წამში აგენერირებს მის ბრენდზე მორგებულ მუშა ინტერაქტიულ დემოს.",
-      "en": "Analyzes any prospect’s website across clinics, legal, or hospitality and scaffolds a working custom demo bot and dashboard in 60s."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "კლიენტი ზარამდე ხედავს საკუთარი ბრენდის ცოცხალ AI ბოტს — უარის თქმა ფსიქოლოგიურად რთული ხდება.\nHook: ჩასვი კლიენტის URL და 60 წამში მიიღე მისივე ლოგოთი და სერვისებით მომუშავე AI დემო.\nBuyer: AI სტუდიები / B2B\nTicket: $900–$2.5k/თვე\nMoat: ჰოსტირებული დემო ბმულები\nMechanism: საიტის პარსინგი, სეგმენტაცია, ბრენდირებული აგენტის სქაფოლდინგი და ტელემეტრიის ვიტრინა.\nEdge: ცივი ტექსტური მეილის ნაცვლად კლიენტი პირდაპირ ხედავს მზა პროდუქტს პირველივე შეხებამდე.\nGuardrail: მოქმედი პროტოტიპი — სადემო ბმულები და ვერტიკალური შაბლონები მოწმდება გაშვებამდე.",
-      "en": "Prospects interact with their own live branded AI demo before the first call—turning cold leads into instant ownership.\nHook: Paste a cold prospect’s URL—watch a live interactive AI demo carrying their brand spin up in 60 seconds.\nBuyer: AI Studios / SaaS Teams\nTicket: $900–$2.5k/mo\nMoat: Hosted Prospect Telemetry\nMechanism: Automated footprint extraction, vertical templating, and instant live sandbox provisioning.\nEdge: Replaces generic cold text pitches with a personalized working prototype before any discovery call.\nGuardrail: Working prototype; generated prospect sandboxes are verified prior to outbound distribution."
-    },
-    "tags": [
-      "Lead Enrichment",
-      "n8n",
-      "60s Demo Gen",
-      "Personalization",
-      "WhatsApp / CRM"
-    ],
-    "demo_path": "Demo/AI-Automation/02-vertical-lead-demo-factory.html",
-    "demo_folder": "Demo/AI-Automation",
-    "demo_filename": "02-vertical-lead-demo-factory.html",
-    "demo_exists": true,
-    "demo_size_bytes": 92,
-    "prompt_path": "prompts/02-vertical-lead-demo-factory.prompt.md",
-    "prompt_filename": "02-vertical-lead-demo-factory.prompt.md"
-  },
-  {
     "id": "03",
     "slug": "03-mathematical-ai-research-lab",
     "cat": "science",
@@ -107,12 +61,12 @@
       "en": "Post-RH Core"
     },
     "title": {
-      "ge": "THE 17M→10 COMPRESSOR // პოსტ-RH მათემატიკური კორტექსი",
-      "en": "THE 17M-TO-10 COMPRESSOR // Post-RH Mathematical Cortex"
+      "ge": "THE 17M→10 COMPRESSOR // Lean 4, Smart Contracts & AI-Code ფორმალური აუდიტორი",
+      "en": "THE 17M→10 COMPRESSOR // Formal Code, Smart-Contract & Post-RH Auditor"
     },
     "summary": {
-      "ge": "2026 წლის ოქტომბრის 730-ნაშრომიანი და ნოემბრის 175,187-ფაილიანი Lean 4 RH/GRH გარღვევების შემდეგ მთავარი კედელი სისწორე კი არა, გაგებაა. 4,000-წიგნიანი კორპუსი + დამოკიდებულების გრაფი კუმშავს AI მტკიცებებს კრისტალურ ადამიანურ ინტუიციამდე.",
-      "en": "After Oct 2026's 730-paper dump and Nov 2026's 175,187-file Lean 4 RH/GRH proof, generation is solved—comprehension is broken. Fuses 4,000+ classic math texts with dependency-graph extraction to compress AI bloat into crystal human insight."
+      "ge": "AI-მტკიცებებისა (Lean 4 RH/GRH, DeepMind-ის Cohen–Lenstra ალგებრული სტრუქტურები) და Rust/Smart-Contract კოდის შეკუმშვა კრისტალურ ადამიანურ ინტუიციამდე + 4,000-წიგნიანი კორპუსი.",
+      "en": "Compresses multi-million-line AI Lean 4 proofs (RH/GRH, Cohen–Lenstra algebraic structures) and Rust/Web3 contracts into human geometric insight via a 4,000+ text corpus."
     },
     "detail_html": {
       "ge": "",
@@ -124,10 +78,10 @@
     },
     "tags": [
       "Lean 4 Compression",
+      "Cohen-Lenstra & RH",
+      "Smart Contract Audit",
       "~4,000 Math Texts",
-      "Spine Extraction",
-      "Wolfram / SymPy",
-      "Post-RH Cortex"
+      "Dual-Kernel Parity"
     ],
     "demo_path": "Demo/Science-Math/03-mathematical-ai-research-lab.html",
     "demo_folder": "Demo/Science-Math",
@@ -136,52 +90,6 @@
     "demo_size_bytes": 92,
     "prompt_path": "prompts/03-mathematical-ai-research-lab.prompt.md",
     "prompt_filename": "03-mathematical-ai-research-lab.prompt.md"
-  },
-  {
-    "id": "04",
-    "slug": "04-autonomous-ai-venture-machine",
-    "cat": "ai",
-    "category_meta": {
-      "icon": "🤖",
-      "ge": "AI & Automation",
-      "en": "AI & Automation"
-    },
-    "accent_hex": "#38bdf8",
-    "status": "concept",
-    "status_label": {
-      "ge": "ვენჩურული Moat",
-      "en": "Venture Moat"
-    },
-    "title": {
-      "ge": "ავტონომიური AI სტარტაპ-ინკუბატორი — ვენჩურული მანქანა",
-      "en": "Autonomous AI Venture Machine — Venture Incubator"
-    },
-    "summary": {
-      "ge": "მრავალაგენტიანი ვენჩურული ძრავა (Scout, Scientist, Builder): პოულობს დეფიციტს, წერს კოდს და ამოწმებს ეკონომიკას.",
-      "en": "Multi-agent architecture connecting market anomaly detection, unit-economics modeling, and code scaffolding behind human approval locks."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "სანამ ინკუბატორები 6 კვირას თათბირებში ხარჯავენ, აგენტები ღამეში ტესტავენ ეკონომიკას და აგებენ MVP-ს.\nHook: ბაზრის დეფიციტიდან კოდირებულ MVP-მდე და P&L სტრეს-ტესტამდე ძილში — მხოლოდ დაფინანსების ღილაკი გელოდება.\nBuyer: Venture Studios / FO\nTicket: $5k–$15k + Carry\nMoat: უცვლელი აუდიტი\nMechanism: Scout → Scientist → Builder მილსადენი ერთეულის ეკონომიკის წინასწარი ვალიდაციით.\nEdge: ავტომატური კაპიტალის დისციპლინა და ფონდის წესებზე მორგებული უსაფრთხოების ფილტრები.\nGuardrail: კონცეფცია — ნებისმიერი ფინანსური ან გარე ტრანზაქცია დაბლოკილია ადამიანის ავტორიზაციამდე.",
-      "en": "While incubators waste 6 weeks in slide decks, autonomous agents stress-test unit economics and scaffold MVPs overnight.\nHook: From raw market anomaly to coded MVP and unit-economics stress test overnight—only the capital gate waits for you.\nBuyer: Venture Studios\nTicket: $5k–$15k + Equity\nMoat: Approval Locks\nMechanism: Sequential Scout, Scientist, and Builder agents validating CAC/LTV math prior to code scale.\nEdge: Hard-coded capital discipline and proprietary venture rubrics embedded directly in orchestration.\nGuardrail: Venture concept; irreversible deployments and capital actions are strictly gated behind human approval."
-    },
-    "tags": [
-      "LangGraph",
-      "Supabase",
-      "Economic Modeling",
-      "Human-in-the-Loop",
-      "Approval Gates"
-    ],
-    "demo_path": "Demo/AI-Automation/04-autonomous-ai-venture-machine.html",
-    "demo_folder": "Demo/AI-Automation",
-    "demo_filename": "04-autonomous-ai-venture-machine.html",
-    "demo_exists": true,
-    "demo_size_bytes": 93,
-    "prompt_path": "prompts/04-autonomous-ai-venture-machine.prompt.md",
-    "prompt_filename": "04-autonomous-ai-venture-machine.prompt.md"
   },
   {
     "id": "05",
@@ -211,15 +119,15 @@
       "en": ""
     },
     "detail_clean": {
-      "ge": "საღამოს 7-ის შემდეგ გაშვებული ყოველი WhatsApp ზარი კონკურენტთან წასული $400-იანი კლიენტია — 24/7 AI ამ ფულს კეტავს.\nHook: კლიენტი აუქმებს ვიზიტს — AI 90 წამში წერს ლოდინის სიას WhatsApp-ში და ფანჯარა ისევ ივსება.\nBuyer: კლინიკები / იურიდ.\nTicket: $1.8k + $750/თვე\nMoat: CRM & კალენდარი\nMechanism: WhatsApp API, n8n ორკესტრაცია, ექიმების კალენდრის სინქი და ავტომატური რიგის შევსება.\nEdge: ღრმა ინტეგრაცია კლინიკის შიდა წესებსა და აღდგენილი შემოსავლის აუდიტთან.\nGuardrail: მოქმედი პროტოტიპი — სრული აუდიტი და ადამიანური ესკალაცია რთულ სამედიცინო ქეისებზე.",
-      "en": "Every unanswered evening WhatsApp message is a $400 client walking to a rival—24/7 intake and slot recovery locks margin in.\nHook: A patient cancels last minute—within 90s AI messages waitlisted leads on WhatsApp and refills the $400 slot.\nBuyer: Clinics / Legal\nTicket: $1.8k + $750/mo\nMoat: Deep CRM Lock\nMechanism: Deterministic WhatsApp intake flows, live calendar locking, and automated cancellation recovery.\nEdge: Deep CRM workflow integration paired with direct recovered-revenue attribution.\nGuardrail: Working solution with full compliance logs and human handoff on edge triage cases."
+      "ge": "OpenAI Dots და Grok Bot უბრალო ზარებსა და შეხსენებებს უფასოდ შთანთქავენ — #05 კეტავს იმას, რასაც Cloud ბოტი ვერ აკეთებს: კლინიკის შიდა CRM/ბილინგს და ლოკალურ MedGemma ტრიაჟს.\nHook: კლიენტი აუქმებს ვიზიტს — AI 90 წამში წერს ლოდინის სიას WhatsApp-ში და ფანჯარა ისევ ივსება.\nBuyer: კლინიკები / იურიდ.\nTicket: $1.8k + $750/თვე\nMoat: CRM & კალენდარი\nMechanism: WhatsApp API, n8n ორკესტრაცია, ექიმების კალენდრის სინქი და ავტომატური რიგის შევსება.\nEdge: ღრმა ინტეგრაცია კლინიკის შიდა წესებსა და აღდგენილი შემოსავლის აუდიტთან.\nGuardrail: მოქმედი პროტოტიპი — სრული აუდიტი და ადამიანური ესკალაცია რთულ სამედიცინო ქეისებზე.",
+      "en": "Consumer AI bots absorb generic reminders and calls—#05 owns what cloud bots cannot touch: deep clinic CRM/billing sync and local MedGemma triage.\nHook: A patient cancels last minute—within 90s AI messages waitlisted leads on WhatsApp and refills the $400 slot.\nBuyer: Clinics / Legal\nTicket: $1.8k + $750/mo\nMoat: Deep CRM Lock\nMechanism: Deterministic WhatsApp intake flows, live calendar locking, and automated cancellation recovery.\nEdge: Deep CRM workflow integration paired with direct recovered-revenue attribution.\nGuardrail: Working solution with full compliance logs and human handoff on edge triage cases."
     },
     "tags": [
-      "n8n",
-      "LLM Agents",
-      "WhatsApp API",
-      "CRM Sync",
-      "Recurring Retainer"
+      "n8n + Deep CRM",
+      "Local MedGemma Triage",
+      "Slot Recovery",
+      "Billing Audit",
+      "Deterministic Rules"
     ],
     "demo_path": "Demo/AI-Automation/05-business-ai-automation-factory.html",
     "demo_folder": "Demo/AI-Automation",
@@ -245,8 +153,8 @@
       "en": "Active R&D / Field System"
     },
     "title": {
-      "ge": "VINE MIND — ჩხავერის ტერუარის ინტელექტი",
-      "en": "VINE MIND — Chkhaveri Terroir Intelligence"
+      "ge": "VINE MIND OS — ჩხავერის 4D ტერუარი, EUDR პასპორტი & აგრო-დაზღვევა",
+      "en": "VINE MIND OS — 4D Terroir Twin, EUDR Passport & Bank Risk Oracle"
     },
     "summary": {
       "ge": "ბახვის 5–6 ჰექტარზე შექმნილი ზუსტი მევენახეობის პლატფორმა: ESP32/SX1262 LoRa ტელემეტრია, მიკროკლიმატური ზონები, დრონის გეოსივრცითი რუკირება და ლოკალურად კალიბრირებული დაავადების რისკის მოდელები ერთიან 4D ციფრულ ტყუპში. საბაზისო მასივი მოიცავს დაახლოებით 10,000 ვაზს: ჩხავერი, ცოლიკოური და ციცქა.",
@@ -262,14 +170,11 @@
     },
     "tags": [
       "ESP32-S3 / SX1262 LoRa",
-      "Solar IP67 Sensor Nodes",
-      "Leaf Wetness & Weather",
-      "Drone Orthomosaic / DSM / DTM",
-      "Probabilistic Disease Models",
       "4D Digital Twin",
-      "PostGIS / Time-Series",
-      "Human-in-the-Loop Agronomy",
-      "Chkhaveri · Bakhvi · Guria"
+      "RootZone 20/40/60cm",
+      "EUDR & NFC Passport",
+      "Bank / Insurance Risk API",
+      "Citrus & Vine Pathology"
     ],
     "demo_path": "Demo/AgTech/06-vine-mind-chkhaveri-vineyard.html",
     "demo_folder": "Demo/AgTech",
@@ -278,55 +183,6 @@
     "demo_size_bytes": 208726,
     "prompt_path": "prompts/06-vine-mind-chkhaveri-vineyard.prompt.md",
     "prompt_filename": "06-vine-mind-chkhaveri-vineyard.prompt.md"
-  },
-  {
-    "id": "07",
-    "slug": "07-precision-vineyard-systems-suite",
-    "cat": "agtech",
-    "category_meta": {
-      "icon": "🌱",
-      "ge": "AgTech",
-      "en": "AgTech"
-    },
-    "accent_hex": "#10b981",
-    "status": "prototype",
-    "status_label": {
-      "ge": "ინტეგრირებული პროტოტიპი",
-      "en": "Integrated Prototype"
-    },
-    "title": {
-      "ge": "VINE MIND FieldGrid — ვენახის საველე ავტონომია",
-      "en": "VINE MIND FieldGrid — Estate Telemetry & Rover Suite"
-    },
-    "summary": {
-      "ge": "მოდულური საველე ინფრასტრუქტურა, რომელიც აერთიანებს 12-კვანძიან მზის LoRa ქსელს, მიკროკლიმატის სენსორებს, ფესვთა ზონის ტენიანობის/EC მონიტორინგს და როვერის ინსპექციის ფენას. NPK მონაცემები მიიღება კალიბრირებული მეთოდებითა და პერიოდული ლაბორატორიული გადამოწმებით.",
-      "en": "Modular field infrastructure combining a 12-node solar LoRa grid, microclimate sensing, root-zone moisture/EC monitoring, and a rover inspection layer. NPK values are handled through calibrated methods and periodic laboratory verification rather than assumed accuracy from low-cost probes."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "12 მზის კვანძი, ნიადაგის გაზომვები და მობილური სკაუტი ერთ ქსელში — ვენახის თითოეული ზონა გაზომვად ოპერაციულ ერთეულად იქცევა.\nHook: ერთი რუკა გაჩვენებს სად იცვლება ნიადაგი, მიკროკლიმატი და საველე მდგომარეობა — რიგების დონემდე.\nBuyer: ვენახები, აგრო-მამულები და აგრონომიული სერვისები\nTicket: საპილოტე ფასი განისაზღვრება კვანძების რაოდენობითა და საველე BOM-ით\nMoat: დაგროვილი მიკროზონური ტელემეტრია, მოწყობილობის ჯანმრთელობის ისტორია და ნაკვეთის RF რუკა\nMechanism: ESP32-S3 კვანძები, SX1262 LoRa, მზის კვება, IP67 კორპუსები, გეითვეი, MQTT და მონაცემთა ხარისხის კონტროლი.\nEdge: კვანძების ჯანმრთელობის მონიტორინგი, Store-and-Forward და ერთიანი მოწყობილობის პროფილი ამცირებს ოპერაციულ ქაოსს.\nGuardrail: სენსორების ზუსტი განლაგება, RF დაფარვა და ნიადაგის მაჩვენებლები მოწმდება ადგილზე; NPK-ის გადაწყვეტილებები ლაბორატორიულ კალიბრაციას საჭიროებს.",
-      "en": "Twelve solar nodes, root-zone sensing, and a mobile scout in one network—turn every vineyard zone into a measurable operating unit.\nHook: One live field map shows where soil, microclimate, and crop conditions diverge—down to the row level.\nBuyer: Vineyards, agricultural estates, and agronomy service providers\nTicket: Pilot pricing is scoped by node count and site-specific bill of materials\nMoat: Accumulated micro-zone telemetry, device-health history, and site-specific RF maps\nMechanism: ESP32-S3 nodes, SX1262 LoRa, solar power, IP67 enclosures, gateway, MQTT, and telemetry quality control.\nEdge: Node-health monitoring, store-and-forward buffering, and a unified device profile reduce deployment and maintenance friction.\nGuardrail: Sensor placement, RF coverage, and soil readings are validated on site; nutrient decisions require laboratory calibration."
-    },
-    "tags": [
-      "ESP32-S3",
-      "SX1262 LoRa",
-      "12 Solar Nodes",
-      "Leaf Wetness",
-      "Root-Zone Moisture / EC",
-      "Gateway + MQTT",
-      "RTK / Nav2 Interface",
-      "Store-and-Forward"
-    ],
-    "demo_path": "Demo/AgTech/07-precision-vineyard-systems-suite.html",
-    "demo_folder": "Demo/AgTech",
-    "demo_filename": "07-precision-vineyard-systems-suite.html",
-    "demo_exists": true,
-    "demo_size_bytes": 96,
-    "prompt_path": "prompts/07-precision-vineyard-systems-suite.prompt.md",
-    "prompt_filename": "07-precision-vineyard-systems-suite.prompt.md"
   },
   {
     "id": "10",
@@ -422,98 +278,6 @@
     "prompt_filename": "63-smart-view-spatial-hospitality.prompt.md"
   },
   {
-    "id": "11",
-    "slug": "11-smart-gym-ai-fitness",
-    "cat": "vision",
-    "category_meta": {
-      "icon": "👁️",
-      "ge": "Computer Vision",
-      "en": "Computer Vision"
-    },
-    "accent_hex": "#22d3ee",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია / დემო",
-      "en": "Concept / Demo"
-    },
-    "title": {
-      "ge": "Smart Gym — პრემიუმ კლუბის AI ბიომექანიკა",
-      "en": "Smart Gym — Private Club Biomechanics & Retention OS"
-    },
-    "summary": {
-      "ge": "პრემიუმ კლუბების ხედვის სისტემა: ზომავს ვარჯიშის ტექნიკას, ითვლის გამეორებებს და აჩვენებს ტრენაჟორების რეალურ დატვირთვას.",
-      "en": "Privacy-preserving computer vision scoring lifting form, counting reps, and exposing equipment bottlenecks without storing faces."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "ტრავმირებული ან მოწყენილი წევრი აუქმებს აბონემენტს — კამერა ყოველ დანადგარს VIP პერსონალურ მწვრთნელად აქცევს.\nHook: მიდი შტანგასთან — კამერა ითვლის გამეორებებს, აფასებს კუთხეს და გიგზავნის Story-ში გასაზიარებელ რეპორტს.\nBuyer: პრემიუმ ფიტნეს კლუბები\nTicket: $490–$1,190/თვე კლუბზე\nMoat: წევრის ფორმის ისტორია\nMechanism: პოზის წერტილოვანი შეფასება, გამეორებების კადენცია და დარბაზის დატვირთვის სითბური რუკა.\nEdge: კლუბის აპლიკაციაში დაგროვილი პროგრესის ისტორია და დანადგარების ROI ანალიტიკა.\nGuardrail: კონცეფცია — არასამედიცინო ბიომექანიკური უკუკავშირი სახეების შენახვის გარეშე.",
-      "en": "Injured or plateaued members quietly churn—turn overhead cameras into a contactless VIP biomechanics coach.\nHook: Step under any rack—ceiling vision scores depth, counts reps, and sends a shareable biometric summary.\nBuyer: Luxury Health Clubs\nTicket: $490–$1,190/mo per Club\nMoat: Member Progress Vault\nMechanism: Real-time skeleton joint tracking, rep cadence extraction, and floor machine occupancy telemetry.\nEdge: Embedded member workout histories and machine utilization heatmaps.\nGuardrail: Concept stage; non-diagnostic posture feedback preserving strict patron visual privacy."
-    },
-    "tags": [
-      "YOLOv8",
-      "Pose Estimation",
-      "MediaPipe",
-      "Occupancy AI",
-      "B2B Club SaaS"
-    ],
-    "demo_path": "Demo/Computer-Vision/11-smart-gym-ai-fitness.html",
-    "demo_folder": "Demo/Computer-Vision",
-    "demo_filename": "11-smart-gym-ai-fitness.html",
-    "demo_exists": true,
-    "demo_size_bytes": 104,
-    "prompt_path": "prompts/11-smart-gym-ai-fitness.prompt.md",
-    "prompt_filename": "11-smart-gym-ai-fitness.prompt.md"
-  },
-  {
-    "id": "12",
-    "slug": "12-ai-parking-monitor-occupancy",
-    "cat": "vision",
-    "category_meta": {
-      "icon": "👁️",
-      "ge": "Computer Vision",
-      "en": "Computer Vision"
-    },
-    "accent_hex": "#22d3ee",
-    "status": "prototype",
-    "status_label": {
-      "ge": "პროტოტიპის მიმართულება",
-      "en": "Prototype Direction"
-    },
-    "title": {
-      "ge": "AI პარკინგის ოპერაციული ორაკული",
-      "en": "AI Parking Oracle & Revenue Telemetry"
-    },
-    "summary": {
-      "ge": "სტანდარტული CCTV ნაკადიდან რეალურ დროში თავისუფალი ადგილების, დგომის დროისა და დატვირთვის აღრიცხვა მიწის გათხრის გარეშე.",
-      "en": "Converts ordinary RTSP security feeds into live bay occupancy, dwell monetization, and routing with zero asphalt trenching."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "ასფალტის სენსორი ადგილზე $400 ღირს — ერთი AI სკრიპტი ძველ კამერას წამებში 120-ადგილიან რუკად აქცევს.\nHook: ნახე როგორ იქცევა $90-იანი სათვალთვალო კამერა 120 პარკინგის ადგილის ცოცხალ ორაკულად გათხრის გარეშე.\nBuyer: მოლები / აეროპორტები\nTicket: $299–$990/თვე ლოკაციაზე\nMoat: პოლიგონები & შლაგბაუმი\nMechanism: RTSP დეკოდირება, ავტომობილების დეტექცია და პერსპექტიულ პოლიგონებზე დაპროეცირება.\nEdge: მრავალკამერიანი პოლიგონების კალიბრაცია და შლაგბაუმ/ბილინგ API ინტეგრაცია.\nGuardrail: პროტოტიპის მიმართულება — სიზუსტე კალიბრირდება კამერის კუთხისა და განათების მიხედვით.",
-      "en": "Ground-loop sensors cost $400 per bay and tear up asphalt—one vision script unlocks legacy CCTV across 120 bays in minutes.\nHook: Watch a single cheap security camera morph into a 120-space live parking oracle with zero digging.\nBuyer: Malls / Airports / Cities\nTicket: $299–$990/mo per Lot\nMoat: Polygon & Barrier API\nMechanism: Live RTSP ingestion projecting vehicle detections onto calibrated overhead bay polygons.\nEdge: Calibrated lot geometry wired directly into barrier gates and dynamic pricing APIs.\nGuardrail: Prototype direction; detection thresholds calibrate to site camera elevation and night lighting."
-    },
-    "tags": [
-      "YOLOv8",
-      "OpenCV",
-      "RTSP Stream",
-      "Slot Mapping",
-      "Zero Retrofit"
-    ],
-    "demo_path": "Demo/Computer-Vision/12-ai-parking-monitor-occupancy.html",
-    "demo_folder": "Demo/Computer-Vision",
-    "demo_filename": "12-ai-parking-monitor-occupancy.html",
-    "demo_exists": true,
-    "demo_size_bytes": 94,
-    "prompt_path": "prompts/12-ai-parking-monitor-occupancy.prompt.md",
-    "prompt_filename": "12-ai-parking-monitor-occupancy.prompt.md"
-  },
-  {
     "id": "13",
     "slug": "13-real-time-vision-tracking-lab",
     "cat": "vision",
@@ -560,52 +324,6 @@
     "prompt_filename": "13-real-time-vision-tracking-lab.prompt.md"
   },
   {
-    "id": "14",
-    "slug": "14-guriago-regional-delivery-platform",
-    "cat": "apps",
-    "category_meta": {
-      "icon": "📱",
-      "ge": "Apps & Platforms",
-      "en": "Apps & Platforms"
-    },
-    "accent_hex": "#f472b6",
-    "status": "concept",
-    "status_label": {
-      "ge": "პროდუქტის კონცეფცია",
-      "en": "Product Concept"
-    },
-    "title": {
-      "ge": "GuriaGo — რეგიონული კომერციისა და ლოგისტიკის მონოპოლია",
-      "en": "GuriaGo — Regional Commerce & Last-Mile Monopoly"
-    },
-    "summary": {
-      "ge": "სამმხრივი რეგიონული კომერციისა და მიტანის არქიტექტურა ოზურგეთისა და სოფლებისთვის: მომხმარებელი, კურიერი და ადმინისტრაცია.",
-      "en": "Three-sided regional commerce and delivery OS engineered for Ozurgeti and surrounding villages, built for patchy cellular coverage."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "თბილისური აპები სოფლებში კვდებიან — გურიის რელიეფზე მორგებული სისტემა მთელ რეგიონულ მიწოდებას იპყრობს.\nHook: პირველი მიტანის აპი, რომელიც სოფლის კარამდე მიდის — იქ, სადაც მეგა-აპები არ მუშაობენ.\nBuyer: მერჩანტები + მომხმარებელი\nTicket: 12–18% Take-Rate\nMoat: სოფლის მიკრო-კოორდინატები\nMechanism: შეკვეთების დისპეტჩერი, ნაღდი/უნაღდო ბილინგი და სუსტ ინტერნეტზე ოპტიმიზებული UI.\nEdge: სოფლის არაფორმალური მისამართების ბაზა, კურიერების სიმჭიდროვე და მერჩანტის POS კავშირი.\nGuardrail: პროდუქტის კონცეფცია — საჭიროებს საწყისი კურიერებისა და მერჩანტების პილოტს ოზურგეთში.",
-      "en": "Capital-city delivery clones fail in rural terrain—owning last-mile dispatch across Ozurgeti & Guria builds an unassailable moat.\nHook: Where mega-apps refuse to drive—one tap routes groceries, meds, and hot food straight to rural Guria doorsteps.\nBuyer: Local Merchants + Users\nTicket: 12–18% Fee + Delivery\nMoat: Rural Routing & Couriers\nMechanism: Multi-village courier dispatch, cash/card settlement, and low-bandwidth mobile workflows.\nEdge: Proprietary village micro-coordinates, local courier density, and merchant order workflows.\nGuardrail: Product concept ready for local merchant onboarding and dispatch unit-economics pilot."
-    },
-    "tags": [
-      "React Native",
-      "Dispatch Engine",
-      "Rural Logistics",
-      "Courier Routing",
-      "Local Commerce"
-    ],
-    "demo_path": "Demo/Apps-Platforms/14-guriago-regional-delivery-platform.html",
-    "demo_folder": "Demo/Apps-Platforms",
-    "demo_filename": "14-guriago-regional-delivery-platform.html",
-    "demo_exists": true,
-    "demo_size_bytes": 98,
-    "prompt_path": "prompts/14-guriago-regional-delivery-platform.prompt.md",
-    "prompt_filename": "14-guriago-regional-delivery-platform.prompt.md"
-  },
-  {
     "id": "15",
     "slug": "15-smart-stadium-digital-ecosystem",
     "cat": "apps",
@@ -650,52 +368,6 @@
     "demo_size_bytes": 105204,
     "prompt_path": "prompts/15-smart-stadium-digital-ecosystem.prompt.md",
     "prompt_filename": "15-smart-stadium-digital-ecosystem.prompt.md"
-  },
-  {
-    "id": "16",
-    "slug": "16-nino-driving-school-ai",
-    "cat": "apps",
-    "category_meta": {
-      "icon": "📱",
-      "ge": "Apps & Platforms",
-      "en": "Apps & Platforms"
-    },
-    "accent_hex": "#f472b6",
-    "status": "concept",
-    "status_label": {
-      "ge": "პროდუქტის დიზაინი",
-      "en": "Product Design"
-    },
-    "title": {
-      "ge": "Nino ავტოსკოლა — ქართული AI მართვის ინსტრუქტორი",
-      "en": "Nino Driving School — Georgian AI Exam Copilot"
-    },
-    "summary": {
-      "ge": "მართვის სწავლების პლატფორმა ქართულენოვანი ხმოვანი ასისტენტით, 3 საგამოცდო GPS მარშრუტითა და შეცდომების ავტომატური შეფასებით.",
-      "en": "Driving coach tablet app featuring real-time Georgian voice guidance across official exam routes with automated error scoring."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "გამოცდაზე ჩაჭრა კვირებს, ფულს და თავმოყვარეობას წვავს — ქართული ხმოვანი AI ოფიციალურ მარშრუტებზე გავარჯიშებს.\nHook: ქართულად მოსაუბრე ციფრული ინსტრუქტორი, რომელიც წამებში გეუბნება რაზე ჩაიჭრებოდი გამოცდაზე.\nBuyer: მოსწავლეები / ავტოსკოლები\nTicket: $29–$59 / $299/თვე სკოლა\nMoat: ოფიციალური GPS მარშრუტები\nMechanism: ზუსტი GPS ტრეკინგი ოფიციალურ მარშრუტებზე, ქართული ხმოვანი გაიდები და შეცდომების ჟურნალი.\nEdge: ოფიციალური მარშრუტების ტელემეტრია, მოსწავლის სითბური რუკა და სკოლის ბრენდინგი.\nGuardrail: პროდუქტის დიზაინი — არ ანაცვლებს ცოცხალ ინსტრუქტორს, მუშაობს როგორც სასწავლო კოპილოტი.",
-      "en": "Failing the driving exam burns weeks, cash, and pride—a calm Georgian voice AI on official routes locks in first-try mastery.\nHook: A calm Georgian voice AI inside your tablet catching every official-route mistake before the examiner does.\nBuyer: Learners / Driving Schools\nTicket: $29–$59 / $299/mo Fleet\nMoat: Official Exam GPS Logs\nMechanism: Exact GPS route checkpointing, Georgian voice coaching, and automated penalty logs.\nEdge: Official GPS checkpoints, learner mistake heatmaps, and school fleet white-labeling.\nGuardrail: Product design; acts as an educational training copilot alongside certified instructors."
-    },
-    "tags": [
-      "Georgian Voice",
-      "3 Exam Routes",
-      "Tablet Interface",
-      "GPS Tracking",
-      "Error Scoring"
-    ],
-    "demo_path": "Demo/Apps-Platforms/16-nino-driving-school-ai.html",
-    "demo_folder": "Demo/Apps-Platforms",
-    "demo_filename": "16-nino-driving-school-ai.html",
-    "demo_exists": true,
-    "demo_size_bytes": 107,
-    "prompt_path": "prompts/16-nino-driving-school-ai.prompt.md",
-    "prompt_filename": "16-nino-driving-school-ai.prompt.md"
   },
   {
     "id": "17",
@@ -805,12 +477,12 @@
       "en": "Engineering R&D"
     },
     "title": {
-      "ge": "ციკლოიდური ამძრავები & სუვერენული რობოტული მკლავი",
-      "en": "Zero-Backlash Cycloidal Drives & Robotic Arm IP"
+      "ge": "ციკლოიდური ამძრავები & VLA ტაქტილური რობოტული მკლავი",
+      "en": "Zero-Backlash Cycloidal Drives & VLA Tactile Arm Data"
     },
     "summary": {
-      "ge": "მექანიკური CAD და მართვის სისტემა უკუდარტყმის გარეშე მომუშავე ციკლოიდური რედუქტორებისა და მრავალღერძიანი მკლავებისთვის.",
-      "en": "Mechanical CAD, custom cycloidal tooth geometry, and closed-loop C++ motor control for zero-backlash robotic manipulators."
+      "ge": "უკუდარტყმის გარეშე ციკლოიდური რედუქტორები + Crashtral-ის ტიპის წამიერი FEA სტრეს-სუროგატი + VLA ტაქტილური ტელეოპერაციის მონაცემები (LeRobot ფორმატი).",
+      "en": "Zero-backlash cycloidal actuators paired with Crashtral-speed FEA stress surrogates and VLA tactile/torque teleoperation dataset capture."
     },
     "detail_html": {
       "ge": "",
@@ -822,10 +494,10 @@
     },
     "tags": [
       "Cycloidal Drives",
-      "Inverse Kinematics",
+      "FEA Surrogate AI",
+      "VLA Teleop Data",
       "CAD (.STEP)",
-      "3D Printing",
-      "PID Motor Control"
+      "PID C++ Control"
     ],
     "demo_path": "Demo/Robotics-Hardware/19-robotic-arm-cycloidal-drive.html",
     "demo_folder": "Demo/Robotics-Hardware",
@@ -926,147 +598,6 @@
     "demo_size_bytes": 102,
     "prompt_path": "prompts/21-mathematical-physical-simulation-lab.prompt.md",
     "prompt_filename": "21-mathematical-physical-simulation-lab.prompt.md"
-  },
-  {
-    "id": "22",
-    "slug": "22-wildtrack-wildlife-observation-pwa",
-    "cat": "apps",
-    "category_meta": {
-      "icon": "📱",
-      "ge": "Apps & Platforms",
-      "en": "Apps & Platforms"
-    },
-    "accent_hex": "#f472b6",
-    "status": "concept",
-    "status_label": {
-      "ge": "პროდუქტის კონცეფცია",
-      "en": "Product Concept"
-    },
-    "title": {
-      "ge": "WildTrack — ბიომრავალფეროვნების ოფლაინ-სუვერენული PWA",
-      "en": "WildTrack — Sovereign Offline Biodiversity PWA"
-    },
-    "summary": {
-      "ge": "ოფლაინ-პირველი PWA ბიოლოგებისთვის: GPS კოორდინატები, ფოტოები და ქართული ტაქსონომია კავშირის არარსებობისას.",
-      "en": "Offline-first progressive web app for field biologists logging GPS wildlife sightings with full Georgian localization."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "მთის ხეობებში ქსელი კვდება და ჩანაწერები იკარგება — უსიგნალო PWA იშვიათ სახეობებს GPS-ით კეტავს.\nHook: დააფიქსირე იშვიათი სახეობა უსიგნალო კანიონში — GPS და ფოტო სინქრონიზდება ქსელის გამოჩენისთანავე.\nBuyer: ნაკრძალები / ეკო-გრანტები\nTicket: $4k–$15k + $250/თვე\nMoat: გეო-ბიომონაცემთა ბაზა\nMechanism: IndexedDB ოფლაინ შენახვა, GPS სიმკვრივის რუკები და ქართული სახეობების კატალოგი.\nEdge: მრავალწლიანი გეოლოკაციური არქივი და ეროვნული პარკების რეინჯერების ყოველდღიური ინსტრუმენტი.\nGuardrail: პროდუქტის კონცეფცია — არასენსიტიური საჯარო რუკები იფილტრება იშვიათი სახეობების დასაცავად.",
-      "en": "Mountain rangers lose sightings to paper notes and dead towers—zero-signal Georgian PWA locks geo-tagged field data offline.\nHook: Log a rare species in a dead-zone canyon—GPS, timestamp, and photo lock offline and sync on signal return.\nBuyer: National Parks / NGOs\nTicket: $4k–$15k + $250/mo\nMoat: Geo-Tagged Bio Vault\nMechanism: Zero-signal IndexedDB buffering, species density heatmaps, and localized taxonomic forms.\nEdge: Longitudinal geospatial biodiversity database and Georgian field taxonomy lock-in.\nGuardrail: Product concept; exact coordinates of endangered species are masked in public views."
-    },
-    "tags": [
-      "Offline PWA",
-      "Geospatial Logs",
-      "Georgian UI",
-      "Species Catalog",
-      "Bio Mapping"
-    ],
-    "demo_path": "Demo/Apps-Platforms/22-wildtrack-wildlife-observation-pwa.html",
-    "demo_folder": "Demo/Apps-Platforms",
-    "demo_filename": "22-wildtrack-wildlife-observation-pwa.html",
-    "demo_exists": true,
-    "demo_size_bytes": 105,
-    "prompt_path": "prompts/22-wildtrack-wildlife-observation-pwa.prompt.md",
-    "prompt_filename": "22-wildtrack-wildlife-observation-pwa.prompt.md"
-  },
-  {
-    "id": "24",
-    "slug": "24-bakhmaro-mountain-guide-local",
-    "cat": "apps",
-    "category_meta": {
-      "icon": "📱",
-      "ge": "Apps & Platforms",
-      "en": "Apps & Platforms"
-    },
-    "accent_hex": "#f472b6",
-    "status": "concept",
-    "status_label": {
-      "ge": "პროდუქტის კონცეფცია",
-      "en": "Product Concept"
-    },
-    "title": {
-      "ge": "Bakhmaro OS — კურორტის AI კონსიერჟი & უძრავი ქონება",
-      "en": "Bakhmaro OS — Alpine Concierge & Property Marketplace"
-    },
-    "summary": {
-      "ge": "მრავალფუნქციური პლატფორმა ბახმაროსთვის: ტურისტული მეგზური, AI ჩატი, სოკოს იდენტიფიკატორი, ცხენებით ტური და უძრავი ქონება.",
-      "en": "Multi-feature alpine OS for Bakhmaro combining travel guide, safety-disclaimed mushroom ID, AI concierge, horse tours, and property listings."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "ტურისტები ბრმად იხდიან, კოტეჯები კი ქაოსურად იყიდება — ბახმაროს ციფრული გასაღები მაღალჩეკიან ჯავშნებს აკონტროლებს.\nHook: ერთი აპი მთელი ბახმაროსთვის: ბილიკები, ცხენებით ტური, სოკოს სკანერი და ალპური ვილების ბაზარი.\nBuyer: ბროკერები / ტურები / ლოჯები\nTicket: 1.5–3% ქონება + 15% ტური\nMoat: ალპური ინვენტარის ექსკლუზივი\nMechanism: AI ასისტენტი, ცხენებით ტურების ჯავშნა, სოკოს კლასიფიკატორი და განცხადებების ბირჟა.\nEdge: ექსკლუზიური კოტეჯების ბაზა, სანდო გიდების ქსელი და სეზონური მოთხოვნის ფლობა.\nGuardrail: სოკოს იდენტიფიკატორი ატარებს მკაცრ საგანმანათლებლო გაფრთხილებას — კვების გადაწყვეტილებას იღებს ექსპერტი.",
-      "en": "Tourists guess blind and chalets trade chaotically—owning Bakhmaro’s digital concierge captures property and tour commissions.\nHook: One alpine OS: instant AI trail concierge, horse-tour booking, safety-screened mushroom ID, and mountain villas.\nBuyer: Chalets / Brokers / Tours\nTicket: 1.5–3% Deal + 15% Tours\nMoat: Alpine Inventory Lock-In\nMechanism: Local AI chat, equestrian tour checkout, educational CV classifier, and verified chalet listings.\nEdge: Exclusive alpine property inventory, vetted guide network, and seasonal visitor capture.\nGuardrail: Mushroom classifier carries strict educational-only disclaimers; never used for foraging safety."
-    },
-    "tags": [
-      "Alpine Guide",
-      "Mushroom AI",
-      "AI Concierge",
-      "Horse Tours",
-      "Property Market"
-    ],
-    "demo_path": "Demo/Apps-Platforms/24-bakhmaro-mountain-guide-local.html",
-    "demo_folder": "Demo/Apps-Platforms",
-    "demo_filename": "24-bakhmaro-mountain-guide-local.html",
-    "demo_exists": true,
-    "demo_size_bytes": 111,
-    "prompt_path": "prompts/24-bakhmaro-mountain-guide-local.prompt.md",
-    "prompt_filename": "24-bakhmaro-mountain-guide-local.prompt.md"
-  },
-  {
-    "id": "26",
-    "slug": "26-hydroponic-ai-farming-controller",
-    "cat": "agtech",
-    "category_meta": {
-      "icon": "🌱",
-      "ge": "AgTech",
-      "en": "AgTech"
-    },
-    "accent_hex": "#10b981",
-    "status": "rnd",
-    "status_label": {
-      "ge": "R&D / კონტროლერის პროტოტიპი",
-      "en": "R&D / Controller Prototype"
-    },
-    "title": {
-      "ge": "HYDRO AUTOPILOT — ჰიდროპონიკის დახურული მართვის სისტემა",
-      "en": "HYDRO AUTOPILOT — Closed-Loop Nutrient Intelligence"
-    },
-    "summary": {
-      "ge": "მოდულური კონტროლერი pH-ის, EC-ის, წყლის ტემპერატურისა და ავზის დონის მონიტორინგისთვის; კალიბრაციის შემოწმების შემდეგ მართავს პერისტალტიკურ ტუმბოებს, შერევასა და განათების გრაფიკებს. აქვს დოზირების ლიმიტები, ავარიული გათიშვა და ხელით მართვის რეჟიმი.",
-      "en": "A modular controller for pH, EC, water temperature, and reservoir-level monitoring. After probe calibration, it operates peristaltic pumps, mixing cycles, and lighting schedules with dosing limits, emergency shutdown, and manual override."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "საკვები ხსნარი აღარ იმართება ინტუიციით — კონტროლერი ზომავს, ასწორებს და ყველა დოზირებას აუდიტირებად ისტორიად ინახავს.\nHook: ნახე pH/EC-ის ცვლილება, მიიღე კონტროლირებადი კორექცია და იცოდე ზუსტად რა რაოდენობა დაემატა ავზს.\nBuyer: ჰიდროპონიკის ფერმები, სათბურები და სასწავლო ლაბორატორიები\nTicket: საპილოტე მოწყობილობა: $850–$2.4k; ფასი კონფიგურაციით დასადასტურებელია\nMoat: კალიბრაციის ჟურნალი, კულტურის რეცეპტები და კონკრეტული სისტემის დოზირების ისტორია\nMechanism: pH/EC სენსორები, ტემპერატურა, დონის სენსორი, პერისტალტიკური ტუმბოები, დოზირების იმპულსები და მიკროკონტროლერის watchdog.\nEdge: კალიბრაციის შეხსენებები, ნიმუშის დუბლირებული შემოწმება და მაქსიმალური დოზირების ლიმიტები იცავს სისტემას სენსორის drift-ისგან.\nGuardrail: ავტომატური დოზირება ირთვება მხოლოდ ვალიდური სენსორისა და კალიბრაციის სტატუსისას; ქიმიური რეცეპტები მოწმდება სპეციალისტის მიერ.",
-      "en": "Stop managing nutrient solution by intuition—the controller measures, corrects, and records every dosing event in an auditable history.\nHook: See pH/EC drift, apply bounded correction, and know exactly what volume entered the reservoir.\nBuyer: Hydroponic farms, greenhouse operators, and teaching laboratories\nTicket: Pilot unit: $850–$2.4k; final price depends on validated configuration\nMoat: Calibration history, crop recipes, and system-specific dosing records\nMechanism: pH/EC probes, temperature and level sensing, peristaltic pumps, bounded dosing pulses, and a microcontroller watchdog.\nEdge: Calibration reminders, plausibility checks, and hard dosing limits protect against probe drift and runaway correction.\nGuardrail: Automatic dosing is enabled only with valid sensor and calibration status; nutrient recipes require specialist review."
-    },
-    "tags": [
-      "ESP32-S3",
-      "pH / EC Probes",
-      "Peristaltic Pumps",
-      "Flow / Level Sensing",
-      "Calibration Workflow",
-      "Dose Limits",
-      "Fail-Safe Relay",
-      "Closed-Loop Control"
-    ],
-    "demo_path": "Demo/AgTech/26-hydroponic-ai-farming-controller.html",
-    "demo_folder": "Demo/AgTech",
-    "demo_filename": "26-hydroponic-ai-farming-controller.html",
-    "demo_exists": true,
-    "demo_size_bytes": 96,
-    "prompt_path": "prompts/26-hydroponic-ai-farming-controller.prompt.md",
-    "prompt_filename": "26-hydroponic-ai-farming-controller.prompt.md"
   },
   {
     "id": "28",
@@ -1176,8 +707,8 @@
       "en": "NeuroTech Frontier"
     },
     "title": {
-      "ge": "EEG & BCI — კოგნიტური ტელემეტრიის ინტერფეისი",
-      "en": "EEG & Brain-Computer Interface — Cognitive Telemetry"
+      "ge": "EEG & BrainLLM Firewall — კოგნიტური ტელემეტრია & პატიოსანი LOSO ბენჩმარკი",
+      "en": "EEG & BrainLLM Firewall — Verified Cognitive Telemetry (LOSO)"
     },
     "summary": {
       "ge": "EEG სიგნალის მიღება, FFT სპექტრული ანალიზი, არტეფაქტების გაწმენდა და მენტალური მდგომარეობის ML კლასიფიკაცია.",
@@ -1188,15 +719,15 @@
       "en": ""
     },
     "detail_clean": {
-      "ge": "ტოპ-ლიდერები, ე-სპორტსმენები და კლინიკები ვერ ზომავენ ფოკუსსა და გადაღლას — ცოცხალი FFT ტალღებს ხილულად აქცევს.\nHook: უყურე Alpha/Theta ტალღებს ლაივში და მართე ინტერფეისი მხოლოდ კონცენტრაციის შეცვლით.\nBuyer: ნეირო-კლინიკები / ლაბები\nTicket: $1.8k–$5k + Dev Kit\nMoat: პერსონალური ნეირო-წონები\nMechanism: სიხშირული ფილტრაცია, თვალის დახამხამების არტეფაქტების მოცილება და კლასიფიკაცია.\nEdge: ინდივიდუალურ მომხმარებელზე მორგებული ნეირო-კალიბრაციის წონები.\nGuardrail: კვლევითი ფრონტიერი — არ არის სამედიცინო დიაგნოსტიკური ხელსაწყო; გამოიყენება კვლევაში.",
-      "en": "Executives, esports pros, and clinics fly blind on fatigue—real-time FFT decoding turns brainwaves into live control.\nHook: Watch live scalp EEG split into Alpha/Theta focus gauges—and trigger actions through mental state alone.\nBuyer: Neuro Clinics / Labs\nTicket: $1.8k–$5k + Dev Kit\nMoat: User Neural Baselines\nMechanism: Bandpass filtering, blink-artifact scrubbing, and mental-state ML classification.\nEdge: Personalized neural baseline profiles and adaptive artifact-suppression weights.\nGuardrail: NeuroTech R&D frontier; non-diagnostic research telemetry requiring ethical consent protocols."
+      "ge": "Sabi-ს BrainLLM დემომ აჩვენა ინტერესიც და მთავარი პრობლემაც: დაუდასტურებელი სიზუსტე. ჩვენი სისტემა ფილტრავს EMG/მოძრაობის ხმაურს და დებს მკაცრ Cross-Subject (LOSO) სიზუსტეს.\nHook: უყურე Alpha/Theta ტალღებს ლაივში და მართე ინტერფეისი მხოლოდ კონცენტრაციის შეცვლით.\nBuyer: ნეირო-კლინიკები / ლაბები\nTicket: $1.8k–$5k + Dev Kit\nMoat: პერსონალური ნეირო-წონები\nMechanism: სიხშირული ფილტრაცია, თვალის დახამხამების არტეფაქტების მოცილება და კლასიფიკაცია.\nEdge: ინდივიდუალურ მომხმარებელზე მორგებული ნეირო-კალიბრაციის წონები.\nGuardrail: კვლევითი ფრონტიერი — არ არის სამედიცინო დიაგნოსტიკური ხელსაწყო; გამოიყენება კვლევაში.",
+      "en": "BrainLLM demos sparked huge hype—with unverified accuracy. Our pipeline scrubs EMG/motion artifacts and enforces strict Leave-One-Subject-Out (LOSO) validation.\nHook: Watch live scalp EEG split into Alpha/Theta focus gauges—and trigger actions through mental state alone.\nBuyer: Neuro Clinics / Labs\nTicket: $1.8k–$5k + Dev Kit\nMoat: User Neural Baselines\nMechanism: Bandpass filtering, blink-artifact scrubbing, and mental-state ML classification.\nEdge: Personalized neural baseline profiles and adaptive artifact-suppression weights.\nGuardrail: NeuroTech R&D frontier; non-diagnostic research telemetry requiring ethical consent protocols."
     },
     "tags": [
       "EEG Telemetry",
-      "FFT Spectrum",
-      "Alpha/Theta",
-      "Neuro-AI",
-      "Signal Filtering"
+      "BrainLLM Benchmark",
+      "LOSO Validation",
+      "EMG Artifact Scrub",
+      "FFT / Neuro-AI"
     ],
     "demo_path": "Demo/NeuroTech/30-eeg-brain-computer-interface-bci.html",
     "demo_folder": "Demo/NeuroTech",
@@ -1299,52 +830,6 @@
     "prompt_filename": "32-ai-generated-mathematics-theorem-discovery.prompt.md"
   },
   {
-    "id": "33",
-    "slug": "33-ai-reels-factory-viral",
-    "cat": "ai",
-    "category_meta": {
-      "icon": "🤖",
-      "ge": "AI & Automation",
-      "en": "AI & Automation"
-    },
-    "accent_hex": "#38bdf8",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია / ზრდა",
-      "en": "Concept / Growth"
-    },
-    "title": {
-      "ge": "AI Reels Factory — ალგორითმული ყურადღების მანქანა",
-      "en": "AI Reels Factory — Algorithmic Attention Monopoly"
-    },
-    "summary": {
-      "ge": "ფსიქოლოგიასა და სტატისტიკურ A/B ტესტირებაზე დაფუძნებული სვარმი, რომელიც მართავს მრავალ არხს ვირუსული მასშტაბირებისთვის.",
-      "en": "System grounded in attention math and behavioral psychology orchestrating channel swarms for repeatable viral video reach."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "შეწყვიტე კრეატივზე მკითხაობა — მათემატიკური ჰუკები და ფსიქოლოგია 15 არხზე ყოველდღიურ ტრაფიკს ბეჭდავს.\nHook: 1 მეცნიერული ჰუკ-ფორმულა × 15 ავტომატური არხი = ყოველდღიური ორგანული ტრაფიკის მონოპოლია.\nBuyer: D2C ბრენდები / მედია\nTicket: $1.5k–$4k/თვე ან $499\nMoat: ჰუკების A/B გენომი\nMechanism: ყურადღების მოდელები, ჰუკების ფსიქოლოგია, A/B ტესტირება და LLM სკრიპტების გენერაცია.\nEdge: თითოეულ ნიშაში დატესტილი ჰუკების გენომი და აუდიტორიის ვარდნის ტელემეტრია.\nGuardrail: კონცეფცია — ითვალისწინებს პლატფორმების ორიგინალურობისა და ხარისხის სტანდარტებს.",
-      "en": "Stop guessing creative vibes—weaponize behavioral psychology and mathematical retention curves across 15 channels at once.\nHook: 1 behavioral hook formula × 15 faceless channels = an automated attention engine compounding daily reach.\nBuyer: D2C Brands / Media Houses\nTicket: $1.5k–$4k/mo or $499\nMoat: Retention Hook Genome\nMechanism: Attention decay curves, cognitive hook psychology, statistical A/B testing, and LLM scripting.\nEdge: Winning A/B hook genome trained on proprietary second-by-second retention telemetry.\nGuardrail: Concept stage; designed around platform originality rules and authentic value-driven hooks."
-    },
-    "tags": [
-      "Content Swarm",
-      "Attention Models",
-      "A/B Hook Science",
-      "LLM Scripts",
-      "Psychology"
-    ],
-    "demo_path": "Demo/AI-Automation/33-ai-reels-factory-viral.html",
-    "demo_folder": "Demo/AI-Automation",
-    "demo_filename": "33-ai-reels-factory-viral.html",
-    "demo_exists": true,
-    "demo_size_bytes": 107,
-    "prompt_path": "prompts/33-ai-reels-factory-viral.prompt.md",
-    "prompt_filename": "33-ai-reels-factory-viral.prompt.md"
-  },
-  {
     "id": "46",
     "slug": "46-autonomous-ai-company-agent",
     "cat": "ai",
@@ -1380,7 +865,11 @@
       "LangGraph",
       "Human-in-the-Loop",
       "Worker/Verifier",
-      "Approval Gates"
+      "Approval Gates",
+      "Supabase",
+      "Economic Modeling",
+      "Self-Improvement",
+      "Meta-Learning"
     ],
     "demo_path": "Demo/AI-Automation/46-autonomous-ai-company-agent.html",
     "demo_folder": "Demo/AI-Automation",
@@ -1389,98 +878,6 @@
     "demo_size_bytes": 99,
     "prompt_path": "prompts/46-autonomous-ai-company-agent.prompt.md",
     "prompt_filename": "46-autonomous-ai-company-agent.prompt.md"
-  },
-  {
-    "id": "47",
-    "slug": "47-self-evolving-agent-swarm",
-    "cat": "ai",
-    "category_meta": {
-      "icon": "🤖",
-      "ge": "AI & Automation",
-      "en": "AI & Automation"
-    },
-    "accent_hex": "#38bdf8",
-    "status": "rnd",
-    "status_label": {
-      "ge": "Frontier Research",
-      "en": "Frontier Research"
-    },
-    "title": {
-      "ge": "თვითგანვითარებადი AI სვარმი — მეტა-ევოლუციური ძრავა",
-      "en": "Self-Evolving Agent Swarm — Meta-Learning Core"
-    },
-    "summary": {
-      "ge": "მეტა-აგენტები აკვირდებიან შეცდომებს, ცვლიან საკუთარ პრომპტებს, ამატებენ ხელსაწყოებს და დროთა განმავლობაში ძლიერდებიან.",
-      "en": "Meta-learning agent swarm auditing its own failure logs, evolving system prompts, and synthesizing new tools autonomously."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "სტატიკური პრომპტები პირველივე დღეს ძველდება — აგენტი, რომელიც შეცდომებზე თავად იწერს ახალ კოდს, კონკურენტებს კლავს.\nHook: უყურე როგორ პოულობს აგენტი თავის ბაგს, ცვლის პრომპტს, წერს ხელსაწყოს და სჯობნის გუშინდელ შედეგს.\nBuyer: AI-Native ტექ-კომპანიები\nTicket: $4k–$12k/თვე R&D\nMoat: დაგროვილი შეცდომების ბანკი\nMechanism: მეტა-აგენტური რეფლექსია, წარუმატებელი ქეისების შეგროვება და პრომპტ-ევოლუცია.\nEdge: თვითგენერირებული Python ხელსაწყოები და ვერიფიცირებული შეცდომების მეხსიერება.\nGuardrail: Frontier Research — ყოველი ავტო-ცვლილება გადის Sandbox რეგრესიულ ტესტს გაშვებამდე.",
-      "en": "Static prompts decay from day one—agents that inspect failures, rewrite prompts, and forge new tools compound weekly.\nHook: Watch an AI catch its own bug, rewrite its prompt, forge a Python tool, and beat yesterday’s score live.\nBuyer: AI-Native Tech / Funds\nTicket: $4k–$12k/mo R&D\nMoat: Self-Authored Tool Bank\nMechanism: Meta-agent reflection loops capturing failure cases and testing evolved instructions safely.\nEdge: Self-authored internal toolchains backed by verified failure-memory regression suites.\nGuardrail: Frontier R&D; prompt and tool mutations execute inside sandboxed regression benchmarks first."
-    },
-    "tags": [
-      "Self-Improvement",
-      "Meta-Learning",
-      "Prompt Evolution",
-      "Tool Creation",
-      "Reflection"
-    ],
-    "demo_path": "Demo/AI-Automation/47-self-evolving-agent-swarm.html",
-    "demo_folder": "Demo/AI-Automation",
-    "demo_filename": "47-self-evolving-agent-swarm.html",
-    "demo_exists": true,
-    "demo_size_bytes": 89,
-    "prompt_path": "prompts/47-self-evolving-agent-swarm.prompt.md",
-    "prompt_filename": "47-self-evolving-agent-swarm.prompt.md"
-  },
-  {
-    "id": "48",
-    "slug": "48-ai-agent-factory-smbs",
-    "cat": "ai",
-    "category_meta": {
-      "icon": "🤖",
-      "ge": "AI & Automation",
-      "en": "AI & Automation"
-    },
-    "accent_hex": "#38bdf8",
-    "status": "prototype",
-    "status_label": {
-      "ge": "პროტოტიპი",
-      "en": "Prototype"
-    },
-    "title": {
-      "ge": "AI აგენტების ქარხანა — 1-კლიკიანი ოფისი SMB-ებისთვის",
-      "en": "AI Agent Factory — One-Click Back-Office for SMBs"
-    },
-    "summary": {
-      "ge": "პლატფორმა, რომელიც კლინიკების, იურიდიული, ტურიზმისა და ვენახებისთვის ერთ კლიკზე აწყობს მზა აგენტების გუნდს.",
-      "en": "Rapid vertical assembly engine configuring tailored multi-agent squads for clinics, legal, tourism, and wineries in minutes."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "მიეცი 10-კაციან კლინიკას ან მარანს Fortune-500-ის ბექ-ოფისის სიმძლავრე ერთ ღილაკზე დაჭერით.\nHook: აირჩიე დარგი, დააჭირე Deploy-ს — 3 წუთში მუშაობს გაყიდვებისა და კალენდრის 4-აგენტიანი გუნდი.\nBuyer: SMB / სააგენტოები\nTicket: $990 + $299–$799/თვე\nMoat: კალენდარი & ბრენდის ტონი\nMechanism: მზა დარგობრივი შაბლონები + კონფიგურაციის ძრავა კალენდარსა და CRM-თან.\nEdge: ბრენდის ტონზე მორგებული პრომპტები და ყოველდღიური ბილინგ/ჯავშნის კავშირი.\nGuardrail: პროტოტიპი — შაბლონები ადაპტირდება ადგილობრივ ენასა და სამუშაო პროცესებზე.",
-      "en": "Give a 10-person boutique clinic, law firm, or winery the operational firepower of a Fortune 500 back office in one click.\nHook: Pick your vertical, hit deploy—watch a 4-agent booking and triage squad spin up in under 3 minutes.\nBuyer: SMEs / Reseller Agencies\nTicket: $990 + $299–$799/mo\nMoat: Brand Voice & CRM Lock\nMechanism: Pre-built industry agent blueprints wired into local calendars, messaging, and CRMs.\nEdge: Months of brand-voice tuning and deeply wired booking/billing integrations.\nGuardrail: Prototype stage; vertical squad templates tailor quickly to client tone and escalation rules."
-    },
-    "tags": [
-      "Agent Factory",
-      "Vertical Agents",
-      "n8n + LangGraph",
-      "SMB Automation",
-      "One-Click Deploy"
-    ],
-    "demo_path": "Demo/AI-Automation/48-ai-agent-factory-smbs.html",
-    "demo_folder": "Demo/AI-Automation",
-    "demo_filename": "48-ai-agent-factory-smbs.html",
-    "demo_exists": true,
-    "demo_size_bytes": 89,
-    "prompt_path": "prompts/48-ai-agent-factory-smbs.prompt.md",
-    "prompt_filename": "48-ai-agent-factory-smbs.prompt.md"
   },
   {
     "id": "49",
@@ -1636,8 +1033,8 @@
       "en": "Prototype Direction"
     },
     "title": {
-      "ge": "ტრაფიკის & პარკირების 3D Smart-City ტყუპი",
-      "en": "Traffic & Parking 3D Smart-City Command Twin"
+      "ge": "URBAN 3D COMMAND TWIN — ტრაფიკი, პარკინგი & ბრბოს უსაფრთხოება",
+      "en": "URBAN 3D COMMAND TWIN — Traffic, Parking & Crowd Dynamics"
     },
     "summary": {
       "ge": "რეალურ დროში ტრაფიკისა და პარკირების ანალიტიკა YOLO + 3D სცენით, Unity/Unreal ვიზუალიზაციითა და VR პრევიუთი.",
@@ -1653,10 +1050,10 @@
     },
     "tags": [
       "YOLOv8/v11",
-      "3D Scene",
-      "Unity / Unreal",
-      "RTSP",
-      "Municipal API"
+      "3D Smart-City Twin",
+      "Slot Mapping",
+      "Crowd Density",
+      "RTSP / Unreal"
     ],
     "demo_path": "Demo/Computer-Vision/35-traffic-parking-3d-analytics.html",
     "demo_folder": "Demo/Computer-Vision",
@@ -1728,8 +1125,8 @@
       "en": "DeepTech R&D"
     },
     "title": {
-      "ge": "კონტექსტუალური პაციენტის Guardian — ნულოვანი ცრუ განგაში",
-      "en": "Contextual Patient Guardian — Zero-False-Alarm Ward AI"
+      "ge": "WARD-SHIELD OS — საავადმყოფოს Zero-Pixel ციფრული ტყუპი & უსაფრთხოება",
+      "en": "WARD-SHIELD OS — Zero-Pixel Hospital Twin, Vitals & OR Audit"
     },
     "summary": {
       "ge": "YOLOv8/v11 + პოზისა და დროითი მოძრაობის ანალიზი განასხვავებს მარტო პაციენტს, პერსონალის დახმარებას და უსაფრთხო აქტივობას.",
@@ -1744,11 +1141,11 @@
       "en": "Nurses ignore 85% of dumb alarms because sensors cry wolf—contextual pose AI separates staff help from solo collapse.\nHook: Dumb detectors scream when nurses help a patient up; Guardian stays silent—and fires in 0.4s on solo falls.\nBuyer: Hospitals / Care\nTicket: $35–$65/bed/mo\nMoat: Nurse-Call Sync\nMechanism: Multi-person room context modeling coupled with temporal skeletal velocity scoring.\nEdge: Direct nurse-call webhook integration backed by trusted zero-false-alarm reliability.\nGuardrail: DeepTech R&D; deployment follows hospital safety workflows and human nurse confirmation."
     },
     "tags": [
-      "YOLOv8/v11",
-      "Pose Estimation",
-      "Temporal Context",
-      "Zero False Alarms",
-      "Hospital Edge"
+      "Zero-Raw-Video Edge",
+      "Fall & Context AI",
+      "Contactless rPPG",
+      "Ward Flow Twin",
+      "OR Sterility Audit"
     ],
     "demo_path": "Demo/Computer-Vision/52-contextual-patient-guardian.html",
     "demo_folder": "Demo/Computer-Vision",
@@ -1757,190 +1154,6 @@
     "demo_size_bytes": 91,
     "prompt_path": "prompts/52-contextual-patient-guardian.prompt.md",
     "prompt_filename": "52-contextual-patient-guardian.prompt.md"
-  },
-  {
-    "id": "53",
-    "slug": "53-privacy-first-fall-detection",
-    "cat": "vision",
-    "category_meta": {
-      "icon": "👁️",
-      "ge": "Computer Vision",
-      "en": "Computer Vision"
-    },
-    "accent_hex": "#22d3ee",
-    "status": "rnd",
-    "status_label": {
-      "ge": "Ethical CV R&D",
-      "en": "Ethical CV R&D"
-    },
-    "title": {
-      "ge": "Privacy-First დაცემის დეტექცია — ჩონჩხი ვიდეოს გარეშე",
-      "en": "Privacy-First Fall Detection — Skeleton-Only Edge"
-    },
-    "summary": {
-      "ge": "კამერა ამუშავებს მხოლოდ კონტურებსა და ჩონჩხს Edge მოწყობილობაზე. ნედლი ვიდეო არასდროს ინახება და არ იგზავნება.",
-      "en": "Processes strictly abstract contours and skeletal joints on Edge silicon—raw video is never stored or transmitted."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "საავადმყოფოს იურისტები კამერებს პრივატულობის გამო ბლოკავენ — პიქსელების წაშლა და ჩონჩხის კითხვა ბარიერს ხსნის.\nHook: ნულოვანი სახე, ნულოვანი ვიდეო ჩანაწერი — ეკრანზე ჩანს მხოლოდ გეომეტრიული ჩონჩხი, რომელიც იცავს პაციენტს.\nBuyer: EU / კერძო კლინიკა\nTicket: $29–$55 ოთახი\nMoat: GDPR ჩონჩხი\nMechanism: ლოკალურ Edge-ზე პიქსელების გადაყრა და მხოლოდ ანონიმური კოორდინატების დამუშავება.\nEdge: მარეგულირებელთან თავსებადი არქიტექტურა და ავტომატური ექთნის განგაში.\nGuardrail: Ethical CV R&D — ნედლი ვიდეო ფიზიკურად არ გადის მოწყობილობის მეხსიერებიდან.",
-      "en": "Hospital boards block cameras over privacy lawsuits—discarding raw pixels at the edge and reading only skeletons clears compliance.\nHook: Zero faces, zero skin, zero video saved—just pure geometric stick-figures protecting vulnerable patients 24/7.\nBuyer: Senior Living / Care\nTicket: $29–$55/room/mo\nMoat: GDPR Edge Immunity\nMechanism: On-device frame buffer purging converting optical feeds directly into skeletal vectors.\nEdge: Privacy-by-design compliance certification paired with automated alert routing.\nGuardrail: Ethical CV R&D; guarantees zero raw video egress or cloud visual persistence."
-    },
-    "tags": [
-      "Privacy-First",
-      "Silhouette / Skeleton",
-      "Edge AI",
-      "Fall Detection",
-      "No Raw Video"
-    ],
-    "demo_path": "Demo/Computer-Vision/53-privacy-first-fall-detection.html",
-    "demo_folder": "Demo/Computer-Vision",
-    "demo_filename": "53-privacy-first-fall-detection.html",
-    "demo_exists": true,
-    "demo_size_bytes": 92,
-    "prompt_path": "prompts/53-privacy-first-fall-detection.prompt.md",
-    "prompt_filename": "53-privacy-first-fall-detection.prompt.md"
-  },
-  {
-    "id": "54",
-    "slug": "54-contactless-multi-vital-monitoring",
-    "cat": "vision",
-    "category_meta": {
-      "icon": "👁️",
-      "ge": "Computer Vision",
-      "en": "Computer Vision"
-    },
-    "accent_hex": "#22d3ee",
-    "status": "rnd",
-    "status_label": {
-      "ge": "R&D მიმართულება",
-      "en": "R&D Direction"
-    },
-    "title": {
-      "ge": "კონტაქტის გარეშე ვიტალების მონიტორინგი — უკაბელო rPPG",
-      "en": "Contactless Multi-Vital Telemetry — Wire-Free ICU Vision"
-    },
-    "summary": {
-      "ge": "ერთი კამერიდან იზომება სუნთქვის სიხშირე, გულისცემის პროქსი (rPPG), პოზა და სტრესის ინდიკატორები კონტაქტის გარეშე.",
-      "en": "Simultaneously extracts breathing cadence, rPPG pulse proxy, posture, and distress cues from a single camera without contact."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "პაციენტები იხსნიან სენსორებსა და კაბელებს — ერთი კამერა უკონტაქტოდ ზომავს სუნთქვას, პულსის პროქსისა და ტკივილის პოზას.\nHook: გულმკერდის მიკრო-მოძრაობითა და კანის ტონის ტალღით სისტემა კითხულობს სუნთქვასა და პულსის პროქსის სადენის გარეშე.\nBuyer: ICU / ძილის ცენტრი\nTicket: $80–$150 საწოლი\nMoat: ვიტალების პროფილი\nMechanism: rPPG ოპტიკური სიგნალის ექსტრაქცია + გულმკერდის მოძრაობა და პოზის ანალიზი.\nEdge: პაციენტის დროითი ტრენდების პროფილი და EHR სისტემებთან ინტეგრაცია.\nGuardrail: R&D მიმართულება — წარმოადგენს დამხმარე ტენდენციურ მონიტორინგს და არა სერტიფიცირებულ სამედიცინო ხელსაწყოს.",
-      "en": "Restless patients tear off finger clips and leads—one overhead camera reads breathing, pulse proxy, and pain posture wire-free.\nHook: Reading respiratory rate and pulse proxy off chest micro-motion and skin-tone shifts—zero wires touching skin.\nBuyer: ICUs / Telehealth\nTicket: $80–$150/bed/mo\nMoat: Vital Baselines\nMechanism: Optical rPPG signal extraction fused with chest respiratory kinematics and pain cues.\nEdge: Longitudinal patient baseline curves and EHR vital-trend telemetry integration.\nGuardrail: R&D direction; assistive trend proxy requiring formal clinical calibration before diagnostic claims."
-    },
-    "tags": [
-      "rPPG",
-      "Breathing Rate",
-      "Pose & Pain",
-      "Contactless Vitals",
-      "ICU / Ward"
-    ],
-    "demo_path": "Demo/Computer-Vision/54-contactless-multi-vital-monitoring.html",
-    "demo_folder": "Demo/Computer-Vision",
-    "demo_filename": "54-contactless-multi-vital-monitoring.html",
-    "demo_exists": true,
-    "demo_size_bytes": 98,
-    "prompt_path": "prompts/54-contactless-multi-vital-monitoring.prompt.md",
-    "prompt_filename": "54-contactless-multi-vital-monitoring.prompt.md"
-  },
-  {
-    "id": "55",
-    "slug": "55-hospital-motion-digital-twin",
-    "cat": "vision",
-    "category_meta": {
-      "icon": "👁️",
-      "ge": "Computer Vision",
-      "en": "Computer Vision"
-    },
-    "accent_hex": "#22d3ee",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია",
-      "en": "Concept"
-    },
-    "title": {
-      "ge": "საავადმყოფოს ციფრული ტყუპი — განყოფილების ნაკადის AI",
-      "en": "Hospital Motion Digital Twin — Ward Flow Command"
-    },
-    "summary": {
-      "ge": "რამდენიმე კამერიდან ანონიმური პოზები ქმნის მთელი განყოფილების ციფრულ ტყუპს: აჩვენებს გადატვირთვას და პერსონალის მარშრუტებს.",
-      "en": "Multi-camera pose streams constructing an anonymous ward digital twin that surfaces overload, solo patients, and staff paths."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "საავადმყოფოები მილიონებს კარგავენ დერეფნის საცობებში — მრავალკამერიანი ტყუპი უხილავ ქაოსს ერთ ეკრანზე ხატავს.\nHook: მთელი საავადმყოფოს სართული იქცევა მანათობელ ნაკადის რუკად — წამებში ჩანს სად იჭედება პროცესი.\nBuyer: ჰოსპიტალური ქსელები\nTicket: $2.5k–$8k/თვე ფლიგელზე\nMoat: შენობის ციფრული გეგმა\nMechanism: მრავალკამერიანი ტრაექტორიების სინთეზი სართულის არქიტექტურულ 2D/3D გეგმაზე.\nEdge: შენობის ციფრული გეგმა და ცვლების დაგეგმვის ისტორიული ბენჩმარკები.\nGuardrail: კონცეფცია — იყენებს ანონიმურ ნაკადებს ოპერაციული ეფექტურობისა და უსაფრთხოებისთვის.",
-      "en": "Hospitals bleed millions to ward bottlenecks—multi-camera motion streams expose abandoned rooms and congestion on one twin.\nHook: Watch an entire hospital wing turn into an anonymous glowing flow map exposing bottlenecks live.\nBuyer: Hospital Networks\nTicket: $2.5k–$8k/mo per Wing\nMoat: Facility Flow Benchmarks\nMechanism: Multi-camera anonymous trajectory fusion mapped onto architectural floorplans.\nEdge: Custom facility digital twin calibration and shift-staffing optimization records.\nGuardrail: Concept stage; aggregates anonymized motion trajectories for operational optimization."
-    },
-    "tags": [
-      "Digital Twin",
-      "Multi-Camera",
-      "Pose Streams",
-      "Hospital Operations",
-      "Analytics"
-    ],
-    "demo_path": "Demo/Computer-Vision/55-hospital-motion-digital-twin.html",
-    "demo_folder": "Demo/Computer-Vision",
-    "demo_filename": "55-hospital-motion-digital-twin.html",
-    "demo_exists": true,
-    "demo_size_bytes": 92,
-    "prompt_path": "prompts/55-hospital-motion-digital-twin.prompt.md",
-    "prompt_filename": "55-hospital-motion-digital-twin.prompt.md"
-  },
-  {
-    "id": "56",
-    "slug": "56-surgical-instrument-staff-behavior",
-    "cat": "vision",
-    "category_meta": {
-      "icon": "👁️",
-      "ge": "Computer Vision",
-      "en": "Computer Vision"
-    },
-    "accent_hex": "#22d3ee",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია",
-      "en": "Concept"
-    },
-    "title": {
-      "ge": "ქირურგიული ინსტრუმენტების & სტერილობის OR აუდიტორი",
-      "en": "Surgical Instrument & Sterility Black-Box AI"
-    },
-    "summary": {
-      "ge": "ოპერაციულ ოთახში ითვლის ინსტრუმენტებს, აფიქსირებს სტერილური ზონის დარღვევას და აანალიზებს პერსონალის პროტოკოლს.",
-      "en": "Detects and counts surgical instruments, flags sterility-zone violations, and tracks operating-room workflow compliance."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "დარჩენილი ერთი ინსტრუმენტი ან სტერილობის შეუმჩნეველი დარღვევა $2M სარჩელს იწვევს — OR AI უშეცდომო მოწმეა.\nHook: ყველა სკალპელი და მომჭერი ავტომატურად ითვლება — სისტემა წამებში აფრთხილებს სტერილობის დარღვევაზე.\nBuyer: ქირურგიული ცენტრები\nTicket: $1.2k–$3k/თვე OR-ზე\nMoat: ინსტრუმენტების ბაზა & ლოგები\nMechanism: ინსტრუმენტების ვიზუალური აღრიცხვა და სტერილური პერიმეტრის კვეთის დეტექცია.\nEdge: კლინიკის ქირურგიული ნაკრებების მოდელები და მედიკო-ლეგალური აუდიტის ლოგები.\nGuardrail: კონცეფცია — ასრულებს აუდიტორული უსაფრთხოების მხარდამჭერ ფუნქციას ქირურგიული გუნდისთვის.",
-      "en": "One miscounted instrument or unseen sterility breach triggers huge liability—edge CV acts as an unblinking OR black box.\nHook: Every scalpel and clamp counted visually in real time—flagging sterility zone breaches before incision.\nBuyer: Surgical Centers / Insurers\nTicket: $1.2k–$3k/mo per OR\nMoat: Medico-Legal Audit Logs\nMechanism: Real-time tray tool counting combined with sterile-field boundary monitoring.\nEdge: Custom surgical tray vision libraries and immutable OR compliance logs.\nGuardrail: Concept stage; assists scrub nurses and OR leads without overriding surgical judgment."
-    },
-    "tags": [
-      "Instrument Count",
-      "OR Analytics",
-      "Sterility Breach",
-      "Workflow",
-      "Computer Vision"
-    ],
-    "demo_path": "Demo/Computer-Vision/56-surgical-instrument-staff-behavior.html",
-    "demo_folder": "Demo/Computer-Vision",
-    "demo_filename": "56-surgical-instrument-staff-behavior.html",
-    "demo_exists": true,
-    "demo_size_bytes": 109,
-    "prompt_path": "prompts/56-surgical-instrument-staff-behavior.prompt.md",
-    "prompt_filename": "56-surgical-instrument-staff-behavior.prompt.md"
   },
   {
     "id": "57",
@@ -2005,8 +1218,8 @@
       "en": "R&D Direction"
     },
     "title": {
-      "ge": "სპორტული ბიომექანიკა — Pro vs Athlete 3D ანალიზი",
-      "en": "Elite Sports Biomechanics — Pro-Overlay Motion Lab"
+      "ge": "KINETIX EDGE — სპორტის, კლუბებისა & რეაბილიტაციის ბიომექანიკის OS",
+      "en": "KINETIX EDGE — Pro Sports, Luxury Club & Rehab Biomechanics OS"
     },
     "summary": {
       "ge": "რეალურ დროში აკონტროლებს მოთამაშის ტექნიკას, პოულობს არასწორ მოძრაობას და ადარებს პროფესიონალურ მოდელს.",
@@ -2021,11 +1234,11 @@
       "en": "Top European academies spend $100k on mocap rooms—deliver frame-by-frame pro skeleton comparisons on any pitch.\nHook: Side-by-side skeleton overlay comparing an academy player’s strike angle against a Champions League curve.\nBuyer: Sports Academies / Clubs\nTicket: $490–$1.8k/mo + $29 Pass\nMoat: Multi-Season Athlete Vault\nMechanism: Pose keypoint extraction, pro-model curve overlay, and actionable coaching telemetry.\nEdge: Multi-year athlete biomechanical growth histories locked inside the club vault.\nGuardrail: R&D direction tuned for football, basketball, tennis, and combat-sports mechanics."
     },
     "tags": [
-      "Pose Estimation",
-      "Sports",
-      "Pro Overlay",
-      "Technique Analysis",
-      "Coaching"
+      "Pose Kinematics",
+      "Pro Model Overlay",
+      "ACL Fatigue Radar",
+      "ROM Tele-Rehab",
+      "Zero-Face Privacy"
     ],
     "demo_path": "Demo/Computer-Vision/59-intelligent-sports-motion-analysis.html",
     "demo_folder": "Demo/Computer-Vision",
@@ -2034,144 +1247,6 @@
     "demo_size_bytes": 98,
     "prompt_path": "prompts/59-intelligent-sports-motion-analysis.prompt.md",
     "prompt_filename": "59-intelligent-sports-motion-analysis.prompt.md"
-  },
-  {
-    "id": "60",
-    "slug": "60-real-time-sports-injury-prevention",
-    "cat": "vision",
-    "category_meta": {
-      "icon": "👁️",
-      "ge": "Computer Vision",
-      "en": "Computer Vision"
-    },
-    "accent_hex": "#22d3ee",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია",
-      "en": "Concept"
-    },
-    "title": {
-      "ge": "ტრავმების პრევენციის რადარი — ACL & გადაღლის დეტექტორი",
-      "en": "Real-Time Sports Injury Shield — Fatigue & ACL Radar"
-    },
-    "summary": {
-      "ge": "კამერები და პოზის შეფასება აღმოაჩენს გადაღლილობას, არასიმეტრიასა და საშიშ მოძრაობას ტრავმამდე.",
-      "en": "Cameras plus pose analytics detecting muscle fatigue, landing asymmetry, and dangerous kinetic compensations before injury occurs."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "ვარსკვლავი ფორვარდის ერთი ჯვარედინი მყესის გაწყვეტა კლუბს $2M უჯდება — AI 68-ე წუთზე აფიქსირებს ასიმეტრიას.\nHook: ვარჯიშის 68-ე წუთი: AI აფიქსირებს მუხლის 14%-იან ასიმეტრიას დღეებით ადრე, სანამ მყესი გაწყდება.\nBuyer: Pro კლუბები / დაზღვევა\nTicket: $1.5k–$4.5k/თვე გუნდზე\nMoat: ათლეტის დატვირთვის ზღვარი\nMechanism: დახტომისა და სირბილის ასიმეტრიის სკორინგი რეალურ დროში.\nEdge: თითოეული მოთამაშის დაღლის საბაზისო მრუდები და დატვირთვის ზღვრები.\nGuardrail: კონცეფცია — საპილოტე პარტნიორობა გუნდის სპორტულ მედიკოსებთან ერთად.",
-      "en": "One star ACL tear costs clubs millions—vision tracking catches dangerous 14% landing asymmetry in minute 68 first.\nHook: Minute 68 of training: AI flags a 14% left-knee landing asymmetry days before structural ligament snap.\nBuyer: Pro Teams / Insurers\nTicket: $1.5k–$4.5k/mo Team\nMoat: Individual Fatigue Curves\nMechanism: Real-time landing asymmetry scoring and fatigue drift detection.\nEdge: Athlete-specific fatigue baselines and medical load-ceiling telemetry.\nGuardrail: Concept stage; complements club sports physicians with objective optical load warnings."
-    },
-    "tags": [
-      "Injury Prevention",
-      "Fatigue Detection",
-      "Asymmetry",
-      "Sports Science",
-      "Real-Time"
-    ],
-    "demo_path": "Demo/Computer-Vision/60-real-time-sports-injury-prevention.html",
-    "demo_folder": "Demo/Computer-Vision",
-    "demo_filename": "60-real-time-sports-injury-prevention.html",
-    "demo_exists": true,
-    "demo_size_bytes": 98,
-    "prompt_path": "prompts/60-real-time-sports-injury-prevention.prompt.md",
-    "prompt_filename": "60-real-time-sports-injury-prevention.prompt.md"
-  },
-  {
-    "id": "61",
-    "slug": "61-personal-fitness-rehab-form",
-    "cat": "vision",
-    "category_meta": {
-      "icon": "👁️",
-      "ge": "Computer Vision",
-      "en": "Computer Vision"
-    },
-    "accent_hex": "#22d3ee",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია",
-      "en": "Concept"
-    },
-    "title": {
-      "ge": "პირადი AI რეაბილიტაციისა და ფორმის სარკე",
-      "en": "Private AI Fitness & Post-Op Rehab Mirror"
-    },
-    "summary": {
-      "ge": "სახლში ან დარბაზში კამერა ამოწმებს ფორმას, ითვლის გამეორებებს და იძლევა რეალურ დროში ხმოვან უკუკავშირს.",
-      "en": "Wearable-free camera coaching verifying exercise form, counting reps, and delivering instant voice corrections at home."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "დაკავებულ ლიდერებსა და პაციენტებს არ სურთ ხალხმრავალი დარბაზი — კამერა სასტუმრო ოთახში ბიომექანიკოსად იქცევა.\nHook: ჩართე კამერა საათისა და სენსორის გარეშე — მოისმინე მყისიერი ხმოვანი კორექცია ხერხემლის კუთხეზე.\nBuyer: ფიზიო-კლინიკები / B2C\nTicket: $399/თვე კლინიკა / $39\nMoat: აღდგენის ROM მრუდები\nMechanism: სახსრების კუთხის კონტროლი, გამეორებების თვლა და AI აგენტთან ინტეგრაცია.\nEdge: პაციენტის აღდგენის დღიური დინამიკა და ექიმის დანიშნული პროტოკოლი.\nGuardrail: კონცეფცია — ითვალისწინებს ფიზიოთერაპევტის მიერ დაშვებულ უსაფრთხო ამპლიტუდას.",
-      "en": "Busy execs and post-op patients skip crowded gyms—turn any living-room camera into a 24/7 clinical biomechanics mirror.\nHook: Zero wearables—point your camera and hear real-time voice corrections on squat depth and posture.\nBuyer: PT Clinics / Consumers\nTicket: $399/mo Clinic / $39 B2C\nMoat: Post-Op ROM Curves\nMechanism: Real-time joint range-of-motion tracking, rep counting, and conversational AI coaching.\nEdge: Daily recovery streaks, joint ROM histories, and clinician exercise prescriptions.\nGuardrail: Concept stage; operates within physiotherapist-approved range-of-motion guardrails."
-    },
-    "tags": [
-      "Form Check",
-      "Rep Counting",
-      "Rehab",
-      "Fitness",
-      "Real-Time Feedback"
-    ],
-    "demo_path": "Demo/Computer-Vision/61-personal-fitness-rehab-form.html",
-    "demo_folder": "Demo/Computer-Vision",
-    "demo_filename": "61-personal-fitness-rehab-form.html",
-    "demo_exists": true,
-    "demo_size_bytes": 99,
-    "prompt_path": "prompts/61-personal-fitness-rehab-form.prompt.md",
-    "prompt_filename": "61-personal-fitness-rehab-form.prompt.md"
-  },
-  {
-    "id": "62",
-    "slug": "62-sports-crowd-analytics-safety",
-    "cat": "vision",
-    "category_meta": {
-      "icon": "👁️",
-      "ge": "Computer Vision",
-      "en": "Computer Vision"
-    },
-    "accent_hex": "#22d3ee",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია",
-      "en": "Concept"
-    },
-    "title": {
-      "ge": "სტადიონის ბრბოს უსაფრთხოება & პანიკის პრევენცია",
-      "en": "Stadium Crowd Dynamics & Crush Prevention AI"
-    },
-    "summary": {
-      "ge": "სტადიონსა და დარბაზში აანალიზებს ბრბოს სიმკვრივეს, ნაკადს და პანიკის/აგრესიის ნიშნებს ნაკადების ოპტიმიზაციისთვის.",
-      "en": "Large-venue vision estimating crowd density, detecting counter-flow panic or aggression waves, and optimizing exits."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "ტრიბუნაზე ერთი ჭყლეტა ან პანიკა სიცოცხლეს და ლიცენზიას სპობს — AI 90 წამით ადრე ხედავს კრიტიკულ სიმჭიდროვეს.\nHook: 40 სტადიონის კამერა იქცევა ერთ ჰიდროდინამიკურ რუკად — წამებში აჩვენებს ჭყლეტის წნევას.\nBuyer: არენები / ფესტივალები\nTicket: $3k–$12k ივენთზე\nMoat: გასასვლელების ფიზიკა\nMechanism: სიმჭიდროვის სითბური რუკები, ანომალიური აჩქარების დეტექცია და გასასვლელების ბალანსირება.\nEdge: არენის გასასვლელების ფიზიკური გამტარობის მოდელი და საგანგებო სცენარები.\nGuardrail: კონცეფცია — ითვლის ანონიმურ ნაკადებს პიროვნების იდენტიფიკაციის გარეშე.",
-      "en": "One stadium crush wave destroys lives and licenses—crowd fluid-dynamics vision spots panic density 90s before security.\nHook: Turning 40 arena cameras into a live fluid-dynamics map that predicts crush pressure before panic spreads.\nBuyer: Arenas / Festivals\nTicket: $3k–$12k Event / $4.5k/mo\nMoat: Gate Capacity Physics\nMechanism: Crowd pressure heatmaps, sudden dispersion velocity flags, and turnstile load balancing.\nEdge: Calibrated venue gate-capacity physics and emergency dispatch escalation links.\nGuardrail: Concept stage; tracks anonymous crowd flow density without facial surveillance."
-    },
-    "tags": [
-      "Crowd Analytics",
-      "Density",
-      "Safety",
-      "Stadium",
-      "Anomaly Detection"
-    ],
-    "demo_path": "Demo/Computer-Vision/62-sports-crowd-analytics-safety.html",
-    "demo_folder": "Demo/Computer-Vision",
-    "demo_filename": "62-sports-crowd-analytics-safety.html",
-    "demo_exists": true,
-    "demo_size_bytes": 95,
-    "prompt_path": "prompts/62-sports-crowd-analytics-safety.prompt.md",
-    "prompt_filename": "62-sports-crowd-analytics-safety.prompt.md"
   },
   {
     "id": "39",
@@ -2212,7 +1287,9 @@
       "ROS2",
       "CAN / Actuator Interface",
       "Visual Row Following",
-      "Physical E-Stop"
+      "Physical E-Stop",
+      "ROS2 / Nav2",
+      "Computer Vision"
     ],
     "demo_path": "Demo/AgTech/39-autonomous-farming-auto-steering.html",
     "demo_folder": "Demo/AgTech",
@@ -2238,8 +1315,8 @@
       "en": "Scientific R&D / Experimental Platform"
     },
     "title": {
-      "ge": "STRAWBERRY LIVING LAB — ოთხი მეთოდის ცოცხალი შედარება",
-      "en": "STRAWBERRY LIVING LAB — Four-Method Crop Benchmark"
+      "ge": "AUTOPOD CEA LAB — ჰიდრო/აერო/აკვაპონიკის ცირკულარული პლატფორმა",
+      "en": "AUTOPOD CEA LAB — Closed-Loop Multi-Method Crop Engine"
     },
     "summary": {
       "ge": "ოთხი კულტივაციის მეთოდის კონტროლირებადი საცდელი სტენდი. მცენარის ციფრული ID აკავშირებს ზრდის სურათებს, ფესვთა ზონის ჟანგბადს, EC/pH-ს, წყლისა და ენერგიის მოხმარებას, მოსავლიანობასა და რეფრაქტომეტრით გაზომილ Brix-ს.",
@@ -2255,13 +1332,10 @@
     },
     "tags": [
       "Soil / Hydro / Aero / Aqua",
+      "Closed-Loop pH / EC",
+      "Water Recovery",
       "ESP32 / LoRa",
-      "Root-Zone O₂",
-      "pH / EC",
-      "Water & Energy Metering",
-      "Plant ID",
-      "Brix Refractometer",
-      "Experimental Design"
+      "Brix & Energy Ledger"
     ],
     "demo_path": "Demo/AgTech/41-strawberry-multi-method-living-lab.html",
     "demo_folder": "Demo/AgTech",
@@ -2270,55 +1344,6 @@
     "demo_size_bytes": 105509,
     "prompt_path": "prompts/41-strawberry-multi-method-living-lab.prompt.md",
     "prompt_filename": "41-strawberry-multi-method-living-lab.prompt.md"
-  },
-  {
-    "id": "42",
-    "slug": "42-spectral-ripeness-selective-harvest",
-    "cat": "agtech",
-    "category_meta": {
-      "icon": "🌱",
-      "ge": "AgTech",
-      "en": "AgTech"
-    },
-    "accent_hex": "#10b981",
-    "status": "prototype",
-    "status_label": {
-      "ge": "პროტოტიპი / Computer Vision",
-      "en": "Prototype / Computer Vision"
-    },
-    "title": {
-      "ge": "RIPENESS IQ — ნაყოფის სპექტრული ხარისხი & სელექტიური აღება",
-      "en": "RIPENESS IQ — Spectral Quality & Selective Harvest"
-    },
-    "summary": {
-      "ge": "RGB, multispectral ან NIR ხედვისა და Edge AI-ის სისტემა ნაყოფს ანიჭებს სიმწიფის/ხარისხის კლასს, ამოიცნობს ხილულ დაზიანებებს და ქმნის პარტიის ერთგვაროვნების ანგარიშს. Brix-ის შეფასება გამოიყენება მხოლოდ რეფრაქტომეტრთან დაკალიბრებული პროქსის სახით.",
-      "en": "An RGB, multispectral, or NIR vision system with Edge AI assigns ripeness and quality classes, detects visible defects, and reports batch uniformity. Any Brix estimate is treated only as a proxy calibrated against refractometer samples."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "ყუთში მხოლოდ ფერი არ ხვდება — სისტემა აფასებს სიმწიფის კლასს, ხილულ დეფექტებსა და პარტიის ერთგვაროვნებას.\nHook: ერთი კამერის ნაკადი გარდაიქმნება გასაგებ კლასებად: გასაყიდი, გადასამოწმებელი, გადარჩევადი.\nBuyer: მოცვისა და მარწყვის ექსპორტიორები, შემფუთავი ხაზები და სათბურები\nTicket: საპილოტე მოდული: $8k–$25k; ოპტიკა და ხაზის წარმადობა განსაზღვრავს ფასს\nMoat: კულტურისა და ჯიშის მიხედვით შეგროვებული ეტიკეტირებული გამოსახულებები და ლაბორატორიულად დაკალიბრებული ხარისხის მოდელები\nMechanism: კამერა/განათება, კონვეიერის ტრიგერი, ობიექტის სეგმენტაცია, პარტიის ID, კლასიფიკატორი და PLC-სთან ინტეგრაცია.\nEdge: ლოკალური კულტურის მონაცემები, განათების სტანდარტიზაცია და რეფრაქტომეტრით შემოწმებული ეტიკეტები ქმნის კონკურენტულ მონაცემთა ფენას.\nGuardrail: კამერა ვერ ადგენს საკვებ უსაფრთხოებას ან აფლატოქსინს; ასეთი შემოწმებები საჭიროებს შესაბამის ლაბორატორიულ ტესტებს.",
-      "en": "Do not sort by color alone—classify ripeness, visible defects, and batch uniformity before fruit enters the premium pack.\nHook: One camera stream becomes actionable grades: premium, review, and reject/rework.\nBuyer: Berry exporters, packing lines, and greenhouse operators\nTicket: Pilot module: $8k–$25k; optics and line throughput determine final pricing\nMoat: Crop- and cultivar-specific labeled imagery with lab-calibrated quality models\nMechanism: Camera and controlled lighting, conveyor trigger, object segmentation, lot ID, classifier, and PLC integration.\nEdge: Local crop data, standardized lighting, and refractometer-checked labels create a defensible dataset.\nGuardrail: Vision does not establish food safety or detect aflatoxin reliably; those checks require appropriate laboratory testing."
-    },
-    "tags": [
-      "RGB / Multispectral / NIR",
-      "Edge AI",
-      "YOLO / Segmentation",
-      "Ripeness Classification",
-      "Defect Detection",
-      "Refractometer Calibration",
-      "Conveyor / PLC",
-      "Selective Harvest Interface"
-    ],
-    "demo_path": "Demo/AgTech/42-spectral-ripeness-selective-harvest.html",
-    "demo_folder": "Demo/AgTech",
-    "demo_filename": "42-spectral-ripeness-selective-harvest.html",
-    "demo_exists": true,
-    "demo_size_bytes": 101,
-    "prompt_path": "prompts/42-spectral-ripeness-selective-harvest.prompt.md",
-    "prompt_filename": "42-spectral-ripeness-selective-harvest.prompt.md"
   },
   {
     "id": "43",
@@ -2419,55 +1444,6 @@
     "prompt_filename": "44-autonomous-micro-rover-protected-crops.prompt.md"
   },
   {
-    "id": "45",
-    "slug": "45-closed-loop-regenerative-strawberry-system",
-    "cat": "agtech",
-    "category_meta": {
-      "icon": "🌱",
-      "ge": "AgTech",
-      "en": "AgTech"
-    },
-    "accent_hex": "#10b981",
-    "status": "rnd",
-    "status_label": {
-      "ge": "Advanced R&D / სისტემური პილოტი",
-      "en": "Advanced R&D / Systems Pilot"
-    },
-    "title": {
-      "ge": "CIRCULAR GROW POD — რეგენერაციული დახურული ციკლის მეურნეობა",
-      "en": "CIRCULAR GROW POD — Closed-Loop Regenerative Production"
-    },
-    "summary": {
-      "ge": "დახურული ან ნახევრად დახურული წარმოების მოდული, რომელიც აკონტროლებს წყლის დაბრუნებას, ფილტრაციას, საკვები ხსნარის ხელახალ გამოყენებას, ენერგიის მოხმარებასა და მოსავლის ხარისხს. გარემოსდაცვითი მაჩვენებლები ითვლება გაზომილი მონაცემებით და არა დაუდასტურებელი ნახშირბადის დაპირებებით.",
-      "en": "A closed- or semi-closed production module tracking water recovery, filtration, nutrient reuse, energy consumption, and crop quality. Environmental metrics are calculated from measured data rather than unsupported carbon claims."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "გაზომე თითოეული ლიტრი, გრამი და კილოვატსაათი — წყლის აღდგენა, ნუტრიენტების მართვა და მოსავლის ხარისხი ერთ ოპერაციულ ციკლში.\nHook: დაფაზე ნახე რამდენი წყალი დაბრუნდა სისტემაში, რამდენი დაიხარჯა და რა ხარისხის მოსავალი მიიღო.\nBuyer: სათბურები, ეკო-კურორტები, სასწავლო მეურნეობები და ESG პროგრამები\nTicket: საპილოტე მოდული: $25k–$90k; დამოკიდებულია წყლის წრეზე და წარმადობაზე\nMoat: წყლისა და ნუტრიენტების მასობრივი ბალანსი, ენერგიის ისტორია და კულტურის ხარისხის მონაცემები\nMechanism: რეზერვუარები, ნაკადის მრიცხველები, ფილტრაცია, EC/pH კონტროლი, ტუმბოები, ენერგომეტრი და წყლის/ნუტრიენტების ბალანსი.\nEdge: მონაცემთა სრული მასობრივი ბალანსი ქმნის გამჭვირვალე ანგარიშს წყლისა და ენერგიის ინტენსივობაზე.\nGuardrail: წყლის რეცირკულაცია მოითხოვს მიკრობიოლოგიურ და ქიმიურ კონტროლს; ნახშირბადის ან ESG განცხადებები საჭიროებს დამოუკიდებელ მეთოდოლოგიასა და ვერიფიკაციას.",
-      "en": "Measure every liter, gram, and kilowatt-hour—water recovery, nutrient management, and crop quality in one operating loop.\nHook: See how much water was recovered, how much was consumed, and what crop quality the system produced.\nBuyer: Greenhouses, eco-resorts, teaching farms, and ESG programs\nTicket: Pilot module: $25k–$90k depending on water loop and throughput\nMoat: Water/nutrient mass balance, energy history, and crop-quality data\nMechanism: Reservoirs, flow meters, filtration, EC/pH control, pumps, energy metering, and water/nutrient balance.\nEdge: A full mass balance produces transparent reporting on water and energy intensity.\nGuardrail: Water recirculation requires microbiological and chemical controls; carbon or ESG claims require independent methodology and verification."
-    },
-    "tags": [
-      "Water Recovery",
-      "Filtration",
-      "EC / pH",
-      "Flow Metering",
-      "Energy Metering",
-      "Nutrient Balance",
-      "Yield / Quality",
-      "LCA-Ready Data"
-    ],
-    "demo_path": "Demo/AgTech/45-closed-loop-regenerative-strawberry-system.html",
-    "demo_folder": "Demo/AgTech",
-    "demo_filename": "45-closed-loop-regenerative-strawberry-system.html",
-    "demo_exists": true,
-    "demo_size_bytes": 106,
-    "prompt_path": "prompts/45-closed-loop-regenerative-strawberry-system.prompt.md",
-    "prompt_filename": "45-closed-loop-regenerative-strawberry-system.prompt.md"
-  },
-  {
     "id": "40",
     "slug": "40-smart-home-automation",
     "cat": "robotics",
@@ -2529,8 +1505,8 @@
       "en": "Open-Source Prototype"
     },
     "title": {
-      "ge": "AXIOM // PQ — პოსტ-კვანტური Zero-Metadata მესენჯერი",
-      "en": "AXIOM // PQ — Sovereign Post-Quantum E2EE Messenger"
+      "ge": "AXIOM // PQ — პოსტ-კვანტური Zero-Metadata მესენჯერი & MCP გვირაბი",
+      "en": "AXIOM // PQ — Post-Quantum E2EE Messenger & Agent MCP Tunnel"
     },
     "summary": {
       "ge": "ტელეფონის ნომრების გარეშე, Rust-ზე ნულიდან აგებული სუვერენული მესენჯერი: X25519 + Module-LWE მესერები (ML-KEM-1024) + HQC კოდები, SPQR Triple Ratchet, Sealed Sender, ფიზიკური შენონის OTP რეჟიმი და Duress PIN.",
@@ -2541,18 +1517,16 @@
       "en": ""
     },
     "detail_clean": {
-      "ge": "დღევანდელი დაშიფრული ჩატები „Harvest Now, Decrypt Later“ კვანტური ბომბია — AXIOM აერთიანებს 3 უცხო მათემატიკურ სამყაროს, 0% მეტამონაცემს და Rust RAM-ის თვითგანადგურებას.\nHook: Signal-იც კი გიმაგრებს ტელეფონის ნომერს — AXIOM-ში სერვერი „ბრმა ფოსტალიონია“, ყოველი მესიჯი 4,096-ბაიტიანი იდენტური კუბია, ხოლო Duress PIN მთავარ საცავს მილიწამში აქრობს.\nBuyer: Defense / Enterprise / VIP\nTicket: Open Source + B2B ($4.5k–$25k)\nMoat: Multi-Math PQC + ProVerif\nMechanism: 4-კრეიტიანი Rust Workspace (core-crypto, protocol, relay-server, cli-client); ტრანსკრიპტზე (pk, ct) მიბმული HKDF-SHA512 კომბინატორი: SS_X25519 ‖ SS_MLKEM ‖ SS_HQC ‖ CustomMathSlot; ასინქრონული PQXDH და SPQR რატჩეტი.\nEdge: თუ კვანტური შორი გატეხს X25519-ს ან ალგებრული შეტევა გაარღვევს მესერებს, HQC კოდები და საკუთარი მათემატიკური სლოტი 100% იცავს K_final გასაღებს — პლუს ფიზიკური NFC/QR ვერნამის OTP უსასრულო გამოთვლითი სიმძლავრის წინააღმდეგ.\nGuardrail: მხოლოდ აუდიტირებული constant-time Rust კრეიტები (ml-kem, hqc-kem, ml-dsa >= 0.1.2, chacha20poly1305); მეხსიერების ZeroizeOnDrop ჰიგიენა, OsRng და ფორმალური ProVerif ვერიფიკაცია დოლევ-იაოს მოდელში.",
-      "en": "Every chat sent today is hoarded for tomorrow’s quantum decryption—AXIOM braids 3 alien math worlds, 0% metadata, and self-erasing Rust silicon.\nHook: Even Signal binds your phone number—AXIOM turns the server into a blind postman, pads every message into identical 4,096-byte cubes, and vaporizes vaults in milliseconds under duress.\nBuyer: Defense / Enterprise / VIP\nTicket: Open Source + B2B ($4.5k–$25k)\nMoat: Multi-Math PQC + ProVerif\nMechanism: 4-crate Rust workspace (core-crypto, protocol, relay-server, cli-client); transcript-bound HKDF-SHA512 combiner fusing SS_X25519 ‖ SS_MLKEM ‖ SS_HQC ‖ CustomMathSlot with async PQXDH and SPQR ratcheting.\nEdge: Even if Shor shatters ECC or new math breaks lattices, HQC codes and CustomMathSlot uphold 256-bit security—augmented by offline Shannon One-Time Pad (pad.bin) offering literal unconditional secrecy.\nGuardrail: Strictly audited constant-time Rust crates (ml-kem, hqc-kem, ml-dsa >= 0.1.2, chacha20poly1305); ZeroizeOnDrop RAM hygiene, OsRng entropy, and Dolev-Yao formal verification in ProVerif."
+      "ge": "OpenAI-მ და Anthropic-მა უკვე აღმოაჩინეს სისუსტეები დაშიფვრაში და Cloudflare-მა PQC-ვადა 2029-დან 2027-მდე გადმოწია. AXIOM გაძლევს 2027 H1-ის მზა Zero-Metadata & PQC არქიტექტურას.\nHook: Signal-იც კი გიმაგრებს ტელეფონის ნომერს — AXIOM-ში სერვერი „ბრმა ფოსტალიონია“, ყოველი მესიჯი 4,096-ბაიტიანი იდენტური კუბია, ხოლო Duress PIN მთავარ საცავს მილიწამში აქრობს.\nBuyer: Defense / Enterprise / VIP\nTicket: Open Source + B2B ($4.5k–$25k)\nMoat: Multi-Math PQC + ProVerif\nMechanism: 4-კრეიტიანი Rust Workspace (core-crypto, protocol, relay-server, cli-client); ტრანსკრიპტზე (pk, ct) მიბმული HKDF-SHA512 კომბინატორი: SS_X25519 ‖ SS_MLKEM ‖ SS_HQC ‖ CustomMathSlot; ასინქრონული PQXDH და SPQR რატჩეტი.\nEdge: თუ კვანტური შორი გატეხს X25519-ს ან ალგებრული შეტევა გაარღვევს მესერებს, HQC კოდები და საკუთარი მათემატიკური სლოტი 100% იცავს K_final გასაღებს — პლუს ფიზიკური NFC/QR ვერნამის OTP უსასრულო გამოთვლითი სიმძლავრის წინააღმდეგ.\nGuardrail: მხოლოდ აუდიტირებული constant-time Rust კრეიტები (ml-kem, hqc-kem, ml-dsa >= 0.1.2, chacha20poly1305); მეხსიერების ZeroizeOnDrop ჰიგიენა, OsRng და ფორმალური ProVerif ვერიფიკაცია დოლევ-იაოს მოდელში.",
+      "en": "With AI models discovering live crypto weaknesses and Cloudflare/labs accelerating PQC to 2027, AXIOM delivers 2027-ready X25519+ML-KEM-1024+HQC + MCP tunnels.\nHook: Even Signal binds your phone number—AXIOM turns the server into a blind postman, pads every message into identical 4,096-byte cubes, and vaporizes vaults in milliseconds under duress.\nBuyer: Defense / Enterprise / VIP\nTicket: Open Source + B2B ($4.5k–$25k)\nMoat: Multi-Math PQC + ProVerif\nMechanism: 4-crate Rust workspace (core-crypto, protocol, relay-server, cli-client); transcript-bound HKDF-SHA512 combiner fusing SS_X25519 ‖ SS_MLKEM ‖ SS_HQC ‖ CustomMathSlot with async PQXDH and SPQR ratcheting.\nEdge: Even if Shor shatters ECC or new math breaks lattices, HQC codes and CustomMathSlot uphold 256-bit security—augmented by offline Shannon One-Time Pad (pad.bin) offering literal unconditional secrecy.\nGuardrail: Strictly audited constant-time Rust crates (ml-kem, hqc-kem, ml-dsa >= 0.1.2, chacha20poly1305); ZeroizeOnDrop RAM hygiene, OsRng entropy, and Dolev-Yao formal verification in ProVerif."
     },
     "tags": [
       "Rust / Zeroize",
       "ML-KEM-1024",
-      "X25519 + HQC",
+      "AXIOM-MCP Agent Tunnel",
       "SPQR Triple Ratchet",
-      "Sealed Sender",
       "ProVerif Formal Proof",
-      "Shannon OTP",
-      "4KB Fixed Padding"
+      "Shannon OTP"
     ],
     "demo_path": "Demo/Apps-Platforms/64-axiom-pq-messenger.html",
     "demo_folder": "Demo/Apps-Platforms",
@@ -2578,12 +1552,12 @@
       "en": "Post-RH Crypto R&D"
     },
     "title": {
-      "ge": "AXIOM // Core — პოსტ-RH კრიპტო-მტკიცებები & Lean-ProVerif ბირთვი",
-      "en": "AXIOM // Core — Post-RH Crypto Hardness & Lean-ProVerif Lab"
+      "ge": "AXIOM // Core — 2027 PQC მიგრაციის & AI-კრიპტო სისუსტეების აუდიტორი",
+      "en": "AXIOM // Core — 2027 PQC Migration & AI-Crypto Weakness Auditor"
     },
     "summary": {
-      "ge": "სუფთა Rust კრიპტო-ბირთვი (`core-crypto`) გაძლიერებული 2026 წლის პოსტ-RH აუდიტით: აერთიანებს ციკლოტომურ მესერებს (ML-KEM-1024), HQC კოდებს, CustomMathSlot-ს და ProVerif + Lean 4 ფორმალურ ხიდს, რომელიც აჩვენებს რატომ უძლებს ჰიბრიდული კომბინატორი როგორც შორის კვანტურ შეტევას, ისე პოსტ-GRH ალგორითმებს.",
-      "en": "Pure mathematical Rust crypto-kernel (`core-crypto`) upgraded for the post-RH era: fuses cyclotomic lattices (ML-KEM-1024), HQC codes, CustomMathSlot, and a ProVerif + Lean 4 bridge proving immunity against both Shor's algorithm and post-GRH analytic number-theory optimizations."
+      "ge": "სუფთა Rust კრიპტო-ბირთვი, რომელიც აუდიტს უტარებს არსებულ TLS/PKI/Smart-Contract იმპლემენტაციებს AI-ს მიერ აღმოჩენილ მათემატიკურ სისუსტეებზე და ამტკიცებს ML-KEM+HQC მდგრადობას Lean 4 + ProVerif-ში.",
+      "en": "Pure Rust crypto kernel auditing TLS/PKI and Web3 implementations against AI-discovered math weaknesses while proving hybrid ML-KEM+HQC immunity in Lean 4 & ProVerif."
     },
     "detail_html": {
       "ge": "",
@@ -2594,11 +1568,10 @@
       "en": "RH headlines panicked crypto ('Did RSA just break?')—AXIOM proves in ProVerif + Lean 4 which bounds turned unconditional and shields ML-KEM/HQC against quantum & math shifts.\nHook: When the board panics over post-RH headlines, run the Lean 4 + ProVerif + PQC combiner benchmark and hand them machine-checked proof.\nBuyer: Crypto Labs / Defense / L1 Foundations\nTicket: Open-Source SDK + $15k–$75k Audits\nMoat: Post-RH + IND-CCA2 + Dolev-Yao Proof\nMechanism: Transcript-bound HKDF-SHA512 combiner (ECC ‖ ML-KEM ‖ HQC ‖ CustomMathSlot), unconditional Miller-primality checks, and ProVerif/Lean 4 proofs.\nEdge: While RSA factoring resists RH directly, crypto-agility via CustomMathSlot lets teams hot-swap algebraic hardness assumptions in hours.\nGuardrail: Strictly constant-time Rust crates, ZeroizeOnDrop memory hygiene, NIST KAT vectors, and tampered-AAD negative tests."
     },
     "tags": [
-      "Post-RH Crypto",
-      "Module-LWE",
+      "2027 PQC Migration",
+      "AI-Crypto Audit",
+      "ML-KEM + HQC",
       "Lean 4 + ProVerif",
-      "HKDF Combiner",
-      "HQC Codes",
       "CustomMathSlot"
     ],
     "demo_path": "Demo/Science-Math/65-axiom-pq-formal-lab.html",
@@ -2675,8 +1648,8 @@
       "en": "Concept / Industrial MVP"
     },
     "title": {
-      "ge": "HAZELNUT IQ — თხილის ხარისხისა და გაშრობის ინტელექტი",
-      "en": "HAZELNUT IQ — AI Quality & Drying Intelligence"
+      "ge": "AGRO-EXPORT QA — თხილის/კენკრის სპექტრული ხარისხი & ცივი ჯაჭვი",
+      "en": "AGRO-EXPORT QA — Berry/Hazelnut Spectral QA & Cold-Chain OS"
     },
     "summary": {
       "ge": "ერთი პარტიის ID აერთიანებს კამერის კლასიფიკაციას, ტენიანობის გაზომვასა და გაშრობის პროფილს — შესყიდვიდან ექსპორტამდე.",
@@ -2691,14 +1664,11 @@
       "en": "Give every hazelnut lot a digital quality profile—sorting, moisture, drying cycles, and traceability on one production line.\nHook: For every lot, see what entered, what quality exited, and how the drying cycle performed.\nBuyer: Hazelnut processors, exporters, and cooperatives\nTicket: Pilot line: $6k–$25k; price depends on line speed, optics, and integration\nMoat: A model trained on processor samples and drying history creates a local quality standard.\nMechanism: Controlled camera lighting, segmentation, size/color/visible defects, moisture meter, temperature, airflow, and PLC integration.\nEdge: Local imagery, calibrated moisture, and processor-specific drying history create a defensible data advantage.\nGuardrail: Computer vision cannot certify absence of aflatoxin or food safety; required tests remain laboratory-based."
     },
     "tags": [
-      "Computer Vision",
-      "RGB / NIR",
-      "Moisture Calibration",
-      "Smart Drying",
-      "PLC / Conveyor",
-      "Batch Traceability",
-      "Edge AI",
-      "Quality Analytics"
+      "RGB / NIR Spectral",
+      "Smart Drying PLC",
+      "Cold-Chain IoT",
+      "QR EU Export Passport",
+      "Refractometer Calibrated"
     ],
     "demo_path": "Demo/AgTech/67-hazelnut-iq.html",
     "demo_folder": "Demo/AgTech",
@@ -2707,251 +1677,6 @@
     "demo_size_bytes": 0,
     "prompt_path": "prompts/67-hazelnut-iq.prompt.md",
     "prompt_filename": "67-hazelnut-iq.prompt.md"
-  },
-  {
-    "id": "68",
-    "slug": "68-agro-rover-x",
-    "cat": "agtech",
-    "category_meta": {
-      "icon": "🌱",
-      "ge": "AgTech",
-      "en": "AgTech"
-    },
-    "accent_hex": "#10b981",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია / რობოტიკის პლატფორმა",
-      "en": "Concept / Robotics Platform"
-    },
-    "title": {
-      "ge": "AGRO-ROVER X — მოდულური ავტონომიური საველე რობოტი",
-      "en": "AGRO-ROVER X — Modular Autonomous Field Robotics Platform"
-    },
-    "summary": {
-      "ge": "დაიწყე დისტანციური მართვით; დაამატე რიგის მიყოლა; ბოლოს ჩართე კონკრეტული დავალების ავტონომია — ეტაპობრივად და გაზომვადად.",
-      "en": "Start teleoperated, add row following, then enable task-specific autonomy—incrementally and measurably."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "ერთი ელექტრო შასი — მრავალი სამუშაო: ინსპექცია, რუკირება და კულტურის მიხედვით შეცვლადი ხელსაწყოები.\nHook: ერთი რობოტი იცვლის ინსტრუმენტს და მისიას — ინსპექციიდან რუკირებამდე, შემდეგ კი ზუსტ საველე მოქმედებამდე.\nBuyer: ვენახები, ბაღები, სანერგეები და აგროტექნიკის ინტეგრატორები\nTicket: პირველი პილოტი განისაზღვრება სამუშაო დავალებით, შასითა და უსაფრთხოების მოთხოვნებით\nMoat: მოდულური მექანიკა, კულტურის რიგების რუკები, ნავიგაციის ლოგები და ოპერაციული მონაცემები\nMechanism: ელექტრო შასი, ამძრავები, encoder/IMU fusion, RTK, LiDAR/Depth, Nav2, BMS, tool power/data connector და safety controller.\nEdge: საერთო შასი და სტანდარტული payload ინტერფეისი საშუალებას იძლევა კულტურის დანიშნულების მოდული შეიცვალოს.\nGuardrail: ავტონომია იწყება დაბალი სიჩქარის დახურულ ზონაში; აუცილებელია ფიზიკური E-stop, remote kill, obstacle stop და ოპერატორის ზედამხედველობა.",
-      "en": "One electric chassis, many missions: inspection, mapping, and crop-specific interchangeable tools.\nHook: One robot swaps tools and missions—from inspection to mapping, then to precise field operations.\nBuyer: Vineyards, orchards, nurseries, and agricultural-equipment integrators\nTicket: Initial pilot is scoped by mission, chassis, and safety requirements\nMoat: Modular mechanics, crop-row maps, navigation logs, and operational data\nMechanism: Electric chassis, drive units, encoder/IMU fusion, RTK, LiDAR/Depth, Nav2, BMS, tool power/data connector, and safety controller.\nEdge: A shared chassis and standard payload interface allow crop-specific modules to be swapped.\nGuardrail: Autonomy starts in low-speed controlled areas with physical E-stop, remote kill, obstacle stop, and operator supervision."
-    },
-    "tags": [
-      "ROS2 / Nav2",
-      "RTK GNSS",
-      "LiDAR / Depth",
-      "BLDC Drive",
-      "CAN Bus",
-      "Modular Payload",
-      "Remote Assist",
-      "Safety Controller"
-    ],
-    "demo_path": "Demo/AgTech/68-agro-rover-x.html",
-    "demo_folder": "Demo/AgTech",
-    "demo_filename": "68-agro-rover-x.html",
-    "demo_exists": false,
-    "demo_size_bytes": 0,
-    "prompt_path": "prompts/68-agro-rover-x.prompt.md",
-    "prompt_filename": "68-agro-rover-x.prompt.md"
-  },
-  {
-    "id": "69",
-    "slug": "69-berryguard",
-    "cat": "agtech",
-    "category_meta": {
-      "icon": "🌱",
-      "ge": "AgTech",
-      "en": "AgTech"
-    },
-    "accent_hex": "#10b981",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია / IoT პილოტი",
-      "en": "Concept / IoT Pilot"
-    },
-    "title": {
-      "ge": "BERRYGUARD — მოსავლის ცივი ჯაჭვის ინტელექტი",
-      "en": "BERRYGUARD — Cold-Chain & Fresh Produce Intelligence"
-    },
-    "summary": {
-      "ge": "ერთი QR აჩვენებს პარტიის პირობების ისტორიას — მოსავლის აღებიდან საწყობამდე და ტრანსპორტირებამდე.",
-      "en": "One QR reveals the lot’s condition history—from harvest through storage and transport."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "მოცვისა და მალფუჭებადი პროდუქტის ისტორია იწყება მოსავლის აღებიდან — ტემპერატურა, ტენიანობა, გადახრები და პარტიის გზა ერთ უწყვეტ ჩანაწერში.\nHook: ერთი QR აჩვენებს პარტიის პირობების ისტორიას — მოსავლის აღებიდან საწყობამდე და ტრანსპორტირებამდე.\nBuyer: მოცვის ექსპორტიორები, ცივი საწყობები, გადამზიდავები და შეფუთვის ცენტრები\nTicket: საიტის პილოტი: $1.5k–$6k; თვიური მომსახურება მოწყობილობების რაოდენობით\nMoat: პარტიის სრული ტრანსპორტირების ისტორია, სენსორების კალიბრაცია და გადახრის სტატისტიკა\nMechanism: მრავალწერტილიანი ტემპერატურა/RH, კარის მდგომარეობა, GPS, offline logger, LTE gateway, QR lot ID და excursion rules.\nEdge: მონაცემები პარტიას მიჰყვება სხვადასხვა საწყობსა და გადამზიდავში; ერთი ფერმის dashboard-ით არ შემოიფარგლება.\nGuardrail: სენსორი აფიქსირებს შენახვის პირობებს და არა პროდუქტის მიკრობიოლოგიურ უსაფრთხოებას ან გარანტირებულ shelf-life-ს.",
-      "en": "A berry’s history starts at harvest—temperature, humidity, excursions, and lot movement in one continuous record.\nHook: One QR reveals the lot’s condition history—from harvest through storage and transport.\nBuyer: Berry exporters, cold stores, carriers, and packing centers\nTicket: Site pilot: $1.5k–$6k; monthly service scales by logger count\nMoat: End-to-end lot history, sensor calibration, and excursion analytics\nMechanism: Multi-point temperature/RH, door state, GPS, offline logger, LTE gateway, QR lot ID, and excursion rules.\nEdge: The record follows a lot across warehouses and carriers rather than stopping at one farm dashboard.\nGuardrail: Sensors record storage conditions; they do not certify microbiological safety or guarantee shelf life."
-    },
-    "tags": [
-      "Cold Chain IoT",
-      "Temperature / RH",
-      "BLE / LoRa / LTE",
-      "GPS Trace",
-      "QR Lot Passport",
-      "Excursion Alerts",
-      "Offline Logger",
-      "Warehouse Dashboard"
-    ],
-    "demo_path": "Demo/AgTech/69-berryguard.html",
-    "demo_folder": "Demo/AgTech",
-    "demo_filename": "69-berryguard.html",
-    "demo_exists": false,
-    "demo_size_bytes": 0,
-    "prompt_path": "prompts/69-berryguard.prompt.md",
-    "prompt_filename": "69-berryguard.prompt.md"
-  },
-  {
-    "id": "70",
-    "slug": "70-precision-spray-ai",
-    "cat": "agtech",
-    "category_meta": {
-      "icon": "🌱",
-      "ge": "AgTech",
-      "en": "AgTech"
-    },
-    "accent_hex": "#10b981",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია / მექატრონიკის MVP",
-      "en": "Concept / Mechatronics MVP"
-    },
-    "title": {
-      "ge": "PRECISION SPRAY AI — მცენარეზე მორგებული შეწამვლის რეტროფიტი",
-      "en": "PRECISION SPRAY AI — Vision-Guided Sprayer Retrofit"
-    },
-    "summary": {
-      "ge": "ტრაქტორი მოძრაობს, კამერა ხედავს ვაზის რიგს და სარქველები ზონების მიხედვით რეაგირებს — ოპერატორის კონტროლის ქვეშ.",
-      "en": "The tractor moves, the camera sees the vine row, and valves respond by zone—under operator control."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "კამერა ხედავს ვარჯის მოცულობას, კონტროლერი მართავს სექციურ სარქველებს — ყოველი საქშენი მუშაობს მხოლოდ დადასტურებული მოთხოვნისას.\nHook: ნახე მცენარის მონაკვეთი, აქტიური სარქველები და ნაკადის რეალური მაჩვენებელი ერთ live ხედში.\nBuyer: ვენახები, ხეხილის ბაღები და სასოფლო-სამეურნეო ტექნიკის დილერები\nTicket: რეტროფიტის პილოტი: $2.5k–$9k; ფასი განისაზღვრება საქშენებისა და არხების მიხედვით\nMoat: ადგილობრივი ვარჯის ხედვის მონაცემები, საქშენის რეაგირების კალიბრაცია და რეალური დაფარვის რუკები\nMechanism: ვარჯის კამერა, სიჩქარის ენკოდერი, ნაკადისა და წნევის სენსორები, სოლენოიდების მანიფოლდი, სექციური ECU, ლოგირება, ხელით მართვის რეჟიმი და ავარიული გაჩერების წრე.\nEdge: არსებულ შემასხურებელზე მოდულური ინსტალაცია ამცირებს ახალი ტექნიკის შეძენის ბარიერს.\nGuardrail: სისტემა არ ირჩევს პრეპარატს და არ ადგენს დოზას დამოუკიდებლად; გამოყენება მიჰყვება ეტიკეტს, აგრონომის მითითებასა და კანონიერ მოთხოვნებს.",
-      "en": "Vision measures canopy presence and geometry; the controller actuates section valves so each nozzle operates only when required.\nHook: See the canopy segment, active valves, and measured flow in one live operational view.\nBuyer: Vineyards, orchards, and agricultural-equipment dealers\nTicket: Retrofit pilot: $2.5k–$9k; final scope depends on nozzle and channel count\nMoat: Local canopy-vision data, nozzle-response calibration, and measured coverage maps\nMechanism: Canopy camera, speed encoder, flow/pressure sensing, solenoid manifold, section-control ECU, logging, manual mode, and emergency stop circuit.\nEdge: A modular installation on existing sprayers lowers the barrier compared with replacing machinery.\nGuardrail: The system does not select chemicals or prescribe rates autonomously; operation follows product labels, agronomist instructions, and applicable rules."
-    },
-    "tags": [
-      "Computer Vision",
-      "Canopy Segmentation",
-      "Solenoid Valves",
-      "Flow / Pressure",
-      "Variable-Rate Control",
-      "CAN / PWM",
-      "Sprayer Retrofit",
-      "Application Audit"
-    ],
-    "demo_path": "Demo/AgTech/70-precision-spray-ai.html",
-    "demo_folder": "Demo/AgTech",
-    "demo_filename": "70-precision-spray-ai.html",
-    "demo_exists": false,
-    "demo_size_bytes": 0,
-    "prompt_path": "prompts/70-precision-spray-ai.prompt.md",
-    "prompt_filename": "70-precision-spray-ai.prompt.md"
-  },
-  {
-    "id": "71",
-    "slug": "71-rootzone-iq",
-    "cat": "agtech",
-    "category_meta": {
-      "icon": "🌱",
-      "ge": "AgTech",
-      "en": "AgTech"
-    },
-    "accent_hex": "#10b981",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია / საველე სენსორული ქსელი",
-      "en": "Concept / Field Sensor Network"
-    },
-    "title": {
-      "ge": "ROOTZONE IQ — ნიადაგისა და ფესვთა ზონის ინტელექტი",
-      "en": "ROOTZONE IQ — Soil & Root-Zone Intelligence Network"
-    },
-    "summary": {
-      "ge": "ორი ნაკვეთი შეიძლება ერთნაირად გამოიყურებოდეს, მაგრამ ფესვის სიღრმეზე სრულიად განსხვავებული წყლის რეჟიმი ჰქონდეს.",
-      "en": "Two blocks can look identical above ground while having very different water conditions at root depth."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "ნიადაგი იზომება ფესვის სიღრმეზე და არა მხოლოდ ზედაპირზე — ტენიანობა, ტემპერატურა, EC და წყლის მოძრაობა ირიგაციის გადაწყვეტილებას ამყარებს.\nHook: გაიგე როდის არის ფესვთა ზონა რეალურად მშრალი — ზედაპირის ფერისა და კალენდრის ვარაუდის გარეშე.\nBuyer: ვენახები, მოცვის მეურნეობები, ბაღები და ირიგაციის ინტეგრატორები\nTicket: სენსორული პაკეტი: $500–$2.5k; საბოლოო BOM განისაზღვრება სიღრმეებითა და ზონდებით\nMoat: ნაკვეთის სპეციფიკური სიღრმის პროფილები, ლაბორატორიული კალიბრაცია და წყლის რეალური მოხმარება\nMechanism: მრავალსიღრმიანი ზონდები, EC/ტემპერატურა, ტენზიომეტრი, LoRa კვანძი, მზის კვება, flow meter და valve-controller interface.\nEdge: სენსორული მონაცემი უკავშირდება რეალურ ირიგაციის მოცულობასა და ფესვის სიღრმეს; ეს უკეთეს მოდელს ქმნის, ვიდრე ერთი ზედაპირული ზონდი.\nGuardrail: იაფი NPK ზონდები არ გამოიყენება ლაბორატორიული ანალიზის შემცვლელად; ნუტრიენტების მართვა საჭიროებს ნიადაგის/ფოთლის ლაბორატორიულ ტესტებს.",
-      "en": "Measure soil where roots live, not only at the surface—moisture, temperature, EC, and water movement inform irrigation decisions.\nHook: Know when the root zone is actually dry—without relying on surface appearance or calendar guesses.\nBuyer: Vineyards, blueberry farms, orchards, and irrigation integrators\nTicket: Sensor package: $500–$2.5k; final BOM depends on depths and probe types\nMoat: Site-specific depth profiles, laboratory calibration, and measured water use\nMechanism: Multi-depth probes, EC/temperature, tensiometer, LoRa node, solar power, flow meter, and valve-controller interface.\nEdge: Telemetry is linked to actual irrigation volume and root depth, creating a stronger model than a single surface probe.\nGuardrail: Low-cost NPK probes are not treated as laboratory substitutes; nutrient management requires soil/leaf laboratory testing."
-    },
-    "tags": [
-      "Soil Moisture Profiles",
-      "EC / Temperature",
-      "Tensiometer",
-      "LoRa / Solar",
-      "Flow Metering",
-      "Irrigation Logic",
-      "Lab Calibration",
-      "Root-Zone Maps"
-    ],
-    "demo_path": "Demo/AgTech/71-rootzone-iq.html",
-    "demo_folder": "Demo/AgTech",
-    "demo_filename": "71-rootzone-iq.html",
-    "demo_exists": false,
-    "demo_size_bytes": 0,
-    "prompt_path": "prompts/71-rootzone-iq.prompt.md",
-    "prompt_filename": "71-rootzone-iq.prompt.md"
-  },
-  {
-    "id": "72",
-    "slug": "72-citrus-vision",
-    "cat": "agtech",
-    "category_meta": {
-      "icon": "🌱",
-      "ge": "AgTech",
-      "en": "AgTech"
-    },
-    "accent_hex": "#10b981",
-    "status": "concept",
-    "status_label": {
-      "ge": "კონცეფცია / Edge Vision R&D",
-      "en": "Concept / Edge Vision R&D"
-    },
-    "title": {
-      "ge": "CITRUS VISION — მავნებლების AI მონიტორინგის ქსელი",
-      "en": "CITRUS VISION — AI Pest Surveillance Network"
-    },
-    "summary": {
-      "ge": "ხაფანგის თითოეული ახალი კადრი შედარდება წინა კვირებთან — პოპულაციის მატება შეუმჩნეველი აღარ რჩება.",
-      "en": "Every new trap image is compared with prior weeks, making population increases harder to miss."
-    },
-    "detail_html": {
-      "ge": "",
-      "en": ""
-    },
-    "detail_clean": {
-      "ge": "კამერიანი ხაფანგები ითვლის სამიზნე მავნებლებს, ამოწმებს პოპულაციის დინამიკას და აგრონომს აჩვენებს სად არის საველე დათვალიერება პრიორიტეტული.\nHook: ერთი ხაფანგის კვირეული სურათები გადაიქცევა პოპულაციის გრაფიკად და პრიორიტეტულ საველე დავალებად.\nBuyer: ციტრუსის ბაღები, სანერგეები, კოოპერატივები და მცენარეთა დაცვის სერვისები\nTicket: საპილოტე კვანძი: $180–$450; პლატფორმა ფასდება მონიტორინგის ზონებით\nMoat: გურიის/სუბტროპიკული ზონის მავნებლების ლოკალური ეტიკეტირებული მონაცემები და სეზონური სერია\nMechanism: მაკრო ოპტიკა, თანაბარი განათება, ხაფანგის ავტომატური კადრი, edge inference, LoRa/LTE backhaul და agronomist review.\nEdge: მავნებლის სახეობისა და ადგილობრივი სეზონისთვის გაწვრთნილი მონაცემები ამცირებს უნივერსალური image classifier-ის შეცდომებს.\nGuardrail: AI-ის სახეობრივი კლასიფიკაცია არის სკაუტინგის დამხმარე სიგნალი; ჩარევა საჭიროებს ექსპერტის დადასტურებას.",
-      "en": "Smart camera traps count target pests, track population trends, and show agronomists where field scouting should be prioritized.\nHook: Weekly images from one trap become a population trend and a prioritized scouting task.\nBuyer: Citrus orchards, nurseries, cooperatives, and crop-protection services\nTicket: Pilot node: $180–$450; platform scales by monitored zones\nMoat: Locally labeled subtropical pest data and seasonal time series\nMechanism: Macro optics, standardized lighting, scheduled trap imaging, edge inference, LoRa/LTE backhaul, and agronomist review.\nEdge: Pest- and season-specific local datasets reduce errors from generic image classifiers.\nGuardrail: Species classification is a scouting aid; consequential interventions require expert confirmation."
-    },
-    "tags": [
-      "Smart Traps",
-      "Macro Computer Vision",
-      "Edge AI",
-      "LoRa / LTE",
-      "Pest Counting",
-      "Seasonal Trends",
-      "Human Verification",
-      "Citrus / Subtropical"
-    ],
-    "demo_path": "Demo/AgTech/72-citrus-vision.html",
-    "demo_folder": "Demo/AgTech",
-    "demo_filename": "72-citrus-vision.html",
-    "demo_exists": false,
-    "demo_size_bytes": 0,
-    "prompt_path": "prompts/72-citrus-vision.prompt.md",
-    "prompt_filename": "72-citrus-vision.prompt.md"
   },
   {
     "id": "73",
@@ -3040,8 +1765,8 @@
     "demo_path": "Demo/Astrophysics/74-neo-broker-asteroid-terminal.html",
     "demo_folder": "Demo/Astrophysics",
     "demo_filename": "74-neo-broker-asteroid-terminal.html",
-    "demo_exists": false,
-    "demo_size_bytes": 0,
+    "demo_exists": true,
+    "demo_size_bytes": 43540,
     "prompt_path": "prompts/74-neo-broker-asteroid-terminal.prompt.md",
     "prompt_filename": "74-neo-broker-asteroid-terminal.prompt.md"
   },
@@ -3182,5 +1907,649 @@
     "demo_size_bytes": 0,
     "prompt_path": "prompts/77-swarm-lagrange-telescopes.prompt.md",
     "prompt_filename": "77-swarm-lagrange-telescopes.prompt.md"
+  },
+  {
+    "id": "78",
+    "slug": "78-agent-lock-ctap-firewall",
+    "cat": "ai",
+    "category_meta": {
+      "icon": "🤖",
+      "ge": "AI & Automation",
+      "en": "AI & Automation"
+    },
+    "accent_hex": "#38bdf8",
+    "status": "prototype",
+    "status_label": {
+      "ge": "Zero-Trust AI • FinTech",
+      "en": "Zero-Trust AI • FinTech"
+    },
+    "title": {
+      "ge": "AGENT-LOCK // CTAP 2.3 — AI აგენტების კრიპტოგრაფიული ფარი & Gate",
+      "en": "AGENT-LOCK // CTAP 2.3 — Hardware-Signed AI Agent Firewall"
+    },
+    "summary": {
+      "ge": "Rust-ზე აგებული Zero-Trust MCP/API პროქსი აგენტებისთვის: აჩერებს თანხის გადარიცხვას, ბაზის წაშლას ან გასაღებების ექსპორტს, ატარებს ადვერსარიულ აუდიტს და ითხოვს ფიზიკურ YubiKey/NFC ბიომეტრიულ დასტურს.",
+      "en": "Rust-hardened Zero-Trust MCP/API firewall intercepting destructive or financial agent tool calls, running adversarial policy verification, and requiring physical CTAP 2.3 / YubiKey authorization."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "აგენტებს დღეს აქვთ წვდომა ბანკებსა და AWS-ზე — 1 Prompt Injection საკმარისია $100k ზარალისთვის. AGENT-LOCK ბლოკავს ყოველ კრიტიკულ ქმედებას აპარატურულ ხელმოწერამდე.\nHook: შეუტიე აგენტს Prompt Injection-ით — AGENT-LOCK 4 მილიწამში ყინავს ტრანზაქციას და ტელეფონზე გთხოვს YubiKey შეხებას.\nBuyer: FinTech / ბანკები / AI-Native კომპანიები\nTicket: $2.5k–$15k/თვე ორგანიზაციაზე\nMoat: აპარატურული კრიპტო-ბლოკირება & Policy Engine\nMechanism: MCP ტრაფიკის ინტერსეპტორი Rust-ში, რისკის კლასიფიკატორი, დინამიური კვოტები და FIDO2/CTAP 2.3 კრიპტოგრაფიული ტოკენიზაცია.\nEdge: მოდელის სისტემური პრომპტი ტყდება, Rust-ის ბირთვსა და ფიზიკურ FIDO2 გასაღებს კი AI ვერასდროს გატეხს.\nGuardrail: ყველა საბანკო და სისტემური ქმედება მოწმდება აპარატურული გასაღებითა და წინასწარ დაწერილი ლიმიტებით.",
+      "en": "Autonomous agents now touch production clouds and treasuries—one prompt injection drains $100k. AGENT-LOCK freezes irreversible actions behind CTAP 2.3 hardware sign-off.\nHook: Inject a rogue transfer prompt into your agent—AGENT-LOCK freezes execution in 4ms and pings your YubiKey for physical approval.\nBuyer: FinTech / Banks / Enterprise SecOps\nTicket: $2.5k–$15k/mo per Org\nMoat: Hardware-Signed Policy Kernel\nMechanism: Rust MCP/tool-call interceptor, risk-tier classifier, dynamic spend ceilings, and FIDO2/CTAP 2.3 cryptographic countersigning.\nEdge: LLM guardrails get jailbroken daily; deterministic Rust proxies and hardware FIDO2 keys cannot be prompt-injected.\nGuardrail: All financial and destructive actions enforce deterministic spend ceilings and physical user presence."
+    },
+    "tags": [
+      "CTAP 2.3 / FIDO2",
+      "Rust MCP Proxy",
+      "Prompt-Injection Shield",
+      "Spend Caps",
+      "Immutable Audit"
+    ],
+    "demo_path": "Demo/AI-Automation/78-agent-lock-ctap-firewall.html",
+    "demo_folder": "Demo/AI-Automation",
+    "demo_filename": "78-agent-lock-ctap-firewall.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/78-agent-lock-ctap-firewall.prompt.md",
+    "prompt_filename": "78-agent-lock-ctap-firewall.prompt.md"
+  },
+  {
+    "id": "79",
+    "slug": "79-caucasus-geo-shield",
+    "cat": "agtech",
+    "category_meta": {
+      "icon": "🌱",
+      "ge": "AgTech",
+      "en": "AgTech"
+    },
+    "accent_hex": "#10b981",
+    "status": "rnd",
+    "status_label": {
+      "ge": "Climate & Infra • World Impact",
+      "en": "Climate & Infra • World Impact"
+    },
+    "title": {
+      "ge": "CAUCASUS GEO-SHIELD — მეწყრებისა და ღვარცოფების ადრეული პრევენცია",
+      "en": "CAUCASUS GEO-SHIELD — Landslide & Flash-Flood Warning Mesh"
+    },
+    "summary": {
+      "ge": "მზის ენერგიაზე მომუშავე ინკლინომეტრი/პიეზომეტრი LoRa კვანძების ქსელი შერწყმული დრონის სუბ-სანტიმეტრიან 3D რელიეფის შედარებასთან მეწყრული და ღვარცოფული ზონების 24/7 მონიტორინგისთვის.",
+      "en": "Solar-powered LoRa inclinometer, pore-pressure, and acoustic micro-seismic sensor mesh fused with UAV 3D DSM change detection for 24/7 geohazard telemetry."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "მთიან რეგიონებში მეწყერი წამებში ანადგურებს გზებს, ჰესებსა და სოფლებს — მზის LoRa + დრონის 3D DSM კვირებით ადრე იჭერს მიწის მიკრო-ძვრებს.\nHook: გაასრიალე დროის სლაიდერი 3D კანიონზე და ნახე როგორ იძვრის ფერდობი 14 მმ-ით ძლიერი წვიმის შემდეგ — 3 კვირით ადრე ჩამოწოლამდე.\nBuyer: ინფრასტრუქტურის სამინისტრო / ჰესები / ADB / World Bank\nTicket: $25k–$150k კორიდორზე + მონიტორინგი\nMoat: მთიანი რელიეფის გეოლოგიური სერიები & RF ბადე\nMechanism: ESP32 + SX1262 LoRa კვანძები, MEMS დახრისა და ნიადაგის წყლის წნევის სენსორები, დრონის პერიოდული ფოტოგრამეტრიული სკანირება.\nEdge: გურიასა და კავკასიონზე გამოცდილი VINE MIND LoRa არქიტექტურის პირდაპირი ინდუსტრიული ადაპტაცია მაღალბიუჯეტიან ინფრასტრუქტურაზე.\nGuardrail: გეოტექნიკური გაფრთხილებები ემყარება გაზომვად ზღვრებს და გადაეცემა გეოლოგებსა და საგანგებო სამსახურებს.",
+      "en": "Mountain landslides wipe out highways, hydro plants, and villages in seconds—solar LoRa tilt-nodes plus drone 3D DSM catch slope creep weeks early.\nHook: Scrub the 3D canyon twin and watch a critical slope shift 14mm after heavy rain—triggering alerts weeks before collapse.\nBuyer: Transport Ministries / Hydro Operators / Climate Funds\nTicket: $25k–$150k per Slope Corridor + SLA\nMoat: Slope-Creep Baselines & Rugged RF Mesh\nMechanism: Solar ESP32/SX1262 nodes, MEMS tilt and piezometer probes, fused with periodic UAV photogrammetric elevation diffs.\nEdge: Directly repurposes battle-tested rugged Guria LoRa + 3D drone stacks into high-value national resilience.\nGuardrail: Geotechnical warnings mirror calibrated physical thresholds and escalate directly to licensed engineers."
+    },
+    "tags": [
+      "LoRaWAN Geohazard",
+      "Sub-mm Tilt / Pore",
+      "UAV 3D DSM Diff",
+      "Physics Warning",
+      "Solar IP68"
+    ],
+    "demo_path": "Demo/AgTech/79-caucasus-geo-shield.html",
+    "demo_folder": "Demo/AgTech",
+    "demo_filename": "79-caucasus-geo-shield.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/79-caucasus-geo-shield.prompt.md",
+    "prompt_filename": "79-caucasus-geo-shield.prompt.md"
+  },
+  {
+    "id": "80",
+    "slug": "80-sovereign-ai-appliance",
+    "cat": "apps",
+    "category_meta": {
+      "icon": "📱",
+      "ge": "Apps & Platforms",
+      "en": "Apps & Platforms"
+    },
+    "accent_hex": "#f472b6",
+    "status": "prototype",
+    "status_label": {
+      "ge": "B2B Hardware + AI",
+      "en": "B2B Hardware + AI"
+    },
+    "title": {
+      "ge": "SOVEREIGN AI APPLIANCE — Qwen4-35B-A3B & MedGemma 2 ოფლაინ სეიფი",
+      "en": "SOVEREIGN AI APPLIANCE — Qwen4-35B-A3B & MedGemma 2 Offline Box"
+    },
+    "summary": {
+      "ge": "წინასწარ აწყობილი ლოკალური GPU/Mac/Jetson სერვერი ორი რეჟიმით: საინჟინრო/იურიდიული (Qwen4-35B-A3B — დოკუმენტები + დიაგრამები ოფლაინ) და კლინიკური (MedGemma 2 — პაციენტის ისტორია + გაიდლაინების ციტირება).",
+      "en": "Turnkey air-gapped GPU/Jetson box featuring multimodal Qwen4-35B-A3B (1M-token contracts + CAD diagrams) and Google MedGemma 2 (offline medical records with guideline citations)."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "AWS შედის გიგანტ ბანკებში, კლინიკებს და საინჟინრო ბიუროებს კი სჭირდებათ ლოკალური ყუთი: Qwen4-35B-A3B (1M კონტექსტი + დიაგრამები) და MedGemma 2 (ოფლაინ მედიცინა) ინტერნეტის გარეშე.\nHook: გამოაძრე ინტერნეტის კაბელი — 100,000 სამედიცინო ისტორია და კონტრაქტი წამებში იძებნება შენსავე ოფისში.\nBuyer: კერძო კლინიკები / იურიდიული ფირმები / ბანკები\nTicket: $5k–$18k აპარატი + $600/თვე\nMoat: ფიზიკური სერვერი + ლოკალური ინდექსი\nMechanism: Jetson Orin / Mini-GPU Docker სტეკი, ლოკალური pgvector/Chroma ბაზა, ქართული ოპტიმიზებული RAG და mTLS წვდომა.\nEdge: ერთხელ ნაყიდი აპარატურა და შიდა ქსელში დაინდექსებული კომპანიის არქივი უზრუნველყოფს 95%-იან შენარჩუნებას.\nGuardrail: 0% მონაცემთა გასვლა გარე სერვერებზე; სისტემაში ინახება როლებზე დაფუძნებული აუდიტის ჟურნალი.",
+      "en": "AWS targets giant banks; clinics and engineering firms need an affordable local box running multimodal Qwen4-35B-A3B (1M context + diagrams) and MedGemma 2 100% offline.\nHook: Unplug the WAN cable—search 100,000 clinical charts and contracts in milliseconds inside your own locked server closet.\nBuyer: Private Hospitals / Law Firms / Banks\nTicket: $5k–$18k Appliance + $600/mo\nMoat: On-Premise Silicon & Private Index\nMechanism: Jetson Orin / Mini-GPU Docker stack, local pgvector store, tuned multilingual RAG, and encrypted LAN auth.\nEdge: Physical on-site deployment and accumulated private knowledge indexes drive near-zero churn.\nGuardrail: Zero external data egress; strict role-based LAN permissions and immutable query audit logs."
+    },
+    "tags": [
+      "Qwen4-35B-A3B (1M)",
+      "MedGemma 2 Offline",
+      "Diagram + PDF Vision",
+      "Air-Gapped Security",
+      "Zero Cloud Egress"
+    ],
+    "demo_path": "Demo/Apps-Platforms/80-sovereign-ai-appliance.html",
+    "demo_folder": "Demo/Apps-Platforms",
+    "demo_filename": "80-sovereign-ai-appliance.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/80-sovereign-ai-appliance.prompt.md",
+    "prompt_filename": "80-sovereign-ai-appliance.prompt.md"
+  },
+  {
+    "id": "81",
+    "slug": "81-sim-to-real-terrain-foundry",
+    "cat": "science",
+    "category_meta": {
+      "icon": "🔬",
+      "ge": "Science",
+      "en": "Science & Math"
+    },
+    "accent_hex": "#a78bfa",
+    "status": "rnd",
+    "status_label": {
+      "ge": "Physical AI • R&D",
+      "en": "Physical AI • R&D"
+    },
+    "title": {
+      "ge": "SIM-TO-REAL TERRAIN FOUNDRY — მთიანი & აგრო-რობოტიკის 3D სიმულატორი",
+      "en": "SIM-TO-REAL TERRAIN FOUNDRY — VLA Synthetic World Engine"
+    },
+    "summary": {
+      "ge": "დრონის 3D Gaussian Splatting-იდან შექმნილი სინთეზური გარემო + Amazon FAR-1-ის მსგავსი მეტრული სიღრმისა და სცენის პროგნოზი + Crashtral-ის ტიპის წამიერი რელიეფის ფიზიკა VLA რობოტებისთვის.",
+      "en": "Combines UAV 3D Gaussian Splats with FAR-1-style metric depth & scene forecasting and sub-second terrain physics surrogates for rugged VLA robotics."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "უცხოური რობოტები გაწვრთნილია სწორ ასფალტზე და გურიის ტალახში ეცემიან — დრონის 3D სკანები იქცევა VLA რობოტების სინთეზურ სავარჯიშო პოლიგონად.\nHook: ჩატვირთე გურიის დახრილი ვენახის 3D სკანი და გაუშვი 1,000 ვირტუალური როვერი ღამეში საველე შეცდომების გამოსარიცხად.\nBuyer: რობოტიკის კომპანიები / VLA ფონდები / გრანტები\nTicket: $10k–$45k კასტომ სიმულაცია / Dataset\nMoat: კავკასიური არასტანდარტული 3D რელიეფის ბიბლიოთეკა\nMechanism: COLMAP/Gaussian Splatting რელიეფის გენერაცია, ხახუნისა და სინათლის დომენური რანდომიზაცია, ROS2/Isaac ხიდი.\nEdge: რეალური ქართული მთიანი და სასოფლო-სამეურნეო სკანების ექსკლუზიური ბიბლიოთეკა, რომელიც სტანდარტულ ბაზებში არ არსებობს.\nGuardrail: სიმულაციური პოლიტიკა რეალობაში გადადის დაბალი სიჩქარის საველე ტესტირების გავლით.",
+      "en": "Lab-trained robots fail on muddy mountain slopes—UAV 3D Gaussian Splats become photorealistic physics gyms for training resilient VLA policies.\nHook: Load a real 25° Gurian hillside 3D scan and roll out 1,000 simulated rovers overnight before risking physical hardware.\nBuyer: Robotics Foundations / AgTech OEMs / Defense R&D\nTicket: $10k–$45k Custom Sim / Dataset\nMoat: Non-Flat Rugged Terrain Asset Vault\nMechanism: COLMAP/Gaussian Splat terrain meshes, slope friction randomization, and direct ROS2/Isaac simulation bridges.\nEdge: Unique library of steep terraced, vineyard, and alpine 3D captures absent from standard robotics benchmarks.\nGuardrail: Sim-to-real policies transition to physical hardware via constrained speed and shadow-testing protocols."
+    },
+    "tags": [
+      "3D Gaussian Splatting",
+      "FAR-1 Depth Foresight",
+      "Physics Surrogates",
+      "VLA Training Gyms",
+      "Isaac / MuJoCo"
+    ],
+    "demo_path": "Demo/Science-Math/81-sim-to-real-terrain-foundry.html",
+    "demo_folder": "Demo/Science-Math",
+    "demo_filename": "81-sim-to-real-terrain-foundry.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/81-sim-to-real-terrain-foundry.prompt.md",
+    "prompt_filename": "81-sim-to-real-terrain-foundry.prompt.md"
+  },
+  {
+    "id": "82",
+    "slug": "82-thermo-grid-energy-os",
+    "cat": "robotics",
+    "category_meta": {
+      "icon": "⚙️",
+      "ge": "Robotics & Hardware",
+      "en": "Robotics & Hardware"
+    },
+    "accent_hex": "#fb923c",
+    "status": "concept",
+    "status_label": {
+      "ge": "Energy & Cooling • Spin-Off",
+      "en": "Energy & Cooling • Spin-Off"
+    },
+    "title": {
+      "ge": "THERMO-GRID // AI მინი-დატაცენტრების & საწარმოების ენერგო-თერმული OS",
+      "en": "THERMO-GRID // Terrestrial Solar, Storage & Cooling PINN OS"
+    },
+    "summary": {
+      "ge": "Crashtral-ის სტილის წამიერი თერმული CFD სუროგატი (PINN) + მზის/ბატარეის ენერგო-დისპეტჩერი Edge დატაცენტრების, მარნებისა და სამაცივრეებისთვის.",
+      "en": "Sub-second thermal CFD surrogate (PINN) paired with solar/battery peak shaving for Edge data centers, wineries, and cold storage."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "AI-სა და საწარმოების მთავარი ბარიერი ენერგია და გაგრილებაა — ორბიტალური RADIATOR-OS-ის თერმული ფიზიკა ზოგავს 25% დენს მარნებსა და GPU კლასტერებში.\nHook: იხილე წინასწარ სითბური ინერცია და წამებში გადაანაწილე გაგრილების დატვირთვა იაფ ტარიფსა და მზის პიკზე.\nBuyer: მინი-დატაცენტრები / ღვინის მარნები / სამაცივრე მეურნეობები\nTicket: $3.5k–$15k ინტეგრაცია + $490/თვე\nMoat: შენობის თერმოდინამიკური PINN ციფრული ტყუპი\nMechanism: Modbus/ESP32 ენერგომეტრები, ამინდის პროგნოზი, თერმული ინერციის ODE/PINN სოლვერი და ინვერტორის მართვა.\nEdge: თითოეული ობიექტის უნიკალურ თერმულ ინერციაზე ნასწავლი ფიზიკური მოდელი და არა მარტივი თერმოსტატი.\nGuardrail: კრიტიკული ტემპერატურული ზღვრები დაცულია აპარატურული თერმოსტატით და Failsafe რელეებით.",
+      "en": "Power and thermal throttling bottleneck terrestrial AI and cold storage—bringing RADIATOR-OS radiative-thermal PINNs down to earth to cut cooling energy 25%.\nHook: Predict thermal inertia 4 hours ahead—pre-cool rooms during cheap off-peak solar windows automatically.\nBuyer: Edge Data Centers / Wineries / Cold-Storage Facilities\nTicket: $3.5k–$15k Setup + $490/mo\nMoat: Building-Specific Thermal PINN Twin\nMechanism: Modbus/ESP32 power meters, weather forecasts, thermal-inertia PINN solver, and solar-inverter dispatch.\nEdge: Facility-calibrated physical inertia models outperform dumb static hysteresis thermostats.\nGuardrail: Hard physical temperature thresholds remain enforced by hardware failsafe relays."
+    },
+    "tags": [
+      "Thermal Surrogate PINN",
+      "Sub-Second CFD",
+      "Solar + BMS Control",
+      "ESP32 / Modbus",
+      "Peak Shaving"
+    ],
+    "demo_path": "Demo/Robotics-Hardware/82-thermo-grid-energy-os.html",
+    "demo_folder": "Demo/Robotics-Hardware",
+    "demo_filename": "82-thermo-grid-energy-os.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/82-thermo-grid-energy-os.prompt.md",
+    "prompt_filename": "82-thermo-grid-energy-os.prompt.md"
+  },
+  {
+    "id": "83",
+    "slug": "83-kinetic-silence-anc-walls",
+    "cat": "2027",
+    "category_meta": {
+      "icon": "⚡",
+      "ge": "2027 Moonshots",
+      "en": "2027 Moonshots"
+    },
+    "accent_hex": "#d4a024",
+    "status": "prototype",
+    "status_label": {
+      "ge": "2027 Luxury • Acoustic AI",
+      "en": "2027 Luxury • Acoustic AI"
+    },
+    "title": {
+      "ge": "KINETIC SILENCE // ხმაურის ჩამხშობი ფეროფლუიდის & პინ-მეშის კედლები",
+      "en": "KINETIC SILENCE // Active Noise-Cancelling Kinetic & Ferrofluid Walls"
+    },
+    "summary": {
+      "ge": "მიკროფონების ბადე იჭერს ოთახის აკუსტიკას, DSP ქმნის უკუფაზურ ტალღას ხმაურის გასაქრობად, ხოლო ელექტრომაგნიტები ფეროფლუიდით ან კინეტიკური პინებით აცოცხლებენ გეომეტრიულ სიმფონიას.",
+      "en": "Microphone array + DSP fires phase-inverted acoustic cancellation waves while electromagnets choreograph ferrofluid and precision pins into kinetic architectural sculptures."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "ჩვეულებრივი ხმის იზოლაცია კედლებს ასქელებს — ულტრაბგერითი და აკუსტიკური მეტამატერიალი ფაზური ინვერსიით აქრობს ქალაქის ხმაურს და კედელზე ფეროფლუიდის ცოცხალ არტს ხატავს.\nHook: დააჭირე ღილაკს ხმაურიან ქალაქის ლობიში — ქუჩის ხმა წამში ქრება და კედელზე ფეროფლუიდი სარკისებურ სიმშვიდეში ლაგდება.\nBuyer: არქიტექტურული ბიუროები / 5★ სასტუმროები / Tech HQ\nTicket: $15k–$80k პანელზე + $490/თვე\nMoat: ToyStore კინეტიკა × DSP მეტამატერიალი\nMechanism: MEMS მიკროფონების მასივი, FPGA/ESP32-S3 დაბალლატენტური ANC კონვოლუცია, ელექტრომაგნიტური ფეროფლუიდის კოილები.\nEdge: ToyStore-ის ფიზიკური კინეტიკის პირდაპირი მასშტაბირება $189 დესკტოპიდან $50,000 კორპორაციულ არქიტექტურულ კედლამდე.\nGuardrail: საწყისი კალიბრაცია ერგება კონკრეტული ოთახის რეზონანსულ სიხშირეებს უსაფრთხო დეციბელურ ზღვრებში.",
+      "en": "Dumb foam wastes space—active acoustic metamaterial wall panels cancel urban noise via inverted sound waves while sculpting live ferrofluid & kinetic pin art.\nHook: Flip one switch in a loud city lobby—street roar drops 22 dB via phase cancellation while wall ferrofluid settles into tranquil geometry.\nBuyer: Architectural Studios / 5★ Hotels / Executive HQs\nTicket: $15k–$80k per Wall + $490/mo\nMoat: Proprietary Kinetic Hardware × ANC DSP\nMechanism: MEMS microphone array, low-latency DSP phase inversion drivers, and precision electromagnetic ferrofluid/pin actuators.\nEdge: Scales existing Kinetic Art & Pin-Display R&D directly from $189 desk pieces to $50k architectural commissions.\nGuardrail: Calibrated per room geometry within safe acoustic SPL limits."
+    },
+    "tags": [
+      "Active Noise Cancel",
+      "Ferrofluid Sculpture",
+      "Kinetic Pin-Mesh",
+      "DSP / ESP32-S3",
+      "Luxury ArchTech"
+    ],
+    "demo_path": "Demo/2027/83-kinetic-silence-anc-walls.html",
+    "demo_folder": "Demo/2027",
+    "demo_filename": "83-kinetic-silence-anc-walls.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/83-kinetic-silence-anc-walls.prompt.md",
+    "prompt_filename": "83-kinetic-silence-anc-walls.prompt.md"
+  },
+  {
+    "id": "84",
+    "slug": "84-pqc-surgeon-killswitch",
+    "cat": "2027",
+    "category_meta": {
+      "icon": "⚡",
+      "ge": "2027 Moonshots",
+      "en": "2027 Moonshots"
+    },
+    "accent_hex": "#d4a024",
+    "status": "active",
+    "status_label": {
+      "ge": "2027 Emergency • Security",
+      "en": "2027 Emergency • Security"
+    },
+    "title": {
+      "ge": "PQC-SURGEON // 2027 წლის 15 მარტის Kill-Switch & კრიპტო-ქირურგი",
+      "en": "PQC-SURGEON // March 15, 2027 P-256 Kill-Switch & Migration Shield"
+    },
+    "summary": {
+      "ge": "ავტონომიური კრიპტო-ქირურგი: სკანირებს კოდსა და TLS/IoT Firmware-ს P-256/RSA სისუსტეებზე, აგენერირებს ML-KEM პატჩებს ProVerif-ის მტკიცებით და ფუთავს ძველ მოწყობილობებს PQC პროქსიში.",
+      "en": "Autonomous cryptographic surgery: audits codebases and firmware for hardcoded P-256/ECC vulnerabilities, verifies ML-KEM patches in ProVerif, and wraps legacy machines behind PQC hardware proxies."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "2027 წლის 15 მარტიდან Chrome წყვეტს ECDSA P-256 CA ნდობას, AI კი უკვე პოულობს დაშიფვრაში ხვრელებს. Rust სკანერი + $50 აპარატურული ფარი გადაარჩენს ძველ სისტემებს.\nHook: მიუშვი PQC-SURGEON GitHub-ზე — 3 წუთში ხედავ ყველა ადგილს, რომელიც 2027 წლის 15 მარტს გაჩერდება და მზა Rust-პატჩს.\nBuyer: ბანკები / საგადახდო სისტემები / ინდუსტრიული OEM\nTicket: $25k–$150k სპრინტი + მხარდაჭერა\nMoat: ProVerif ფორმალური დამტკიცება + IoT ფარი\nMechanism: სტატიკური AST + ბინარული სკანერი, PKI ჯაჭვის შემოწმება, ML-KEM-1024 აპარატურული გვირაბი.\nEdge: აერთიანებს `#64 AXIOM` Rust კრიპტოსა და ფორმალურ ვერიფიკაციას მყისიერ B2B მარკეტ-ტრიგერთან.\nGuardrail: პატჩები გადის ავტომატურ რეგრესიულ ტესტირებასა და ადამიანის CI/CD დამოწმებას.",
+      "en": "Chrome distrusts ECDSA P-256 CAs on March 15, 2027 while AI finds live crypto flaws. Our Rust scanner + $50 bump-in-the-wire shield upgrades legacy stacks fast.\nHook: Point PQC-SURGEON at your repo—see every endpoint breaking on March 15, 2027 alongside ProVerif-verified patches in 3 minutes.\nBuyer: Banks / Payment Rails / Industrial Operators\nTicket: $25k–$150k Audit & Rollout\nMoat: ProVerif Proofs + Bump-in-the-Wire\nMechanism: Static AST & binary scanner, CA chain verifier, and ESP32/Linux bump-in-the-wire ML-KEM encapsulation.\nEdge: Turns `#64 AXIOM` Rust crypto directly into an urgent B2B enterprise rescue tool.\nGuardrail: All generated crypto migrations pass dual regression checks and human CI sign-off."
+    },
+    "tags": [
+      "March 2027 P-256",
+      "ML-KEM / ML-DSA",
+      "Rust AST Scanner",
+      "ProVerif Proofs",
+      "IoT PQC Proxy"
+    ],
+    "demo_path": "Demo/2027/84-pqc-surgeon-killswitch.html",
+    "demo_folder": "Demo/2027",
+    "demo_filename": "84-pqc-surgeon-killswitch.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/84-pqc-surgeon-killswitch.prompt.md",
+    "prompt_filename": "84-pqc-surgeon-killswitch.prompt.md"
+  },
+  {
+    "id": "85",
+    "slug": "85-handprint-skill-glove",
+    "cat": "2027",
+    "category_meta": {
+      "icon": "⚡",
+      "ge": "2027 Moonshots",
+      "en": "2027 Moonshots"
+    },
+    "accent_hex": "#d4a024",
+    "status": "rnd",
+    "status_label": {
+      "ge": "2027 Physical AI • Data Moat",
+      "en": "2027 Physical AI • Data Moat"
+    },
+    "title": {
+      "ge": "HANDPRINT // Skill-Capture ხელთათმანი & ფიზიკური მონაცემების ბირჟა",
+      "en": "HANDPRINT // Skill-Capture Glove & Rugged VLA Dexterity Vault"
+    },
+    "summary": {
+      "ge": "$100-იანი ESP32-S3 + IMU + თითების მოხრისა და ძალის სენსორებიანი ხელთათმანი მაჯის კამერით, რომელიც სინქრონულად იწერს პროფესიონალის რეალურ მანიპულაციებს LeRobot/RLDS ფორმატში.",
+      "en": "Low-cost ESP32-S3 IMU, flex, and fingertip force glove paired with wrist RGB-D capture logging synchronized human manipulation episodes directly into LeRobot/RLDS pipelines."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "Sunday Memo-მ სახლის საქმეები 99.8%-ით ისწავლა ადამიანის „Skill-Capture“ ხელთათმანით. ჩვენ ვიწერთ კავკასიური ვაზის სხვლის, თხილისა და ხელოსნობის უნიკალურ მოძრაობებს.\nHook: გაუკეთე ხელთათმანი 20-წლიან მევენახეს 2 საათით — 500 ვაზის გასხვლის ტაქტილური მონაცემი უკვე მზადაა რობოტის გასაწვრთნელად.\nBuyer: Foundation Robotics Labs / AgTech OEMs / Defense\nTicket: $25k–$120k ლიცენზირებული მონაცემთა პაკეტი\nMoat: რეალური საველე ხელის ტრაექტორიების ექსკლუზიური არქივი\nMechanism: მრავალარხიანი I2C IMU/flex/FSR წამკითხველი 200Hz სიხშირით, Wi-Fi/SD სინქრონიზაცია ვიდეოსთან.\nEdge: არ გჭირდება $100k რობოტული მკლავის ყიდვა მონაცემთა ბაზის შესაქმნელად — ადამიანის ხელი ბუნებრივად ქმნის სავარჯიშო კორპუსს.\nGuardrail: მუშაკების ანაზღაურებისა და ანონიმური ბიომექანიკური სენსორული კონტრაქტის პირობებში.",
+      "en": "Sunday Memo hit 99.8% autonomy via a human Skill-Capture Glove. We capture rare outdoor pruning, craft, and assembly dexterity telemetry that robotics giants starve for.\nHook: Put our glove on a master pruner for 2 hours—capture 500 force-feedback pruning trajectories impossible to scrape from YouTube.\nBuyer: Foundation Robotics Companies / AgTech OEMs\nTicket: $25k–$120k Licensed Episode Packs\nMoat: Exclusive Non-Warehouse Dexterity Vault\nMechanism: 200Hz multi-finger IMU/flex/FSR capture synchronized down to the frame with wrist-mounted stereo vision.\nEdge: Zero $100k teleop rigs required—ordinary skilled workers generate pristine VLA policies during real paid labor.\nGuardrail: Collected under fair worker compensation and anonymized non-biometric kinematic logging."
+    },
+    "tags": [
+      "Skill-Capture Glove",
+      "ESP32-S3 + IMU",
+      "Tactile Force Logs",
+      "LeRobot / VLA Data",
+      "Vine Pruning IP"
+    ],
+    "demo_path": "Demo/2027/85-handprint-skill-glove.html",
+    "demo_folder": "Demo/2027",
+    "demo_filename": "85-handprint-skill-glove.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/85-handprint-skill-glove.prompt.md",
+    "prompt_filename": "85-handprint-skill-glove.prompt.md"
+  },
+  {
+    "id": "86",
+    "slug": "86-kinetic-forge-voice-cad",
+    "cat": "2027",
+    "category_meta": {
+      "icon": "⚡",
+      "ge": "2027 Moonshots",
+      "en": "2027 Moonshots"
+    },
+    "accent_hex": "#d4a024",
+    "status": "concept",
+    "status_label": {
+      "ge": "2027 Engineering • Surrogate AI",
+      "en": "2027 Engineering • Surrogate AI"
+    },
+    "title": {
+      "ge": "KINETIC FORGE // Watch-ხმიდან 3D-ბეჭდვად მექანიზმამდე 60 წამში",
+      "en": "KINETIC FORGE // Voice & Diagram to FEA-Validated CAD in 60s"
+    },
+    "summary": {
+      "ge": "ხმოვანი ინჟინერიული კონვეიერი: Qwen4-35B-A3B გარდაქმნის სკეჩსა და სპეციფიკაციას პარამეტრულ CadQuery/OpenSCAD კოდად, ხოლო 3D Geodesic-Patch სუროგატი წამებში ამოწმებს დატვირთვას.",
+      "en": "Multimodal CAD pipeline pairing Qwen4-35B-A3B sketch-to-CadQuery generation with open-weight 3D geodesic-mesh physics surrogates for instant stress validation."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "Apple Watch-ზე Claude + ლოკალური Qwen4-35B დიაგრამები + Crashtral-ის 3-წამიანი FEA სუროგატი: აღწერე დეტალი სეირნობისას და მიიღე სტრეს-ტესტირებული .STEP ფაილი.\nHook: ჩაჩურჩულე საათს: „12:1 ციკლოიდური რედუქტორი 4 კგ მკლავისთვის“ — ტელეფონში გახსნამდე 3 წამში უკვე გიდევს სტრეს-რუკა და .STL/.STEP.\nBuyer: საინჟინრო ბიუროები / დრონების და რობოტიკის სტარტაპები\nTicket: $299–$1,500/თვე საინჟინრო ლიცენზია\nMoat: სუროგატული FEA + ვერიფიცირებული კბილანა/შასი ბიბლიოთეკა\nMechanism: Watch Voice → Qwen4 სკეჩ-პარსინგი → CadQuery პარამეტრული გეომეტრია → Geodesic FEA სუროგატი → ავტო-გასწორება.\nEdge: უბრალო AI-3D გენერატორები ქმნიან „ფუღურო“ სათამაშო მეშებს; ჩვენი ძრავა ქმნის ზუსტ, დაბეჭდვად ინჟინერიულ .STEP ტოლერანტობას.\nGuardrail: საფრენი და კრიტიკული ნაწილები საბოლოოდ მოწმდება სტანდარტული Ansys/CalculiX გამშვებით.",
+      "en": "Speak on Apple Watch + sketch for Qwen4-35B + run a 3-second Crashtral-style FEA stress surrogate—export manufacturing-ready .STEP & G-code on the move.\nHook: Speak into your watch: '12:1 cycloidal drive for 4kg arm'—before reaching your desk, it ran 3s FEA stress checks and exported .STEP.\nBuyer: Hardware Startups / Prototyping Shops / Drone OEMs\nTicket: $299–$1,500/mo Engineering Seat\nMoat: Verified Parametric Mechanics + Instant FEA Loop\nMechanism: Voice/sketch parser, CadQuery script synthesis, fast geodesic-mesh FEA solver, and automatic wall-thickness correction.\nEdge: Toy 3D AI spits broken meshes; Kinetic Forge outputs parametric, load-verified, machinable CAD.\nGuardrail: Safety-critical aerospace parts undergo final classical solver verification prior to CNC milling."
+    },
+    "tags": [
+      "Parametric CadQuery",
+      "Crashtral Surrogate",
+      "Qwen4-35B Multimodal",
+      "Watch Voice Prompt",
+      "STEP / G-Code"
+    ],
+    "demo_path": "Demo/2027/86-kinetic-forge-voice-cad.html",
+    "demo_folder": "Demo/2027",
+    "demo_filename": "86-kinetic-forge-voice-cad.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/86-kinetic-forge-voice-cad.prompt.md",
+    "prompt_filename": "86-kinetic-forge-voice-cad.prompt.md"
+  },
+  {
+    "id": "87",
+    "slug": "87-med-ark-offline-clinic",
+    "cat": "2027",
+    "category_meta": {
+      "icon": "⚡",
+      "ge": "2027 Moonshots",
+      "en": "2027 Moonshots"
+    },
+    "accent_hex": "#d4a024",
+    "status": "prototype",
+    "status_label": {
+      "ge": "2027 HealthTech • Field Kit",
+      "en": "2027 HealthTech • Field Kit"
+    },
+    "title": {
+      "ge": "MED-ARK // ოფლაინ „ექიმი ჩემოდანში“ (MedGemma 2 + $40 სენსორები)",
+      "en": "MED-ARK // Offline Pocket Field Clinic (MedGemma 2 + Bio-Node)"
+    },
+    "summary": {
+      "ge": "ოფლაინ მობილური/პლანშეტის ტრიაჟის სადგური MedGemma 2-ის ბაზაზე, აღჭურვილი ESP32 აკუსტიკური სტეთოსკოპითა და კლინიკური პროტოკოლების ადგილობრივი ციტირებით.",
+      "en": "Offline smartphone/tablet triage kit running Google MedGemma 2 paired with an ESP32 Bluetooth digital stethoscope, pulse-ox, and local Ministry/WHO citation grounding."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "MedGemma 2 ტელეფონზე ოფლაინ მუშაობს 4–5GB RAM-ში. შეუერთე ESP32 Bluetooth სტეთოსკოპი და დერმატოსკოპი — მთის სოფელი და გემი იღებს კლინიკურ ტრიაჟს ინტერნეტის გარეშე.\nHook: აეროპლანის რეჟიმში მიადე $40-იანი Bluetooth სტეთოსკოპი ფილტვებს — 8 წამში MedGemma 2 წერს სტრუქტურირებულ დასკვნას ზუსტი პროტოკოლის გვერდით.\nBuyer: ჯანდაცვის პროგრამები / NGO / ექსპედიციები / გემები\nTicket: $350–$900 აპარატურა + $49/თვე პაკეტი\nMoat: ქართული გაიდლაინები + აპარატურული სენსორი\nMechanism: MedGemma 2 (LiteRT-LM ლოკალური გაშვება), ESP32-S3 აუდიო ADC, ლოკალური RAG გაიდლაინებზე და კალკულატორებზე.\nEdge: მოდელის ტესტირება უკვე მიმდინარეობს რეალურ პროტოკოლებზე; ლოკალური სენსორის დამატება ქმნის სრულ პროდუქტს.\nGuardrail: მკაცრი Clinical Decision Support რეჟიმი — მხოლოდ დამხმარე ტრიაჟი ექიმის/ექთნისთვის ზუსტი წყაროს მითითებით.",
+      "en": "MedGemma 2 runs locally on smartphones in 4–5GB RAM. Pair it with a $40 ESP32 stethoscope & dermoscope clip—deliver cited clinical triage in dead zones.\nHook: In Airplane Mode, press the $40 stethoscope to a chest—within 8s MedGemma 2 drafts triage citing exact clinical guideline clauses.\nBuyer: Rural Health Agencies / NGOs / Maritime Fleets\nTicket: $350–$900 Field Kit + $49/mo\nMoat: Localized Guideline Citations + Bio-Sensor Kit\nMechanism: On-device MedGemma 2 via LiteRT-LM, ESP32-S3 acoustic capture, local FHIR storage, and deterministic clinical calculators.\nEdge: Combines active MedGemma 2 prototyping with custom low-cost ESP32 bio-sensing hardware.\nGuardrail: Strict clinician decision-support copilot with mandatory source citations; never autonomous prescription."
+    },
+    "tags": [
+      "MedGemma 2 E4B",
+      "ESP32 Stethoscope",
+      "Offline Guideline RAG",
+      "FHIR / Local EHR",
+      "Rural & Crisis Triage"
+    ],
+    "demo_path": "Demo/2027/87-med-ark-offline-clinic.html",
+    "demo_folder": "Demo/2027",
+    "demo_filename": "87-med-ark-offline-clinic.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/87-med-ark-offline-clinic.prompt.md",
+    "prompt_filename": "87-med-ark-offline-clinic.prompt.md"
+  },
+  {
+    "id": "88",
+    "slug": "88-neuro-lock-brainllm",
+    "cat": "2027",
+    "category_meta": {
+      "icon": "⚡",
+      "ge": "2027 Moonshots",
+      "en": "2027 Moonshots"
+    },
+    "accent_hex": "#d4a024",
+    "status": "rnd",
+    "status_label": {
+      "ge": "2027 NeuroTech • Frontier",
+      "en": "2027 NeuroTech • Frontier"
+    },
+    "title": {
+      "ge": "NEURO-LOCK // Anti-Hallucination BrainLLM & კოგნიტური გადაღლის ფარი",
+      "en": "NEURO-LOCK // Verified BrainLLM & Operator Fatigue Interlock"
+    },
+    "summary": {
+      "ge": "4–8 არხიანი მსუბუქი EEG + ყბის/თვალის EMG არტეფაქტების ფილტრი და ენტროპიული კარიბჭე: ნეირო-მოდელი არასდროს იგონებს სიტყვებს დაბალი ნდობისას და ზომავს გადაღლას.",
+      "en": "Lightweight 4–8ch EEG + EMG artifact-firewall decoupling true cortical intent from muscle noise, enforcing confidence-gated decoding and cognitive fatigue interlocks."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "Sabi-ს BrainLLM მხოლოდ 36%-ს არტყამს და სიცარიელეს LLM-ით იგონებს. NEURO-LOCK აჩერებს ჰალუცინაციებს, ატარებს LOSO ტესტებს და ბლოკავს გადაღლილი ოპერატორის ბრძანებებს.\nHook: შეხედე Sabi-ს ტიპის სიგნალს: კუნთის მოძრაობისას სისტემა წამებში აჩვენებს „EMG არტეფაქტი“ და ბლოკავს ცრუ დეკოდირებას.\nBuyer: კვლევითი ინსტიტუტები / ავიაცია / მაღალი რისკის ოპერატორები\nTicket: $2.5k–$12k კვლევითი ნაკრები + SDK\nMoat: Cross-Subject LOSO არტეფაქტების ბირთვი\nMechanism: FFT + ICA ლოკალური დამუშავება, EMG არხების გამოკლება, გაურკვევლობის ენტროპიული ზღვარი, CTAP-Lock ხიდი.\nEdge: აერთიანებს `#30 EEG/BCI`-სა და `#78 AGENT-LOCK`-ს მსოფლიოში უნიკალურ „Cognitive Security“ ნიშაში.\nGuardrail: არასამედიცინო კვლევითი ინსტრუმენტი; გამოაქვეყნებს მხოლოდ დამოუკიდებლად გადამოწმებულ LOSO მეტრიკებს.",
+      "en": "Sabi BrainLLM hits 36% single-shot and fills gaps via LLM guessing. NEURO-LOCK strips EMG noise, reports honest LOSO scores, and locks agent gates when operators fatigue.\nHook: Blink or clench your jaw—instead of letting an LLM hallucinate a thought, NEURO-LOCK flags EMG artifact and holds execution.\nBuyer: Neuroscience Labs / Aviation / High-Stakes Ops\nTicket: $2.5k–$12k Lab Kit + SDK\nMoat: Cross-Subject Artifact Scrubbing Kernel\nMechanism: Real-time FFT/ICA separation, auxiliary EMG cancellation channels, epistemic uncertainty gating, and Agent-Lock bridge.\nEdge: Unites `#30 EEG` and `#78 AGENT-LOCK` into a category-defining Cognitive Security firewall.\nGuardrail: Non-diagnostic research instrument publishing strict Leave-One-Subject-Out accuracy."
+    },
+    "tags": [
+      "BrainLLM Audit",
+      "LOSO Cross-Subject",
+      "EMG Artifact Firewall",
+      "Fatigue Agent Lock",
+      "Non-Invasive BCI"
+    ],
+    "demo_path": "Demo/2027/88-neuro-lock-brainllm.html",
+    "demo_folder": "Demo/2027",
+    "demo_filename": "88-neuro-lock-brainllm.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/88-neuro-lock-brainllm.prompt.md",
+    "prompt_filename": "88-neuro-lock-brainllm.prompt.md"
+  },
+  {
+    "id": "89",
+    "slug": "89-veritas-bounty-exchange",
+    "cat": "2027",
+    "category_meta": {
+      "icon": "⚡",
+      "ge": "2027 Moonshots",
+      "en": "2027 Moonshots"
+    },
+    "accent_hex": "#d4a024",
+    "status": "rnd",
+    "status_label": {
+      "ge": "2027 Science • Verification",
+      "en": "2027 Science • Verification"
+    },
+    "title": {
+      "ge": "VERITAS BOUNTY // Post-Slop ფორმალური რეპროდუქციის & Peer-Review ბირჟა",
+      "en": "VERITAS BOUNTY // Automated Formal Reproduction & Audit Exchange"
+    },
+    "summary": {
+      "ge": "ფორმალური ვერიფიკაციის ბაზარი: იღებს დახურულ/პროზაულ AI-მათემატიკურ და კრიპტოგრაფიულ პრეპრინტებს, ავტომატურად აწყობს Lean 4 მტკიცებებს და ანიჭებს კრიპტოგრაფიულ სერტიფიკატს.",
+      "en": "Formal verification marketplace ingesting prose-only AI math & cryptography claims, auto-synthesizing Lean 4 formalizations via multi-kernel parity, and issuing cryptographic proof badges."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "DeepMind-მა 261-გვერდიანი Cohen–Lenstra ნაშრომი დადო Lean კოდის გარეშე, OpenAI-ს 730 ნაშრომში კი ნიშნის შეცდომები გაიპარა. VERITAS 48 საათში აღადგენს ან არღვევს პრეპრინტს.\nHook: ჩააგდე 261-გვერდიანი PDF Lean კოდის გარეშე — ნახე ლემა-ლემა რომელი ნაწილი შეკრა Lean 4-მა და სად დაიმალა „Comparator Gap“.\nBuyer: გამომცემლები / AI Labs / Crypto Grant Committees\nTicket: $15k–$100k ინსტიტუციური აუდიტი / Bounty\nMoat: Dual-Kernel Parity + ნიშნის შეცდომების ბაზა\nMechanism: LaTeX-to-Lean 4 კომპილაციის აგენტები, `nanoda` + `con-leche` ორმაგი ბირთვი, კონტრმაგალითების ფაზინგი.\nEdge: შენი `#03` კომპრესორისა და `#32` Proof Assassin-ის კომერციული B2B პლატფორმა.\nGuardrail: ყველა სერტიფიკატი მიბმულია რეპროდუცირებად Git ჰეშზე და Lean 4 ბირთვის ვერსიაზე.",
+      "en": "DeepMind dropped a 261-page Cohen–Lenstra preprint without public Lean code; mass AI proofs hide subtle bugs. VERITAS reproduces or breaks preprints in 48 hours.\nHook: Drop a 261-page prose-only AI preprint—watch lemma dependency graphs compile live in Lean 4 or expose unverified gaps.\nBuyer: Scientific Publishers / AI Labs / Protocol DAOs\nTicket: $15k–$100k Audit & Bounty\nMoat: Dual-Kernel Parity + Counterexample Engine\nMechanism: LaTeX-to-Lean 4 extraction agents, dual independent kernel execution, and adversarial boundary fuzzing.\nEdge: Commercializes `#03` and `#32` into an immediate institutional verification and bounty service.\nGuardrail: Every badge binds to an immutable commit hash and clean dual-kernel compilation."
+    },
+    "tags": [
+      "Lean 4 Reproduction",
+      "Cohen-Lenstra & RH",
+      "Comparator Audit",
+      "Crypto Bounties",
+      "Verified Badge"
+    ],
+    "demo_path": "Demo/2027/89-veritas-bounty-exchange.html",
+    "demo_folder": "Demo/2027",
+    "demo_filename": "89-veritas-bounty-exchange.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/89-veritas-bounty-exchange.prompt.md",
+    "prompt_filename": "89-veritas-bounty-exchange.prompt.md"
+  },
+  {
+    "id": "90",
+    "slug": "90-blackout-sky-mesh",
+    "cat": "2027",
+    "category_meta": {
+      "icon": "⚡",
+      "ge": "2027 Moonshots",
+      "en": "2027 Moonshots"
+    },
+    "accent_hex": "#d4a024",
+    "status": "concept",
+    "status_label": {
+      "ge": "2027 Resilience • Comms",
+      "en": "2027 Resilience • Comms"
+    },
+    "title": {
+      "ge": "BLACKOUT SKY-MESH // 24-საათიანი Tethered PQC დრონი-რეპიტერი",
+      "en": "BLACKOUT SKY-MESH // 24h Tethered PQC Drone Relay & Survival Net"
+    },
+    "summary": {
+      "ge": "ავტომობილის/გენერატორის კვებაზე მიერთებული Tethered UAV რეტრანსლატორი, SX1262 LoRa გეითვეი, AXIOM PQ დაშიფვრა და ადგილობრივი Qwen4/MedGemma სამაშველო ასისტენტი.",
+      "en": "24-hour vehicle-powered tethered UAV repeater carrying an SX1262 LoRaWAN gateway, AXIOM PQ encrypted SOS dispatch, and air-gapped Qwen4/MedGemma rescue AI."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "მიწისძვრის, მეწყერის ან კიბერ-ბლექაუთის დროს ანძები 2 საათში კვდება. საბარგულის ყუთიდან 300მ-ზე ასული დრონი 40კმ რადიუსში რთავს პოსტ-კვანტურ LoRa ქსელს და ოფლაინ MedGemma-ს.\nHook: გაწყდა ყველა კავშირი კანიონში — 60 წამში მანქანიდან აფრინდა Tethered დრონი და 40 კმ-ზე ყველა რაზმს დაბრუნდა GPS და PQC ჩატი.\nBuyer: საგანგებო სამსახურები / ენერგო-კომპანიები / ექსპედიციები\nTicket: $18k–$55k მობილური კომპლექტი\nMoat: დრონი + LoRa + PQC + ოფლაინ AI ერთ ყუთში\nMechanism: 24h კვების კაბელი + BLDC დრონი (#28), SX1262 მულტი-არხიანი რეპიტერი, AXIOM Rust რელეი (#64) და ლოკალური GPU კვანძი.\nEdge: ერთადერთი სისტემა, რომელიც აერთიანებს ფიზიკურ საჰაერო სიმაღლეს, პოსტ-კვანტურ უსაფრთხოებასა და ოფლაინ სამედიცინო AI-ს.\nGuardrail: მუშაობს ადამიანური ეკიპაჟის მეთვალყურეობით საავიაციო უსაფრთხოების ზღვრებში.",
+      "en": "When disasters or cyberattacks kill cell towers, a trunk-launched 300m tethered drone restores 40km AXIOM-encrypted LoRa mesh + offline MedGemma triage in 60s.\nHook: Total valley blackout—in 60s a tethered repeater rises 300m off an SUV battery, restoring 40km encrypted SOS + offline medical AI.\nBuyer: Civil Defense / Grid Operators / Mountain Rescue\nTicket: $18k–$55k Mobile Relay Kit\nMoat: Full-Stack Sovereign Comms & Offline AI\nMechanism: Tethered power airframe (#28), multi-channel SX1262 relay, AXIOM PQC packet router (#64), and local triage unit.\nEdge: Unites custom airframe engineering, post-quantum encryption, and offline medical AI in one field box.\nGuardrail: Operates under crew visual oversight within tethered altitude safety regulations."
+    },
+    "tags": [
+      "Tethered UAV 24h",
+      "LoRa 40km Mesh",
+      "AXIOM PQC Comms",
+      "Offline Rescue AI",
+      "Zero Cell Towers"
+    ],
+    "demo_path": "Demo/2027/90-blackout-sky-mesh.html",
+    "demo_folder": "Demo/2027",
+    "demo_filename": "90-blackout-sky-mesh.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/90-blackout-sky-mesh.prompt.md",
+    "prompt_filename": "90-blackout-sky-mesh.prompt.md"
+  },
+  {
+    "id": "91",
+    "slug": "91-ghost-mesh-seismic-surrogate",
+    "cat": "2027",
+    "category_meta": {
+      "icon": "⚡",
+      "ge": "2027 Moonshots",
+      "en": "2027 Moonshots"
+    },
+    "accent_hex": "#d4a024",
+    "status": "rnd",
+    "status_label": {
+      "ge": "2027 Civil AI • Geodesic PINN",
+      "en": "2027 Civil AI • Geodesic PINN"
+    },
+    "title": {
+      "ge": "GHOST-MESH CAUCASUS // ჰესების, ხიდების & კაშხლების 5-წამიანი სეისმური სუროგატი",
+      "en": "GHOST-MESH CAUCASUS // Sub-Second Seismic & Hydro Structural Surrogates"
+    },
+    "summary": {
+      "ge": "დრონით გადაღებულ 3D რეალურ კონსტრუქციულ მეშებზე მორგებული ფიზიკური სუროგატი (Geodesic-Patch Transformer + PINN), რომელიც წამებში აფასებს სეისმურ, ქარისა და წყლის დატვირთვებს.",
+      "en": "Fine-tuned geodesic-patch physics transformers ingesting UAV photogrammetric 3D meshes of bridges, tunnels, and hydro dams to predict structural stress in seconds."
+    },
+    "detail_html": {
+      "ge": "",
+      "en": ""
+    },
+    "detail_clean": {
+      "ge": "იანვარში Mistral უშვებს Crashtral-ის Geodesic-Patch არქიტექტურას. დრონის 3D სკანით (#18) ვაკეთებთ კაშხლებისა და ხიდების სეისმური/წყლის წნევის 5-წამიან სიმულატორს.\nHook: გადაუფრინე ძველ ხიდს დრონით — 5 წამში 3D სიმულაცია აწითლებს 6.5-ბალიანი მიწისძვრისას პირველ საშიშ ბზარს.\nBuyer: ენერგო-ჰესები / სამშენებლო ჰოლდინგები / სადაზღვევოები\nTicket: $20k–$95k ინსპექციის ციფრული ტყუპი\nMoat: UAV 3D რეალობა × სუროგატული FEA\nMechanism: COLMAP/RealityCapture 3D მეში (#18) → ზედაპირული გეოდეზიური პატჩები → ფიზიკით ინფორმირებული ტრანსფორმერი.\nEdge: ერთადერთი სისტემა რეგიონში, რომელიც რეალური დრონის სკანს აბამს 2027-ის ახალ Geodesic-Physics ფონდაციურ მოდელებზე.\nGuardrail: საინჟინრო ტრიაჟის ხელსაწყო; კრიტიკული გამოვლენილი ზონები მოწმდება კლასიკური FEA სოლვერით და სტრუქტურული ინჟინრით.",
+      "en": "Mistral releases Crashtral's geodesic-patch physics weights in Jan 2027. Combined with our #18 UAV 3D scans, run 5-second seismic & flood stress forecasts on dams and bridges.\nHook: Fly a drone over a mountain bridge—in 5s the 3D surrogate highlights exact stress fractures under a 6.5-magnitude quake.\nBuyer: Hydropower Operators / Civil Firms / Reinsurers\nTicket: $20k–$95k Digital Stress Twin\nMoat: As-Built UAV Mesh × Instant FEA Surrogate\nMechanism: As-built UAV 3D mesh pipeline (#18) tokenized into geodesic patches feeding a trained FEA surrogate transformer.\nEdge: Bridges your existing #18 UAV Reality Capture straight onto Jan 2027's geodesic-mesh physics wave.\nGuardrail: Rapid structural triage layer; flagged hotspots undergo classical Ansys/FEA sign-off by licensed civil engineers."
+    },
+    "tags": [
+      "Geodesic Physics AI",
+      "Crashtral Architecture",
+      "UAV 3D Meshes",
+      "Seismic Stress Twin",
+      "Hydro & Bridge Ops"
+    ],
+    "demo_path": "Demo/2027/91-ghost-mesh-seismic-surrogate.html",
+    "demo_folder": "Demo/2027",
+    "demo_filename": "91-ghost-mesh-seismic-surrogate.html",
+    "demo_exists": false,
+    "demo_size_bytes": 0,
+    "prompt_path": "prompts/91-ghost-mesh-seismic-surrogate.prompt.md",
+    "prompt_filename": "91-ghost-mesh-seismic-surrogate.prompt.md"
   }
 ]
