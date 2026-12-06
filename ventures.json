@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T09:51:40.791793+00:00",
+    "generated_at": "2026-12-06T10:29:17.805987+00:00",
     "source_file": "app.js",
     "project_root": "C:/Users/vito/Desktop/Personal Website",
     "count": 55,
     "encoding": "UTF-8",
     "georgian_valid_count": 55,
     "mojibake_hits": 0,
-    "existing_demos": 34,
-    "missing_demos": 21
+    "existing_demos": 35,
+    "missing_demos": 20
   },
   "category_order": [
     "2027",
@@ -2286,8 +2286,8 @@
       "demo_path": "Demo/2027/83-kinetic-silence-anc-walls.html",
       "demo_folder": "Demo/2027",
       "demo_filename": "83-kinetic-silence-anc-walls.html",
-      "demo_exists": false,
-      "demo_size_bytes": 0,
+      "demo_exists": true,
+      "demo_size_bytes": 177518,
       "prompt_path": "prompts/83-kinetic-silence-anc-walls.prompt.md",
       "prompt_filename": "83-kinetic-silence-anc-walls.prompt.md"
     },

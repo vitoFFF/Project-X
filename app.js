@@ -3955,7 +3955,7 @@ const allProjects = [
         "en": "Calibrated per room geometry within safe acoustic SPL limits."
       }
     },
-    "demoLive": false
+    "demoLive": true
   },
   {
     "id": "84",
