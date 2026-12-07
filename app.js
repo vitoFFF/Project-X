@@ -4285,7 +4285,7 @@ const allProjects = [
         "en": "Strict clinician decision-support copilot with mandatory source citations; never autonomous prescription."
       }
     },
-    "demoLive": false
+    "demoLive": true
   },
   {
     "id": "88",
@@ -5837,8 +5837,35 @@ function safeSet(k, v) { try { localStorage.setItem(k, v); } catch (_) {} }
 
 /* === PIN_GUARD_START === */
 const ARCHITECT_PIN_SHA256 = 'c5b389beb081fe1e43ae92e895deca086b4eed5cf9efc7b78eebbbc9dc75c3f0';
+const VENTURE_LOCK_PIN_SHA256 = 'c5b389beb081fe1e43ae92e895deca086b4eed5cf9efc7b78eebbbc9dc75c3f0';
+const VENTURE_LOCK_STORAGE_KEY = 'pi_locked_ventures_v1';
+
 let pendingPinRegenFlag = false;
 let unlockedSessionPin = '';
+let pinModalPurpose = 'demo'; // 'demo' | 'venture-unlock'
+let pendingUnlockProjectId = null;
+let pendingUnlockCallback = null;
+
+function loadLockedVentures() {
+  try {
+    const raw = safeGet(VENTURE_LOCK_STORAGE_KEY);
+    if (!raw) return new Set();
+    const arr = JSON.parse(raw);
+    return Array.isArray(arr) ? new Set(arr.map(x => String(x))) : new Set();
+  } catch (_) {
+    return new Set();
+  }
+}
+
+const lockedVentureIds = loadLockedVentures();
+
+function saveLockedVentures() {
+  safeSet(VENTURE_LOCK_STORAGE_KEY, JSON.stringify(Array.from(lockedVentureIds)));
+}
+
+function isVentureLocked(projectId) {
+  return lockedVentureIds.has(String(projectId));
+}
 
 const PIN_I18N = {
   ge: {
@@ -5861,14 +5888,193 @@ const PIN_I18N = {
   }
 };
 
+const VENTURE_LOCK_I18N = {
+  ge: {
+    btn_lock: 'პროექტის დაბლოკვა',
+    btn_unlock: 'განბლოკვა PIN-ით',
+    veil_title: 'დაბლოკილი პროექტი',
+    veil_sub: 'სანახავად შეიყვანეთ PIN კოდი',
+    veil_cta: 'განბლოკვა',
+    modal_badge: 'VENTURE VAULT // #{id}',
+    modal_title: 'პროექტი #{id} დაბლოკილია',
+    modal_desc: 'ეს პროექტი დაფარულია კონფიდენციალურობისთვის. განსაბლოკად შეიყვანეთ 6-ნიშნა PIN კოდი.',
+    modal_confirm: 'განბლოკვა',
+    modal_ph: 'შეიყვანეთ PIN (6 ციფრი)...',
+    modal_wrong: 'არასწორი PIN კოდი. სცადეთ თავიდან.'
+  },
+  en: {
+    btn_lock: 'Lock Project',
+    btn_unlock: 'Unlock with PIN',
+    veil_title: 'CLASSIFIED VENTURE',
+    veil_sub: 'Enter PIN code to reveal dossier',
+    veil_cta: 'Unlock',
+    modal_badge: 'VENTURE VAULT // #{id}',
+    modal_title: 'Unlock Venture #{id}',
+    modal_desc: 'This venture panel is protected behind a privacy veil. Enter the 6-digit PIN code to unlock.',
+    modal_confirm: 'Unlock Venture',
+    modal_ph: 'Enter 6-digit PIN...',
+    modal_wrong: 'Incorrect PIN code. Please try again.'
+  }
+};
+
+const LOCK_SVG_OPEN = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2.5"></rect><path d="M7 11V7a5 5 0 0 1 9.9-1"></path><circle cx="12" cy="16.5" r="1.2" fill="currentColor"></circle></svg>';
+const LOCK_SVG_CLOSED = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2.5"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path><circle cx="12" cy="16.5" r="1.2" fill="currentColor"></circle></svg>';
+const LOCK_SVG_MEDALLION = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2.8"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path><circle cx="12" cy="16.5" r="1.5" fill="currentColor"></circle></svg>';
+const LOCK_SVG_KEY = '<svg viewBox="0 0 24 24" width="12.5" height="12.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7.5" cy="15.5" r="4.5"></circle><path d="m21 2-9.6 9.6"></path><path d="m15.5 7.5 3 3L22 7l-3-3"></path></svg>';
+
+function getVentureLockText(key) {
+  const dict = VENTURE_LOCK_I18N[currentLang] || VENTURE_LOCK_I18N.ge;
+  return dict[key] || '';
+}
+
+function buildProjectLockBtnHtml(projectId, isLocked) {
+  const safeId = escapeHtmlAttr(projectId);
+  const title = escapeHtmlAttr(getVentureLockText(isLocked ? 'btn_unlock' : 'btn_lock'));
+  return `<button type="button" class="project-lock-btn ${isLocked ? 'is-locked' : ''}" data-lock-btn="${safeId}" title="${title}" aria-label="${title}" aria-pressed="${isLocked ? 'true' : 'false'}" onclick="event.stopPropagation();toggleVentureLock('${safeId}');" onkeydown="if(event.key==='Enter'||event.key===' '){event.stopPropagation();}">${isLocked ? LOCK_SVG_CLOSED : LOCK_SVG_OPEN}</button>`;
+}
+
+function buildProjectLockVeilHtml(p) {
+  const safeId = escapeHtmlAttr(p.id);
+  const meta = categoryMeta[p.cat] || { icon: '◆', ge: p.cat, en: p.cat };
+  return `
+    <div class="project-lock-veil" data-lock-veil="${safeId}" onclick="event.stopPropagation();openVentureUnlockModal('${safeId}');">
+      <div class="vault-top-bar">
+        <span class="vault-id-chip">◆ VAULT #${safeId}</span>
+        <span class="vault-cat-chip">${meta.icon} ${escapeHtmlAttr(meta[currentLang] || meta.en)}</span>
+      </div>
+      <div class="vault-medallion" aria-hidden="true">
+        <span class="vault-ring-outer"></span>
+        <span class="vault-ring-inner"></span>
+        <span class="vault-core">${LOCK_SVG_MEDALLION}</span>
+      </div>
+      <div class="vault-copy">
+        <div class="vault-title">${escapeHtmlAttr(getVentureLockText('veil_title'))}</div>
+        <div class="vault-sub">${escapeHtmlAttr(getVentureLockText('veil_sub'))}</div>
+      </div>
+      <button type="button" class="vault-unlock-btn" onclick="event.stopPropagation();openVentureUnlockModal('${safeId}');" onkeydown="if(event.key==='Enter'||event.key===' '){event.stopPropagation();}">${LOCK_SVG_KEY}<span>${escapeHtmlAttr(getVentureLockText('veil_cta'))}</span></button>
+    </div>`;
+}
+
+function getProjectCardEl(projectId) {
+  const grid = document.getElementById('projectGrid');
+  if (!grid) return null;
+  const id = String(projectId);
+  return Array.from(grid.querySelectorAll('.project-card')).find(
+    el => el.getAttribute('data-project-id') === id
+  ) || null;
+}
+
+function handleProjectCardClick(projectId) {
+  if (isVentureLocked(projectId)) {
+    openVentureUnlockModal(projectId);
+    return;
+  }
+  openModal(projectId);
+}
+
+function toggleVentureLock(projectId) {
+  if (isVentureLocked(projectId)) {
+    openVentureUnlockModal(projectId);
+  } else {
+    lockVenture(projectId);
+  }
+}
+
+function lockVenture(projectId) {
+  const id = String(projectId);
+  const p = allProjects.find(item => item.id === id);
+  if (!p) return;
+  lockedVentureIds.add(id);
+  saveLockedVentures();
+
+  const card = getProjectCardEl(id);
+  if (!card) return;
+  card.classList.remove('just-unlocked');
+  card.querySelectorAll('.demo-launch-pill').forEach(a => { a.tabIndex = -1; });
+
+  const btn = card.querySelector('.project-lock-btn');
+  if (btn) {
+    const lbl = getVentureLockText('btn_unlock');
+    btn.classList.add('is-locked');
+    btn.setAttribute('aria-pressed', 'true');
+    btn.setAttribute('title', lbl);
+    btn.setAttribute('aria-label', lbl);
+    btn.innerHTML = LOCK_SVG_CLOSED;
+  }
+
+  card.querySelectorAll('.project-lock-veil').forEach(v => v.remove());
+  card.insertAdjacentHTML('beforeend', buildProjectLockVeilHtml(p));
+  const veil = card.querySelector('.project-lock-veil');
+  if (veil) void veil.offsetWidth;
+  card.classList.add('is-locked');
+}
+
+function unlockVenture(projectId) {
+  const id = String(projectId);
+  lockedVentureIds.delete(id);
+  saveLockedVentures();
+
+  const card = getProjectCardEl(id);
+  if (!card) return;
+  card.classList.remove('is-locked');
+  card.querySelectorAll('.demo-launch-pill').forEach(a => { a.tabIndex = 0; });
+
+  const btn = card.querySelector('.project-lock-btn');
+  if (btn) {
+    const lbl = getVentureLockText('btn_lock');
+    btn.classList.remove('is-locked');
+    btn.setAttribute('aria-pressed', 'false');
+    btn.setAttribute('title', lbl);
+    btn.setAttribute('aria-label', lbl);
+    btn.innerHTML = LOCK_SVG_OPEN;
+  }
+
+  const veil = card.querySelector('.project-lock-veil');
+  if (veil) {
+    veil.classList.add('is-exiting');
+    setTimeout(() => {
+      if (!isVentureLocked(id)) veil.remove();
+    }, 360);
+  }
+
+  card.classList.remove('just-unlocked');
+  void card.offsetWidth;
+  card.classList.add('just-unlocked');
+  setTimeout(() => { card.classList.remove('just-unlocked'); }, 900);
+}
+
 function syncPinModalLanguage() {
-  const dict = PIN_I18N[currentLang] || PIN_I18N.ge;
+  const langKey = currentLang === 'en' ? 'en' : 'ge';
+  const dict = PIN_I18N[langKey] || PIN_I18N.ge;
+  const inp = document.getElementById('pinInput');
+
+  if (pinModalPurpose === 'venture-unlock') {
+    const vDict = VENTURE_LOCK_I18N[langKey] || VENTURE_LOCK_I18N.ge;
+    const pid = pendingUnlockProjectId || '00';
+    const setPinText = (k, val) => {
+      const el = document.querySelector(`[data-pin-i18n="${k}"]`);
+      if (el) el.textContent = val;
+    };
+    setPinText('pin_badge', vDict.modal_badge.replace('{id}', pid));
+    setPinText('pin_title', vDict.modal_title.replace('{id}', pid));
+    setPinText('pin_desc', vDict.modal_desc);
+    setPinText('pin_cancel', dict.pin_cancel);
+    setPinText('pin_confirm', vDict.modal_confirm);
+    if (inp) {
+      inp.setAttribute('placeholder', vDict.modal_ph);
+      inp.setAttribute('inputmode', 'numeric');
+    }
+    return;
+  }
+
   document.querySelectorAll('[data-pin-i18n]').forEach(el => {
     const k = el.getAttribute('data-pin-i18n');
     if (dict[k] !== undefined) el.textContent = dict[k];
   });
-  const inp = document.getElementById('pinInput');
-  if (inp) inp.setAttribute('placeholder', dict.pin_ph);
+  if (inp) {
+    inp.setAttribute('placeholder', dict.pin_ph);
+    inp.setAttribute('inputmode', 'text');
+  }
 }
 
 function sha256SyncUtf8(str) {
@@ -5939,6 +6145,9 @@ function isAdminPinUnlocked() {
 }
 
 function openPinModal(regenPrompt) {
+  pinModalPurpose = 'demo';
+  pendingUnlockProjectId = null;
+  pendingUnlockCallback = null;
   pendingPinRegenFlag = Boolean(regenPrompt);
   syncPinModalLanguage();
   const modal = document.getElementById('pinModal');
@@ -5951,9 +6160,34 @@ function openPinModal(regenPrompt) {
   setTimeout(() => { inp?.focus(); }, 60);
 }
 
+function openVentureUnlockModal(projectId, onUnlocked) {
+  pinModalPurpose = 'venture-unlock';
+  pendingUnlockProjectId = String(projectId);
+  pendingUnlockCallback = typeof onUnlocked === 'function' ? onUnlocked : null;
+  syncPinModalLanguage();
+  const modal = document.getElementById('pinModal');
+  const inp = document.getElementById('pinInput');
+  const err = document.getElementById('pinErrorMsg');
+  if (!modal) return;
+  if (err) { err.textContent = ''; err.classList.remove('visible'); }
+  if (inp) inp.value = '';
+  document.body.style.overflow = 'hidden';
+  modal.classList.add('open');
+  setTimeout(() => { inp?.focus(); }, 60);
+}
+
 function closePinModal() {
   const modal = document.getElementById('pinModal');
+  const wasVentureUnlock = pinModalPurpose === 'venture-unlock';
   if (modal) modal.classList.remove('open');
+  pinModalPurpose = 'demo';
+  pendingUnlockProjectId = null;
+  pendingUnlockCallback = null;
+  if (wasVentureUnlock) {
+    const anyOtherOpen = ['projectModal', 'investorModal', 'toyModal', 'pwaIosModal']
+      .some(id => document.getElementById(id)?.classList.contains('open'));
+    if (!anyOtherOpen) document.body.style.overflow = '';
+  }
 }
 
 function initPinModalHandlers() {
@@ -5969,7 +6203,33 @@ function initPinModalHandlers() {
 
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const entered = inp ? inp.value : '';
+    const rawEntered = inp ? inp.value : '';
+
+    if (pinModalPurpose === 'venture-unlock') {
+      const digest = await hashPinHex(rawEntered.trim());
+      if (digest === VENTURE_LOCK_PIN_SHA256) {
+        const targetId = pendingUnlockProjectId;
+        const cb = pendingUnlockCallback;
+        closePinModal();
+        if (targetId) unlockVenture(targetId);
+        if (cb) cb();
+      } else {
+        const vDict = VENTURE_LOCK_I18N[currentLang] || VENTURE_LOCK_I18N.ge;
+        if (err) {
+          err.textContent = vDict.modal_wrong;
+          err.classList.add('visible');
+        }
+        if (box) {
+          box.classList.remove('shake');
+          void box.offsetWidth;
+          box.classList.add('shake');
+        }
+        inp?.select();
+      }
+      return;
+    }
+
+    const entered = rawEntered;
     const digest = await hashPinHex(entered);
     if (digest === ARCHITECT_PIN_SHA256) {
       unlockedSessionPin = entered;
@@ -6929,10 +7189,12 @@ function renderProjects() {
             const tierCls = isFlagship ? 'is-flagship' : ((p.s === 'active' || p.s === 'prototype') ? 'tier-deploy' : 'tier-horizon');
             const hl = p.highlights?.[currentLang] || [];
             const ctaLabel = isFlagship ? (i18n[currentLang].pr_brief_flagship || i18n[currentLang].pr_brief) : i18n[currentLang].pr_brief;
+            /* === VENTURE_LOCK_CARD_START === */
             const media = getProjectMedia(p);
             const safeAlt = escapeHtmlAttr(p.n[currentLang]);
+            const isLocked = typeof isVentureLocked === 'function' && isVentureLocked(p.id);
             return `
-              <article role="button" tabindex="0" class="surface-card interactive project-card ${tierCls} ${hasLiveDemo ? 'has-demo' : ''}" onclick="openModal('${p.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${p.id}');}">
+              <article role="button" tabindex="0" data-project-id="${escapeHtmlAttr(p.id)}" class="surface-card interactive project-card ${tierCls} ${hasLiveDemo ? 'has-demo' : ''} ${isLocked ? 'is-locked' : ''}" onclick="handleProjectCardClick('${escapeHtmlAttr(p.id)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();handleProjectCardClick('${escapeHtmlAttr(p.id)}');}">
                 <div class="card-media">
                   <img ${buildProjImgAttrs(media.img, pIdx)} alt="${safeAlt}" loading="lazy" decoding="async" onerror="this.onerror=null;this.removeAttribute('srcset');this.src=window.__projFallbackSvg('${p.cat}','${p.id}');" />
                   <span class="media-caption">${escapeHtmlAttr(media.cap)}</span>
@@ -6962,12 +7224,17 @@ function renderProjects() {
                   </div>
                   <div class="project-card-foot">
                     <span class="foot-brief"><span>${ctaLabel}</span><i class="fa-solid fa-arrow-right"></i></span>
-                    ${hasLiveDemo
-                      ? `<a href="${p.demo}" target="_blank" rel="noopener" class="demo-launch-pill ${isFlagship ? '' : 'subtle'}" onclick="event.stopPropagation();if(window.__pwaOpenDemo){event.preventDefault();window.__pwaOpenDemo('${p.demo}');}"><span class="demo-dot"></span><span>${i18n[currentLang].pr_live_demo}</span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 9px;"></i></a>`
-                      : `<span class="blueprint-pill"><i class="fa-solid fa-compass-drafting"></i><span>${i18n[currentLang].pr_blueprint || 'Blueprint'}</span></span>`}
+                    <div class="project-foot-actions">
+                      ${hasLiveDemo
+                        ? `<a href="${p.demo}" target="_blank" rel="noopener" ${isLocked ? 'tabindex="-1"' : ''} class="demo-launch-pill ${isFlagship ? '' : 'subtle'}" onclick="event.stopPropagation();if(window.__pwaOpenDemo){event.preventDefault();window.__pwaOpenDemo('${p.demo}');}"><span class="demo-dot"></span><span>${i18n[currentLang].pr_live_demo}</span><i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 9px;"></i></a>`
+                        : `<span class="blueprint-pill"><i class="fa-solid fa-compass-drafting"></i><span>${i18n[currentLang].pr_blueprint || 'Blueprint'}</span></span>`}
+                      ${typeof buildProjectLockBtnHtml === 'function' ? buildProjectLockBtnHtml(p.id, isLocked) : ''}
+                    </div>
                   </div>
                 </div>
+                ${isLocked && typeof buildProjectLockVeilHtml === 'function' ? buildProjectLockVeilHtml(p) : ''}
               </article>`;
+            /* === VENTURE_LOCK_CARD_END === */
           }).join('')}
         </div>
       </div>`;
@@ -7002,6 +7269,12 @@ function requestProjectPilot(projectId) {
 }
 
 function openModal(projectId) {
+  /* === VENTURE_LOCK_MODAL_GUARD_START === */
+  if (typeof isVentureLocked === 'function' && isVentureLocked(projectId)) {
+    openVentureUnlockModal(projectId, () => openModal(projectId));
+    return;
+  }
+  /* === VENTURE_LOCK_MODAL_GUARD_END === */
   const modal = document.getElementById('projectModal');
   const project = allProjects.find(p => p.id === projectId);
   if (!modal || !project) return;

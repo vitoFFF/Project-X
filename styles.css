@@ -6398,3 +6398,337 @@ main.x3d .fx-moving {
   .chaos-visual { height: 285px; }
 }
 /* === MOBILE_CLEAN_POLISH_END === */
+
+/* === VENTURE_LOCK_STYLE_START === */
+/* Footer Action Group beside Live Demo / Blueprint */
+#view-projects .project-foot-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  flex-shrink: 0;
+}
+
+/* Modern Lock Button in Card Footer */
+#view-projects .project-card .project-lock-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  background: color-mix(in srgb, var(--bg-subtle) 90%, transparent);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-muted);
+  box-shadow: var(--inner-highlight);
+  transition: transform 0.22s var(--ease-out), border-color 0.22s ease, background 0.22s ease, color 0.22s ease, box-shadow 0.22s ease;
+}
+
+#view-projects .project-card .project-lock-btn svg {
+  transition: transform 0.22s var(--ease-out);
+}
+
+#view-projects .project-card:hover .project-lock-btn {
+  border-color: color-mix(in srgb, var(--gold) 36%, var(--border-hairline));
+  color: var(--text-soft);
+}
+
+#view-projects .project-card .project-lock-btn:hover {
+  color: var(--gold);
+  border-color: var(--border-accent);
+  background: var(--gold-tint);
+  transform: translateY(-1px) scale(1.07);
+  box-shadow: 0 6px 16px -4px var(--gold-glow);
+}
+
+#view-projects .project-card .project-lock-btn:hover svg {
+  transform: scale(1.08);
+}
+
+#view-projects .project-card .project-lock-btn:active {
+  transform: scale(0.94);
+}
+
+#view-projects .project-card .project-lock-btn.is-locked {
+  color: var(--gold);
+  background: var(--gold-tint);
+  border-color: var(--border-accent);
+}
+
+/* Blurred & Blocked Card Content across all 3 Card Layouts + Mobile */
+#view-projects .project-card.is-locked .card-media,
+#view-projects .project-card.is-locked .project-card-top,
+#view-projects .project-card.is-locked .project-title,
+#view-projects .project-card.is-locked .project-tagline,
+#view-projects .project-card.is-locked .deal-ledger,
+#view-projects .project-card.is-locked .project-desc,
+#view-projects .project-card.is-locked .project-chips,
+#view-projects .project-card.is-locked .project-card-foot {
+  filter: blur(13px) saturate(1.22);
+  opacity: 0.44;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: filter 0.36s var(--ease-out), opacity 0.32s ease;
+}
+
+#view-projects .project-card.is-locked {
+  border-color: color-mix(in srgb, var(--gold) 52%, var(--border-hairline));
+  box-shadow:
+    0 20px 48px -18px var(--gold-glow),
+    var(--shadow-md),
+    var(--inner-highlight);
+}
+
+/* Majestic Frosted Vault Overlay */
+#view-projects .project-card > .project-lock-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  border-radius: inherit;
+  padding: 40px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  cursor: pointer;
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  background:
+    radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--gold) 22%, transparent) 0%, transparent 62%),
+    radial-gradient(circle at 18% 84%, color-mix(in srgb, var(--cat-c, var(--gold)) 18%, transparent) 0%, transparent 52%),
+    linear-gradient(158deg, rgba(8, 12, 24, 0.66), rgba(5, 8, 18, 0.80));
+  animation: vaultVeilIn 0.34s var(--ease-out) forwards;
+  transition: opacity 0.34s ease, transform 0.34s var(--ease-out), background 0.3s ease;
+}
+
+:root[data-theme="light"] #view-projects .project-card > .project-lock-veil {
+  background:
+    radial-gradient(circle at 50% 44%, color-mix(in srgb, var(--gold) 18%, transparent) 0%, transparent 64%),
+    radial-gradient(circle at 18% 84%, color-mix(in srgb, var(--cat-c, var(--gold)) 14%, transparent) 0%, transparent 52%),
+    linear-gradient(158deg, rgba(255, 255, 255, 0.62), rgba(241, 246, 253, 0.78));
+}
+
+#view-projects .project-card > .project-lock-veil.is-exiting {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+/* Sacred Geometry Inner Frame */
+#view-projects .project-lock-veil::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border-radius: calc(var(--radius-lg) - 8px);
+  border: 1px solid color-mix(in srgb, var(--gold) 30%, transparent);
+  pointer-events: none;
+}
+
+/* Top Discreet Header inside Vault */
+#view-projects .vault-top-bar {
+  position: absolute;
+  top: 15px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+#view-projects .vault-id-chip {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-accent);
+  color: var(--gold);
+  box-shadow: var(--shadow-sm);
+}
+
+#view-projects .vault-cat-chip {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55%;
+}
+
+/* Majestic Celestial Lock Medallion */
+#view-projects .vault-medallion {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+#view-projects .vault-ring-outer {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px dashed color-mix(in srgb, var(--gold) 70%, transparent);
+  animation: vaultOrbitSpin 16s linear infinite;
+}
+
+#view-projects .vault-ring-inner {
+  position: absolute;
+  inset: 7px;
+  border-radius: 50%;
+  border: 1px solid color-mix(in srgb, var(--cat-c, var(--gold)) 56%, transparent);
+  animation: vaultOrbitSpin 11s linear infinite reverse;
+}
+
+#view-projects .vault-core {
+  position: relative;
+  z-index: 2;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--bg-card-solid);
+  border: 1.5px solid var(--border-accent);
+  color: var(--gold);
+  box-shadow: 0 0 28px -2px var(--gold-glow), var(--inner-highlight);
+  transition: transform 0.28s var(--ease-out), box-shadow 0.28s ease;
+}
+
+#view-projects .vault-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+#view-projects .vault-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-main);
+  line-height: 1.25;
+}
+
+#view-projects .vault-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+#view-projects .vault-unlock-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 17px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  background: var(--accent-btn-bg, linear-gradient(135deg, var(--gold-bright), var(--gold-mid)));
+  color: var(--accent-btn-text, #090d16);
+  box-shadow: var(--accent-btn-shadow, 0 8px 22px -6px var(--gold-glow));
+  transition: transform 0.22s var(--ease-out), filter 0.22s ease;
+}
+
+@media (hover: hover) {
+  #view-projects .project-card.is-locked:hover .vault-core {
+    transform: scale(1.08);
+    box-shadow: 0 0 36px 0 var(--gold-glow), var(--inner-highlight);
+  }
+  #view-projects .project-card.is-locked:hover .vault-unlock-btn {
+    transform: translateY(-2px);
+    filter: brightness(1.06);
+  }
+}
+
+/* Unlock Golden Shimmer Flash */
+#view-projects .project-card.just-unlocked {
+  animation: vaultUnlockPulse 0.85s var(--ease-out);
+}
+
+@keyframes vaultVeilIn {
+  from { opacity: 0; transform: scale(0.985); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+@keyframes vaultOrbitSpin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+@keyframes vaultUnlockPulse {
+  0%   { box-shadow: 0 0 0 0 var(--gold-glow), var(--shadow-lg); }
+  50%  { box-shadow: 0 0 0 8px rgba(212, 160, 36, 0.22), 0 0 42px -4px var(--gold-glow); }
+  100% { box-shadow: var(--shadow-sm), var(--inner-highlight); }
+}
+
+@media (max-width: 720px) {
+  #view-projects .project-foot-actions {
+    gap: 6px;
+  }
+  #view-projects .project-card .project-lock-btn {
+    width: 24px;
+    height: 24px;
+  }
+  #view-projects .project-card > .project-lock-veil {
+    padding: 36px 12px 12px;
+    gap: 7px;
+  }
+  #view-projects .vault-top-bar {
+    top: 11px;
+    left: 12px;
+    right: 12px;
+  }
+  #view-projects .vault-medallion {
+    width: 50px;
+    height: 50px;
+  }
+  #view-projects .vault-ring-inner {
+    inset: 6px;
+  }
+  #view-projects .vault-core {
+    width: 34px;
+    height: 34px;
+  }
+  #view-projects .vault-core svg {
+    width: 17px;
+    height: 17px;
+  }
+  #view-projects .vault-title {
+    font-size: 13.5px;
+  }
+  #view-projects .vault-sub {
+    font-size: 9.5px;
+  }
+  #view-projects .vault-unlock-btn {
+    padding: 6px 14px;
+    font-size: 10.5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #view-projects .vault-ring-outer,
+  #view-projects .vault-ring-inner,
+  #view-projects .project-card.just-unlocked,
+  #view-projects .project-card > .project-lock-veil {
+    animation: none !important;
+  }
+}
+/* === VENTURE_LOCK_STYLE_END === */

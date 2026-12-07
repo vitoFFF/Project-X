@@ -7,8 +7,8 @@
     "encoding": "UTF-8",
     "georgian_valid_count": 66,
     "mojibake_hits": 0,
-    "existing_demos": 46,
-    "missing_demos": 20
+    "existing_demos": 47,
+    "missing_demos": 19
   },
   "category_order": [
     "2027",
@@ -5361,8 +5361,8 @@
       "demo_path": "Demo/2027/87-med-ark-offline-clinic.html",
       "demo_folder": "Demo/2027",
       "demo_filename": "87-med-ark-offline-clinic.html",
-      "demo_exists": false,
-      "demo_size_bytes": 0,
+      "demo_exists": true,
+      "demo_size_bytes": 194332,
       "prompt_path": "prompts/87-med-ark-offline-clinic.prompt.md",
       "prompt_filename": "87-med-ark-offline-clinic.prompt.md"
     },
