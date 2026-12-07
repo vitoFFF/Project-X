@@ -1,19 +1,17 @@
 /* ==========================================================================
-   π × ARCHITECT — Safe Offline & Instant-Launch Service Worker
-   - Never interferes with POST requests or /__architect/* local APIs
-   - Network-First on localhost (no stale dev files)
-   - Stale-While-Revalidate for App Shell on deployed HTTPS (0ms launch)
-   - Cache-First (capped) for CDN libraries, fonts, and card media
+   π × ARCHITECT — Safe Offline & Instant-Launch Service Worker (Cloudflare-Safe)
+   - Never interferes with POST requests, /api/*, or /__architect/*
+   - Never precaches or returns redirected responses for navigate requests (prevents ERR_FAILED)
+   - Normalizes '/' and '/index.html' navigation requests to canonical './'
    ========================================================================== */
 
-const SHELL_CACHE = 'pi-arch-shell-v4';
-const RUNTIME_CACHE = 'pi-arch-runtime-v4';
-const MEDIA_CACHE = 'pi-arch-media-v4';
+const SHELL_CACHE = 'pi-arch-shell-v5';
+const RUNTIME_CACHE = 'pi-arch-runtime-v5';
+const MEDIA_CACHE = 'pi-arch-media-v5';
 const MAX_MEDIA_ENTRIES = 85;
 
 const PRECACHE_URLS = [
   './',
-  './index.html',
   './styles.css',
   './app.js',
   './manifest.webmanifest',
@@ -48,16 +46,32 @@ const OFFLINE_FALLBACK_HTML = `<!DOCTYPE html>
     <div class="mark">π</div>
     <h1>ოფლაინ რეჟიმი / Offline</h1>
     <p>ეს გვერდი ჯერ არ არის შენახული ოფლაინ ქეშში. შეგიძლიათ დაბრუნდეთ მთავარ პორტფოლიოში.</p>
-    <a href="./index.html#/projects">← პორტფოლიოში დაბრუნება</a>
+    <a href="./#/projects">← პორტფოლიოში დაბრუნება</a>
   </div>
 </body>
 </html>`;
+
+async function stripRedirect(res) {
+  if (!res || !res.redirected) return res;
+  const body = await res.arrayBuffer();
+  return new Response(body, {
+    status: res.status || 200,
+    statusText: res.statusText || 'OK',
+    headers: new Headers(res.headers)
+  });
+}
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
       await Promise.allSettled(
-        PRECACHE_URLS.map((u) => cache.add(new Request(u, { cache: 'reload' })))
+        PRECACHE_URLS.map(async (u) => {
+          const res = await fetch(new Request(u, { cache: 'reload' }));
+          if (res && res.ok) {
+            const clean = await stripRedirect(res);
+            await cache.put(u, clean);
+          }
+        })
       );
     }).then(() => self.skipWaiting())
   );
@@ -82,41 +96,66 @@ async function trimCache(cacheName, maxEntries) {
   }
 }
 
-async function networkFirst(req, cacheName) {
+async function networkFirst(req, cacheName, isNavigate = req.mode === 'navigate') {
   const cache = await caches.open(cacheName);
   try {
     const res = await fetch(req);
-    if (res && (res.ok || res.type === 'opaque')) {
-      cache.put(req, res.clone());
+    if (res && res.type === 'opaqueredirect') {
+      return res;
+    }
+    if (res && res.ok) {
+      const clean = await stripRedirect(res);
+      await cache.put(req, clean.clone());
+      return clean;
+    }
+    if (res && res.type === 'opaque') {
+      await cache.put(req, res.clone());
+      return res;
     }
     return res;
   } catch (_) {
-    const cached = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });
-    if (cached) return cached;
-    if (req.mode === 'navigate') {
-      const shellHome = await caches.match('./index.html');
-      if (req.url.indexOf('/Demo/') === -1 && shellHome) return shellHome;
-      return new Response(OFFLINE_FALLBACK_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    const cached = await cache.match(req, { ignoreSearch: isNavigate });
+    if (cached) return stripRedirect(cached);
+    if (isNavigate) {
+      const shellHome = await caches.match('./');
+      if (req.url.indexOf('/Demo/') === -1 && shellHome) {
+        return stripRedirect(shellHome);
+      }
+      return new Response(OFFLINE_FALLBACK_HTML, {
+        headers: { 'Content-Type': 'text/html; charset=utf-8' }
+      });
     }
     return Response.error();
   }
 }
 
-async function staleWhileRevalidate(req, cacheName) {
+async function staleWhileRevalidate(req, cacheName, isNavigate = req.mode === 'navigate') {
   const cache = await caches.open(cacheName);
-  const cached = await cache.match(req, { ignoreSearch: req.mode === 'navigate' });
-  const netPromise = fetch(req).then((res) => {
-    if (res && (res.ok || res.type === 'opaque')) {
-      cache.put(req, res.clone());
+  const cached = await cache.match(req, { ignoreSearch: isNavigate });
+
+  const netPromise = fetch(req).then(async (res) => {
+    if (!res) return null;
+    if (res.type === 'opaqueredirect') return res;
+    if (res.ok) {
+      const clean = await stripRedirect(res);
+      await cache.put(req, clean.clone());
+      return clean;
+    }
+    if (res.type === 'opaque') {
+      await cache.put(req, res.clone());
     }
     return res;
   }).catch(() => null);
 
-  if (cached) return cached;
+  if (cached) {
+    return stripRedirect(cached);
+  }
   const netRes = await netPromise;
   if (netRes) return netRes;
-  if (req.mode === 'navigate') {
-    return new Response(OFFLINE_FALLBACK_HTML, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+  if (isNavigate) {
+    return new Response(OFFLINE_FALLBACK_HTML, {
+      headers: { 'Content-Type': 'text/html; charset=utf-8' }
+    });
   }
   return Response.error();
 }
@@ -128,8 +167,10 @@ async function cacheFirst(req, cacheName, capEntries = 0) {
   try {
     const res = await fetch(req);
     if (res && (res.ok || res.type === 'opaque')) {
-      await cache.put(req, res.clone());
+      const clean = res.ok ? await stripRedirect(res) : res;
+      await cache.put(req, clean.clone());
       if (capEntries > 0) trimCache(cacheName, capEntries);
+      return clean;
     }
     return res;
   } catch (_) {
@@ -138,18 +179,26 @@ async function cacheFirst(req, cacheName, capEntries = 0) {
 }
 
 self.addEventListener('fetch', (event) => {
-  if (new URL(event.request.url).pathname.startsWith('/api/')) return;
   const req = event.request;
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
   if (url.protocol !== 'http:' && url.protocol !== 'https:') return;
-  if (url.pathname.startsWith('/__architect/')) return;
+  if (url.pathname.startsWith('/api/') || url.pathname.startsWith('/__architect/')) return;
 
   const isLocalDev = self.location.hostname === 'localhost' || self.location.hostname === '127.0.0.1';
 
   // Same-origin files (App shell & generated Demo pages)
   if (url.origin === self.location.origin) {
+    // Serve canonical './' app shell cleanly for both '/' and '/index.html' navigations
+    if (req.mode === 'navigate' && (url.pathname === '/' || url.pathname === '/index.html')) {
+      const shellReq = new Request(new URL('./', self.location.href).toString());
+      event.respondWith(
+        isLocalDev ? networkFirst(shellReq, SHELL_CACHE, true) : staleWhileRevalidate(shellReq, SHELL_CACHE, true)
+      );
+      return;
+    }
+
     if (isLocalDev) {
       event.respondWith(networkFirst(req, SHELL_CACHE));
     } else if (/\/Demo\//i.test(url.pathname)) {
@@ -166,7 +215,7 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Fonts & Three.js CDN
+  // Fonts & CDN libraries
   if (CDN_HOSTS.has(url.hostname)) {
     event.respondWith(cacheFirst(req, RUNTIME_CACHE));
   }

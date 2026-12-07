@@ -1,9 +1,9 @@
 {
-  "id": "./index.html",
-  "name": "\u200b",
+  "id": "./",
+  "name": "​",
   "short_name": "Infinity",
   "description": "Founder DeepTech IP Portfolio: Applied Mathematics, Physical AI, Computer Vision, Robotics & 3D Digital Twins.",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "display_override": [

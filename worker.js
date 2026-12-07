@@ -214,6 +214,14 @@ export default {
       return Response.json({ ok: true });
     }
 
+    if (url.pathname === "/index.html" && env.ASSETS) {
+      const rootUrl = new URL("/", url);
+      return env.ASSETS.fetch(new Request(rootUrl.toString(), {
+        method: request.method === "HEAD" ? "HEAD" : "GET",
+        headers: request.headers
+      }));
+    }
+
     if (env.ASSETS) {
       return env.ASSETS.fetch(request);
     }

@@ -7464,3 +7464,99 @@ body:has(#view-future.active-view) #bgCanvas {
   }
 }
 /* === FUTURE_VIRAL_STYLE_END === */
+
+/* === MOBILE_FUTURE_CONTROLS_FIX_START === */
+@media (max-width: 768px) {
+  /* Make all filter strips (Capabilities, Projects, Toy, Future) smoothly scrollable horizontally */
+  .proj-control-dock .filter-strip,
+  .proj-control-dock .filter-strip.wrap-strip,
+  .proj-control-dock .filter-strip.cat-wrap-strip {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 7px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: none;
+    padding: 2px 24px 7px 2px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border-accent) transparent;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 22px), transparent 100%);
+  }
+
+  .proj-control-dock .filter-strip::-webkit-scrollbar {
+    display: block;
+    height: 3px;
+  }
+
+  .proj-control-dock .filter-strip::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .proj-control-dock .filter-strip::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--border-accent) 75%, transparent);
+    border-radius: 999px;
+  }
+
+  .proj-control-dock .filter-strip .filter-pill {
+    flex-shrink: 0;
+    touch-action: pan-x pan-y;
+  }
+
+  /* Future Leaderboard Filter Dock (საკითხი / ვადა / დალაგება) mobile layout */
+  #view-future .fut-controls-dock {
+    padding: 13px 14px;
+    gap: 12px;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  #view-future .fut-controls-dock .proj-subbar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding-top: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #view-future .fut-controls-dock .fut-filter-row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  #view-future .fut-controls-dock .fut-filter-lbl {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    padding-left: 2px;
+  }
+
+  #view-future .fut-controls-dock #futLbSortSelect {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 12px;
+    font-size: 16px;
+  }
+}
+/* === MOBILE_FUTURE_CONTROLS_FIX_END === */
