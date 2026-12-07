@@ -5657,7 +5657,7 @@ const i18n = {
     rm4_st: "HORIZON", rm4_t: "04 // კატეგორიის დომინაცია", rm4_d: "ავტონომიური Physical AI ინფრასტრუქტურის სტანდარტი და ექსპონენციალური ვენჩურული კაპიტალიზაცია.",
     ft_loc: "თბილისი & გურია, საქართველო // მზად ვართ საინვესტიციო & ტექნიკური პარტნიორობისთვის",
     ft_copy: "© 2026 π × ARCHITECT // ფიზიკური AI • ჩაშენებული სილიკონი • გამოყენებითი მათემატიკა",
-    mod_stack_lbl: "ტექნოლოგიური სტეკი & საკვანძო სიტყვები:", mod_detail_lbl: "დეტალური აღწერა", mod_prev: "წინა", mod_next: "შემდეგი", mod_btn_demo: "დემოს ნახვა", mod_btn_gen_demo: "AI დემოს გენერაცია",
+    mod_stack_lbl: "ტექნოლოგიური სტეკი & საკვანძო სიტყვები:", mod_detail_lbl: "დეტალური აღწერა", mod_prev: "წინა", mod_next: "შემდეგი", mod_btn_demo: "დემოს ნახვა", mod_btn_gen_demo: "გენერაცია",
     inv_badge: "INVESTOR BRIEF // DIRECT ACCESS",
     inv_title: "საინვესტიციო პრეზენტაცია & პარტნიორობა",
     inv_summary: "მზად არის პერსონალური დემონსტრაციისთვის, სრული Pitch Deck-ის განსახილველად და ადრეული სტადიის სტრატეგიული კაპიტალის მოსაზიდად.",
@@ -5753,7 +5753,7 @@ const i18n = {
     rm4_st: "HORIZON", rm4_t: "04 // Category Dominance", rm4_d: "Autonomous Physical AI infrastructure standard and exponential venture capitalization.",
     ft_loc: "Tbilisi & Guria, Georgia // Open to Strategic Capital & Technical Partnerships",
     ft_copy: "© 2026 π × ARCHITECT // Physical AI • Embedded Silicon • Applied Mathematics",
-    mod_stack_lbl: "Technical Stack & Keywords:", mod_detail_lbl: "Detailed Architecture & Notes", mod_prev: "Prev", mod_next: "Next", mod_btn_demo: "See Demo", mod_btn_gen_demo: "Generate Demo (AI)",
+    mod_stack_lbl: "Technical Stack & Keywords:", mod_detail_lbl: "Detailed Architecture & Notes", mod_prev: "Prev", mod_next: "Next", mod_btn_demo: "See Demo", mod_btn_gen_demo: "Generate",
     inv_badge: "INVESTOR BRIEF // DIRECT ACCESS",
     inv_title: "Strategic Capital & Live Demo",
     inv_summary: "Available for live interactive walkthroughs, full Pitch Deck review, and early-stage venture capital partnerships.",
@@ -6839,11 +6839,22 @@ function copyProjectBrief(projectId) {
     navigator.clipboard.writeText(text).catch(() => {});
   }
   const btn = document.getElementById('modalCopyBriefBtn');
-  const span = btn?.querySelector('span');
-  if (span) {
-    span.textContent = i18n[lang].mod_copied_brief || 'Copied!';
+  if (btn) {
+    const span = btn.querySelector('span');
+    const icon = btn.querySelector('i');
+    const copiedTxt = i18n[lang].mod_copied_brief || 'Copied!';
+    if (span) span.textContent = copiedTxt;
+    btn.setAttribute('title', copiedTxt);
+    btn.setAttribute('aria-label', copiedTxt);
+    btn.classList.add('is-copied');
+    if (icon) icon.className = 'fa-solid fa-check';
     setTimeout(() => {
-      span.textContent = i18n[currentLang].mod_copy_brief || 'Copy Brief';
+      const lbl = i18n[currentLang].mod_copy_brief || 'Copy Brief';
+      if (span) span.textContent = lbl;
+      btn.classList.remove('is-copied');
+      if (icon) icon.className = 'fa-solid fa-copy';
+      btn.setAttribute('title', lbl);
+      btn.setAttribute('aria-label', lbl);
     }, 1600);
   }
 }
@@ -7014,15 +7025,24 @@ function openModal(projectId) {
 
   const copyBtn = document.getElementById('modalCopyBriefBtn');
   if (copyBtn) {
+    const cLbl = i18n[currentLang].mod_copy_brief || 'Copy Brief';
     const cSpan = copyBtn.querySelector('span');
-    if (cSpan) cSpan.textContent = i18n[currentLang].mod_copy_brief || 'Copy Brief';
+    const cIcon = copyBtn.querySelector('i');
+    if (cSpan) cSpan.textContent = cLbl;
+    copyBtn.classList.remove('is-copied');
+    if (cIcon) cIcon.className = 'fa-solid fa-copy';
+    copyBtn.setAttribute('title', cLbl);
+    copyBtn.setAttribute('aria-label', cLbl);
     copyBtn.onclick = () => copyProjectBrief(project.id);
   }
 
   const pilotBtn = document.getElementById('modalRequestPilotBtn');
   if (pilotBtn) {
+    const pLbl = i18n[currentLang].mod_request_pilot || 'Request Pilot';
     const pSpan = pilotBtn.querySelector('span');
-    if (pSpan) pSpan.textContent = i18n[currentLang].mod_request_pilot || 'Request Pilot';
+    if (pSpan) pSpan.textContent = pLbl;
+    pilotBtn.setAttribute('title', pLbl);
+    pilotBtn.setAttribute('aria-label', pLbl);
     pilotBtn.onclick = () => requestProjectPilot(project.id);
   }
 
@@ -9280,13 +9300,13 @@ function observeReveals() {
 
 /* ---------------- BOOTSTRAP ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
-  if (!safeGet('pi_blueprint_v1')) {
-    safeSet('pi_theme_preset', 'blueprint');
-    safeSet('pi_theme', 'dark');
+  if (!safeGet('pi_glacier_v1')) {
+    safeSet('pi_theme_preset', 'glacier');
+    safeSet('pi_theme', 'light');
     safeSet('pi_card_style', 'right-inset');
-    safeSet('pi_blueprint_v1', '1');
+    safeSet('pi_glacier_v1', '1');
   }
-  const savedPreset = safeGet('pi_theme_preset') || 'blueprint';
+  const savedPreset = safeGet('pi_theme_preset') || 'glacier';
   const savedStyle = safeGet('pi_card_style') || (THEME_PRESETS[savedPreset]?.defaultStyle) || 'left-bleed';
 
   initAmbientBackdrop();
@@ -11222,7 +11242,7 @@ c+=step(.9975,h(floor(v*vec2(520.,300.))))*(.4+.4*sin(t*2.+v.x*90.));gl_FragColo
       if (bg2) bg2.hidden = true;
       if (bg3) bg3.hidden = true;
 
-      const preset = document.documentElement.getAttribute('data-style-theme') || 'blueprint';
+      const preset = document.documentElement.getAttribute('data-style-theme') || 'glacier';
       const cfg = (typeof THEME_PRESETS !== 'undefined' && THEME_PRESETS[preset]) ? THEME_PRESETS[preset] : { polarity: 'dark', icon: 'fa-solid fa-compass-drafting' };
       document.documentElement.setAttribute('data-theme', cfg.polarity);
       if (themeIcon && cfg.icon) themeIcon.className = cfg.icon;
@@ -11331,7 +11351,7 @@ c+=step(.9975,h(floor(v*vec2(520.,300.))))*(.4+.4*sin(t*2.+v.x*90.));gl_FragColo
         echoes = [];
       },
       frame(t, dt) {
-        const preset = document.documentElement.getAttribute('data-style-theme') || 'blueprint';
+        const preset = document.documentElement.getAttribute('data-style-theme') || 'glacier';
         const activeFx = fxStyle !== 'none' ? fxStyle : preset;
         const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
         const isBp = activeFx === 'blueprint' || activeFx === 'quantum';
@@ -11699,7 +11719,7 @@ c+=step(.9975,h(floor(v*vec2(520.,300.))))*(.4+.4*sin(t*2.+v.x*90.));gl_FragColo
     shards: [], t: 0, dir: 0,
     break(x, y) {
       if (this.shards.length) return;
-      const curSt = fxStyle !== 'none' ? fxStyle : (document.documentElement.getAttribute('data-style-theme') || 'blueprint');
+      const curSt = fxStyle !== 'none' ? fxStyle : (document.documentElement.getAttribute('data-style-theme') || 'glacier');
       const src = snapshot(curSt, true), N = 10, rings = [0, 120, 320, Math.hypot(W, H) * 1.3];
       const ang = Array.from({ length: N }, (_, i) => (i / N) * TAU + rnd(0.22, -0.22));
       const V = rings.map((r, k) => ang.map(a => { const rr = k && k < 3 ? r * rnd(1.25, 0.75) : r; return [x + Math.cos(a) * rr, y + Math.sin(a) * rr]; }));
@@ -12659,7 +12679,7 @@ function initPendulum2dEngine() {
       const a2 = cs.getPropertyValue('--price-text').trim() || cs.getPropertyValue('--emerald').trim() || '#fde047';
       return [a2, a1, 'rgba(130, 150, 170, 0.24)'];
     }
-    const preset = document.documentElement.getAttribute('data-style-theme') || 'blueprint';
+    const preset = document.documentElement.getAttribute('data-style-theme') || 'glacier';
     const map = {
       blueprint:      ['#fde047', '#00e5ff', 'rgba(0, 229, 255, 0.24)'],
       obsidian:       ['#f3c65f', '#38bdf8', 'rgba(130, 150, 170, 0.24)'],
@@ -13313,7 +13333,7 @@ function initPiWalkEngine() {
 
   function getActivePalette() {
     const fxSt = document.documentElement.getAttribute('data-fx-style');
-    const preset = (fxSt && fxSt !== 'none') ? fxSt : (document.documentElement.getAttribute('data-style-theme') || 'blueprint');
+    const preset = (fxSt && fxSt !== 'none') ? fxSt : (document.documentElement.getAttribute('data-style-theme') || 'glacier');
     const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
     const isBp = preset === 'blueprint' || preset === 'quantum';
 

@@ -5978,3 +5978,423 @@ main.x3d .fx-moving {
   }
 }
 /* === PI_WALK_3D_STYLE_END === */
+
+/* === MOBILE_CLEAN_POLISH_START === */
+.modal-btn.modal-icon-only {
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  min-height: 40px;
+  padding: 0;
+  border-radius: 12px;
+  flex: 0 0 auto;
+}
+.modal-btn.modal-icon-only.is-copied {
+  border-color: var(--emerald);
+  color: var(--emerald);
+  background: var(--emerald-tint);
+}
+
+@media (max-width: 720px) {
+  #view-projects .project-card {
+    contain-intrinsic-size: auto 295px;
+  }
+
+  /* Unified compact card grid on mobile for all 3 card styles */
+  body[data-card-style="left-bleed"] #view-projects .project-card,
+  body[data-card-style="right-inset"] #view-projects .project-card,
+  body[data-card-style="corner-inset"] #view-projects .project-card {
+    display: grid;
+    grid-template-columns: 1fr 72px;
+    grid-template-rows: auto auto;
+    column-gap: 12px;
+    row-gap: 9px;
+    padding: 14px;
+    align-items: start;
+  }
+
+  body[data-card-style="left-bleed"] #view-projects .project-card {
+    grid-template-columns: 72px 1fr;
+  }
+
+  /* Flatten wrappers so title shares Row 2 with thumbnail while tagline spans full width */
+  body[data-card-style] #view-projects .project-card .project-card-body,
+  body[data-card-style] #view-projects .project-card .project-head-copy {
+    display: contents;
+  }
+
+  /* Row 1: Single-line status + flagship + ID */
+  body[data-card-style] #view-projects .project-card .project-card-top {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    flex-wrap: nowrap;
+    min-height: 24px;
+    gap: 6px;
+  }
+
+  body[data-card-style] #view-projects .project-card .status-pill {
+    font-size: 9.5px;
+    padding: 3px 8px;
+    max-width: 58%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  body[data-card-style] #view-projects .project-card .flagship-pill {
+    font-size: 9px;
+    padding: 2.5px 7px;
+  }
+
+  body[data-card-style] #view-projects .project-card .project-id {
+    font-size: 10px;
+    padding: 2px 7px;
+  }
+
+  /* Row 2: Compact square thumbnail + Title */
+  body[data-card-style="left-bleed"] #view-projects .project-card .card-media {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+  body[data-card-style="left-bleed"] #view-projects .project-card .project-title {
+    grid-column: 2 / 3;
+    grid-row: 2;
+  }
+
+  body[data-card-style="right-inset"] #view-projects .project-card .card-media,
+  body[data-card-style="corner-inset"] #view-projects .project-card .card-media {
+    grid-column: 2 / 3;
+    grid-row: 2;
+  }
+  body[data-card-style="right-inset"] #view-projects .project-card .project-title,
+  body[data-card-style="corner-inset"] #view-projects .project-card .project-title {
+    grid-column: 1 / 2;
+    grid-row: 2;
+  }
+
+  body[data-card-style="left-bleed"] #view-projects .project-card .card-media,
+  body[data-card-style="right-inset"] #view-projects .project-card .card-media,
+  body[data-card-style="corner-inset"] #view-projects .project-card .card-media {
+    width: 72px;
+    height: 72px;
+    min-height: 0;
+    margin: 0;
+    order: 0;
+    border-radius: 12px;
+    border: 1px solid var(--border-hairline);
+    align-self: center;
+  }
+
+  body[data-card-style] #view-projects .project-card .media-caption {
+    display: none;
+  }
+
+  body[data-card-style] #view-projects .project-card .project-title {
+    font-size: 15px;
+    line-height: 1.28;
+    align-self: center;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Full-width content below Row 2 (auto rows avoid phantom gaps) */
+  body[data-card-style] #view-projects .project-card .project-tagline,
+  body[data-card-style] #view-projects .project-card .deal-ledger,
+  body[data-card-style] #view-projects .project-card .project-desc,
+  body[data-card-style] #view-projects .project-card .project-chips,
+  body[data-card-style] #view-projects .project-card .project-card-foot {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+
+  body[data-card-style] #view-projects .project-card .project-tagline {
+    font-size: 11.8px;
+    line-height: 1.44;
+    padding-left: 9px;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  body[data-card-style] #view-projects .project-card .project-desc {
+    font-size: 11.8px;
+    line-height: 1.45;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+  }
+
+  body[data-card-style] #view-projects .project-card .project-chips {
+    flex-wrap: nowrap;
+    overflow: hidden;
+    gap: 5px;
+    padding-top: 0;
+  }
+
+  body[data-card-style] #view-projects .project-card .project-chips .tag-chip {
+    font-size: 9.8px;
+    padding: 2.5px 7.5px;
+  }
+
+  body[data-card-style] #view-projects .project-card .project-card-foot {
+    padding-top: 8px;
+    margin-top: 0;
+    flex-wrap: nowrap;
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Sleek compact header */
+  .header-inner { height: 58px; gap: 8px; }
+  .brand-mark { width: 34px; height: 34px; font-size: 17px; border-radius: 10px; }
+  .brand-meta { margin-top: 0; justify-content: center; }
+  .brand-title { font-size: 13px; letter-spacing: 0.06em; }
+  .icon-btn { height: 36px; min-width: 36px; padding: 0 9px; border-radius: 10px; }
+  .mobile-menu-btn { width: 36px; height: 36px; }
+  .theme-menu, .fx-lab-menu { top: calc(64px + env(safe-area-inset-top, 0px)); }
+
+  /* Tighter page sections & typography */
+  .page-section { padding-top: 14px; padding-bottom: 34px; }
+  .section { padding: 32px 0; }
+  .section-header, .compact-header { margin-bottom: 14px; }
+  .section-title { font-size: clamp(20px, 5.6vw, 26px); margin-bottom: 6px; }
+  .section-desc { font-size: 13.5px; line-height: 1.55; }
+
+  /* Horizontal single-row swipeable filter rails */
+  .proj-control-dock {
+    padding: 11px 12px;
+    gap: 9px;
+    margin-bottom: 16px;
+    border-radius: 18px;
+  }
+  .proj-subbar { padding-top: 9px; gap: 9px; }
+  .filter-strip.wrap-strip,
+  .filter-strip.cat-wrap-strip {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    scroll-snap-type: x proximity;
+  }
+  .filter-strip .filter-pill {
+    height: 33px;
+    padding: 0 11px;
+    font-size: 11.5px;
+    gap: 5px;
+    scroll-snap-align: start;
+  }
+  .search-box .search-input,
+  body[data-route-view="projects"][data-projects-theme="botanical"] #view-projects .search-input {
+    height: 39px;
+    font-size: 16px;
+  }
+
+  /* Compact Category groups */
+  .project-categories-stack { gap: 14px; }
+  .category-group { padding: 12px 10px; border-radius: 18px; }
+  .cat-header { padding-bottom: 9px; margin-bottom: 11px; }
+  .cat-icon-badge { width: 30px; height: 30px; border-radius: 9px; }
+  .cat-title { font-size: 12.5px; }
+  .cat-count { font-size: 11px; padding: 2px 9px; }
+
+  /* Compact 2+1 Deal Ledger across Projects, Toy Store & Thinkers */
+  .deal-ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    border-radius: 10px;
+  }
+  .deal-ledger .deal-cell {
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 2px;
+    padding: 6px 9px;
+  }
+  .deal-ledger .deal-cell:nth-child(3) {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 5px 9px;
+  }
+  .deal-ledger .deal-k { font-size: 8.2px; }
+  .deal-ledger .deal-v { font-size: 9.8px; line-height: 1.3; text-align: left; }
+  .deal-ledger .deal-cell:nth-child(3) .deal-v { text-align: right; }
+
+  /* Home Hero & Cosmic Console */
+  .hero-section { padding: 16px 0 26px; }
+  .hero-eyebrow { font-size: 10px; padding: 5px 11px; margin-bottom: 14px; }
+  .hero-title { font-size: clamp(1.52rem, 6.1vw, 2.1rem); margin-bottom: 12px; }
+  .hero-desc { font-size: 13.5px; line-height: 1.56; margin-bottom: 18px; }
+  .hero-ctas { gap: 8px; margin-bottom: 18px; }
+  .btn-primary, .btn-secondary { min-height: 42px; padding: 10px 18px; font-size: 13px; }
+  .hero-metric { padding: 10px 12px; }
+  .hero-metric-val { font-size: 19px; }
+  .hero-metric-lbl { font-size: 10.5px; }
+
+  .cosmic-console { margin-top: 16px; padding: 12px; border-radius: 18px; }
+  .cosmic-bar { padding-bottom: 10px; margin-bottom: 10px; gap: 8px; }
+  .cosmic-status { font-size: 9.8px; }
+  .cosmic-actions { gap: 5px; }
+  .cosmic-action-btn { height: 29px; padding: 0 9px; font-size: 10px; }
+  .cosmic-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .cosmic-cell { padding: 9px 10px; border-radius: 11px; }
+  .cosmic-k { font-size: 8.6px; }
+  .cosmic-v { font-size: 13.2px; }
+  .cosmic-sub { font-size: 9.2px; }
+
+  /* Clean spacing for Editorial, Toy & Future cards */
+  .pillar-card, .flagship-card, .portal-card,
+  .skill-card, .delivery-card, .deeptech-card, .opp-card {
+    padding: 16px;
+    gap: 9px;
+    border-radius: 18px;
+  }
+
+  .toy-metrics, .future-metrics { margin-bottom: 14px; }
+  .toy-control-dock { margin-bottom: 16px; }
+  .toy-card { border-radius: 18px; }
+  .toy-card-media { height: 162px; }
+  .toy-card-body { padding: 13px 14px 14px; gap: 8px; }
+  .toy-card-title { font-size: 16px; }
+  .toy-card-desc { font-size: 12px; line-height: 1.46; -webkit-line-clamp: 2; line-clamp: 2; }
+
+  .duel-arena-card { padding: 14px; border-radius: 18px; margin-bottom: 16px; }
+  .duel-side { padding: 12px 13px; gap: 8px; }
+  .duel-core { padding: 12px; }
+  .duel-core-ring { width: 56px; height: 56px; font-size: 15px; }
+  .thinker-card, .pred-card { padding: 15px; gap: 10px; border-radius: 18px; }
+  .thinker-portrait-wrap { width: 64px; height: 72px; border-radius: 12px; }
+  .thinker-name { font-size: 16px; }
+  .thinker-quote { font-size: 12px; padding: 9px 11px; }
+  .pred-prob-big { font-size: 20px; }
+
+  /* ---- MOBILE MODAL OVERHAUL: Maximize scrollable reading zone ---- */
+  .modal-overlay {
+    padding: max(6px, env(safe-area-inset-top, 0px)) 6px max(6px, env(safe-area-inset-bottom, 0px)) 6px;
+  }
+  .modal-box {
+    max-height: 94dvh;
+    border-radius: 18px;
+  }
+  .modal-header {
+    padding: 11px 13px 9px;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .modal-badges {
+    gap: 5px;
+    margin-bottom: 5px;
+  }
+  .modal-badges .status-pill,
+  .modal-badges .tag-chip {
+    font-size: 9.5px;
+    padding: 2px 7.5px;
+  }
+  .modal-title {
+    font-size: 16px;
+    line-height: 1.24;
+  }
+  .modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+
+  .modal-body {
+    flex: 1 1 auto;
+    min-height: 0;
+    padding: 12px 13px;
+    gap: 11px;
+  }
+  .modal-summary-box {
+    padding: 10px 12px;
+    font-size: 12.8px;
+    line-height: 1.48;
+    border-radius: 11px;
+  }
+  .modal-detail-label {
+    font-size: 9.8px;
+    margin-bottom: 5px;
+  }
+  .modal-detail-text {
+    font-size: 13px;
+    line-height: 1.56;
+  }
+  .vm-dossier { gap: 11px; }
+  .vm-quote {
+    padding: 11px 12px;
+    border-radius: 11px;
+  }
+  .vm-quote-tag { font-size: 9.5px; margin-bottom: 3px; }
+  .vm-quote-main { font-size: 13.8px; line-height: 1.35; margin-bottom: 3px; }
+  .vm-quote-sub { font-size: 12px; line-height: 1.45; }
+  .vm-stats-grid { gap: 6px; }
+  .vm-stat { padding: 8px 9px; border-radius: 10px; }
+  .vm-stat-k { font-size: 9px; }
+  .vm-stat-v { font-size: 12px; }
+  .vm-mini-panel,
+  .vm-arch-card {
+    padding: 10px 11px;
+    border-radius: 11px;
+  }
+  .vm-body-text { font-size: 12.6px; line-height: 1.52; }
+
+  /* Single compact toolbar footer instead of 4 stacked bars */
+  .modal-footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 9px 12px;
+    flex-shrink: 0;
+  }
+  .modal-nav-group {
+    width: auto;
+    flex: 0 1 auto;
+    justify-content: flex-start;
+    gap: 6px;
+  }
+  .modal-nav-group .modal-btn {
+    flex: 0 0 auto;
+    min-height: 36px;
+    height: 36px;
+    padding: 0 12px;
+    font-size: 11.5px;
+    gap: 6px;
+  }
+  .modal-nav-group .modal-btn.modal-icon-only {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+  }
+
+  .site-footer { padding: 22px 0 calc(24px + env(safe-area-inset-bottom, 0px)); font-size: 11px; }
+}
+
+@media (max-width: 480px) {
+  #modalPrevBtn,
+  #modalNextBtn,
+  #toyModalPrevBtn,
+  #toyModalNextBtn {
+    width: 36px;
+    min-width: 36px;
+    padding: 0;
+  }
+  #modalPrevBtn span,
+  #modalNextBtn span,
+  #toyModalPrevBtn span,
+  #toyModalNextBtn span {
+    display: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .chaos-visual { height: 285px; }
+}
+/* === MOBILE_CLEAN_POLISH_END === */

@@ -1,7 +1,7 @@
 {
   "id": "./index.html",
-  "name": "π × ARCHITECT — DeepTech & Physical AI",
-  "short_name": "π × ARCHITECT",
+  "name": "\u200b",
+  "short_name": "Infinity",
   "description": "Founder DeepTech IP Portfolio: Applied Mathematics, Physical AI, Computer Vision, Robotics & 3D Digital Twins.",
   "start_url": "./index.html",
   "scope": "./",
@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#06080e",
-  "theme_color": "#06080e",
+  "background_color": "#edf3f8",
+  "theme_color": "#edf3f8",
   "lang": "ka",
   "categories": [
     "technology",

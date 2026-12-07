@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="π × ARCHITECT" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png" />
   <!-- PWA_META_END -->
-  <meta name="theme-color" id="metaThemeColor" content="#06080e" />
+  <meta name="theme-color" id="metaThemeColor" content="#edf3f8" />
   <!-- PERF_THEME_BOOT_START -->
   <script>
     (function () {
@@ -26,20 +26,20 @@
         "arctic-noir": ["dark", "#050b14"],
         blueprint: ["dark", "#041526"]
       };
-      var pr = "blueprint", lg = "ge";
+      var pr = "glacier", lg = "ge";
       try {
-        if (!localStorage.getItem("pi_blueprint_v1")) {
-          localStorage.setItem("pi_theme_preset", "blueprint");
-          localStorage.setItem("pi_theme", "dark");
+        if (!localStorage.getItem("pi_glacier_v1")) {
+          localStorage.setItem("pi_theme_preset", "glacier");
+          localStorage.setItem("pi_theme", "light");
           localStorage.setItem("pi_card_style", "right-inset");
-          localStorage.setItem("pi_blueprint_v1", "1");
+          localStorage.setItem("pi_glacier_v1", "1");
         }
-        pr = localStorage.getItem("pi_theme_preset") || "blueprint";
+        pr = localStorage.getItem("pi_theme_preset") || "glacier";
         lg = localStorage.getItem("pi_lang") || "ge";
       } catch (_) {}
       if (pr === "dark") pr = "obsidian";
       else if (pr === "light") pr = "botanical";
-      if (!presets[pr]) pr = "blueprint";
+      if (!presets[pr]) pr = "glacier";
       r.setAttribute("data-theme", presets[pr][0]);
       r.setAttribute("data-style-theme", pr);
       r.setAttribute("lang", lg === "en" ? "en" : "ka");
@@ -63,7 +63,7 @@
 </head>
 
 <body>
-  <!-- PERF_BODY_STYLE_START --><script>(function(){var d={botanical:"left-bleed",champagne:"corner-inset",glacier:"right-inset",obsidian:"left-bleed","emerald-noir":"left-bleed","arctic-noir":"right-inset",blueprint:"right-inset"};var pr=document.documentElement.getAttribute("data-style-theme")||"blueprint";var st=d[pr]||"right-inset";try{st=localStorage.getItem("pi_card_style")||st;}catch(_){}if(st!=="left-bleed"&&st!=="right-inset"&&st!=="corner-inset")st="right-inset";document.body.dataset.cardStyle=st;})();</script><!-- PERF_BODY_STYLE_END -->
+  <!-- PERF_BODY_STYLE_START --><script>(function(){var d={botanical:"left-bleed",champagne:"corner-inset",glacier:"right-inset",obsidian:"left-bleed","emerald-noir":"left-bleed","arctic-noir":"right-inset",blueprint:"right-inset"};var pr=document.documentElement.getAttribute("data-style-theme")||"glacier";var st=d[pr]||"right-inset";try{st=localStorage.getItem("pi_card_style")||st;}catch(_){}if(st!=="left-bleed"&&st!=="right-inset"&&st!=="corner-inset")st="right-inset";document.body.dataset.cardStyle=st;})();</script><!-- PERF_BODY_STYLE_END -->
   <!-- Procedural Volumetric God-Light, Illuminated Motes & Cosmic Orbital Canvas -->
   <canvas id="bgCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
@@ -121,8 +121,8 @@
         <!-- THEME_DROPDOWN_START (UNIFIED STUDIO: THEMES + FX LAB) -->
         <div class="theme-dropdown-wrap" id="themeDropdown">
           <button id="themeToggle" class="icon-btn theme-trigger" type="button" aria-label="Appearance &amp; FX Studio" aria-expanded="false" aria-haspopup="true">
-            <i id="themeIcon" class="fa-solid fa-sun"></i>
-            <span id="themeCurrentLabel" class="theme-trigger-label">Blueprint CAD</span>
+            <i id="themeIcon" class="fa-regular fa-snowflake"></i>
+            <span id="themeCurrentLabel" class="theme-trigger-label">Arctic Glass</span>
             <span id="vfxToggle" class="studio-fx-chip" aria-hidden="true">
               <span id="vfxTriggerIcon" class="vfx-trigger-ico">🧪</span>
               <span id="vfxTriggerLabel" class="studio-fx-lbl">FX</span>
@@ -1196,12 +1196,12 @@
           <button type="button" id="modalNextBtn" class="btn-secondary modal-btn"><span data-i18n="mod_next">შემდეგი</span><i class="fa-solid fa-arrow-right"></i></button>
         </div>
         <div class="modal-nav-group">
-          <button type="button" id="modalCopyBriefBtn" class="btn-secondary modal-btn"><i class="fa-solid fa-copy"></i><span data-i18n="mod_copy_brief">ბრიფის კოპირება</span></button>
+          <button type="button" id="modalCopyBriefBtn" class="btn-secondary modal-btn modal-icon-only" aria-label="ბრიფის კოპირება" title="ბრიფის კოპირება"><i class="fa-solid fa-copy" aria-hidden="true"></i></button>
           <button type="button" id="modalGenerateDemoBtn" class="btn-secondary modal-btn" title="Shift+Click to regenerate prompt too">
             <i class="fa-solid fa-wand-magic-sparkles"></i>
-            <span data-i18n="mod_btn_gen_demo">AI დემოს გენერაცია</span>
+            <span data-i18n="mod_btn_gen_demo">გენერაცია</span>
           </button>
-          <button type="button" id="modalRequestPilotBtn" class="btn-secondary modal-btn"><i class="fa-solid fa-handshake"></i><span data-i18n="mod_request_pilot">პილოტის მოთხოვნა</span></button>
+          <button type="button" id="modalRequestPilotBtn" class="btn-secondary modal-btn modal-icon-only" aria-label="პილოტის მოთხოვნა" title="პილოტის მოთხოვნა"><i class="fa-solid fa-handshake" aria-hidden="true"></i></button>
           <button type="button" id="modalDemoBtn" class="btn-primary modal-btn" style="display: none;"><i class="fa-solid fa-play"></i><span data-i18n="mod_btn_demo">დემოს ნახვა</span></button>
         </div>
         <div id="modalGenStatus" class="modal-gen-status" aria-live="polite"></div>

@@ -6,9 +6,9 @@
    - Cache-First (capped) for CDN libraries, fonts, and card media
    ========================================================================== */
 
-const SHELL_CACHE = 'pi-arch-shell-v1';
-const RUNTIME_CACHE = 'pi-arch-runtime-v1';
-const MEDIA_CACHE = 'pi-arch-media-v1';
+const SHELL_CACHE = 'pi-arch-shell-v4';
+const RUNTIME_CACHE = 'pi-arch-runtime-v4';
+const MEDIA_CACHE = 'pi-arch-media-v4';
 const MAX_MEDIA_ENTRIES = 85;
 
 const PRECACHE_URLS = [
