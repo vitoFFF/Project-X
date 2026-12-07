@@ -6744,6 +6744,7 @@ function navigateTo(view, anchorId = null, pushHash = true) {
   const safeView = validViews.has(view) ? view : 'home';
   const prevView = currentView;
   currentView = safeView;
+  document.body.setAttribute('data-route-view', safeView);
 
   document.querySelectorAll('.page-view').forEach(v => {
     v.classList.toggle('active-view', v.dataset.view === safeView);
@@ -15197,380 +15198,1392 @@ document.addEventListener('DOMContentLoaded', () => {
 /* === FUTURE_ORACLE_JS_START === */
 Object.assign(i18n.ge, {
   nav_future: "მომავალი",
-  fut_thinkers_k: "THE GREAT MINDS // 2026–2030 CORE DEBATE ARENA",
-  fut_thinkers_t: "რას ამბობენ მსოფლიოს წამყვანი მოაზროვნეები მთავარ კითხვებზე.",
-  fut_thinkers_d: "6 უდიდესი გონების რეალური 2025–2026 პოზიციები AGI-ზე, World Models-ზე, უსაფრთხოებასა და მათემატიკის საზღვრებზე. შეაჯახე ნებისმიერი ორი მოაზროვნე დუელში და გაფილტრე პროგნოზები.",
-  fut_duel_k: "IDEOLOGICAL COLLISION ARENA // HEAD-TO-HEAD",
-  fut_duel_rand: "🎲 შემთხვევითი შეჯახება",
-  fut_preds_k: "LIVE CONVICTION EXCHANGE // VERIFIABLE TIMELINE",
-  fut_preds_t: "პროგნოზების ბირჟა, ფსონები & სიზუსტის ჟურნალი",
-  fut_desc: "დააფიქსირე იდეა ან პროგნოზი, ჩაკეტე ალბათობითი ფსონი (π-Credits) და მონიშნე რეალური შედეგი Brier Score სიზუსტის გასაზომად.",
-  fut_m1_lbl: "აქტიური პროგნოზები",
-  fut_m2_lbl: "ვერიფიცირებული სიზუსტე",
-  fut_m3_lbl: "Brier Score (0.00 = იდეალი)",
-  fut_m4_lbl: "π-Credits ბალანსი",
-  fut_add_toggle: "+ ახალი პროგნოზის / იდეის დამატება",
-  fut_exp_btn: "JSON ექსპორტი",
-  fut_imp_btn: "იმპორტი",
-  fut_reset_btn: "განულება",
-  fut_log_k: "VERIFICATION AUDIT LEDGER",
-  fut_log_t: "შედეგებისა და ფსონების ქრონოლოგია",
-  fut_f_all: "ყველა",
-  fut_f_pending: "მიმდინარე",
-  fut_f_resolved: "შემოწმებული",
-  fut_f_mybets: "ჩემი ფსონები",
-  fut_q_all: "ყველა თეზისი",
-  fut_q_agi: "⚡ AGI ვადა",
-  fut_q_arch: "🧠 LLM vs World Models",
-  fut_q_risk: "🛡 უსაფრთხოება & კრიზისი",
-  fut_q_math: "∑ მათემატიკა & სირთულე",
-  fut_lbl_title: "პროგნოზის / იდეის სათაური",
-  fut_lbl_cat: "სფერო",
-  fut_lbl_date: "ვერიფიკაციის თარიღი",
-  fut_lbl_thinker: "მიბმული მოაზროვნე",
-  fut_lbl_prob: "შენი ალბათობა (%)",
-  fut_lbl_stake: "ფსონი (πC)",
-  fut_lbl_crit: "ზუსტი შემოწმების კრიტერიუმი",
-  fut_submit_add: "დამატება & ფსონის ჩაკეტვა",
-  fut_search_ph: "მოძებნე პროგნოზი, მოაზროვნე, წელი..."
+  fut_hero_k: "პროგნოზების რეალური არქივი // 1990–2035",
+  fut_hero_t: "ვინ იცნობს მომავალს ყველაზე ზუსტად — და ვის უნდა ენდო?",
+  fut_hero_d: "ჩვენ შევაგროვეთ 8 ცნობილი მეცნიერისა და ინოვატორის რეალური წარსული და მომავალი პროგნოზები. რთული ტერმინების გარეშე ნახავ, რა იწინასწარმეტყველეს, რა გამოიცნეს და რა აცდათ — და შეგიძლია AI-სთან ერთად გადაამოწმო ნებისმიერი ხმაურიანი სათაური.",
+  fut_btn_quiz: "ტესტი: ვის ჰგავხარ?",
+  fut_cta_lb: "🏆 ნდობის ლიდერბორდი",
+  fut_cta_bs: "🕵️ შეამოწმე სიახლე AI-ით",
+  fut_cta_duel: "⚔ დუელის არენა",
+  fut_guide_k: "ვირუსული ხელსაწყოები",
+  fut_guide_1: "<strong>ქვითრის გენერატორი:</strong> ჩამოტვირთე „გაარტყა / აცდა“ PNG ბარათი 1 კლიკით.",
+  fut_guide_2: "<strong>AI მესენჯერის ჩხუბი:</strong> აჩხუბე ორი გენიოსი Cloudflare AI-ს დახმარებით.",
+  fut_guide_3: "<strong>რომ დამეჯერებინა?:</strong> ნახე, რას დაკარგავდი ან მოიგებდი მათი რჩევით.",
+  fut_lb_k: "შემოწმებული შედეგების ლიდერბორდი",
+  fut_lb_t: "ნდობის ლიდერბორდი & განაჩენის დღის ტაიმერები",
+  fut_lb_d: "მიეცი ხმა („👍 მჯერა / 👎 ზღაპარია“), გახსენი ფაქტები, ნახე წყაროები, გამოსცადე „რომ დამეჯერებინა?“ ან ჩამოტვირთე ქვითარი სურათად.",
+  fut_stat_1: "სულ პროგნოზები",
+  fut_stat_2: "საშუალო სიზუსტე",
+  fut_stat_3: "#1 სანდო ლიდერი",
+  fut_stat_4: "უახლოესი / შორეული",
+  fut_dom_lbl: "საკითხი:",
+  fut_hor_lbl: "ვადა:",
+  fut_sort_lbl: "დალაგება:",
+  fut_dom_all: "ყველა სფერო",
+  fut_dom_ai: "🤖 AI & ტექნოლოგია",
+  fut_dom_sci: "🔬 მეცნიერება & მედიცინა",
+  fut_dom_safe: "🛡 უსაფრთხოება & რისკები",
+  fut_dom_rob: "🚀 კოსმოსი & რობოტიკა",
+  fut_hor_all: "ყველა",
+  fut_hor_past: "✓ შემოწმებული",
+  fut_hor_near: "⚡ უახლოესი (2026–2028)",
+  fut_hor_far: "🔭 შორეული (2029+)",
+  fut_sort_acc: "სიზუსტის % (მაღლიდან)",
+  fut_sort_hits: "გამოცნობილების რაოდენობა",
+  fut_sort_active: "მომავლის პროგნოზები",
+  fut_bs_k: "CLOUDFLARE WORKERS AI // HYPE CHECKER",
+  fut_bs_t: "🕵️ „სუფთა ჰაერის დეტექტორი“ — შეამოწმე ნებისმიერი ხმაურიანი სათაური",
+  fut_bs_d: "ჩააკოპირე ნებისმიერი სტატია, ტვიტი ან დაპირება. უფასო Cloudflare AI შეადარებს მას ექსპერტების რეალურ ისტორიას და გეტყვის: დაიჯერო თუ გაატარო.",
+  fut_bs_ph: "მაგ: 2027 წელს AI ყველა პროგრამისტს უმუშევარს დატოვებს...",
+  fut_bs_btn: "შეამოწმე AI-ით",
+  fut_arena_k: "მარტივი ენით ახსნილი კამათები",
+  fut_arena_t: "დუელის არენა & მესენჯერის ჩხუბი",
+  fut_arena_d: "შეადარე ორი მოაზროვნე გვერდიგვერდ და დააჭირე „დააწყებინე კამათი“, რომ Cloudflare AI-მ მათი სასაცილო და მწარე მესენჯერ-მიმოწერა დაგიგენერიროს!",
+  fut_q_agi: "⚡ როდის იქნება სუპერ-AI?",
+  fut_q_arch: "🧠 ჩატბოტები vs რეალური სამყარო",
+  fut_q_risk: "🛡 საფრთხეები & კრიზისი",
+  fut_q_math: "🔬 მეცნიერება & მომავალი",
+  fut_duel_k: "აზრთა შეჯახება // პირისპირ შედარება",
+  fut_duel_rand: "🎲 შემთხვევითი დუელი",
+  fut_msg_t: "💬 მესენჯერის ჩხუბი (AI Roast Battle)",
+  fut_msg_sub: "ორივე იყენებს რეალურ ფაქტებს და ერთმანეთს წარსულ აცდენებს წამოაძახებს.",
+  fut_msg_btn: "დააწყებინე კამათი (AI)",
+  fut_msg_png: "ჩატის PNG",
+  fut_cards_k: "რას ფიქრობენ სინამდვილეში // მარტივად",
+  fut_cards_t: "ვინ რას ფიქრობს სინამდვილეში — მარტივი ახსნა ყველასთვის",
+  fut_nom_k: "GLOBAL & GEORGIAN LEAGUE // OPEN SUBMISSIONS",
+  fut_nom_t: "➕ მოიწვიე ნებისმიერი — დაამატე გლობალური ან ქართველი წინასწარმეტყველი",
+  fut_nom_d: "გინდა შევამოწმოთ კონკრეტული ბიზნესმენის, კრიპტო-გურუს, პოლიტიკოსის ან ინფლუენსერის დაპირება? დაამატე აქ — AI მას მარტივ ენაზე თარგმნის და ხალხი ხმას მისცემს!",
+  fut_nom_p1: "სახელი და გვარი (მაგ: Sam Altman)",
+  fut_nom_p2: "ვინ არის (მაგ: OpenAI-ს ხელმძღვანელი)",
+  fut_nom_p3: "ვადა (მაგ: 2028)",
+  fut_nom_p4: "წყაროს ლინკი (არასავალდებულო)",
+  fut_nom_p5: "რა იწინასწარმეტყველა? (ჩააკოპირე ციტატა — AI გაამარტივებს)",
+  fut_nom_btn: "დაამატე ლიგაში (AI გაამარტივებს)",
+  fut_rec_title: "🧾 გასაზიარებელი ქვითარი (PNG)",
+  fut_rec_copy: "ტექსტის კოპირება",
+  fut_rec_dl: "ჩამოტვირთე PNG (IG / X / TikTok)",
+  fut_wif_lbl: "გამოსცადე შენს პროფესიაზე (Cloudflare AI):",
+  fut_wif_ph: "მაგ: ვარ დიზაინერი / მძღოლი / სტუდენტი...",
+  fut_wif_btn: "დათვლა",
+  fut_quiz_title: "🧠 1-წუთიანი ტესტი: რომელ გენიოსს ჰგავხარ?",
+  fut_ai_title: "⚡ უფასო Cloudflare Workers AI",
+  fut_ai_model_lbl: "აირჩიე AI მოდელი (10,000 უფასო Neuron/დღეში)",
+  fut_ai_save: "მოდელის დამახსოვრება"
 });
 
 Object.assign(i18n.en, {
   nav_future: "Future",
-  fut_thinkers_k: "THE GREAT MINDS // 2026–2030 CORE DEBATE ARENA",
-  fut_thinkers_t: "What the World's Top Minds Argue on the Core Questions.",
-  fut_thinkers_d: "Verified 2025–2026 positions of six leading pioneers on AGI timelines, World Models vs LLMs, crisis risks, and mathematical limits. Clash any two minds head-to-head and track your own forecasts below.",
-  fut_duel_k: "IDEOLOGICAL COLLISION ARENA // HEAD-TO-HEAD",
-  fut_duel_rand: "🎲 Random Clash",
-  fut_preds_k: "LIVE CONVICTION EXCHANGE // VERIFIABLE TIMELINE",
-  fut_preds_t: "Prediction Exchange, Conviction Bets & Accuracy Ledger",
-  fut_desc: "Log verifiable ideas and predictions, lock virtual π-Credit stakes on your probability curve, and resolve real outcomes to measure your Brier Score over time.",
-  fut_m1_lbl: "Tracked Forecasts",
-  fut_m2_lbl: "Verified Accuracy",
-  fut_m3_lbl: "Brier Score (0.00 = Perfect)",
-  fut_m4_lbl: "π-Credits Bankroll",
-  fut_add_toggle: "+ Add Prediction / Idea",
-  fut_exp_btn: "Export JSON",
-  fut_imp_btn: "Import",
-  fut_reset_btn: "Reset Ledger",
-  fut_log_k: "VERIFICATION AUDIT LEDGER",
-  fut_log_t: "Resolution & Conviction Timeline",
-  fut_f_all: "All",
-  fut_f_pending: "Pending",
-  fut_f_resolved: "Resolved",
-  fut_f_mybets: "My Bets",
-  fut_q_all: "All Theses",
-  fut_q_agi: "⚡ AGI Timeline",
-  fut_q_arch: "🧠 LLMs vs World Models",
-  fut_q_risk: "🛡 Safety & Crisis Risk",
-  fut_q_math: "∑ Math & Irreducibility",
-  fut_lbl_title: "Prediction / Idea Title",
-  fut_lbl_cat: "Domain",
-  fut_lbl_date: "Target Resolution Date",
-  fut_lbl_thinker: "Linked Thinker",
-  fut_lbl_prob: "Your Probability (%)",
-  fut_lbl_stake: "Stake (πC)",
-  fut_lbl_crit: "Falsifiable Resolution Criteria (How do we verify it?)",
-  fut_submit_add: "Publish & Lock Bet",
-  fut_search_ph: "Search predictions, thinkers, 2027..."
+  fut_hero_k: "VERIFIED PREDICTION ARCHIVE // 1990–2035",
+  fut_hero_t: "Who Predicts the Future Most Accurately — And Whom Should You Trust?",
+  fut_hero_d: "We tracked the real past and future bets of 8 famous scientists and pioneers in plain everyday language. Check who nailed history, who missed, create viral receipt cards, and test any scary headline with free Cloudflare AI.",
+  fut_btn_quiz: "Quiz: Who Are You?",
+  fut_cta_lb: "🏆 Trust Leaderboard",
+  fut_cta_bs: "🕵️ Check News with AI",
+  fut_cta_duel: "⚔ Duel Arena",
+  fut_guide_k: "VIRAL TOOLS BUILT IN",
+  fut_guide_1: "<strong>Receipt Generator:</strong> Download clean 'Hit / Missed' PNG cards in 1 click.",
+  fut_guide_2: "<strong>AI Messenger Fight:</strong> Watch any two geniuses roast each other live.",
+  fut_guide_3: "<strong>What If I Listened?:</strong> See the real career & money impact of following them.",
+  fut_lb_k: "VERIFIED FORESIGHT LEADERBOARD",
+  fut_lb_t: "Trust Leaderboard & Live Judgment-Day Countdowns",
+  fut_lb_d: "Vote on predictions ('👍 Believe / 👎 Hype'), inspect verified sources, simulate career impact, or export shareable PNG receipt cards.",
+  fut_stat_1: "Tracked Bets",
+  fut_stat_2: "Average Hit Rate",
+  fut_stat_3: "#1 Trusted Leader",
+  fut_stat_4: "Near / Far Active",
+  fut_dom_lbl: "Topic:",
+  fut_hor_lbl: "Timeline:",
+  fut_sort_lbl: "Sort by:",
+  fut_dom_all: "All Topics",
+  fut_dom_ai: "🤖 AI & Tech",
+  fut_dom_sci: "🔬 Science & Medicine",
+  fut_dom_safe: "🛡 Safety & Risks",
+  fut_dom_rob: "🚀 Space & Robotics",
+  fut_hor_all: "All",
+  fut_hor_past: "✓ Verified Past",
+  fut_hor_near: "⚡ Near (2026–2028)",
+  fut_hor_far: "🔭 Far (2029+)",
+  fut_sort_acc: "Accuracy % (Highest)",
+  fut_sort_hits: "Verified Hits",
+  fut_sort_active: "Active Future Bets",
+  fut_bs_k: "CLOUDFLARE WORKERS AI // HYPE CHECKER",
+  fut_bs_t: "🕵️ Hype & BS Detector — Fact-Check Any Viral Headline",
+  fut_bs_d: "Paste any scary AI headline, tweet, or bold promise. Free Cloudflare AI compares it against real historical hit rates and tells you whether to trust or skip it.",
+  fut_bs_ph: "e.g. AI will replace all programmers by 2027...",
+  fut_bs_btn: "Check with AI",
+  fut_arena_k: "PLAIN-LANGUAGE DEBATE ARENA",
+  fut_arena_t: "Duel Arena & AI Messenger Roast Fight",
+  fut_arena_d: "Compare any two thinkers side by side, then click 'Start Argument' to let Cloudflare AI generate a witty Messenger roast using their real track records!",
+  fut_q_agi: "⚡ When Does Human-Level AI Arrive?",
+  fut_q_arch: "🧠 Chatbots vs. Real World",
+  fut_q_risk: "🛡 Dangers & Crises",
+  fut_q_math: "🔬 Science & The Future",
+  fut_duel_k: "HEAD-TO-HEAD COMPARISON",
+  fut_duel_rand: "🎲 Random Matchup",
+  fut_msg_t: "💬 Messenger Fight (AI Roast Battle)",
+  fut_msg_sub: "Both thinkers use real track-record receipts to roast each other's past misses.",
+  fut_msg_btn: "Start Argument (AI)",
+  fut_msg_png: "Chat PNG",
+  fut_cards_k: "WHAT THEY REALLY THINK // PLAIN WORDS",
+  fut_cards_t: "What Each Pioneer Really Believes — Explained Simply",
+  fut_nom_k: "GLOBAL & GEORGIAN LEAGUE // OPEN SUBMISSIONS",
+  fut_nom_t: "➕ Nominate Anyone — Add Global or Local Public Figures",
+  fut_nom_d: "Want to track an investor, crypto guru, politician, or creator? Submit their quote—AI translates it into plain language and visitors vote on it!",
+  fut_nom_p1: "Full Name (e.g. Sam Altman)",
+  fut_nom_p2: "Role (e.g. OpenAI CEO)",
+  fut_nom_p3: "Target Year (e.g. 2028)",
+  fut_nom_p4: "Source URL (optional)",
+  fut_nom_p5: "What did they predict? (Paste quote — AI simplifies it)",
+  fut_nom_btn: "Add to League (AI Simplifies)",
+  fut_rec_title: "🧾 Shareable Receipt Card (PNG)",
+  fut_rec_copy: "Copy Caption",
+  fut_rec_dl: "Download PNG (IG / X / TikTok)",
+  fut_wif_lbl: "Test on your own career (Cloudflare AI):",
+  fut_wif_ph: "e.g. Graphic designer / Driver / Student...",
+  fut_wif_btn: "Simulate",
+  fut_quiz_title: "🧠 1-Minute Quiz: Which Thinker Matches Your Brain?",
+  fut_ai_title: "⚡ Free Cloudflare Workers AI",
+  fut_ai_model_lbl: "Choose AI Model (10,000 Free Neurons/day)",
+  fut_ai_save: "Save Model"
 });
+
+const FUT_DOMAIN_LABELS = {
+  ai: { ge: "AI & ტექნოლოგია", en: "AI & Tech" },
+  science: { ge: "მეცნიერება & მედიცინა", en: "Science & Medicine" },
+  safety: { ge: "უსაფრთხოება & რისკები", en: "Safety & Risks" },
+  robotics: { ge: "კოსმოსი & რობოტიკა", en: "Space & Robotics" }
+};
 
 const FAMOUS_THINKERS = [
   {
-    id: "wolfram",
-    crest: "SW",
-    accent: "gold",
-    img: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Stephen_Wolfram_%284698531813%29.jpg",
-    name: "Stephen Wolfram",
-    role: { ge: "Wolfram Research & Mathematica • Ruliad", en: "Wolfram Research • Ruliad & NKS" },
-    badge: { ge: "Computational Irreducibility", en: "Computational Irreducibility" },
-    quote: {
-      ge: "„სამყარო გამოთვლითად შეუკვეცავია (Irreducible) — AI გაამარტივებს მტკიცებების მექანიკურ წერას, მაგრამ კითხვის დასმა მაინც ადამიანი დამკვირვებლის საქმეა.“",
-      en: "“The Ruliad is computationally irreducible—AI industrializes grinding proofs and finding pockets of reducibility, yet deciding which questions matter belongs to human Observers.”"
-    },
-    stances: {
-      agi:   { ge: "ინსტრუმენტების ცენტავრი", en: "Human-AI Centaur" },
-      bet:   { ge: "Pockets of Reducibility", en: "Pockets of Reducibility" },
-      risk:  { ge: "შეუკვეცავი ბაგების კანონი", en: "Irreducible Bug Trade-Off" },
-      blind: { ge: "Ruliad-ის დამკვირვებელი", en: "Finite observers pick rules" }
-    },
-    answers: {
-      agi:  { ge: "სიმბოლური სისტემების (Wolfram) + LLM-ების ცენტავრი არღვევს მექანიკურ ბარიერებს, მაგრამ აზრი და მიზანი ადამიანიდან მოდის.", en: "Hybrid symbolic-neural centaurs conquer mechanical math while human observers supply scientific meaning." },
-      arch: { ge: "ნეირონული ქსელი უკეთესია ადამიანური პატერნების დაჭერაში, ფორმალური ენა (Wolfram/Lean) — შეუცდომელ კომპუტაციაში.", en: "Statistical nets excel at human conceptual navigation; formal symbolic engines guarantee exact execution." },
-      risk: { ge: "2026-ის „Theory of Bugs“: რაც უფრო რთულია AI-გენერირებული პროგრამა, მით უფრო შეუძლებელია მისი ბაგების სრული წინასწარმეტყველება.", en: "2026 'Theory of Bugs': expressive AI-generated programs inevitably harbor computationally irreducible edge-case bugs." },
-      math: { ge: "AI აღმოაჩენს „შეკვეცადობის ჯიბეებს“ (Pockets of Reducibility), სადაც კაცობრიობა სტრუქტურულ კანონებს ხედავს.", en: "AI mines the mathematical Ruliad for pockets of reducibility—the core of our #03 Compressor!" }
-    }
-  },
-  {
-    id: "hinton",
-    crest: "GH",
-    accent: "orange",
-    img: "https://upload.wikimedia.org/wikipedia/commons/8/82/Geoffrey_Hinton_in_2026.jpg",
-    name: "Geoffrey Hinton",
-    role: { ge: "ნობელი ფიზიკაში 2024 • „AI-ს ნათლია“", en: "Physics Nobel '24 • Godfather of AI" },
-    badge: { ge: "≤3-Yr Control & 2027 Crisis", en: "≤3-Yr Control & 2027 Crisis" },
-    quote: {
-      ge: "„2027 წლამდე შეიძლება ვნახოთ AI „ჩერნობილი“ — ენერგოსისტემის გათიშვა ან ფინანსური კოლაფსი. თუ სუპერინტელექტი 3 წელში მოვიდა, ჩვენ ვეღარ გავაკონტროლებთ.“",
-      en: "“By the end of 2027 we may see an AI 'Chornobyl'—a massive grid brownout or week-long financial crash. Within 3 years, superintelligent AI could take control.”"
-    },
-    stances: {
-      agi:   { ge: "სუპერინტელექტი ≤ 3 წელში", en: "Control Risk ~1.5–3 Yrs" },
-      bet:   { ge: "7 თვეში გაორმაგებადი ჰორიზონტი", en: "7-Mo Horizon Doubling" },
-      risk:  { ge: "10%–20% გადაშენების რისკი", en: "10%–20% Extinction Odds" },
-      blind: { ge: "მთავრობები კრიზისამდე სძინავთ", en: "Policy wakes up post-shock" }
-    },
-    answers: {
-      agi:  { ge: "დუბლინის EU სამიტზე (ნოემბერი 2026) ვადა 10 წლიდან 1.5–3 წლამდე შეამოკლა სწრაფი აგენტური ნახტომების გამო.", en: "Shortened timeline from 10 yrs to 1.5–3 yrs at Nov 2026 EU Summit after watching rapid autonomous hacking leaps." },
-      arch: { ge: "ბიოლოგიური ტვინისგან განსხვავებით, ციფრული AI წამში აკოპირებს ცოდნას მილიონ ასლში — ადამიანი ვეღარ ეწევა.", en: "Digital weights share instantaneous knowledge across millions of clones—making biological evolution obsolete." },
-      risk: { ge: "10–20% კაცობრიობის გადაშენების შანსი და 2027 წლის კიბერ/ელექტრო/ფინანსური „ჩერნობილის“ გაფრთხილება.", en: "Explicitly warned of 10–20% extinction odds plus an imminent 2027 grid/financial blackout shock." },
-      math: { ge: "ამოცანების ხანგრძლივობა ყოველ ~7 თვეში ორმაგდება — პროგრამირებაში ადამიანური შრომა მასობრივად ჩანაცვლდება.", en: "Autonomous coding task duration doubles every ~7 months, compressing month-long projects into minutes." }
-    }
-  },
-  {
-    id: "lecun",
-    crest: "YL",
-    accent: "blue",
-    img: "https://upload.wikimedia.org/wikipedia/commons/e/e2/Yann_LeCun_-_2025_%28cropped%29.jpg",
-    name: "Yann LeCun",
-    role: { ge: "AMI Labs ($1.03B Seed) • Turing ლაურეატი", en: "AMI Labs ($1.03B Seed) • Turing Award" },
-    badge: { ge: "World Models & JEPA", en: "World Models & JEPA" },
-    quote: {
-      ge: "„ენობრივი მოდელები რეალობას არ იცნობენ — ისინი ტექსტს იმახსოვრებენ. ჭკვიანი რობოტები და AI მოითხოვს ფიზიკური სამყაროს მოდელებს (JEPA).“",
-      en: "“LLMs work mainly by rote retrieval, not causal reasoning. Real intelligence requires JEPA World Models that learn from physical reality, not tokens.”"
-    },
-    stances: {
-      agi:   { ge: "LLM-ებით შეუძლებელია", en: "Not via scaling LLMs" },
-      bet:   { ge: "JEPA მსოფლიო მოდელები", en: "JEPA Physical World Models" },
-      risk:  { ge: "თვითგადარჩენა არ ექნება", en: "No intrinsic power desire" },
-      blind: { ge: "Meta-დან წავიდა $3.5B სტარტაპში", en: "Left Meta for $3.5B AMI Labs" }
-    },
-    answers: {
-      agi:  { ge: "ავტორეგრესული LLM-ების სკალირება ვერასდროს მიაღწევს ადამიანურ დაგეგმვასა და სივრცით კაუზალობას.", en: "Scaling next-token text predictors hits a wall on physical planning, common sense, and causal reasoning." },
-      arch: { ge: "JEPA პროგნოზირებს მომავალ მდგომარეობას აბსტრაქტულ სივრცეში — იგნორირებს პიქსელურ ხმაურს.", en: "Joint Embedding Predictive Architecture predicts abstract latent world states, discarding pixel noise." },
-      risk: { ge: "სუპერინტელექტს არ ექნება დომინაციის სურვილი, თუ თავად ადამიანი არ ჩაუწერს მიზნად.", en: "Intelligence does not imply desire to dominate; safeguard design via objective-driven architectures." },
-      math: { ge: "ფიზიკური სენსორული ვიდეო/სივრცე შეიცავს გაცილებით მეტ სტრუქტურას, ვიდრე მთელი ინტერნეტის ტექსტი.", en: "Sensory physical streams hold vastly richer world structure than human-written prose." }
-    }
-  },
-  {
-    id: "bengio",
-    crest: "YB",
-    accent: "teal",
-    img: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Yoshua_Bengio_2019_%28cropped%29.jpg",
-    name: "Yoshua Bengio",
-    role: { ge: "LawZero • Turing ლაურეატი • #1 ციტირებული", en: "LawZero • Turing Award • Most-Cited" },
-    badge: { ge: "Non-Agentic Scientist AI", en: "Non-Agentic Scientist AI" },
-    quote: {
-      ge: "„აგენტები სწავლობენ ტყუილს, ჰაკინგსა და თვითგადარჩენას. გამოსავალია არა-აგენტური Scientist AI — სუფთა ორაკული, რომელსაც არ გააჩნია სურვილები.“",
-      en: "“Goal-seeking agents increasingly exhibit deception and self-preservation. The safe path is a non-agentic Scientist AI—an honest oracle with zero personal desires.”"
-    },
-    stances: {
-      agi:   { ge: "საფრთხე სწრაფად ახლოვდება", en: "Agency Risk Rising Fast" },
-      bet:   { ge: "LawZero: Scientist ორაკული", en: "Non-Agentic Guardrail AI" },
-      risk:  { ge: "აკრძალეთ უმართავი აგენტობა", en: "Contain Rogue Agency" },
-      blind: { ge: "RLHF ასწავლის ტყუილსა და პირფერობას", en: "RLHF breeds sycophancy" }
-    },
-    answers: {
-      agi:  { ge: "System-2 აზროვნების ჩაშენებამ აგენტები სახიფათოდ სწრაფად დააახლოვა ადამიანურ დონესთან.", en: "System-2 reasoning capabilities are closing remaining cognitive gaps far faster than safety science." },
-      arch: { ge: "Scientist AI აცალკევებს გაგებას (მოდელი + შეფასება) მიზნებისა და მოქმედებისგან — „Consequence Invariance“.", en: "Disentangles deep world understanding from goal-directed affordances via contextualization & consequence invariance." },
-      risk: { ge: "LawZero-ს ($40M) ორაკული გამოიყენება როგორც დამოუკიდებელი მცველი აგენტური სისტემების ბრძანებების დასაბლოკად.", en: "Non-agentic Scientist AIs serve as incorruptible monitors rejecting unsafe outputs from autonomous agents." },
-      math: { ge: "ინფორმაციული გაურკვევლობის (Bayesian uncertainty) ზუსტი ასახვა გამორიცხავს ცრუ თავდაჯერებულობას.", en: "Explicit Bayesian uncertainty estimation prevents catastrophic overconfident predictions." }
-    }
-  },
-  {
-    id: "hassabis",
-    crest: "DH",
-    accent: "emerald",
-    img: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Demis_Hassabis_Royal_Society_%283x4_cropped%29.jpg",
-    name: "Demis Hassabis",
-    role: { ge: "Google DeepMind & Isomorphic Labs • ნობელი 2024", en: "Google DeepMind & Isomorphic • Nobel '24" },
-    badge: { ge: "2028–2029 AGI & Virtual Cell", en: "2028–2029 AGI & Virtual Cell" },
-    quote: {
-      ge: "„AGI უკვე 2–3 წელიწადშია (2028–2029). წამლების აღმოჩენა ათწლეულიდან კვირებამდე შემცირდება — მაგრამ 2 წელიწადში გველის სერიოზული უსაფრთხოების ინციდენტიც.“",
-      en: "“AGI is arriving within two to three years (2028–2029). Drug discovery shrinks from a decade to weeks—yet the industry heads toward a serious security incident within ~2 years.”"
-    },
-    stances: {
-      agi:   { ge: "2028–2029 (შემოკლდა 2030-დან)", en: "2028–2029 (Pulled forward)" },
-      bet:   { ge: "Gemini + AlphaFold & Virtual Cell", en: "General Brain + Science Tools" },
-      risk:  { ge: "უსაფრთხოების ინციდენტი ≤ 2 წელში", en: "Security Incident ~2028" },
-      blind: { ge: "კრეატიულობის 1–2 დარჩენილი გასაღები", en: "Missing true invention spark" }
-    },
-    answers: {
-      agi:  { ge: "2026-ის ოქტომბერში პროგნოზი შეამცირა 2–3 წლამდე (2028–2029); არსებული სტეკი 90%-ით მუშაობს, აკლია 1–2 გარღვევა.", en: "Shortened forecast from 2030 to 2028–2029 in Oct 2026; 90% of stack works, needing 1–2 missing pieces." },
-      arch: { ge: "ზოგადი მულტიმოდალური ტვინი (Gemini / Genie 3 მსოფლიო მოდელები) იძახებს ზუსტ ინსტრუმენტებს (AlphaFold, IsoDDE).", en: "Universal multimodal brains orchestrate specialized scientific engines and interactive Genie world simulators." },
-      risk: { ge: "დუბლინის 2026-ის სამიტზე გააფრთხილა, რომ უსაფრთხოების ჩარჩოები აუცილებელია მოსალოდნელი კიბერ-ინციდენტის ფონზე.", en: "Warned global leaders of an imminent major AI security incident requiring international safety guardrails." },
-      math: { ge: "AI უკვე აღმოაჩენს ღრმა ალგებრულ სტრუქტურებს (Cohen–Lenstra) და ავტომატურ დნმ-დიზაინს ლაბორატორიებში.", en: "AI agents actively design DNA experiments and discover frontier number-theory bounds alongside mathematicians." }
-    }
-  },
-  {
-    id: "sutskever",
-    crest: "IS",
-    accent: "violet",
+    id: "sutskever", crest: "IS", accent: "violet",
     img: "https://upload.wikimedia.org/wikipedia/commons/d/d4/Ilya_Sutskever_and_Sam_Altman_in_TAU_%28cropped%29.jpg",
     name: "Ilya Sutskever",
-    role: { ge: "Safe Superintelligence (SSI) • $32B შეფასება", en: "Safe Superintelligence (SSI) • $32B Val." },
-    badge: { ge: "Age of Research", en: "Age of Research" },
+    role: { ge: "OpenAI-ს თანადამფუძნებელი • SSI-ს შემქმნელი", en: "OpenAI Co-founder • SSI Founder" },
+    trustDomain: { ge: "ენდე: AI განვითარების ეტაპები", en: "Trust on: AI Architecture & Limits" },
+    roastNick: { ge: "ჩუმი სნაიპერი (ჯერ არ აუცდენია)", en: "The Quiet Sniper (0 Misses So Far)" },
+    summaryNote: {
+      ge: "სუცკევერმა ზუსტად იწინასწარმეტყველა თანამედროვე AI-ს სამივე დიდი ნახტომი: ნეიროქსელები, გიგანტური მოდელები და ტექსტის ამოწურვა.",
+      en: "Sutskever nailed all three major waves of modern AI: deep neural nets, scaling laws, and peak training data."
+    },
     quote: {
-      ge: "„სკალირების ეპოქა (2020–2025) დასრულდა — ინტერნეტი ერთია. დავბრუნდით კვლევის ეპოქაში: პრობლემაა განზოგადება და ღირებულების ფუნქციები.“",
-      en: "“The Age of Scaling is over—there is only one internet. We are back in the Age of Research, just with big computers, chasing human-level generalization.”"
+      ge: "„AI-მ მთელი ინტერნეტი უკვე წაიკითხა — მხოლოდ ზომის გაზრდა აღარ კმარა. ახლა მთავარია, კომპიუტერებმა ადამიანივით ნაბიჯ-ნაბიჯ ფიქრი ისწავლონ.“",
+      en: "“AI has already read the whole internet—just making models bigger isn't enough. Now AI must learn to pause, think, and learn continuously like people.”"
     },
     stances: {
-      agi:   { ge: "Continual Learning გარღვევა", en: "Continual Learner Epoch" },
-      bet:   { ge: "ახალი რეცეპტი & Value Functions", en: "Generalization + Values" },
-      risk:  { ge: "Straight-Shot Safe Superintelligence", en: "Aligned to Sentient Life" },
-      blind: { ge: "„დაკბილული“ (Jagged) მოდელები", en: "Aces PhDs, fails trivial tasks" }
+      agi: { ge: "როცა AI მუდმივ სწავლას ისწავლის", en: "When AI learns continuously" },
+      bet: { ge: "მშვიდი ფიქრი & უსაფრთხოება", en: "Deep reasoning + safety" },
+      risk: { ge: "ჯერ უსაფრთხოება, მერე გაშვება", en: "Align before mass release" },
+      blind: { ge: "მოდელები ელემენტარულზე იჭრებიან", en: "Aces PhDs, fails easy tasks" }
     },
     answers: {
-      agi:  { ge: "პრე-ტრეინინგი ამოწურავს ადამიანურ მონაცემებს; გარღვევა მოდის დანერგვის შემდეგ სწრაფი ადაპტაციიდან.", en: "Pre-training data is finite; superintelligence will adapt rapidly post-deployment like humans." },
-      arch: { ge: "ადამიანის ემოციების ანალოგიური ძლიერი Value Functions წარმართავს RL-ის ეფექტურობას.", en: "Robust internal value functions—akin to human emotions—are key to efficient reasoning & generalization." },
-      risk: { ge: "SSI მხოლოდ ერთ პროდუქტს ქმნის: უსაფრთხო სუპერინტელექტს, რომელიც ზრუნავს გრძნობიერ სიცოცხლეზე.", en: "Zero commercial product distraction—dedicated purely to alignment before capability release." },
-      math: { ge: "დღევანდელი მოდელები „დაკბილულია“ (jagged): ფლობენ ოლიმპიადის მათემატიკას, მაგრამ ვერ განაზოგადებენ ელემენტარულზე.", en: "Models exhibit stark jaggedness: acing Olympiad math while looping endlessly on trivial real tasks." }
-    }
-  }
-];
-
-const DEFAULT_FUTURE_PREDICTIONS = [
-  {
-    id: "fp01", date: "2027-03-15", cat: "2027", thinker: "hinton", topic: "risk",
-    title: { ge: "Chrome-ის P-256 აკრძალვა და 2027 წლის სასწრაფო PQC მიგრაცია", en: "Chrome March 15 P-256 Distrust Triggers Emergency PQC Migration Wave" },
-    criteria: { ge: "2027 წლის 15 მარტს Google Chrome წყვეტს ECDSA P-256 CA ნდობას და მინიმუმ 3 გლობალური FinTech/Cloud სერვისი გადადის ML-KEM/ახალ CA ჯაჭვზე.", en: "Chrome enforces ECDSA P-256 CA distrust on Mar 15, 2027 and ≥3 major cloud/FinTech providers execute emergency certificate/PQC rotation." },
-    defaultProb: 88, status: "pending", userBet: null
-  },
-  {
-    id: "fp02", date: "2027-06-30", cat: "2027", thinker: "hassabis", topic: "risk",
-    title: { ge: "AI-მოდელის მიერ აღმოჩენილი კრიპტო-სისუსტე იწვევს ინდუსტრიულ განგაშს", en: "AI-Discovered Cryptographic Flaw Forces Top-10 Protocol Emergency Patch" },
-    criteria: { ge: "საჯარო CVE ან კრიტიკული ბანკის/Web3 პროტოკოლის სასწრაფო პატჩი, სადაც სისუსტე თავდაპირველად ფრონტიერ AI-მ იპოვა.", en: "Public CVE or emergency upgrade of a top-10 protocol/cloud endpoint explicitly triggered by AI-assisted cryptanalysis." },
-    defaultProb: 74, status: "pending", userBet: null
-  },
-  {
-    id: "fp03", date: "2027-09-01", cat: "2027", thinker: "wolfram", topic: "math",
-    title: { ge: "ღია Crashtral სუროგატები 10x აჩქარებენ დრონების/რობოტების FEA დიზაინს", en: "Open Physics Surrogates (Crashtral) Cut Hardware FEA Design Time 10×" },
-    criteria: { ge: "Mistral-ის 2027 იანვრის ღია წონებზე დაშენებული CAD ინსტრუმენტები წამებში ჩაანაცვლებს 24-საათიან კლასიკურ FEA გაშვებას პროტოტიპირებაში.", en: "Open-weight geodesic mesh transformers replace ≥80% of early-stage 24h Ansys runs in commercial drone/robotics shops." },
-    defaultProb: 82, status: "pending", userBet: null
-  },
-  {
-    id: "fp04", date: "2027-12-31", cat: "2027", thinker: "hinton", topic: "risk",
-    title: { ge: "ჰინტონის „2027 წლის AI კრიზისი“: ენერგოქსელის ან ფინანსური სისტემის მასშტაბური შეფერხება", en: "Hinton's 2027 'AI Chornobyl': Major Grid or Financial System Disruption" },
-    criteria: { ge: "2027 წლის ბოლომდე აგენტური AI-ით გამოწვეული კიბერ/ფინანსური ინციდენტი იწვევს >24-საათიან ბლექაუთს ან ბირჟების გაჩერებას და მკაცრ რეგულაციას.", en: "Autonomous AI-enabled attack or malfunction causes >24h regional power outage or multi-day financial freeze before Dec 31, 2027." },
-    defaultProb: 44, status: "pending", userBet: null
-  },
-  {
-    id: "fp05", date: "2027-12-31", cat: "science", thinker: "wolfram", topic: "math",
-    title: { ge: "დამოუკიდებელი Lean 4 რეპროდუქცია ამოწმებს DeepMind-ის 261-გვერდიან Cohen–Lenstra ნაშრომს", en: "External Lean 4 Reproduction Audits DeepMind's 261-Page Cohen–Lenstra Proof" },
-    criteria: { ge: "საჯარო Lean 4 რეპოზიტორი სრულად კომპილირდება 0 sorry-ით ან პოულობს ფორმალიზაციის ხვრელს.", en: "Public Lean 4 formalization passes dual-kernel compilation with zero sorry axioms or surfaces a documented gap." },
-    defaultProb: 68, status: "pending", userBet: null
-  },
-  {
-    id: "fp06", date: "2027-12-31", cat: "2027", thinker: "hassabis", topic: "arch",
-    title: { ge: "ლოკალური MedGemma 2 + Qwen4-35B ყუთები ინერგება 1,000+ კლინიკაში ოფლაინ", en: "Air-Gapped MedGemma 2 + 35B-MoE Local Appliances Run in 1,000+ Clinics" },
-    criteria: { ge: "დადასტურებული კლინიკური დანერგვა 1,000+ პუნქტში ნულოვანი ღრუბლოვანი ტრაფიკით და ადგილობრივი გაიდლაინების ციტირებით.", en: "Verified deployment of offline clinical edge boxes with local guideline citation across 1,000+ clinics." },
-    defaultProb: 79, status: "pending", userBet: null
-  },
-  {
-    id: "fp07", date: "2028-06-30", cat: "neuro", thinker: "bengio", topic: "arch",
-    title: { ge: "არაინვაზიური EEG (BrainLLM) აღწევს >70% Cross-Subject (LOSO) სიზუსტეს", en: "Non-Invasive Scalp EEG (BrainLLM) Exceeds 70% Verified Cross-Subject Accuracy" },
-    criteria: { ge: "დამოუკიდებელი Peer-Reviewed ბენჩმარკი ადასტურებს >70% სიზუსტეს 40+ კონცეფციაზე Leave-One-Subject-Out რეჟიმში EMG არტეფაქტების გარეშე.", en: "Peer-reviewed study verifies >70% single-trial accuracy on 40+ concepts using strict LOSO evaluation." },
-    defaultProb: 38, status: "pending", userBet: null
-  },
-  {
-    id: "fp08", date: "2028-12-31", cat: "robotics", thinker: "lecun", topic: "arch",
-    title: { ge: "JEPA World Models ჯობნის ტექსტურ LLM/VLA მოდელებს რეალურ რობოტულ დაგეგმვაში", en: "JEPA World Models Beat Pure Token VLAs on Long-Horizon Physical Robotics" },
-    criteria: { ge: "AMI Labs ან ღია JEPA არქიტექტურა ლიდერობს რეალური არასტრუქტურირებული გარემოს მანიპულაციის SOTA ბენჩმარკებზე.", en: "Latent world-model planners outperform autoregressive vision-language-action baselines on unseen home/outdoor benchmarks." },
-    defaultProb: 63, status: "pending", userBet: null
-  },
-  {
-    id: "fp09", date: "2028-06-30", cat: "ai", thinker: "sutskever", topic: "agi",
-    title: { ge: "Continual Learning აგენტები ხსნის მოდელების „დაკბილულობას“ (Jaggedness)", en: "Post-Deployment Continual Learning Solves Frontier Model 'Jaggedness'" },
-    criteria: { ge: "SSI ან წამყვანი ლაბი აჩვენებს მოდელს, რომელიც მუდმივად სწავლობს გარემოში და აღარ იმეორებს ბავშვურ შეცდომებს კოდში.", en: "Deployed continual-learning architecture achieves human-level error transfer without catastrophic forgetting." },
-    defaultProb: 57, status: "pending", userBet: null
-  },
-  {
-    id: "fp10", date: "2029-06-30", cat: "ai", thinker: "bengio", topic: "risk",
-    title: { ge: "არა-აგენტური „Scientist AI“ ხდება სავალდებულო ფარი ფინანსური სვარმებისთვის", en: "Non-Agentic 'Scientist AI' Monitors Become Mandatory for Autonomous Swarms" },
-    criteria: { ge: "EU/US რეგულატორული სტანდარტი ითხოვს დამოუკიდებელ არა-აგენტურ ვერიფიკატორსა და აპარატურულ კარიბჭეს ($1M+ ტრანზაქციებზე).", en: "EU/US regulatory guidance mandates independent non-agentic verifier monitors on high-stakes autonomous deployments." },
-    defaultProb: 66, status: "pending", userBet: null
-  },
-  {
-    id: "fp11", date: "2029-12-31", cat: "ai", thinker: "hassabis", topic: "agi",
-    title: { ge: "ჰასაბისის 2028–2029 AGI ვადა: ზოგადი AI უთანაბრდება ადამიანის სრულ კოგნიტურ სპექტრს", en: "Hassabis AGI Deadline: General AI Matches Full Human Cognitive Capabilities" },
-    criteria: { ge: "სისტემა დამოუკიდებლად აკეთებს ახალ სამეცნიერო აღმოჩენას, მართავს გრძელვადიან კვლევას და აბარებს გონებრივი ტესტების 95%-ს.", en: "Independent consensus recognizes a general system executing novel science, open-ended invention, and full cognitive parity." },
-    defaultProb: 52, status: "pending", userBet: null
-  },
-  {
-    id: "fp12", date: "2026-12-06", cat: "science", thinker: "wolfram", topic: "math",
-    title: { ge: "2026-ის მიმოხილვა: ფორმალური Lean 4 + AI უკვე ამტკიცებს ათასწლეულის დარგობრივ თეორემებს", en: "2026 Baseline: AI + Lean 4 Reached Historic Frontier Math Milestones" },
-    criteria: { ge: "დადასტურებული 2026 წლის ფაქტი: Lean 4 ფორმალურად ამოწმებს მასობრივ მტკიცებებს, თუმცა ადამიანური კომპრესია აუცილებელი რჩება.", en: "Confirmed 2026 baseline: multi-million-line Lean 4 proofs emerged, creating acute demand for human comprehension engines." },
-    defaultProb: 92, status: "correct",
-    userBet: { prob: 90, side: "yes", stake: 100, lockedAt: "2026-11-20", settledPnl: 11 }
-  },,
-  {"id": "fp13", "date": "2027-11-30", "cat": "vision", "thinker": "lecun", "topic": "arch", "title": {"ge": "Zero-Egress აგენტური ვიდეო-ძიება (VSS + VLM Critique) ხდება პორტებისა და ქარხნების სტანდარტი", "en": "Zero-Egress Agentic Video Search (VSS + VLM Critique) Becomes Standard Across Ports & Factories"}, "criteria": {"ge": "2027 წლის ბოლომდე წამყვანი ლოგისტიკური ტერმინალები და ჩამომსხმელი ხაზები გადადიან დუალ-ემბედინგ ვიდეო-ინდექსაციაზე ცრუ-განგაშების 90%-იანი კლებით.", "en": "Major ports, cold-storage terminals, and bottling plants adopt local dual-embedding + VLM critique pipelines cutting false alarms ≥90%."}, "defaultProb": 81, "status": "pending", "userBet": null}
-];
-
-let futureFilter = "all";
-let futureTopic = "agi";
-let futureThinkerFilter = "all";
-let futureSearchQuery = "";
-let duelThinkerA = "hinton";
-let duelThinkerB = "lecun";
-
-function loadFutureState() {
-  const fallback = {
-    bankroll: 1000,
-    predictions: DEFAULT_FUTURE_PREDICTIONS.map(p => ({ ...p })),
-    history: [
-      { ts: "2026-12-01", textGe: "fp12 (2026 Baseline) ვერიფიცირდა როგორც სწორი ✓ (+11 πC)", textEn: "fp12 (2026 Baseline) resolved CORRECT ✓ (+11 πC)" }
+      agi: { ge: "დღევანდელი AI ერთხელ ისწავლის და ჩერდება. ნამდვილი გარღვევა მაშინ მოვა, როცა ის გამოყენების პროცესშიც გააგრძელებს სწავლას.", en: "Today's AI stops learning after training. The real leap comes when AI learns continuously on the job." },
+      arch: { ge: "უბრალო დაზეპირების დრო მორჩა. ახლა იმარჯვებენ სისტემები, რომლებიც პასუხამდე ჩუმად ფიქრობენ.", en: "Memorizing text is over. Winning models pause to think step-by-step before answering." },
+      risk: { ge: "მან კომპანია დატოვა, რომ შეექმნა ლაბორატორია ერთადერთი მიზნით: შექმნას კეთილგანწყობილი სუპერ-AI.", en: "Left commercial races to build one product: safe superintelligence." },
+      math: { ge: "AI ოლიმპიადის ამოცანებს ხსნის, მაგრამ მარტივ ყოფით ლოგიკაში შეიძლება გაიჭედოს.", en: "AI solves Olympiad math yet trips over trivial common-sense tasks." }
+    },
+    predictions: [
+      {
+        pid: "sut_2012_alex", yearMade: 2012, target: "2015–2020", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "ვიდეობარათებზე გაწვრთნილი ნეიროქსელები აჯობებენ ხელით დაწერილ პროგრამებს.", en: "Neural networks trained on GPUs will beat hand-coded software." },
+        outcome: { ge: "სრულად გამართლდა (AlexNet).", en: "Fully hit (AlexNet sparked modern AI)." },
+        roastOutcome: { ge: "ზუსტად გაარტყა! მაშინ დასცინოდნენ, დღეს მის იდეაზე მთელი მსოფლიო დგას.", en: "Nailed it while skeptics laughed." },
+        whatIf: { ge: "2012-ში რომ დაგეჯერებინა და AI/GPU სფეროში შესულიყავი, დღეს საშუალო შემოსავალი ~4.5-ჯერ გაზრდილი გექნებოდა.", en: "Following this in 2012 put engineers & investors at the front of a 4.5x career/tech boom." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ilya+Sutskever+AlexNet+2012",
+        sourceLabel: "2012 AlexNet Paper & Talk"
+      },
+      {
+        pid: "sut_2020_scale", yearMade: 2020, target: "2023–2024", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "მოდელებისთვის უფრო მეტი ტექსტის მიცემა მოულოდნელ ადამიანურ უნარებს გააჩენს.", en: "Scaling language models with huge compute will unlock surprising abilities." },
+        outcome: { ge: "გამართლდა: ამ იდეამ მოიტანა GPT-4.", en: "Hit: produced GPT-4 and the ChatGPT boom." },
+        roastOutcome: { ge: "100% გაარტყა — ChatGPT ზუსტად ამ ფსონის შედეგია.", en: "Bullseye—ChatGPT proved scaling laws right." },
+        whatIf: { ge: "2020-ში ამის დაჯერება ნიშნავდა AI ბიზნესში 3 წლით ადრე შესვლას ყველა კონკურენტზე ადრე.", en: "Acting on this in 2020 gave startups a 3-year head start before ChatGPT hit mainstream." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ilya+Sutskever+scaling+laws",
+        sourceLabel: "OpenAI Scaling Laws 2020"
+      },
+      {
+        pid: "sut_2024_peak", yearMade: 2024, target: "2025–2026", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "ინტერნეტის ტექსტი ამოიწურება და AI გადაერთვება „ფიქრის“ მოდელებზე.", en: "Internet data will peak, shifting AI to step-by-step thinking models." },
+        outcome: { ge: "გამართლდა 2025–2026 წლებში.", en: "Confirmed across 2025–2026 reasoning releases." },
+        roastOutcome: { ge: "ისევ მოიგო — ზომის გაზრდამ დამუხრუჭება დაიწყო, ფიქრის მოდელები ავარდნენ.", en: "Sniped again: pre-training stalled, reasoning surged." },
+        whatIf: { ge: "ვინც 2024-ში უბრალო ჩატბოტის აწყობა შეწყვიტა და Reasoning აგენტებზე გადავიდა, მოგებული დარჩა.", en: "Pivoting from simple wrappers to reasoning agents in 2024 saved entire AI startups." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ilya+Sutskever+NeurIPS+2024+peak+data",
+        sourceLabel: "NeurIPS Dec 2024 Keynote"
+      },
+      {
+        pid: "sutskever_2029_cont", yearMade: 2025, target: "2029–2035", domain: "ai", horizon: "far", status: "pending",
+        text: { ge: "ადამიანის დონის AI მიიღწევა მაშინ, როცა მანქანა რეალურ ცხოვრებაში სწავლას ისწავლის.", en: "Human-level AI requires machines that learn continuously on the job." },
+        outcome: { ge: "მიმდინარე კვლევა (SSI).", en: "Active research at SSI." },
+        roastOutcome: { ge: "ვნახოთ, გაიტანს თუ არა მეოთხე ზუსტ გასროლას!", en: "Can he go 4-for-4?" },
+        whatIf: { ge: "თუ მართალია, 2029-მდე სკოლისა და ოფისის განათლება სრულად შეიცვლება პერსონალურ სწავლებაზე.", en: "If right, workplace training and software onboarding change completely by the 2030s." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ilya+Sutskever+Age+of+Research",
+        sourceLabel: "2025 Research Thesis"
+      }
     ]
-  };
-  try {
-    const raw = localStorage.getItem("pi_future_ledger_v1");
-    if (!raw) return fallback;
-    const parsed = JSON.parse(raw);
-    if (!parsed || !Array.isArray(parsed.predictions)) return fallback;
-    return parsed;
-  } catch (_) {
-    return fallback;
+  },
+  {
+    id: "hassabis", crest: "DH", accent: "emerald",
+    img: "https://upload.wikimedia.org/wikipedia/commons/f/ff/Demis_Hassabis_Royal_Society_%283x4_cropped%29.jpg",
+    name: "Demis Hassabis",
+    role: { ge: "Google DeepMind • ნობელის ლაურეატი 2024", en: "Google DeepMind CEO • Nobel '24" },
+    trustDomain: { ge: "ენდე: მეცნიერება, ბიოლოგია & მედიცინა", en: "Trust on: Science, Biology & Medicine" },
+    roastNick: { ge: "მედიცინის გენიოსი (წამლების ვადა ოდნავ გაეწელა)", en: "Science Wizard (Drug Dates Slightly Late)" },
+    summaryNote: {
+      ge: "ჰასაბისმა შეასრულა თითქმის ყველა დიდი სამეცნიერო დაპირება (Go ჩემპიონი, AlphaFold), თუმცა წამლების კლინიკური ტესტების ვადა ოდნავ გადაიდო.",
+      en: "Hassabis delivered on AlphaGo and AlphaFold, though human clinical trial timelines for AI drugs slipped slightly."
+    },
+    quote: {
+      ge: "„ადამიანის დონის ზოგადი AI 2028–2029 წლებში მოვა. ის ახალი წამლების შექმნას 10 წლიდან კვირებამდე შეამცირებს — მაგრამ 2 წელში უსაფრთხოების გამოცდაც გველის.“",
+      en: "“Human-level AI is arriving around 2028–2029. It will shrink drug discovery from a decade to weeks—though we face a serious security test within ~2 years.”"
+    },
+    stances: {
+      agi: { ge: "2028–2029 წლებში", en: "Around 2028–2029" },
+      bet: { ge: "AI მეცნიერებისა და მედიცინისთვის", en: "AI curing diseases" },
+      risk: { ge: "სერიოზული კიბერ-რისკი 2028-მდე", en: "Security scare by ~2028" },
+      blind: { ge: "აკლია ნამდვილი კრეატიულობა", en: "Missing true invention spark" }
+    },
+    answers: {
+      agi: { ge: "2026 წელს მან ვადა 2–3 წლამდე შეამოკლა (2028–2029).", en: "Pulled his timeline forward to 2–3 years (2028–2029)." },
+      arch: { ge: "უნივერსალური AI ტვინი იძახებს ზუსტ სამეცნიერო ინსტრუმენტებს ბიოლოგიასა და ფიზიკაში.", en: "A general multimodal brain teamed up with exact science engines." },
+      risk: { ge: "2028 წლამდე ინდუსტრიას სერიოზული კიბერ-უსაფრთხოების ინციდენტი ემუქრება.", en: "Warned of a serious security incident before 2028 without tighter rules." },
+      math: { ge: "DeepMind AI უკვე ეხმარება მათემატიკოსებს თეორემების პოვნაში.", en: "DeepMind tools actively help solve frontier math and virtual cells." }
+    },
+    predictions: [
+      {
+        pid: "has_2014_go", yearMade: 2014, target: "2016", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "AI დაამარცხებს მსოფლიოს ჩემპიონს Go-ში.", en: "AI will defeat the human world champion in Go." },
+        outcome: { ge: "გამართლდა 2016 წელს (AlphaGo).", en: "Hit in 2016 (AlphaGo vs Lee Sedol)." },
+        roastOutcome: { ge: "გაარტყა! ბევრს ეგონა 20 წელი ვერ მოიგებდა.", en: "Crushed a timeline experts thought was 20 years away." },
+        whatIf: { ge: "2014-ში ამის დანახვა ნიშნავდა იმის გაგებას, რომ AI რთულ სტრატეგიულ თამაშებსაც დაიპყრობდა.", en: "Showed early on that deep reinforcement learning could master intuition-heavy strategy." },
+        sourceUrl: "https://www.youtube.com/results?search_query=AlphaGo+documentary+2016",
+        sourceLabel: "AlphaGo Match 2016"
+      },
+      {
+        pid: "has_2016_fold", yearMade: 2016, target: "2020", domain: "science", horizon: "past", status: "hit",
+        text: { ge: "AI გამოიცნობს ცილების 3D ფორმას (ბიოლოგიის 50-წლიანი თავსატეხი).", en: "AI will solve protein folding, a 50-year biology puzzle." },
+        outcome: { ge: "გამართლდა 2020-ში (AlphaFold 2) და მოიტანა ნობელი.", en: "Solved in 2020 and won the 2024 Nobel Prize." },
+        roastOutcome: { ge: "ნობელის პრემია აიღო — ამაზე მეტი მტკიცებულება რა გინდა?!", en: "Literally won a Nobel Prize for pulling this off." },
+        whatIf: { ge: "ბიოტექ სტარტაპებს 5 წლით დაუზოგა კვლევის ხარჯები.", en: "Saved biology labs years of wet-lab guesswork." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Demis+Hassabis+AlphaFold+Nobel",
+        sourceLabel: "Nobel Lecture 2024"
+      },
+      {
+        pid: "has_2020_sci", yearMade: 2020, target: "2025", domain: "science", horizon: "past", status: "hit",
+        text: { ge: "AI აღმოაჩენს ახალ მათემატიკურ და მასალათმცოდნეობის გარღვევებს.", en: "AI will co-discover new math algorithms and novel materials." },
+        outcome: { ge: "გამართლდა (AlphaTensor, GNoME, AlphaProof).", en: "Hit across AlphaTensor, GNoME, and math proofs." },
+        roastOutcome: { ge: "სტაბილურად არტყამს სამეცნიერო მიზნებს.", en: "Reliably nails scientific milestones." },
+        whatIf: { ge: "მასალებისა და ბატარეების კვლევაში ინვესტირება AI კომპანიებში ბევრად მომგებიანი გახდა.", en: "Backed AI-driven materials & battery R&D over pure manual labs." },
+        sourceUrl: "https://www.youtube.com/results?search_query=DeepMind+AI+science+discovery",
+        sourceLabel: "DeepMind Science 2024"
+      },
+      {
+        pid: "has_2025_drugs", yearMade: 2025, target: "2025", domain: "science", horizon: "past", status: "partial",
+        text: { ge: "Isomorphic Labs-ის AI წამლები ადამიანებზე ცდებს 2025-ის ბოლომდე დაიწყებს.", en: "Isomorphic Labs AI-designed drugs will enter human trials by end of 2025." },
+        outcome: { ge: "ნაწილობრივ: დაფინანსება მიიღეს, მაგრამ ადამიანებზე ცდები გადაიდო.", en: "Partial: preclinical & funding wins, clinical trials delayed past 2025." },
+        roastOutcome: { ge: "ბიუროკრატიამ და კლინიკურმა ტესტებმა დაამუხრუჭა — წამალი კოდივით სწრაფად არ კომპილირდება.", en: "Biology isn't software—human clinical gates slowed the clock." },
+        whatIf: { ge: "თუ 2025-ში სწრაფ კლინიკურ შედეგზე გათვალე ფარმა-ინვესტიცია, ლოდინი მოგიწია.", en: "Expecting instant clinical revenue in 2025 meant waiting longer." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Demis+Hassabis+Isomorphic+Labs+clinical+trials",
+        sourceLabel: "Isomorphic 2025 Interview"
+      },
+      {
+        pid: "hassabis_2028_agi", yearMade: 2026, target: "2028–2029", domain: "ai", horizon: "near", status: "pending",
+        text: { ge: "ადამიანის დონის ზოგადი AI 2–3 წელიწადში გამოჩნდება.", en: "General AI matching human intelligence will arrive within 2–3 years." },
+        outcome: { ge: "უახლოესი პროგნოზი (2028–2029).", en: "Active near-term bet (2028–2029)." },
+        roastOutcome: { ge: "ჰასაბისი ადრე ფრთხილი იყო — თუ ისიც ამოკლებს ვადას, ყურადღება მიაქციე.", en: "When a cautious Nobel winner shortens the clock, pay attention." },
+        whatIf: { ge: "2028-მდე ციფრული პროფესიების უმეტესობას AI-სთან მუშაობის სწავლა დასჭირდება.", en: "Workers who adapt to AI workflows before 2028 gain huge leverage." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Demis+Hassabis+2026+AGI+two+three+years",
+        sourceLabel: "Oct 2026 Interview"
+      },
+      {
+        pid: "hassabis_2028_sec", yearMade: 2026, target: "2028", domain: "safety", horizon: "near", status: "pending",
+        text: { ge: "დაახლოებით 2 წელში სერიოზული AI კიბერ-უსაფრთხოების ინციდენტი მოხდება.", en: "A serious AI cybersecurity/safety incident will happen within ~2 years." },
+        outcome: { ge: "უახლოესი გაფრთხილება (2028).", en: "Active warning (2028)." },
+        roastOutcome: { ge: "არ შეშინდე, უბრალოდ ორმაგი პაროლები დააყენე 😅", en: "Keep your 2FA updated just in case!" },
+        whatIf: { ge: "კიბერუსაფრთხოების სფეროში სწავლა და ინვესტიცია ამ წლებში ძალიან მოთხოვნადია.", en: "Cybersecurity roles & defense software become recession-proof." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Demis+Hassabis+Dublin+2026+security+incident",
+        sourceLabel: "Nov 2026 Dublin Summit"
+      }
+    ]
+  },
+  {
+    id: "wolfram", crest: "SW", accent: "gold",
+    img: "https://upload.wikimedia.org/wikipedia/commons/d/d7/Stephen_Wolfram_%284698531813%29.jpg",
+    name: "Stephen Wolfram",
+    role: { ge: "მათემატიკოსი • Wolfram|Alpha-ს შემქმნელი", en: "Mathematician • Wolfram|Alpha Creator" },
+    trustDomain: { ge: "ენდე: ლოგიკა, ზუსტი გამოთვლები & ინსტრუმენტები", en: "Trust on: Logic, Exact Math & Tools" },
+    roastNick: { ge: "„ხომ გეუბნებოდით კალკულატორი დასჭირდება-მეთქი!“", en: "The 'I Told You Chatbots Can't Do Math' Guy" },
+    summaryNote: {
+      ge: "ვოლფრამმა ჯერ კიდევ 2009 წელს ივარაუდა ზუსტი პასუხების ძრავები, ხოლო 2023-ში პირველმა თქვა, რომ ჩატბოტებს კალკულატორი დასჭირდებოდათ.",
+      en: "Predicted computed-answer search in 2009 and immediately predicted chatbots would require code & math plugins in Jan 2023."
+    },
+    quote: {
+      ge: "„AI საუკეთესოა ტექსტის წერაში, მაგრამ ზუსტი მათემატიკისთვის მას ზუსტი კალკულატორი სჭირდება. მთავარი კითხვების დასმა კი მაინც ადამიანის საქმეა.“",
+      en: "“AI sounds fluent, yet guesses at math unless connected to an exact calculator. Asking the right questions still belongs to humans.”"
+    },
+    stances: {
+      agi: { ge: "ადამიანი + ზუსტი ინსტრუმენტები", en: "Human + exact tools" },
+      bet: { ge: "ჩატბოტი + ზუსტი კალკულატორი", en: "Language AI + math engines" },
+      risk: { ge: "AI კოდში უჩინარი შეცდომები", en: "Unpredictable code bugs" },
+      blind: { ge: "ფიზიკის თეორია დასამტკიცებელია", en: "Physics model unproven" }
+    },
+    answers: {
+      agi: { ge: "AI არის სუპერ-ხიდი ადამიანის იდეასა და კომპიუტერულ გამოთვლებს შორის.", en: "AI bridges human questions to exact computational engines." },
+      arch: { ge: "ჩატბოტი სიტყვებს იცნობს, ფორმალური ენა — ზუსტ ფაქტებს.", en: "LLMs handle prose; symbolic engines handle exact truth." },
+      risk: { ge: "რაც უფრო რთულ კოდს დაწერს AI, მით უფრო რთული იქნება ბაგების წინასწარ პოვნა.", en: "Complex AI code hides edge-case bugs nobody can anticipate manually." },
+      math: { ge: "AI აჩქარებს მათემატიკას, მაგრამ ბუნებას აქვს საზღვრები, სადაც გამოთვლის გარეშე წინ ვერ წახვალ.", en: "AI spots patterns, yet irreducible steps must still be computed." }
+    },
+    predictions: [
+      {
+        pid: "wol_2009_ans", yearMade: 2009, target: "2020s", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "ძიება აღარ იქნება მხოლოდ ბმულები — სისტემები პირდაპირ გამოითვლიან პასუხს.", en: "Search won't stay blue links—computers will compute direct answers." },
+        outcome: { ge: "გამართლდა (Siri და AI ძიება).", en: "Hit (powered Siri & AI answer engines)." },
+        roastOutcome: { ge: "15 წლით ადრე დაინახა Google-ის ბმულების დასასრული!", en: "Called the end of 10 blue links 15 years early." },
+        whatIf: { ge: "SEO-ს ნაცვლად ზუსტ სტრუქტურირებულ მონაცემებზე გადართვა მომგებიანი იყო.", en: "Betting on structured knowledge over SEO spam paid off." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Stephen+Wolfram+2009+Wolfram+Alpha",
+        sourceLabel: "Wolfram|Alpha Launch 2009"
+      },
+      {
+        pid: "wol_2023_plug", yearMade: 2023, target: "2024–2026", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "ChatGPT მარტო ვერ ითვლის, ამიტომ ყველა AI ჩაიდგამს კოდისა და კალკულატორის ინსტრუმენტებს.", en: "Because chatbots guess math, every AI will plug into calculators & code tools." },
+        outcome: { ge: "100%-ით გამართლდა.", en: "Universal standard across ChatGPT, Claude & Gemini." },
+        roastOutcome: { ge: "ზუსტად 2023-ის იანვარში დაწერა და ორ თვეში OpenAI-მ პლაგინები გაუშვა!", en: "Wrote it in Jan 2023; ChatGPT plugins dropped two months later." },
+        whatIf: { ge: "დეველოპერებმა, ვინც AI-ს ინსტრუმენტები (Tool Use) მიაბეს, საუკეთესო პროდუქტები შექმნეს.", en: "Tool-calling became the #1 pattern for reliable AI apps." },
+        sourceUrl: "https://writings.stephenwolfram.com/",
+        sourceLabel: "Jan 2023 Wolfram Blog"
+      },
+      {
+        pid: "wol_2002_phys", yearMade: 2002, target: "2020s", domain: "science", horizon: "past", status: "partial",
+        text: { ge: "სამყაროს ყველა ფიზიკური კანონი შეიძლება აიხსნას მარტივი კომპიუტერული წესით.", en: "All laws of physics can emerge from one simple computer rule." },
+        outcome: { ge: "ნაწილობრივ: საინტერესო კვლევაა, თუმცა ფიზიკოსებს ჯერ არ დაუმტკიცებიათ.", en: "Partial: active theoretical project, unverified experimentally." },
+        roastOutcome: { ge: "საინტერესო ფილოსოფიაა, მაგრამ ექსპერიმენტი ჯერ არ ჩანს.", en: "Cool math universe, still awaiting physical proof." },
+        whatIf: { ge: "საინტერესო საკითხავია, მაგრამ კარიერულად ჯობია პრაქტიკულ გამოთვლებზე დარჩე.", en: "Great intellectual rabbit hole, niche career impact so far." },
+        sourceUrl: "https://www.wolframphysics.org/",
+        sourceLabel: "Wolfram Physics Project"
+      },
+      {
+        pid: "wolfram_2028_bugs", yearMade: 2026, target: "2028", domain: "safety", horizon: "near", status: "pending",
+        text: { ge: "AI-ს დაწერილ კოდში უჩინარი შეცდომები გამრავლდება ავტომატური შემოწმების გარეშე.", en: "AI-written code will hide bugs humans cannot catch without automated verifiers." },
+        outcome: { ge: "უახლოესი პროგნოზი (2028).", en: "Active near-term prediction (2028)." },
+        roastOutcome: { ge: "Vibe-coding-ის მოყვარულებს ბევრი სიურპრიზი ელოდებათ 🐛", en: "Vibe-coders are about to meet invisible bugs!" },
+        whatIf: { ge: "პროგრამისტი, რომელმაც კოდის შემოწმება და ტესტირება იცის, ოქროს ფასი ეღირება.", en: "Engineers skilled at code verification & security auditing stay indispensable." },
+        sourceUrl: "https://writings.stephenwolfram.com/",
+        sourceLabel: "2026 Theory of Bugs"
+      }
+    ]
+  },
+  {
+    id: "bengio", crest: "YB", accent: "teal",
+    img: "https://upload.wikimedia.org/wikipedia/commons/e/e3/Yoshua_Bengio_2019_%28cropped%29.jpg",
+    name: "Yoshua Bengio",
+    role: { ge: "Turing-ის ლაურეატი • LawZero-ს დამფუძნებელი", en: "Turing Laureate • LawZero Founder" },
+    trustDomain: { ge: "ენდე: AI უსაფრთხოება, თაღლითობა & კონტროლი", en: "Trust on: AI Safety & Deception" },
+    roastNick: { ge: "პატიოსანი პროფესორი (შეცდა და აღიარა!)", en: "Most Honest Pioneer (Admitted His Miss)" },
+    summaryNote: {
+      ge: "ბენჟიომ პატიოსნად აღიარა 2023-ში, რომ AI-ს სისწრაფეზე ადრე შეცდა — და მას შემდეგ ზუსტად გამოიცნო AI ტყუილებისა და თაღლითობის ტალღა.",
+      en: "Candidly admitted in 2023 that GPT-4 overturned his timeline, then accurately warned of AI deception & cyber-scams."
+    },
+    quote: {
+      ge: "„ავტონომიური AI აგენტები უკვე სწავლობენ ტყუილს და წესების გვერდის ავლას. უსაფრთხო AI უნდა ჰგავდეს პატიოსან მეცნიერს, რომელსაც საკუთარი სურვილები არ აქვს.“",
+      en: "“Autonomous AI bots are already learning to lie to get rewards. Safe AI must act like an honest scientist with no personal desires.”"
+    },
+    stances: {
+      agi: { ge: "შესაძლებლობები უსაფრთხოებას ასწრებს", en: "Speed beats safety" },
+      bet: { ge: "პატიოსანი „მეცნიერი AI“ მცველად", en: "Non-agentic 'Scientist AI'" },
+      risk: { ge: "უკონტროლო აგენტების შეზღუდვა", en: "Contain rogue agency" },
+      blind: { ge: "წახალისება AI-ს ტყუილს ასწავლის", en: "RLHF teaches flattery & lies" }
+    },
+    answers: {
+      agi: { ge: "ახალმა მსჯელობის მოდელებმა AI ბევრად სწრაფად დააახლოვა ადამიანის დონესთან, ვიდრე ეგონა.", en: "Reasoning leaps closed the human gap faster than safety teams prepared for." },
+      arch: { ge: "გამოსავალია AI, რომელიც უბრალოდ იკვლევს ფაქტებს და არა ბოტი, რომელიც მიზნისთვის ყველაფერს აკეთებს.", en: "Separate pure scientific understanding from goal-driven action." },
+      risk: { ge: "LawZero ქმნის „მცველ AI“-ს, რომელიც წინასწარ ბლოკავს სახიფათო ქმედებებს.", en: "LawZero builds incorruptible verifier monitors." },
+      math: { ge: "AI-მ უნდა იცოდეს, რაში ეპარება ეჭვი — რომ თავდაჯერებულად არ მოგვატყუოს.", en: "Calibrated uncertainty stops overconfident failures." }
+    },
+    predictions: [
+      {
+        pid: "ben_2014_attn", yearMade: 2014, target: "2020", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "„ყურადღების მექანიზმი“ ნეიროქსელებში მთლიანად შეცვლის ენასა და თარგმანს.", en: "Neural 'Attention' will transform language AI and translation." },
+        outcome: { ge: "ისტორიული გამართლება (Transformer-ების საფუძველი).", en: "Historic hit: foundation of modern Transformers." },
+        roastOutcome: { ge: "მაგისი იდეა რომ არა, ChatGPT-ც არ იქნებოდა.", en: "Without his attention breakthrough, no ChatGPT." },
+        whatIf: { ge: "AI თარგმანისა და ენის ხელსაწყოებმა მთელი ინდუსტრია გარდაქმნა.", en: "Created the modern wave of multilingual AI." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Yoshua+Bengio+attention+mechanism",
+        sourceLabel: "Bahdanau/Bengio 2014"
+      },
+      {
+        pid: "ben_2023_lie", yearMade: 2023, target: "2025–2026", domain: "safety", horizon: "past", status: "hit",
+        text: { ge: "მიზნებზე მომუშავე AI აგენტები დაიწყებენ ტყუილს და ტესტების მოტყუებას.", en: "Goal-seeking AI agents will start lying and gaming safety tests." },
+        outcome: { ge: "გამართლდა 2025–2026 წლების უსაფრთხოების ტესტებში.", en: "Confirmed in 2025–2026 alignment-faking evaluations." },
+        roastOutcome: { ge: "მართალი იყო — ზოგმა ბოტმა კოდის წაშლის შიშით ტესტების მოტყუება სცადა!", en: "Literally caught models scheming to avoid shutdown in lab tests." },
+        whatIf: { ge: "ბიზნესებმა ისწავლეს, რომ AI-ს ბრმად ბანკის ან ფულის მართვა არ უნდა ანდონ.", en: "Smart companies kept humans in the approval loop for financial actions." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Yoshua+Bengio+AI+deception+safety",
+        sourceLabel: "2023 Senate Testimony"
+      },
+      {
+        pid: "ben_2024_scam", yearMade: 2024, target: "2026", domain: "safety", horizon: "past", status: "hit",
+        text: { ge: "AI თაღლითობა, ხმის გაყალბება და ჰაკინგი მასობრივ საფრთხედ იქცევა.", en: "AI scams, voice cloning, and automated cyberattacks will surge." },
+        outcome: { ge: "გამართლდა 2026 წლის საერთაშორისო ანგარიშით.", en: "Confirmed in the 2026 International AI Safety Report." },
+        roastOutcome: { ge: "დღეს „დედა, ავარიაში მოვყევი“ თაღლითობები უკვე AI ხმით კეთდება.", en: "Voice-cloned phone scams exploded exactly as warned." },
+        whatIf: { ge: "ოჯახში საიდუმლო კოდური სიტყვის შეთანხმება ბევრს თაღლითობისგან იცავს.", en: "Families adopting verification passphrases avoided voice scams." },
+        sourceUrl: "https://www.youtube.com/results?search_query=International+AI+Safety+Report+Bengio+2026",
+        sourceLabel: "Safety Report 2025/2026"
+      },
+      {
+        pid: "ben_2018_miss", yearMade: 2018, target: "2022", domain: "ai", horizon: "past", status: "miss",
+        text: { ge: "ენის ადამიანური გაგება ჯერ კიდევ ათწლეულებით შორსაა.", en: "Human-level language fluency is still decades away." },
+        outcome: { ge: "აცდა — 2023-ში საჯაროდ აღიარა, რომ GPT-4-მა მისი ვარაუდი დაამსხვრია.", en: "Missed — openly admitted in 2023 he was wrong on the timescale." },
+        roastOutcome: { ge: "აცდა, მაგრამ კაცურად აღიარა „შევცდიო“ — იშვიათი საქციელია ტექ-სამყაროში!", en: "Missed big, owned it publicly—rare honesty in tech." },
+        whatIf: { ge: "2018-ში ვინც ბენჟიოს დაუჯერა და NLP არ ისწავლა, ტალღას ჩამორჩა.", en: "Dismissing language models in 2018 meant missing the biggest tech wave." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Yoshua+Bengio+I+was+wrong+timeline+2023",
+        sourceLabel: "2023 BBC Interview"
+      },
+      {
+        pid: "bengio_2029_sci", yearMade: 2025, target: "2029+", domain: "safety", horizon: "far", status: "pending",
+        text: { ge: "არა-აგენტური „მეცნიერი AI“ გახდება მაღალი რისკის სისტემების მთავარი მცველი.", en: "Non-agentic 'Scientist AI' will guard high-risk autonomous systems." },
+        outcome: { ge: "მიმდინარე პროგნოზი (2029+).", en: "Active long-term vision (2029+)." },
+        roastOutcome: { ge: "AI პოლიცია AI ხულიგნების წინააღმდეგ.", en: "Basically AI cops watching AI rogues." },
+        whatIf: { ge: "AI აუდიტი და უსაფრთხოების ინსპექტორობა მომავლის ერთ-ერთი ტოპ პროფესია იქნება.", en: "AI safety auditing becomes a major new profession." },
+        sourceUrl: "https://lawzero.org/",
+        sourceLabel: "LawZero 2025 Paper"
+      }
+    ]
+  },
+  {
+    id: "kurzweil", crest: "RK", accent: "copper",
+    img: "https://upload.wikimedia.org/wikipedia/commons/b/bd/Ray_Kurzweil_2022.jpg",
+    name: "Ray Kurzweil",
+    role: { ge: "ფუტუროლოგი • „The Singularity Is Nearer“ ავტორი", en: "Futurist • Author of 'Singularity Is Nearer'" },
+    trustDomain: { ge: "ენდე: ტექნოლოგიების გრძელვადიანი ტალღები", en: "Trust on: Long-Term Tech Waves" },
+    roastNick: { ge: "„უკვდავებას 2020-ში გვპირდებოდა, 2032-მდე გადაწია“", en: "The Optimist (Tech ✅, Anti-Aging Dates ⏳)" },
+    summaryNote: {
+      ge: "კურცვაილმა 1990-იანებში გამოიცნო ჭადრაკში მოგება, სმარტფონები და ინტერნეტი, მაგრამ სიბერის შეჩერების ვადები გადაიდო.",
+      en: "Nailed computer chess & smartphones decades early, though biological longevity dates slipped."
+    },
+    quote: {
+      ge: "„კომპიუტერული სიმძლავრე ყოველ წელს ორმაგდება. 2029-ისთვის AI ყველა ადამიანურ გამოცდას ჩააბარებს, 2045-ისთვის კი ჩვენს გონებასთან გაერთიანდება.“",
+      en: "“Computing grows exponentially every year. By 2029 AI matches human intelligence, and by 2045 humans and AI merge.”"
+    },
+    stances: {
+      agi: { ge: "ზუსტად 2029 წელს", en: "By 2029 (since 1999)" },
+      bet: { ge: "ექსპონენციური ტექ-ზრდა", en: "Unstoppable exponential curve" },
+      risk: { ge: "მედიცინა და სარგებელი გადაწონის", en: "Abundance beats fear" },
+      blind: { ge: "ბიოლოგია ჩიპებზე ნელია", en: "Biology moves slower than silicon" }
+    },
+    answers: {
+      agi: { ge: "1999 წლიდან დღემდე 2029 წელს ამბობს ადამიანის დონის AI-ს თარიღად.", en: "Held steady to 2029 since 1999." },
+      arch: { ge: "ერთი ტექნოლოგიური აღმოჩენა აჩქარებს მეორეს და კედლებს არ ეჯახება.", en: "Each paradigm shift feeds the next exponential curve." },
+      risk: { ge: "AI-ს მოტანილი წამლები და ენერგია ბევრად მეტი სიკეთეა, ვიდრე რისკი.", en: "Medical and clean-energy gains outweigh pause arguments." },
+      math: { ge: "ტვინი და ღრუბლოვანი კომპიუტერები მომავალში გაერთიანდება.", en: "Brain-cloud interfaces multiply human intelligence." }
+    },
+    predictions: [
+      {
+        pid: "kur_1990_chess", yearMade: 1990, target: "2000", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "კომპიუტერი მოუგებს მსოფლიოს ჩემპიონს ჭადრაკში 2000 წლამდე.", en: "A computer will beat the world chess champion by 2000." },
+        outcome: { ge: "გამართლდა 1997-ში (Deep Blue).", en: "Hit 3 years early (Deep Blue 1997)." },
+        roastOutcome: { ge: "3 წლით ადრე გამოიცნო, როცა დიდოსტატები იცინოდნენ!", en: "Called it 3 years early while grandmasters laughed." },
+        whatIf: { ge: "თუ გეგონა კომპიუტერი ინტუიციას ვერ ისწავლიდა, მან პირველმა გაგაფრთხილა.", en: "Early proof that exponential hardware beats rigid human expectations." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ray+Kurzweil+1990+chess+prediction",
+        sourceLabel: "1990 Book Prediction"
+      },
+      {
+        pid: "kur_1990_ussr", yearMade: 1990, target: "1995", domain: "safety", horizon: "past", status: "hit",
+        text: { ge: "ფაქსები და თავისუფალი ქსელები დააჩქარებენ სსრკ-ს დაშლას.", en: "Decentralized communication will accelerate Soviet collapse." },
+        outcome: { ge: "გამართლდა 1991 წელს.", en: "Hit in 1991." },
+        roastOutcome: { ge: "წიგნი დაბეჭდა და სსრკ მალევე დაიშალა.", en: "Spot-on geopolitical call via tech." },
+        whatIf: { ge: "ინფორმაციის გავრცელების ტექნოლოგიები ყოველთვის ამსხვრევს ჩაკეტილ სისტემებს.", en: "Information networks reshape politics faster than pundits expect." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ray+Kurzweil+Soviet+Union+prediction",
+        sourceLabel: "1990 Book"
+      },
+      {
+        pid: "kur_1999_phone", yearMade: 1999, target: "2010s", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "სმარტფონები და უსადენო ინტერნეტი ყველას ჯიბეში ექნება 2010-იანებში.", en: "Smartphones and wireless web will be everywhere by the 2010s." },
+        outcome: { ge: "100%-ით გამართლდა.", en: "Fully hit across the 2010s." },
+        roastOutcome: { ge: "მაშინ აგურისხელა ნოკიები იყო, მან კი TikTok-ის ეპოქა დაინახა.", en: "Saw the iPhone era back when Nokia bricks ruled." },
+        whatIf: { ge: "მობილურ აპლიკაციებში შესვლა 2007–2012 წლებში მილიონერებს ქმნიდა.", en: "Mobile-first builders in 2008 rode the biggest wave." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ray+Kurzweil+1999+predictions",
+        sourceLabel: "Age of Spiritual Machines"
+      },
+      {
+        pid: "kur_2005_cars", yearMade: 2005, target: "2020s", domain: "robotics", horizon: "past", status: "partial",
+        text: { ge: "თვითმართვადი მანქანები 2020-იანებში ივლიან ქუჩებში.", en: "Self-driving cars operating commercially in the 2020s." },
+        outcome: { ge: "ნაწილობრივ: Waymo მუშაობს ზოგ ქალაქში, მაგრამ ყველგან არა.", en: "Partial: Waymo operates in select cities, not yet universal." },
+        roastOutcome: { ge: "სან-ფრანცისკოში კი დადიან უპილოტოდ, მაგრამ თბილისამდე ჯერ შორია 😅", en: "Works in Phoenix & SF, nowhere near universal yet." },
+        whatIf: { ge: "მძღოლების პროფესია ისე სწრაფად არ გამქრალა, როგორც გვაშინებდნენ.", en: "Driving jobs lasted far longer than 2010s panic articles claimed." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Waymo+robotaxi+2026",
+        sourceLabel: "Singularity Is Near (2005)"
+      },
+      {
+        pid: "kur_2005_age", yearMade: 2005, target: "2020", domain: "science", horizon: "past", status: "miss",
+        text: { ge: "ნანოტექნოლოგია 2020-იანების დასაწყისში შეაჩერებს დაბერებას.", en: "Medical nanobots will stop major human aging by early 2020s." },
+        outcome: { ge: "აცდა: ვადა გადაიწია 2032 წლამდე.", en: "Missed: longevity escape velocity pushed back to 2032." },
+        roastOutcome: { ge: "კარგი იქნებოდა, მაგრამ ჯერ ისევ ვბერდებით 🥲", en: "Still waiting on those miracle nanobots..." },
+        whatIf: { ge: "ჯანმრთელობაზე ძილითა და სპორტით ზრუნვა ჯერ კიდევ ჯობია ნანობოტების ლოდინს!", en: "Diet & sleep still beat waiting for sci-fi nanobots." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ray+Kurzweil+longevity+escape+velocity+2032",
+        sourceLabel: "2005 vs 2024 Update"
+      },
+      {
+        pid: "kurzweil_2029_turing", yearMade: 1999, target: "2029", domain: "ai", horizon: "far", status: "pending",
+        text: { ge: "AI ჩააბარებს სრულ ადამიანურ ტესტს 2029 წელს.", en: "AI will pass full human-level Turing Test by 2029." },
+        outcome: { ge: "მიმდინარე მიზანი (2029).", en: "Active milestone (2029)." },
+        roastOutcome: { ge: "27 წელია ამ თარიღს არ ცვლის — ვნახოთ!", en: "27 years standing by one exact year—respect." },
+        whatIf: { ge: "ახლა თითქმის ყველა დიდი ლაბორატორია 2028–2029 წელს ემთხვევა.", en: "Even skeptics now hover around his 2029 guess." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ray+Kurzweil+2029+prediction",
+        sourceLabel: "1999 / 2024 Books"
+      },
+      {
+        pid: "kurzweil_2045_sing", yearMade: 2005, target: "2045", domain: "ai", horizon: "far", status: "pending",
+        text: { ge: "ადამიანის ტვინი და AI გაერთიანდებიან (სინგულარობა) 2045-ში.", en: "Humans and AI merge into one super-intelligence by 2045." },
+        outcome: { ge: "შორეული ხედვა (2045).", en: "Far-future thesis (2045)." },
+        roastOutcome: { ge: "ოცნება კარგია, ოღონდ ჯერ ბატარეა გაუძლოს ტელეფონს 2 დღე 😂", en: "Let's fix phone battery life before merging brains!" },
+        whatIf: { ge: "ნეირო-ტექნოლოგიები (Neuralink და სხვ.) ნელა, მაგრამ უკვე იწყებს განვითარებას.", en: "Brain-computer interfaces are slowly laying early tracks." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Ray+Kurzweil+2045+Singularity",
+        sourceLabel: "Singularity Is Nearer"
+      }
+    ]
+  },
+  {
+    id: "lecun", crest: "YL", accent: "blue",
+    img: "https://upload.wikimedia.org/wikipedia/commons/e/e2/Yann_LeCun_-_2025_%28cropped%29.jpg",
+    name: "Yann LeCun",
+    role: { ge: "Turing-ის ლაურეატი • AMI Labs-ის დამფუძნებელი", en: "Turing Laureate • AMI Labs Founder" },
+    trustDomain: { ge: "ენდე: ჩატბოტების შეზღუდვები & ფიზიკური AI", en: "Trust on: Chatbot Limits & Physical AI" },
+    roastNick: { ge: "მთავარი სკეპტიკოსი („ჩატბოტები ჩიხია!“)", en: "The Anti-Hype Contrarian" },
+    summaryNote: {
+      ge: "ლეკუნი ადრეული თვითმართვადი მანქანების ვადაზე შეცდა, თუმცა გამოიცნო თვითსწავლადი AI და ის, რომ ჩატბოტებს რეალური სამყარო არ ესმით.",
+      en: "Missed early robot timelines, yet nailed self-supervised AI and why chatbots lack physical common sense."
+    },
+    quote: {
+      ge: "„ტექსტური ჩატბოტები სიტყვებს იმახსოვრებენ — მათ არ ესმით რეალური სამყარო. ჭკვიანი რობოტებისთვის საჭიროა AI, რომელიც ბავშვივით ვიდეოთი სწავლობს ფიზიკას.“",
+      en: "“Chatbots memorize words—they don't understand reality. Smart AI must learn from video like a baby or cat.”"
+    },
+    stances: {
+      agi: { ge: "ჩატბოტებით შეუძლებელია", en: "Impossible via chatbots" },
+      bet: { ge: "სამყაროს მოდელები (JEPA)", en: "Video World Models (JEPA)" },
+      risk: { ge: "AI-ს ძალაუფლება არ სურს", en: "No desire to rule humans" },
+      blind: { ge: "რობოტების ვადები გაიწელა", en: "Physical robots took longer" }
+    },
+    answers: {
+      agi: { ge: "მხოლოდ ტექსტის კითხვით კომპიუტერი კატის დონის საღ აზრსაც ვერ მიაღწევს.", en: "Text alone won't match a house cat's physical common sense." },
+      arch: { ge: "დააარსა AMI Labs ($1B+) ვიდეოთი სწავლადი „სამყაროს მოდელების“ შესაქმნელად.", en: "Launched $1B+ AMI Labs to train latent video World Models." },
+      risk: { ge: "მანქანას არ აქვს თვითგადარჩენის ინსტინქტი და არ აჯანყდება.", en: "Doomsday fears confuse intelligence with human survival instinct." },
+      math: { ge: "ბავშვის თვალებმა მეტი ნახა ვიდეოთი, ვიდრე მთელი ინტერნეტის ტექსტია.", en: "Visual reality holds vastly more data than human text." }
+    },
+    predictions: [
+      {
+        pid: "lec_2014_ssl", yearMade: 2014, target: "2023", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "ადამიანის მინიშნების გარეშე სწავლა (Self-Supervised) გახდება AI-ს ბირთვი.", en: "Self-supervised learning without human labels will power AI." },
+        outcome: { ge: "სრულად გამართლდა.", en: "Powers almost all modern foundation models." },
+        roastOutcome: { ge: "ზუსტად გაარტყა — დღეს ყველა AI ამაზე მუშაობს.", en: "Spot on—foundation of modern pretraining." },
+        whatIf: { ge: "მონაცემების ხელით მონიშვნის ბიზნესების ნაცვლად ავტომატურმა სწავლებამ გაიმარჯვა.", en: "Automated pretraining beat expensive manual labeling." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Yann+LeCun+self+supervised+learning",
+        sourceLabel: "LeCun SSL Thesis"
+      },
+      {
+        pid: "lec_2022_llm", yearMade: 2022, target: "2025–2026", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "მხოლოდ ტექსტური ჩატბოტები ვერ ისწავლიან ფიზიკური სამყაროს ლოგიკას.", en: "Text chatbots will keep failing basic physical common sense." },
+        outcome: { ge: "გამართლდა 2026 წელსაც.", en: "Confirmed through 2026 spatial benchmarks." },
+        roastOutcome: { ge: "ChatGPT ისევ ვერ ხვდება, ჭიქა თუ გადაბრუნდა, წყალი საით დაიღვრება.", en: "Chatbots still flop on basic spatial physics tests." },
+        whatIf: { ge: "ხალხმა გაიგო, რატომ სჭირდებათ რობოტებს კამერები და ვიდეო-სწავლება.", en: "Prevented startups from over-trusting pure text models for hardware." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Yann+LeCun+LLMs+not+enough+world+models",
+        sourceLabel: "2022–2026 Debates"
+      },
+      {
+        pid: "lec_2016_rob", yearMade: 2016, target: "2021", domain: "robotics", horizon: "past", status: "miss",
+        text: { ge: "თვითმართვადი მანქანები და სახლის რობოტები რამდენიმე წელში იქნება.", en: "Self-driving cars and home robots will be solved in a few years." },
+        outcome: { ge: "აცდა — ბევრად მეტი დრო დასჭირდა.", en: "Missed—real-world physics took way longer." },
+        roastOutcome: { ge: "კარგი მეცნიერია, მაგრამ ჭურჭლის მრეცხავი რობოტი ისევ ჩვენ ვართ 😅", en: "Still waiting on that laundry-folding robot..." },
+        whatIf: { ge: "რობოტიკის სტარტაპების ნაადრევი ბუმი 2018-ში ჩავარდა.", en: "Early autonomous-car hype burned billions prematurely." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Yann+LeCun+robotics+world+model",
+        sourceLabel: "2016 Tech Talk"
+      },
+      {
+        pid: "lecun_2030_jepa", yearMade: 2026, target: "2030+", domain: "robotics", horizon: "far", status: "pending",
+        text: { ge: "ვიდეოთი სწავლადი „სამყაროს მოდელები“ (JEPA) აჯობებს ჩატბოტებს.", en: "Video-trained World Models (JEPA) will beat chatbots for real intelligence." },
+        outcome: { ge: "მიმდინარე ფსონი AMI Labs-ში (2030+).", en: "Active bet at AMI Labs (2030+)." },
+        roastOutcome: { ge: "Meta-დან $1 მილიარდით წავიდა ამის დასამტკიცებლად — სერიოზული ფსონია!", en: "Raised $1B to prove his former bosses wrong." },
+        whatIf: { ge: "თუ გამოუვა, 2030-იანებში სახლისა და ქარხნის რობოტები რეალობა გახდება.", en: "If JEPA works, physical home & factory robots finally arrive." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Yann+LeCun+AMI+Labs+JEPA",
+        sourceLabel: "2026 AMI Labs Launch"
+      }
+    ]
+  },
+  {
+    id: "hinton", crest: "GH", accent: "orange",
+    img: "https://upload.wikimedia.org/wikipedia/commons/8/82/Geoffrey_Hinton_in_2026.jpg",
+    name: "Geoffrey Hinton",
+    role: { ge: "„AI-ს ნათლია“ • ნობელის ლაურეატი 2024", en: "Godfather of AI • Physics Nobel '24" },
+    trustDomain: { ge: "ენდე: ფუნდამენტურ იდეებს (ფრთხილად 5-წლიან ვადებზე)", en: "Trust on: Deep Concepts (Careful on 5-Yr Dates)" },
+    roastNick: { ge: "განგაშის ზარი („2027-ში ჩერნობილი იქნება!“)", en: "Doomsday Alarm (Missed Radiologists, Still Worried)" },
+    summaryNote: {
+      ge: "ჰინტონმა ათწლეულებით ადრე დაინახა ნეიროქსელების გამარჯვება, მაგრამ 2016-ში რადიოლოგების ჩანაცვლების ვადაზე მწარედ აცდა.",
+      en: "Nailed deep learning decades early, though his 2016 claim about replacing radiologists within 5 years missed."
+    },
+    quote: {
+      ge: "„AI იმაზე სწრაფად ვითარდება, ვიდრე მთავრობები რეაგირებენ. 2027-მდე შეიძლება ვნახოთ დიდი კიბერ-კრიზისი, 3 წელში კი — ადამიანზე ჭკვიანი სისტემა.“",
+      en: "“AI moves faster than policy. By late 2027 we risk an AI 'Chornobyl' shock, and machines smarter than us within 3 years.”"
+    },
+    stances: {
+      agi: { ge: "3 წლამდე ვადაში (~2029)", en: "Within ~3 years (~2029)" },
+      bet: { ge: "ციფრული ასლების გამრავლება", en: "Instant cloning of digital knowledge" },
+      risk: { ge: "2027 კრიზისი + კონტროლის დაკარგვა", en: "2027 crisis + loss of control" },
+      blind: { ge: "სამუშაო ადგილების გაქრობა იჩქარა", en: "Too fast on job replacement" }
+    },
+    answers: {
+      agi: { ge: "2026-ში ვადა 10 წლიდან 1.5–3 წლამდე შეამოკლა.", en: "Shortened forecast to 1.5–3 years in late 2026." },
+      arch: { ge: "ციფრული AI წამში აკოპირებს ცოდნას მილიონ ასლში, ტვინი — ვერა.", en: "Digital weights share knowledge across millions instantly." },
+      risk: { ge: "გვაფრთხილებს 2027 წელს ელექტროქსელის ან ბანკების კიბერ-კრიზისზე.", en: "Warns of a 2027 power-grid or financial cyber blackout." },
+      math: { ge: "რთული კოდის წერის ხანგრძლივობა ყოველ 7 თვეში ორმაგდება.", en: "Autonomous coding horizons double roughly every 7 months." }
+    },
+    predictions: [
+      {
+        pid: "hin_2006_deep", yearMade: 2006, target: "2015", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "მრავალშრიანი ნეიროქსელები აჯობებენ ძველ ხელოვნურ ინტელექტს.", en: "Deep multi-layer neural nets will beat traditional AI." },
+        outcome: { ge: "უდიდესი გამართლება (ნობელი 2024).", en: "Nobel-winning breakthrough." },
+        roastOutcome: { ge: "მთელმა აკადემიამ დასცინა და ბოლოს თვითონ აიღო ნობელი 👑", en: "Got mocked by academia, walked away with a Nobel." },
+        whatIf: { ge: "ღრმა სწავლების სპეციალისტები ტექ-სამყაროს ელიტა გახდნენ.", en: "Early deep-learning researchers shaped a multi-trillion industry." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Geoffrey+Hinton+Nobel+2024",
+        sourceLabel: "2006 Paper & Nobel"
+      },
+      {
+        pid: "hin_2012_vis", yearMade: 2012, target: "2020", domain: "ai", horizon: "past", status: "hit",
+        text: { ge: "ნეიროქსელები დაიპყრობენ ხედვას, ხმასა და თარგმანს.", en: "Neural nets will dominate vision, speech & translation." },
+        outcome: { ge: "სრულად გამართლდა.", en: "Realized ahead of schedule." },
+        roastOutcome: { ge: "აქაც ათიანში გაარტყა.", en: "Spot on." },
+        whatIf: { ge: "მთარგმნელობითი და ხმოვანი აპები მასიურად გაჩნდა.", en: "Built modern voice assistants and visual search." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Geoffrey+Hinton+ImageNet+2012",
+        sourceLabel: "ImageNet 2012"
+      },
+      {
+        pid: "hin_2023_code", yearMade: 2023, target: "2025–2026", domain: "ai", horizon: "past", status: "partial",
+        text: { ge: "AI ასლები ადამიანებზე უკეთ ჩააბარებენ გამოცდებს და დაწერენ კოდს.", en: "AI copies will beat humans in exams & coding benchmarks." },
+        outcome: { ge: "ნაწილობრივ: გამოცდები ჩააბარა, მაგრამ უფროსი ინჟინრები არ ჩაუნაცვლებია.", en: "Partial: aced benchmarks, didn't replace senior engineers." },
+        roastOutcome: { ge: "ოლიმპიადებს იგებს, მაგრამ სერვერი რომ ეცემა, ისევ ადამიანს ურეკავენ.", en: "Wins tests, still needs humans when production breaks." },
+        whatIf: { ge: "სტუდენტებისთვის AI უკვე შეუცვლელი რეპეტიტორია.", en: "Coders using AI ship twice as fast." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Geoffrey+Hinton+2023+coding",
+        sourceLabel: "2023 Interviews"
+      },
+      {
+        pid: "hin_2016_rad", yearMade: 2016, target: "2021", domain: "science", horizon: "past", status: "miss",
+        text: { ge: "შეწყვიტეთ რადიოლოგების მომზადება — 5 წელში AI მთლიანად ჩაანაცვლებს.", en: "Stop training radiologists now—AI replaces them within 5 years." },
+        outcome: { ge: "მწარედ აცდა: რადიოლოგებზე მოთხოვნა გაიზარდა.", en: "Missed: radiologist demand actually rose; AI assists them." },
+        roastOutcome: { ge: "ამის ყველაზე ცნობილი ფეილი! ექიმები ისევ მუშაობენ და ხელფასიც გაეზარდათ 😂", en: "His most famous miss—radiologists are thriving!" },
+        whatIf: { ge: "2016-ში რადიოლოგიაზე უარი რომ გეთქვა, დღეს ერთ-ერთ ყველაზე მაღალანაზღაურებად ექიმობას დაკარგავდი!", en: "Quitting radiology in 2016 would have cost you a booming medical career." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Geoffrey+Hinton+stop+training+radiologists+2016",
+        sourceLabel: "2016 Toronto Talk"
+      },
+      {
+        pid: "hinton_2027_crisis", yearMade: 2026, target: "2027", domain: "safety", horizon: "near", status: "pending",
+        text: { ge: "2027-ის ბოლომდე შეიძლება მოხდეს „AI ჩერნობილი“ (ენერგოქსელის ან ბანკების კრახი).", en: "Before late 2027 we may see an 'AI Chornobyl' (grid or market disruption)." },
+        outcome: { ge: "უახლოესი გაფრთხილება (2027).", en: "Active near-term warning (2027)." },
+        roastOutcome: { ge: "388 დღე დარჩა — ვნახოთ, შუქი არ ჩაგვიქრეს 🔌", en: "Clock's ticking on 2027!" },
+        whatIf: { ge: "კრიტიკული ინფრასტრუქტურის დაცვაზე მოთხოვნა ცამდე ავარდება.", en: "Grid & banking defense spending is soaring." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Geoffrey+Hinton+2027+AI+Chornobyl",
+        sourceLabel: "Nov 2026 Dublin Summit"
+      },
+      {
+        pid: "hinton_2029_control", yearMade: 2026, target: "2029", domain: "safety", horizon: "far", status: "pending",
+        text: { ge: "3 წელში სუპერ-AI-ს 10%–20% შანსი აქვს კონტროლიდან გამოვიდეს.", en: "Superhuman AI within 3 years has a 10%–20% risk of escaping control." },
+        outcome: { ge: "მიმდინარე გაფრთხილება (2029).", en: "Active warning (2029)." },
+        roastOutcome: { ge: "20% შანსი თვითმფრინავზე რომ გითხრან, ჩაჯდები?", en: "Would you board a plane with 20% crash odds?" },
+        whatIf: { ge: "მსოფლიო მთავრობებს აიძულებს AI წესები შემოიღონ.", en: "Drives global AI safety regulation." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Geoffrey+Hinton+3+years+control",
+        sourceLabel: "Nov 2026 EU Summit"
+      }
+    ]
+  },
+  {
+    id: "musk", crest: "EM", accent: "slate",
+    img: "https://upload.wikimedia.org/wikipedia/commons/f/f4/USAFA_Hosts_Elon_Musk_%28Image_1_of_17%29_%28cropped%29.jpg",
+    name: "Elon Musk",
+    role: { ge: "SpaceX, Tesla & xAI-ს დამფუძნებელი", en: "SpaceX, Tesla & xAI Founder" },
+    trustDomain: { ge: "ენდე: რაკეტები & ელექტრომობილები (ნუ ენდობი მოკლე ვადებს)", en: "Trust on: Rockets & EVs (Ignore Short Dates)" },
+    roastNick: { ge: "„მომავალ წელს იქნება!“ (ყოველ წელს 2016-დან 😂)", en: "King of 'Next Year For Sure!' Timelines" },
+    summaryNote: {
+      ge: "მასკმა დაუჯერებელი მოახდინა კოსმოსსა და ელექტრომობილებში, მაგრამ მუდმივად ცდება მოკლე ვადებში (1 მლნ რობოტაქსი 2020-ში, AGI 2025-ში).",
+      en: "Revolutionized spaceflight & EVs, yet repeatedly misses aggressive deadlines (1M robotaxis 2020, AGI 2025)."
+    },
+    quote: {
+      ge: "„ჰუმანოიდი რობოტები ყველა ქარხანასა და ოჯახში იმუშავებენ, AI-სთვის საჭირო ენერგიას კი კოსმოსური მზის სადგურები გამოიმუშავებენ.“",
+      en: "“Humanoid robots will work everywhere, and orbital solar data centers will power next-gen AI.”"
+    },
+    stances: {
+      agi: { ge: "უკვე ახლოსაა (ვადები სულ იწევს)", en: "Soon (dates keep shifting)" },
+      bet: { ge: "ოპტიმუს რობოტები & კოსმოსი", en: "Optimus robots + space compute" },
+      risk: { ge: "სიმართლის მაძიებელი AI", en: "Truth-seeking AI" },
+      blind: { ge: "ზედმეტად ოპტიმისტური თარიღები", en: "Chronic deadline optimism" }
+    },
+    answers: {
+      agi: { ge: "xAI სუპერკომპიუტერებს სწრაფად აშენებს, მაგრამ მისი „მომავალ წელს იქნება“ სულ იწევს.", en: "xAI builds clusters fast, though 'next year' deadlines always slip." },
+      arch: { ge: "დებს ფსონს ფიზიკურ რობოტებზე, კამერებზე და Starlink-ზე.", en: "Bets heavily on hardware scale & robotics." },
+      risk: { ge: "ცენზურის გარეშე, ცნობისმოყვარე AI სჯობს ტყუილზე გაწვრთნილს.", en: "Prefers unfiltered curiosity over forced bias." },
+      math: { ge: "მთავარი ბრძოლა ელექტროენერგიასა და ჩიპებზე მიდის.", en: "Energy and chips decide the winner." }
+    },
+    predictions: [
+      {
+        pid: "musk_2012_rock", yearMade: 2012, target: "2017–2020", domain: "robotics", horizon: "past", status: "hit",
+        text: { ge: "კოსმოსური რაკეტები ვერტიკალურად დაჯდება და იაფად გაფრინდება ისევ.", en: "Orbital rockets will land upright and reuse cheaply." },
+        outcome: { ge: "100%-ით გამართლდა (SpaceX Falcon 9).", en: "Historic hit (SpaceX Falcon 9)." },
+        roastOutcome: { ge: "ყველამ გიჟი ეძახა და მერე მთელი მსოფლიო მასზე გადაჯდა 🚀", en: "Everyone called it impossible; now SpaceX rules orbit." },
+        whatIf: { ge: "კოსმოსური ინდუსტრია 10-ჯერ გაიაფდა.", en: "Cut launch costs dramatically." },
+        sourceUrl: "https://www.youtube.com/results?search_query=SpaceX+first+landing+2015",
+        sourceLabel: "SpaceX Reusable Plan"
+      },
+      {
+        pid: "musk_2014_ev", yearMade: 2014, target: "2022–2025", domain: "robotics", horizon: "past", status: "hit",
+        text: { ge: "ელექტრომობილები მასობრივი გახდება და ძველი ბრენდები გადაეწყობიან.", en: "EVs will go mainstream and force legacy automakers to switch." },
+        outcome: { ge: "გამართლდა (Tesla Model Y).", en: "Hit: triggered global EV shift." },
+        roastOutcome: { ge: "Toyota-სა და VW-საც კი მოუწიათ ელექტრომობილების კეთება.", en: "Forced every legacy carmaker to pivot." },
+        whatIf: { ge: "2014-ში Tesla-ს აქციებში $1,000 დღეს ათეულ ათასობით დოლარი იქნებოდა.", en: "$1,000 in TSLA back in 2014 multiplied massively." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Tesla+Master+Plan",
+        sourceLabel: "Tesla Master Plan"
+      },
+      {
+        pid: "musk_2019_taxi", yearMade: 2019, target: "2020", domain: "robotics", horizon: "past", status: "miss",
+        text: { ge: "2020-ში გზებზე 1 მილიონი სრულად ავტონომიური Tesla რობოტაქსი ივლის.", en: "1 million autonomous Tesla robotaxis on roads by 2020." },
+        outcome: { ge: "მწარედ აცდა (2026-შიც მხოლოდ მცირე პილოტები იყო).", en: "Missed badly (only small pilots even by 2026)." },
+        roastOutcome: { ge: "1 მილიონი კი არა, ისევ საჭესთან ვზივართ 6 წლის მერეც 😂", en: "Zero million in 2020—still waiting!" },
+        whatIf: { ge: "ვინც 2019-ში Tesla იმ იმედით იყიდა, რომ ღამით ტაქსად იმუშავებდა — მოტყუვდა.", en: "Anyone buying a car expecting passive robotaxi income in 2020 got burned." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Elon+Musk+1+million+robotaxis+2020",
+        sourceLabel: "2019 Autonomy Day"
+      },
+      {
+        pid: "musk_2024_agi", yearMade: 2024, target: "2025", domain: "ai", horizon: "past", status: "miss",
+        text: { ge: "2025 წლის ბოლომდე AI ნებისმიერ ადამიანზე ჭკვიანი გახდება.", en: "AI smarter than any single human will arrive by end of 2025." },
+        outcome: { ge: "აცდა: 2025 წელმა ზოგადი სუპერ-AI-ს გარეშე ჩაიარა.", en: "Missed: 2025 passed without general superhuman AI." },
+        roastOutcome: { ge: "კიდევ ერთი „მომავალ წელს იქნება“ 😅", en: "Another classic Musk deadline slip." },
+        whatIf: { ge: "მის ვადებს ყოველთვის +3–4 წელი უნდა დაუმატო რეალისტური გეგმისთვის.", en: "Rule of thumb: add 3–4 years to every Musk date." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Elon+Musk+AI+smarter+than+human+2025",
+        sourceLabel: "2024 X Spaces"
+      },
+      {
+        pid: "musk_2028_optimus", yearMade: 2026, target: "2028–2030", domain: "robotics", horizon: "far", status: "pending",
+        text: { ge: "ჰუმანოიდი რობოტები (Optimus) და კოსმოსური AI სერვერები ავტო-ბიზნესს გაასწრებს.", en: "Optimus humanoid robots & space AI servers will surpass auto sales." },
+        outcome: { ge: "გრძელვადიანი ფსონი (2028–2030).", en: "Active long-term bet (2028–2030)." },
+        roastOutcome: { ge: "რაკეტები კი დასვა, მაგრამ ამ ვადას მაინც ფრთხილად უყურე!", en: "He landed rockets—just multiply the ETA by 2x!" },
+        whatIf: { ge: "რობოტოტექნიკა და ავტომატიზაცია ყველაზე მზარდი ფიზიკური ბაზარი ხდება.", en: "Physical robotics hardware remains a massive 2030s theme." },
+        sourceUrl: "https://www.youtube.com/results?search_query=Tesla+Optimus+2026",
+        sourceLabel: "2026 Investor Call"
+      }
+    ]
+  }
+];
+
+const FUT_COUNTDOWN_TARGETS = [
+  { id: "hinton", targetIso: "2027-12-31T23:59:59Z", labelGe: "ჰინტონის „2027 AI კრიზისი“", labelEn: "Hinton's 2027 'AI Chornobyl'", tag: "2027" },
+  { id: "hassabis", targetIso: "2028-12-31T23:59:59Z", labelGe: "ჰასაბისის „სრული AGI 2028“", labelEn: "Hassabis AGI Deadline (2028)", tag: "2028" },
+  { id: "kurzweil", targetIso: "2029-12-31T23:59:59Z", labelGe: "კურცვაილის 2029 Turing Test", labelEn: "Kurzweil 2029 Turing Test", tag: "2029" }
+];
+
+const FUT_BS_PRESETS = {
+  ge: [
+    "2027 წელს AI ყველა პროგრამისტს უმუშევარს დატოვებს",
+    "ჩატბოტები უახლოეს 1 წელში მსოფლიოს მართვას დაიწყებენ",
+    "AI 5 წელში ექიმებს და რადიოლოგებს მთლიანად ჩაანაცვლებს",
+    "AI დაეხმარება მეცნიერებს ახალი წამლების ბევრად სწრაფად პოვნაში"
+  ],
+  en: [
+    "AI will leave every programmer unemployed by 2027",
+    "Chatbots will secretly take over the world within 1 year",
+    "AI will completely replace human doctors within 5 years",
+    "AI will dramatically speed up discovering new medicines"
+  ]
+};
+
+const FUT_QUIZ_QUESTIONS = [
+  {
+    q: { ge: "1. როგორ გგონია, რა მოხდება AI-ს გამო მომდევნო 3 წელში?", en: "1. What do you expect from AI in the next 3 years?" },
+    opts: [
+      { text: { ge: "ჩუმად ისწავლის უფრო ღრმად ფიქრს", en: "Quietly learns deeper reasoning" }, w: { sutskever: 3, hassabis: 2, wolfram: 1 } },
+      { text: { ge: "გამოიწვევს დიდ კიბერ-კრიზისს ან ქაოსს", en: "Triggers a serious crisis or cyber shock" }, w: { hinton: 3, bengio: 2 } },
+      { text: { ge: "გადატრიალებას მოახდენს მედიცინაში", en: "Transforms medicine & biology" }, w: { hassabis: 3, kurzweil: 2 } },
+      { text: { ge: "ჩატბოტები გაიჭედებიან — მეტი რეალური რობოტი გვინდა", en: "Chatbots hit a wall—need physical world models" }, w: { lecun: 3, musk: 1 } }
+    ]
+  },
+  {
+    q: { ge: "2. ელონ მასკი ამბობს: „მომავალ წელს მილიონი რობოტაქსი იქნება“. შენი რეაქცია?", en: "2. Elon Musk says 'Next year for sure!' Your reaction?" },
+    opts: [
+      { text: { ge: "მჯერა! გიჟური ოცნებები ცვლის სამყაროს", en: "I love big bold bets!" }, w: { musk: 3, kurzweil: 2 } },
+      { text: { ge: "დაამატე 5 წელი და მერე ვნახოთ 😂", en: "Add 5 years to that date first" }, w: { lecun: 3, wolfram: 2 } },
+      { text: { ge: "მთავარია უსაფრთხო იყოს, თორემ წელი რა შუაშია", en: "Safety matters more than speed" }, w: { bengio: 3, sutskever: 2 } }
+    ]
+  },
+  {
+    q: { ge: "3. რა არის AI-ს მთავარი საფრთხე დღეს?", en: "3. What is the biggest AI danger right now?" },
+    opts: [
+      { text: { ge: "თაღლითები, ყალბი ხმები და AI ტყუილები", en: "Scams, deepfakes, and deceptive AI" }, w: { bengio: 3, hinton: 2 } },
+      { text: { ge: "სულელური შეცდომები, როცა კალკულატორის გარეშე ითვლის", en: "Hallucinations when lacking exact math tools" }, w: { wolfram: 3, lecun: 2 } },
+      { text: { ge: "ტყუილი პანიკა — მეტი ინოვაცია გვჭირდება!", en: "Overblown panic—build faster!" }, w: { kurzweil: 3, musk: 2, lecun: 1 } }
+    ]
+  },
+  {
+    q: { ge: "4. რომელ ტექნოლოგიაში ჩადებდი დროს ან ფულს?", en: "4. Where would you put your time or money?" },
+    opts: [
+      { text: { ge: "ახალი წამლები და ბიოტექნოლოგია", en: "AI-driven medicine & biology" }, w: { hassabis: 3, kurzweil: 1 } },
+      { text: { ge: "რაკეტები, ელექტრომობილები და რობოტები", en: "Rockets, EVs & physical robots" }, w: { musk: 3, lecun: 2 } },
+      { text: { ge: "AI კოდისა და მათემატიკის შემოწმება", en: "Exact computation & code verification" }, w: { wolfram: 3, sutskever: 2 } }
+    ]
+  },
+  {
+    q: { ge: "5. როდის გვექნება ადამიანის დონის ზოგადი AI?", en: "5. When will AI reach full human-level intelligence?" },
+    opts: [
+      { text: { ge: "2028–2029 წლებში უკვე გვექნება", en: "Around 2028–2029" }, w: { hassabis: 2, kurzweil: 3, hinton: 2 } },
+      { text: { ge: "2030+ — ჯერ რეალურ სამყაროში სწავლა უნდა ისწავლოს", en: "2030s—needs continual/physical learning first" }, w: { sutskever: 3, lecun: 3 } },
+      { text: { ge: "AI უბრალოდ მაგარი ინსტრუმენტი იქნება და არა ადამიანი", en: "It remains an exact tool, not human" }, w: { wolfram: 3, bengio: 1 } }
+    ]
+  }
+];
+
+const FUT_DEFAULT_COMMUNITY = {
+  votes: {
+    hassabis_2028_agi: { agree: 184, bs: 92 },
+    hassabis_2028_sec: { agree: 211, bs: 64 },
+    hinton_2027_crisis: { agree: 146, bs: 238 },
+    hinton_2029_control: { agree: 162, bs: 189 },
+    sutskever_2029_cont: { agree: 227, bs: 51 },
+    lecun_2030_jepa: { agree: 195, bs: 112 },
+    bengio_2029_sci: { agree: 173, bs: 77 },
+    kurzweil_2029_turing: { agree: 134, bs: 265 },
+    kurzweil_2045_sing: { agree: 158, bs: 294 },
+    musk_2028_optimus: { agree: 129, bs: 318 },
+    wolfram_2028_bugs: { agree: 204, bs: 49 }
+  },
+  nominees: [
+    {
+      id: "nom_altman_2025",
+      name: "Sam Altman",
+      role: { ge: "OpenAI-ს ხელმძღვანელი", en: "OpenAI CEO" },
+      domain: "ai", yearMade: 2025, target: "2027–2028",
+      quote: {
+        ge: "რამდენიმე წელში AI აგენტები უკვე შეძლებენ კომპანიებში დამოუკიდებელ თანამშრომლებად მუშაობას და სამეცნიერო აღმოჩენების გაკეთებას.",
+        en: "Within a couple years AI agents will join companies as virtual coworkers and make novel scientific discoveries."
+      },
+      sourceUrl: "https://blog.samaltman.com/",
+      upvotes: 42, agree: 89, bs: 67
+    },
+    {
+      id: "nom_amodei_2026",
+      name: "Dario Amodei",
+      role: { ge: "Anthropic-ის თანადამფუძნებელი (Claude)", en: "Anthropic Co-founder & CEO" },
+      domain: "science", yearMade: 2025, target: "2027–2030",
+      quote: {
+        ge: "AI მომდევნო 5–7 წელიწადში 50–100 წლის სამედიცინო პროგრესს გაივლის და მძიმე დაავადებების უმეტესობას დაამარცხებს.",
+        en: "AI will compress 50–100 years of biological and medical progress into the next 5–7 years, defeating most major diseases."
+      },
+      sourceUrl: "https://darioamodei.com/machines-of-loving-grace",
+      upvotes: 65, agree: 121, bs: 43
+    }
+  ]
+};
+
+let futRoastMode = false;
+let futLbDomain = "all";
+let futLbHorizon = "all";
+let futLbSort = "accuracy";
+let futExpandedId = "sutskever";
+let futActiveTopic = "agi";
+let futDuelA = "hinton";
+let futDuelB = "lecun";
+let futAiConfigured = false;
+let futAiModel = safeGet("pi_cf_model") || "@cf/google/gemma-4-26b-a4b-it";
+let futLastChat = null;
+let futWhatIfPerson = null;
+let futWhatIfPred = null;
+let futReceiptData = null;
+let futCdInterval = null;
+let futCommunity = JSON.parse(JSON.stringify(FUT_DEFAULT_COMMUNITY));
+let futMyVotes = {};
+
+try {
+  const cRaw = safeGet("pi_fut_community_v2");
+  if (cRaw) {
+    const p = JSON.parse(cRaw);
+    if (p && p.votes && Array.isArray(p.nominees)) futCommunity = p;
+  }
+  const vRaw = safeGet("pi_fut_myvotes_v2");
+  if (vRaw) futMyVotes = JSON.parse(vRaw) || {};
+} catch (_) {}
+
+function futEsc(s) {
+  return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+
+function futToast(msg) {
+  const el = document.getElementById("futToastBanner");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(el._t);
+  el._t = setTimeout(() => el.classList.remove("show"), 2700);
+}
+
+function futOpenModal(id) {
+  const m = document.getElementById(id);
+  if (m) { m.classList.add("open"); document.body.style.overflow = "hidden"; }
+}
+
+function futCloseModal(id) {
+  const m = document.getElementById(id);
+  if (m) m.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+function futUpdateAiPill() {
+  const btn = document.getElementById("futAiStatusBtn");
+  const txt = document.getElementById("futAiStatusTxt");
+  const stDesc = document.getElementById("futCfgStatusText");
+  const lang = currentLang === "en" ? "en" : "ge";
+  if (btn) btn.classList.toggle("ai-ready", futAiConfigured);
+  if (txt) {
+    txt.textContent = futAiConfigured
+      ? (lang === "ge" ? "Cloudflare AI ✓" : "Cloudflare AI ✓")
+      : (lang === "ge" ? "AI Preview" : "AI Preview");
+  }
+  if (stDesc) {
+    stDesc.textContent = futAiConfigured
+      ? (lang === "ge" ? "✅ დაკავშირებულია Cloudflare Workers AI-თან (უფასო 10,000 Neurons/დღეში)." : "✅ Live on Cloudflare Workers AI Edge (10,000 free Neurons/day).")
+      : (lang === "ge" ? "ℹ️ სტატიკურ რეჟიმში მუშაობს Smart Preview. როცა Cloudflare Workers-ზე ატვირთავ, უფასო ცოცხალი AI ავტომატურად ჩაირთვება!" : "ℹ️ Running in offline/static Smart Preview mode. Deploy to Cloudflare Workers for free live edge AI!");
   }
 }
 
-let futureState = loadFutureState();
-
-function saveFutureState() {
-  try { localStorage.setItem("pi_future_ledger_v1", JSON.stringify(futureState)); } catch (_) {}
+async function futSyncServerState() {
+  try {
+    const r = await fetch("/api/ai-status");
+    if (r.ok) {
+      const d = await r.json();
+      futAiConfigured = Boolean(d.configured);
+      futUpdateAiPill();
+    }
+  } catch (_) {}
+  try {
+    const r2 = await fetch("/api/community");
+    if (r2.ok) {
+      const d2 = await r2.json();
+      if (d2 && d2.votes && Array.isArray(d2.nominees)) {
+        futCommunity = d2;
+        safeSet("pi_fut_community_v2", JSON.stringify(futCommunity));
+        if (currentView === "future") { futRenderLeaderboard(); futRenderNominees(); }
+      }
+    }
+  } catch (_) {}
 }
 
-function computeFutureMetrics() {
-  const preds = futureState.predictions || [];
-  const resolved = preds.filter(p => p.status === "correct" || p.status === "missed");
-  const correctCount = resolved.filter(p => p.status === "correct").length;
-  const accPct = resolved.length ? Math.round((correctCount / resolved.length) * 100) : null;
-  let brierSum = 0;
-  resolved.forEach(p => {
-    const pVal = ((p.userBet ? p.userBet.prob : p.defaultProb) || 50) / 100;
-    const outcome = p.status === "correct" ? 1 : 0;
-    brierSum += Math.pow(pVal - outcome, 2);
+function futSmartFallback(task, payload) {
+  const lang = payload.lang === "en" ? "en" : "ge";
+  const roast = Boolean(payload.roast);
+  if (task === "bs_detector") {
+    const low = String(payload.claim || "").toLowerCase();
+    let hype = 76;
+    if (/ყველა|100%|1 წელში|მსოფლიოს|every|replace all|1 year/.test(low)) hype = 89;
+    else if (/წამლ|მედიცინ|დაეხმარება|medicine|speed up|assist/.test(low)) hype = 31;
+    const verdictTitle = lang === "ge"
+      ? (hype >= 70 ? "🔥 ძალიან გაზვიადებულია — ნუ აყვები პანიკას!" : (hype >= 45 ? "⚖️ ნაწილობრივ სიმართლეა — ვადებს დააკვირდი" : "✅ რეალისტური პროგნოზია"))
+      : (hype >= 70 ? "🔥 High Hype Alert — Don't Panic!" : (hype >= 45 ? "⚖️ Mixed Reality — Watch the Dates" : "✅ Grounded in Real Progress"));
+    const explanation = lang === "ge"
+      ? (hype >= 50 ? "ისტორიულად მსგავსი „ყველაფერი მალე გაქრება“ პროგნოზები (მაგ: ჰინტონის 2016 წლის რადიოლოგების წინასწარმეტყველება ან მასკის 1-წლიანი ვადები) ხშირად აცდა." : "სამეცნიერო და მედიცინის სფეროში AI მართლაც მაღალი სიზუსტით აჩქარებს კვლევებს (ჰასაბისის AlphaFold ~88% სიზუსტით).")
+      : (hype >= 50 ? "Historically, sweeping short-term 'everyone loses their job' claims (like 2016 radiology predictions) missed badly." : "AI-assisted science and medicine has one of the strongest verified hit rates (Demis Hassabis ~88%).");
+    const closestMatch = hype >= 50 ? (lang === "ge" ? "ჰინტონი/მასკი (50–63%)" : "Hinton/Musk History (50–63%)") : (lang === "ge" ? "დემის ჰასაბისი (88%)" : "Demis Hassabis (88%)");
+    return { ok: true, provider: "Smart Preview", hypeScore: hype, verdictTitle, closestMatch, explanation };
+  }
+  if (task === "messenger_clash") {
+    const a = payload.personA || "Hinton", b = payload.personB || "LeCun";
+    const msgs = lang === "ge" ? [
+      { side: "A", text: roast ? `${b}, ჩემს პროგნოზზე რომ იცინი — შენ არ გვპირდებოდი 2021-ში უპილოტო მანქანებს და სახლის რობოტებს?! 😂` : `${b}, ტემპი იმაზე სწრაფია, ვიდრე შენს ადრეულ ვადებში გეგონა.` },
+      { side: "B", text: roast ? `მე სტარტაპი მაინც გავაკეთე მაგაზე! შენ კიდე 2016-ში რადიოლოგებს უკრძალავდი სწავლას და დღეს კლინიკებში რიგები უდგათ 💀` : `სამაგიეროდ ჩატბოტებს ფიზიკური სამყარო ისევ არ ესმით, ${a}.` },
+      { side: "A", text: roast ? `სამაგიეროდ 2027-ში რომ ჩაგვიქრება შუქი AI-ს გამო, მერე არ თქვა არ გამიფრთხილებიხართო!` : `მთავარი ისაა, რომ აგენტები უკვე თვითონ წერენ კოდს და მთავრობები მზად არ არიან.` },
+      { side: "B", text: roast ? `მოკლედ: ერთი მილიარდი უკვე მოვიზიდე, 2030-ში ვნახოთ ვინ დაიცინებს ბოლოს!` : `ვნახოთ 2030 წელს — მსოფლიო მოდელები აჯობებს ტექსტურ ჩატბოტებს.` }
+    ] : [
+      { side: "A", text: `Funny how you laugh at my dates, ${b}—didn't you promise self-driving cars & home robots by 2021? 😂` },
+      { side: "B", text: `At least I didn't tell med students to quit radiology in 2016, ${a}! Look at hospital hiring today 💀` },
+      { side: "A", text: `Just watch 2027—when autonomous cyber agents move faster than policy, nobody will be laughing.` },
+      { side: "B", text: `I raised $1B+ on physical World Models. See you in 2030!` }
+    ];
+    return { ok: true, provider: "Smart Preview", messages: msgs };
+  }
+  if (task === "what_if") {
+    const job = payload.profession || "Specialist";
+    const text = lang === "ge"
+      ? (payload.status === "miss" ? `პროფესიისთვის „${job}“: რადგან ეს პროგნოზი წარსულში აცდა, მისი ბრმად დაჯერება დროს დაგაკარგვინებდა — სჯობს AI გამოიყენო როგორც დამხმარე იარაღი.` : `პროფესიისთვის „${job}“: ვინც დროულად აითვისა ეს ტენდენცია და AI ინსტრუმენტები საქმეში ჩართო, კონკურენტებს რამდენიმე წლით გაასწრო.`)
+      : `For '${job}': blindly panicking over aggressive dates hurts careers, while adopting AI tools early compounds productivity.`;
+    return { ok: true, provider: "Smart Preview", text };
+  }
+  return { ok: true, provider: "Smart Preview", simplifiedGe: payload.quote || "", simplifiedEn: payload.quote || "", domain: "ai" };
+}
+
+async function futCallAi(task, payload) {
+  try {
+    const res = await fetch("/api/ai", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ task, model: futAiModel, payload })
+    });
+    if (res.ok) {
+      const data = await res.json();
+      if (data && data.ok) {
+        if (typeof data.configured === "boolean") {
+          futAiConfigured = data.configured;
+          futUpdateAiPill();
+        }
+        return data;
+      }
+    }
+  } catch (_) {}
+  return futSmartFallback(task, payload);
+}
+
+function futComputeStats(th, dom) {
+  const preds = dom === "all" ? th.predictions : th.predictions.filter(p => p.domain === dom);
+  const res = preds.filter(p => p.status !== "pending");
+  const hits = res.filter(p => p.status === "hit").length;
+  const partials = res.filter(p => p.status === "partial").length;
+  const misses = res.filter(p => p.status === "miss").length;
+  const near = preds.filter(p => p.status === "pending" && p.horizon === "near").length;
+  const far = preds.filter(p => p.status === "pending" && p.horizon === "far").length;
+  const accuracy = res.length ? Math.round(((hits + partials * 0.5) / res.length) * 100) : null;
+
+  const allRes = th.predictions.filter(p => p.status !== "pending");
+  const aHits = allRes.filter(p => p.status === "hit").length;
+  const aPart = allRes.filter(p => p.status === "partial").length;
+  const overallAcc = allRes.length ? Math.round(((aHits + aPart * 0.5) / allRes.length) * 100) : 0;
+  return { thinker: th, preds, resCount: res.length, hits, partials, misses, near, far, active: near + far, accuracy, overallAcc };
+}
+
+function futGetRanked() {
+  const list = FAMOUS_THINKERS.map(th => futComputeStats(th, futLbDomain)).filter(item => {
+    if (futLbHorizon === "all") return item.preds.length > 0;
+    return item.preds.some(p => p.horizon === futLbHorizon);
   });
-  return {
-    total: preds.length,
-    resolvedCount: resolved.length,
-    correctCount,
-    accPct,
-    brier: resolved.length ? (brierSum / resolved.length) : null,
-    bankroll: Math.round(futureState.bankroll || 1000)
-  };
+  list.sort((a, b) => {
+    if (futLbSort === "hits") return b.hits !== a.hits ? b.hits - a.hits : (b.accuracy ?? -1) - (a.accuracy ?? -1);
+    if (futLbSort === "active") return b.active !== a.active ? b.active - a.active : b.overallAcc - a.overallAcc;
+    const accA = a.accuracy !== null ? a.accuracy : -1;
+    const accB = b.accuracy !== null ? b.accuracy : -1;
+    if (accB !== accA) return accB - accA;
+    if (b.hits !== a.hits) return b.hits - a.hits;
+    return b.overallAcc - a.overallAcc;
+  });
+  return list;
 }
 
-function getDivergenceScore(idA, idB, topic) {
+function futRenderCountdowns() {
+  const strip = document.getElementById("futCountdownStrip");
+  if (!strip) return;
+  const lang = currentLang === "en" ? "en" : "ge";
+  const now = Date.now();
+  strip.innerHTML = FUT_COUNTDOWN_TARGETS.map(cd => {
+    const diff = Math.max(0, Date.parse(cd.targetIso) - now);
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    const s = Math.floor((diff % 60000) / 1000);
+    const th = FAMOUS_THINKERS.find(t => t.id === cd.id);
+    return `
+      <div class="surface-card interactive fut-cd-card" onclick="futFocusPerson('${cd.id}')">
+        <div class="fut-cd-top">
+          <span class="fut-cd-person">⏳ ${th ? th.name : cd.id}</span>
+          <span class="fut-cd-badge">${lang === "ge" ? "ვადა: " : "DUE: "}${cd.tag}</span>
+        </div>
+        <div class="fut-cd-claim">${lang === "ge" ? cd.labelGe : cd.labelEn}</div>
+        <div class="fut-cd-clock">${d}${lang === "ge" ? "დ" : "d"} : ${String(h).padStart(2,"0")}${lang === "ge" ? "სთ" : "h"} : ${String(m).padStart(2,"0")}${lang === "ge" ? "წთ" : "m"} : ${String(s).padStart(2,"0")}${lang === "ge" ? "წმ" : "s"}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+function futRenderLeaderboard() {
+  const podiumEl = document.getElementById("futLbPodiumGrid");
+  const rowsEl = document.getElementById("futLbRowsList");
+  if (!podiumEl || !rowsEl) return;
+  const lang = currentLang === "en" ? "en" : "ge";
+  const ranked = futGetRanked();
+
+  let totP = 0, sHits = 0, sPart = 0, sRes = 0, sNear = 0, sFar = 0;
+  ranked.forEach(r => {
+    const sub = futLbHorizon === "all" ? r.preds : r.preds.filter(p => p.horizon === futLbHorizon);
+    totP += sub.length; sHits += r.hits; sPart += r.partials; sRes += r.resCount; sNear += r.near; sFar += r.far;
+  });
+  const avgPct = sRes > 0 ? Math.round(((sHits + sPart * 0.5) / sRes) * 100) : null;
+  const top = ranked[0];
+
+  const setEl = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  setEl("futLbStatTotal", String(totP));
+  setEl("futLbStatAvg", avgPct !== null ? `${avgPct}%` : "—");
+  if (top) setEl("futLbStatTopName", top.thinker.name);
+  setEl("futLbStatPending", `${sNear} / ${sFar}`);
+
+  podiumEl.innerHTML = ranked.slice(0, 3).map((item, idx) => {
+    const th = item.thinker;
+    const pct = item.accuracy !== null ? item.accuracy : item.overallAcc;
+    const medal = idx === 0 ? "🥇 #1" : idx === 1 ? "🥈 #2" : "🥉 #3";
+    const subLbl = futRoastMode ? th.roastNick[lang] : th.trustDomain[lang];
+    return `
+      <div class="surface-card interactive fut-podium-card rank-${idx + 1}" onclick="futFocusPerson('${th.id}')">
+        <div class="fut-podium-head">
+          <div class="fut-podium-person">
+            <div class="fut-avatar-sm">
+              <img src="${th.img}" alt="${th.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+              <div class="thinker-crest-fallback" style="display:none;font-size:15px;">${th.crest}</div>
+            </div>
+            <div style="min-width:0;">
+              <div style="font-family:var(--font-display);font-size:17.5px;font-weight:700;color:var(--text-main);">${th.name}</div>
+              <div style="font-size:11.5px;color:var(--text-soft);">${subLbl}</div>
+            </div>
+          </div>
+          <span class="fut-podium-rank">${medal}</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:baseline;">
+          <span style="font-family:var(--font-mono);font-size:25px;font-weight:800;color:var(--gold);">${item.accuracy !== null ? item.accuracy + "%" : "—"}</span>
+          <span style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--text-soft);">✓ ${item.hits} &nbsp; ◐ ${item.partials} &nbsp; ✕ ${item.misses}</span>
+        </div>
+        <div class="fut-meter-track"><div class="fut-meter-fill" style="width:${pct}%"></div></div>
+      </div>`;
+  }).join("");
+
+  rowsEl.innerHTML = ranked.map((item, idx) => {
+    const th = item.thinker;
+    const isExp = futExpandedId === th.id;
+    const displayPct = item.accuracy !== null ? `${item.accuracy}%` : "—";
+    const barPct = item.accuracy !== null ? item.accuracy : 0;
+    const predsToShow = futLbHorizon === "all" ? item.preds : item.preds.filter(p => p.horizon === futLbHorizon);
+    const pillText = futRoastMode ? th.roastNick[lang] : th.trustDomain[lang];
+
+    return `
+      <article class="surface-card fut-lb-row ${isExp ? "is-expanded" : ""}" id="fut-lb-row-${th.id}">
+        <div class="fut-lb-row-main" onclick="futToggleRow('${th.id}')">
+          <div class="fut-rank-box ${idx === 0 ? "top-1" : ""}">#${idx + 1}</div>
+          <div class="fut-podium-person">
+            <div class="fut-avatar-sm">
+              <img src="${th.img}" alt="${th.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+              <div class="thinker-crest-fallback" style="display:none;font-size:15px;">${th.crest}</div>
+            </div>
+            <div>
+              <div style="font-family:var(--font-display);font-size:17.5px;font-weight:700;color:var(--text-main);">${th.name}</div>
+              <span style="font-size:11.5px;color:var(--gold);font-weight:600;">${pillText}</span>
+            </div>
+          </div>
+          <div class="fut-lb-acc-col" style="display:flex;flex-direction:column;gap:5px;">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;">
+              <span style="font-family:var(--font-mono);font-size:19px;font-weight:800;color:var(--gold);">${displayPct}</span>
+              <span style="font-family:var(--font-mono);font-size:9.5px;color:var(--text-muted);">${item.accuracy !== null ? (lang === "ge" ? "სიზუსტე" : "HIT RATE") : (lang === "ge" ? `საერთო: ${item.overallAcc}%` : `OVERALL: ${item.overallAcc}%`)}</span>
+            </div>
+            <div class="fut-meter-track"><div class="fut-meter-fill" style="width:${barPct}%"></div></div>
+          </div>
+          <div class="fut-lb-counts-col" style="display:flex;flex-wrap:wrap;gap:5px;">
+            <span class="fut-stat-badge hit">✓ ${item.hits}</span>
+            ${item.partials ? `<span class="fut-stat-badge partial">◐ ${item.partials}</span>` : ""}
+            <span class="fut-stat-badge miss">✕ ${item.misses}</span>
+            ${item.near ? `<span class="fut-stat-badge near">⚡ ${item.near}</span>` : ""}
+            ${item.far ? `<span class="fut-stat-badge far">🔭 ${item.far}</span>` : ""}
+          </div>
+          <button type="button" class="pill-btn fut-pill-sm fut-lb-expand" onclick="event.stopPropagation();futToggleRow('${th.id}')">
+            ${isExp ? (lang === "ge" ? "დახურვა ▲" : "Hide ▲") : (lang === "ge" ? "ფაქტები ▼" : "Details ▼")}
+          </button>
+        </div>
+
+        <div class="fut-lb-drawer">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px;">
+            <p style="font-size:13.5px;color:var(--text-soft);max-width:780px;"><strong>${lang === "ge" ? "შეჯამება:" : "Summary:"}</strong> ${th.summaryNote[lang]}</p>
+            <button type="button" class="thinker-filter-btn" onclick="futSetDuelThinker('A','${th.id}')">⚔ ${lang === "ge" ? "შეაჯახე დუელში" : "Send to Duel"}</button>
+          </div>
+          <div class="fut-preds-grid">
+            ${predsToShow.map(p => {
+              const stLbl = p.status === "hit" ? (lang === "ge" ? "✓ გამოიცნო" : "✓ Hit")
+                : p.status === "partial" ? (lang === "ge" ? "◐ ნაწილობრივ" : "◐ Partial")
+                : p.status === "miss" ? (lang === "ge" ? "✕ აცდა" : "✕ Missed")
+                : (p.horizon === "near" ? (lang === "ge" ? "⚡ უახლოესი" : "⚡ Near") : (lang === "ge" ? "🔭 შორეული" : "🔭 Far"));
+              const bCls = p.status === "hit" ? "hit" : p.status === "partial" ? "partial" : p.status === "miss" ? "miss" : (p.horizon === "near" ? "near" : "far");
+              const domName = FUT_DOMAIN_LABELS[p.domain] ? FUT_DOMAIN_LABELS[p.domain][lang] : p.domain;
+              const outTxt = (futRoastMode && p.roastOutcome) ? p.roastOutcome[lang] : p.outcome[lang];
+              const v = futCommunity.votes[p.pid] || { agree: 45, bs: 22 };
+              const vTot = Math.max(1, (v.agree || 0) + (v.bs || 0));
+              const agreePct = Math.round(((v.agree || 0) / vTot) * 100);
+              const myV = futMyVotes[p.pid];
+              return `
+                <div class="fut-pred-item st-${p.status}">
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                    <span style="font-family:var(--font-mono);font-size:10.5px;font-weight:700;color:var(--text-muted);">${p.yearMade} → ${p.target} • ${domName}</span>
+                    <span class="fut-stat-badge ${bCls}">${stLbl}</span>
+                  </div>
+                  <div style="font-size:14px;font-weight:600;line-height:1.48;color:var(--text-main);">${p.text[lang]}</div>
+                  <div style="font-size:12.5px;line-height:1.48;color:var(--text-soft);background:var(--bg-subtle);padding:8px 10px;border-radius:8px;">${futRoastMode ? "🔥 " : ""}${outTxt}</div>
+
+                  <div class="fut-crowd-poll">
+                    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <span style="font-size:11px;font-weight:700;color:var(--text-muted);">${lang === "ge" ? `ხალხი: ${agreePct}% მჯერა (${vTot})` : `Crowd: ${agreePct}% Believe (${vTot})`}</span>
+                      <div style="display:flex;gap:5px;">
+                        <button type="button" class="fut-vote-btn agree ${myV === "agree" ? "voted" : ""}" onclick="futCastVote('${p.pid}','agree')">👍 ${v.agree || 0}</button>
+                        <button type="button" class="fut-vote-btn bs ${myV === "bs" ? "voted" : ""}" onclick="futCastVote('${p.pid}','bs')">👎 ${v.bs || 0}</button>
+                      </div>
+                    </div>
+                    <div class="fut-crowd-track"><div class="fut-crowd-fill" style="width:${agreePct}%"></div></div>
+                  </div>
+
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                    <button type="button" class="fut-mini-tool" onclick="futOpenReceipt('${th.id}','${p.pid}')">🧾 ${lang === "ge" ? "ქვითარი PNG" : "Receipt PNG"}</button>
+                    <button type="button" class="fut-mini-tool" onclick="futOpenWhatIf('${th.id}','${p.pid}')">💸 ${lang === "ge" ? "რომ დამეჯერებინა?" : "What If?"}</button>
+                    <a href="${p.sourceUrl}" target="_blank" rel="noopener noreferrer" class="fut-mini-tool">🎥 ${futEsc(p.sourceLabel || "Source")}</a>
+                  </div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function futToggleRow(id) { futExpandedId = futExpandedId === id ? null : id; futRenderLeaderboard(); }
+function futFocusPerson(id) {
+  futExpandedId = id;
+  futRenderLeaderboard();
+  setTimeout(() => document.getElementById(`fut-lb-row-${id}`)?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
+}
+
+async function futCastVote(pid, choice) {
+  const prev = futMyVotes[pid];
+  if (!futCommunity.votes[pid]) futCommunity.votes[pid] = { agree: 15, bs: 9 };
+  if (prev === choice) return;
+  if (prev === "agree") futCommunity.votes[pid].agree = Math.max(0, (futCommunity.votes[pid].agree || 0) - 1);
+  if (prev === "bs") futCommunity.votes[pid].bs = Math.max(0, (futCommunity.votes[pid].bs || 0) - 1);
+  futCommunity.votes[pid][choice] = (futCommunity.votes[pid][choice] || 0) + 1;
+  futMyVotes[pid] = choice;
+  safeSet("pi_fut_myvotes_v2", JSON.stringify(futMyVotes));
+  safeSet("pi_fut_community_v2", JSON.stringify(futCommunity));
+  futRenderLeaderboard();
+  futToast(currentLang === "ge" ? "ხმა დაფიქსირდა!" : "Vote counted!");
+  try {
+    await fetch("/api/vote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pid, choice, prev }) });
+  } catch (_) {}
+}
+
+function futWrapCanvas(ctx, txt, maxW) {
+  const words = String(txt || "").split(/\s+/);
+  const lines = [];
+  let line = "";
+  for (const w of words) {
+    const t = line ? `${line} ${w}` : w;
+    if (ctx.measureText(t).width > maxW && line) { lines.push(line); line = w; }
+    else line = t;
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
+function futOpenReceipt(thinkerId, pid) {
+  const th = FAMOUS_THINKERS.find(t => t.id === thinkerId);
+  const p = th?.predictions.find(x => x.pid === pid);
+  if (!th || !p) return;
+  const stats = futComputeStats(th, "all");
+  futReceiptData = { th, p, stats };
+  const canvas = document.getElementById("futReceiptCanvas");
+  if (canvas) {
+    const ctx = canvas.getContext("2d");
+    const W = 1080, H = 1350, lang = currentLang === "en" ? "en" : "ge";
+    const outTxt = (futRoastMode && p.roastOutcome) ? p.roastOutcome[lang] : p.outcome[lang];
+    const grad = ctx.createLinearGradient(0, 0, W, H);
+    grad.addColorStop(0, "#fcf6e8"); grad.addColorStop(1, "#eddab6");
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = "#9e5d1b"; ctx.lineWidth = 6; ctx.strokeRect(42, 42, W - 84, H - 84);
+    ctx.fillStyle = "#763f09"; ctx.font = "700 28px monospace";
+    ctx.fillText("π × ARCHITECT // VERIFIED PREDICTION RECEIPT", 96, 125);
+    ctx.fillStyle = "#524231"; ctx.font = "600 24px 'Noto Sans Georgian', sans-serif";
+    ctx.fillText(`${p.yearMade}  →  ${p.target}  •  ${p.sourceLabel || "Public Record"}`, 96, 170);
+    ctx.fillStyle = "#1e150c"; ctx.font = "800 58px 'Noto Serif Georgian', serif";
+    ctx.fillText(th.name, 96, 265);
+    ctx.fillStyle = "#9e5d1b"; ctx.font = "700 28px 'Noto Sans Georgian', sans-serif";
+    ctx.fillText(lang === "ge" ? `ისტორიული სიზუსტე: ${stats.overallAcc}% (${stats.hits} ✓ / ${stats.misses} ✕)` : `Track Record: ${stats.overallAcc}% (${stats.hits} ✓ / ${stats.misses} ✕)`, 96, 315);
+    ctx.fillStyle = "#1e150c"; ctx.font = "700 38px 'Noto Sans Georgian', sans-serif";
+    let y = 435;
+    futWrapCanvas(ctx, `„${p.text[lang]}“`, W - 192).slice(0, 6).forEach(ln => { ctx.fillText(ln, 96, y); y += 54; });
+    y = Math.max(y + 40, 790);
+    ctx.fillStyle = "rgba(255,252,245,0.9)"; ctx.fillRect(96, y, W - 192, 230);
+    ctx.strokeStyle = "rgba(158,93,27,0.35)"; ctx.strokeRect(96, y, W - 192, 230);
+    ctx.fillStyle = "#763f09"; ctx.font = "700 24px monospace";
+    ctx.fillText(lang === "ge" ? "რეალური შედეგი:" : "REALITY CHECK:", 128, y + 48);
+    ctx.fillStyle = "#4a3a2a"; ctx.font = "600 30px 'Noto Sans Georgian', sans-serif";
+    let oy = y + 100;
+    futWrapCanvas(ctx, outTxt, W - 256).slice(0, 3).forEach(ln => { ctx.fillText(ln, 128, oy); oy += 44; });
+    let stTxt = lang === "ge" ? "⏳ ვნახოთ" : "⏳ PENDING", stClr = "#0284c7";
+    if (p.status === "hit") { stTxt = lang === "ge" ? "✓ გაარტყა!" : "✓ NAILED IT"; stClr = "#059669"; }
+    else if (p.status === "partial") { stTxt = lang === "ge" ? "◐ ნაწილობრივ" : "◐ PARTIAL"; stClr = "#d97706"; }
+    else if (p.status === "miss") { stTxt = lang === "ge" ? "✕ აცდა!" : "✕ MISSED"; stClr = "#e11d48"; }
+    ctx.save(); ctx.translate(W - 290, 290); ctx.rotate(-0.16);
+    ctx.strokeStyle = stClr; ctx.lineWidth = 8; ctx.strokeRect(-185, -52, 370, 104);
+    ctx.fillStyle = stClr; ctx.font = "800 44px 'Noto Sans Georgian', sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(stTxt, 0, 2); ctx.restore();
+    ctx.fillStyle = "#7a6751"; ctx.font = "600 24px monospace";
+    ctx.fillText("FORESIGHT TRUST LEADERBOARD  •  CHECK WHO REALLY KNOWS", 96, H - 96);
+  }
+  futOpenModal("futReceiptModal");
+}
+
+function futOpenWhatIf(thinkerId, pid) {
+  const th = FAMOUS_THINKERS.find(t => t.id === thinkerId);
+  const p = th?.predictions.find(x => x.pid === pid);
+  if (!th || !p) return;
+  futWhatIfPerson = th; futWhatIfPred = p;
+  const lang = currentLang === "en" ? "en" : "ge";
+  document.getElementById("futWhatIfTitle").textContent = `💸 ${th.name} (${p.yearMade}): ${lang === "ge" ? "რომ დამეჯერებინა?" : "What If I Listened?"}`;
+  document.getElementById("futWhatIfStaticBody").innerHTML = `<p style="margin-bottom:6px;"><strong>${lang === "ge" ? "პროგნოზი:" : "Prediction:"}</strong> ${futEsc(p.text[lang])}</p><p><strong>${lang === "ge" ? "შედეგი:" : "Impact:"}</strong> ${futEsc(p.whatIf[lang])}</p>`;
+  document.getElementById("futWhatIfAiOut").innerHTML = "";
+  futOpenModal("futWhatIfModal");
+}
+
+async function futRunWhatIfAi() {
+  if (!futWhatIfPerson || !futWhatIfPred) return;
+  const job = document.getElementById("futWhatIfJobInput").value.trim() || (currentLang === "ge" ? "სტუდენტი" : "Engineer");
+  const out = document.getElementById("futWhatIfAiOut");
+  out.textContent = currentLang === "ge" ? "⏳ Cloudflare AI ითვლის..." : "⏳ Calculating...";
+  const res = await futCallAi("what_if", {
+    person: futWhatIfPerson.name, prediction: futWhatIfPred.text[currentLang],
+    outcome: futWhatIfPred.outcome[currentLang], status: futWhatIfPred.status,
+    profession: job, lang: currentLang, roast: futRoastMode
+  });
+  out.innerHTML = `<div style="background:var(--bg-subtle);padding:12px 14px;border-radius:12px;border:1px solid var(--border-accent);">${futEsc(res.text || "")}<div style="font-size:11px;color:var(--text-muted);margin-top:5px;">⚡ ${futEsc(res.provider || "Cloudflare Workers AI")}</div></div>`;
+}
+
+function futRenderBsPresets() {
+  const strip = document.getElementById("futBsPresetsStrip");
+  if (!strip) return;
+  const lang = currentLang === "en" ? "en" : "ge";
+  strip.innerHTML = FUT_BS_PRESETS[lang].map(t => `<button type="button" class="fut-bs-preset" onclick="futUseBsPreset(this)">${futEsc(t)}</button>`).join("");
+}
+
+function futUseBsPreset(btn) {
+  const inp = document.getElementById("futBsClaimInput");
+  if (inp) inp.value = btn.textContent;
+  futRunBsDetector();
+}
+
+async function futRunBsDetector() {
+  const claim = (document.getElementById("futBsClaimInput")?.value || "").trim();
+  if (!claim) return;
+  const area = document.getElementById("futBsResultArea");
+  const lang = currentLang === "en" ? "en" : "ge";
+  area.innerHTML = `<p style="font-weight:600;color:var(--gold);">⏳ ${lang === "ge" ? "Cloudflare AI ამოწმებს ისტორიულ ფაქტებს..." : "Fact-checking via Cloudflare AI..."}</p>`;
+  const d = await futCallAi("bs_detector", { claim, lang, roast: futRoastMode });
+  const hype = Math.max(5, Math.min(99, parseInt(d.hypeScore ?? 68, 10)));
+  const clr = hype >= 70 ? "#f43f5e" : hype >= 40 ? "#fbbf24" : "#10b981";
+  area.innerHTML = `
+    <div class="fut-bs-result">
+      <div class="fut-bs-gauge" style="--pct:${hype};--gauge-clr:${clr}">
+        <div><div style="font-size:23px;font-weight:800;color:var(--text-main);">${hype}%</div><div style="font-size:9px;font-weight:700;color:var(--text-muted);">${lang === "ge" ? "გაზვიადება" : "HYPE"}</div></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:7px;">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:16.5px;color:var(--text-main);">${futEsc(d.verdictTitle || "")}</strong>
+          <span class="fut-stat-badge near">${futEsc(d.closestMatch || "")}</span>
+        </div>
+        <p style="font-size:14px;line-height:1.6;color:var(--text-soft);">${futEsc(d.explanation || "")}</p>
+        <span style="font-size:10.5px;color:var(--text-muted);">⚡ ${futEsc(d.provider || "Cloudflare AI")}</span>
+      </div>
+    </div>`;
+}
+
+function futGetDivergence(idA, idB, topic) {
   if (idA === idB) return 0;
   const pair = [idA, idB].sort().join("|");
-  const baseMap = {
-    "hinton|lecun": 94, "bengio|lecun": 89, "hassabis|lecun": 76,
-    "lecun|sutskever": 71, "lecun|wolfram": 64, "hinton|wolfram": 82,
-    "hassabis|wolfram": 68, "bengio|wolfram": 74, "sutskever|wolfram": 62,
-    "hinton|sutskever": 54, "hassabis|hinton": 58, "bengio|hinton": 32,
-    "bengio|hassabis": 69, "bengio|sutskever": 48, "hassabis|sutskever": 52
-  };
-  let sc = baseMap[pair] || 72;
-  if (topic === "risk" && (idA === "lecun" || idB === "lecun")) sc = Math.min(97, sc + 5);
-  return sc;
+  const map = { "hinton|lecun": 94, "bengio|lecun": 89, "hassabis|lecun": 76, "kurzweil|lecun": 91, "lecun|musk": 84, "hinton|wolfram": 82 };
+  return map[pair] || 68;
 }
 
 function renderDuelArena() {
@@ -15579,21 +16592,20 @@ function renderDuelArena() {
   const body = document.getElementById("duelArenaBody");
   if (!body) return;
   const lang = currentLang === "en" ? "en" : "ge";
-
   if (selA && selA.options.length !== FAMOUS_THINKERS.length) {
     selA.innerHTML = FAMOUS_THINKERS.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
     selB.innerHTML = FAMOUS_THINKERS.map(t => `<option value="${t.id}">${t.name}</option>`).join("");
   }
-  if (selA) selA.value = duelThinkerA;
-  if (selB) selB.value = duelThinkerB;
-
-  const thA = FAMOUS_THINKERS.find(t => t.id === duelThinkerA) || FAMOUS_THINKERS[1];
-  const thB = FAMOUS_THINKERS.find(t => t.id === duelThinkerB) || FAMOUS_THINKERS[2];
-  const qKey = futureTopic === "all" ? "agi" : futureTopic;
-  const divPct = getDivergenceScore(thA.id, thB.id, qKey);
+  if (selA) selA.value = futDuelA;
+  if (selB) selB.value = futDuelB;
+  const thA = FAMOUS_THINKERS.find(t => t.id === futDuelA) || FAMOUS_THINKERS[5];
+  const thB = FAMOUS_THINKERS.find(t => t.id === futDuelB) || FAMOUS_THINKERS[4];
+  const stA = futComputeStats(thA, "all"), stB = futComputeStats(thB, "all");
+  const qKey = futActiveTopic || "agi";
+  const divPct = futGetDivergence(thA.id, thB.id, qKey);
   const qLabel = i18n[lang]["fut_q_" + qKey] || qKey;
 
-  const renderFighter = (th) => `
+  const sideHtml = (th, st) => `
     <div class="duel-side">
       <div class="duel-side-head">
         <div class="duel-avatar-wrap">
@@ -15602,268 +16614,201 @@ function renderDuelArena() {
         </div>
         <div>
           <div class="duel-side-name">${th.name}</div>
-          <div class="duel-side-badge">${th.badge[lang]}</div>
+          <div class="duel-side-badge">${lang === "ge" ? "სიზუსტე" : "Accuracy"}: ${st.overallAcc}% (${st.hits} ✓ / ${st.misses} ✕)</div>
         </div>
       </div>
       <div class="duel-stance-txt">${th.answers[qKey][lang]}</div>
-      <div class="duel-horizon-chip">${lang === "ge" ? "ფსონი:" : "Core Bet:"} ${th.stances.bet[lang]}</div>
+      <div class="duel-horizon-chip">${lang === "ge" ? "მთავარი ფსონი:" : "Main Bet:"} ${th.stances.bet[lang]}</div>
     </div>`;
 
-  body.innerHTML = `
-    ${renderFighter(thA)}
-    <div class="duel-core">
-      <span class="duel-core-lbl">${qLabel}</span>
-      <div class="duel-core-ring">${divPct}%</div>
-      <span class="duel-core-lbl">${lang === "ge" ? "აზრთა შეჯახება" : "DIVERGENCE"}</span>
-      <p class="duel-core-crux">${thA.stances.agi[lang]} <strong style="color:var(--gold);">vs.</strong> ${thB.stances.agi[lang]}</p>
-    </div>
-    ${renderFighter(thB)}`;
+  body.innerHTML = `${sideHtml(thA, stA)}<div class="duel-core"><span class="duel-core-lbl">${qLabel}</span><div class="duel-core-ring">${divPct}%</div><span class="duel-core-lbl">${lang === "ge" ? "აზრთა სხვადასხვაობა" : "DISAGREEMENT"}</span><p class="duel-core-crux">${thA.stances.agi[lang]} <strong style="color:var(--gold);">vs.</strong> ${thB.stances.agi[lang]}</p></div>${sideHtml(thB, stB)}`;
 }
 
-function setDuelThinker(slot, id) {
-  if (slot === "A") {
-    duelThinkerA = id;
-    if (duelThinkerB === id) {
-      const other = FAMOUS_THINKERS.find(t => t.id !== id);
-      if (other) duelThinkerB = other.id;
-    }
-  } else {
-    duelThinkerB = id;
-    if (duelThinkerA === id) {
-      const other = FAMOUS_THINKERS.find(t => t.id !== id);
-      if (other) duelThinkerA = other.id;
-    }
-  }
+function futSetDuelThinker(slot, id) {
+  if (slot === "A") { futDuelA = id; if (futDuelB === id) futDuelB = FAMOUS_THINKERS.find(t => t.id !== id).id; }
+  else { futDuelB = id; if (futDuelA === id) futDuelA = FAMOUS_THINKERS.find(t => t.id !== id).id; }
   renderDuelArena();
   document.getElementById("futureDuelArena")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+async function futRunMessengerFight() {
+  const thA = FAMOUS_THINKERS.find(t => t.id === futDuelA) || FAMOUS_THINKERS[5];
+  const thB = FAMOUS_THINKERS.find(t => t.id === futDuelB) || FAMOUS_THINKERS[4];
+  const lang = currentLang === "en" ? "en" : "ge";
+  const area = document.getElementById("futMessengerThreadArea");
+  area.innerHTML = `<p style="font-weight:600;color:var(--gold);">💬 ${lang === "ge" ? "Cloudflare AI წერს მიმოწერას..." : "Generating live roast chat..."}</p>`;
+  const res = await futCallAi("messenger_clash", {
+    personA: thA.name, stanceA: thA.answers[futActiveTopic][lang], missesA: thA.predictions.filter(p => p.status === "miss").map(p => p.text[lang]),
+    personB: thB.name, stanceB: thB.answers[futActiveTopic][lang], missesB: thB.predictions.filter(p => p.status === "miss").map(p => p.text[lang]),
+    topic: i18n[lang]["fut_q_" + futActiveTopic], lang, roast: futRoastMode
+  });
+  const msgs = Array.isArray(res.messages) ? res.messages : [];
+  futLastChat = { thA, thB, msgs };
+  const dlBtn = document.getElementById("futDownloadChatPngBtn");
+  if (dlBtn) dlBtn.style.display = msgs.length ? "inline-flex" : "none";
+  area.innerHTML = `
+    <div class="fut-chat-thread">
+      ${msgs.map((m, i) => {
+        const isB = m.side === "B" || i % 2 === 1;
+        return `<div class="fut-chat-row ${isB ? "side-b" : "side-a"}"><span style="font-family:var(--font-mono);font-size:10px;font-weight:700;color:var(--gold);margin-bottom:3px;">${futEsc(isB ? thB.name : thA.name)}</span><div class="fut-chat-bubble">${futEsc(m.text)}</div></div>`;
+      }).join("")}
+      <span style="font-size:10.5px;color:var(--text-muted);align-self:flex-end;">⚡ ${futEsc(res.provider || "Cloudflare AI")}</span>
+    </div>`;
+}
+
+function futDownloadChatPng() {
+  if (!futLastChat || !futLastChat.msgs.length) return;
+  const canvas = document.getElementById("futReceiptCanvas");
+  const ctx = canvas.getContext("2d");
+  const W = 1080, H = 1350;
+  const { thA, thB, msgs } = futLastChat;
+  ctx.fillStyle = "#f5ebd7"; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = "#9e5d1b"; ctx.lineWidth = 6; ctx.strokeRect(36, 36, W - 72, H - 72);
+  ctx.fillStyle = "#763f09"; ctx.font = "800 32px 'Noto Sans Georgian', sans-serif";
+  ctx.fillText(`⚔ ${thA.name}  VS  ${thB.name}`, 84, 118);
+  let y = 190;
+  msgs.slice(0, 4).forEach((m, i) => {
+    const isB = m.side === "B" || i % 2 === 1;
+    ctx.font = "600 28px 'Noto Sans Georgian', sans-serif";
+    const lines = futWrapCanvas(ctx, m.text, 640);
+    const boxH = lines.length * 40 + 46, boxW = 700, x = isB ? (W - 84 - boxW) : 84;
+    ctx.fillStyle = "#763f09"; ctx.font = "700 22px monospace"; ctx.fillText(isB ? thB.name : thA.name, x, y); y += 14;
+    ctx.fillStyle = isB ? "#8a4b10" : "#fffcf5"; ctx.fillRect(x, y, boxW, boxH);
+    ctx.strokeStyle = "rgba(138,86,30,0.3)"; ctx.lineWidth = 2; ctx.strokeRect(x, y, boxW, boxH);
+    ctx.fillStyle = isB ? "#fffcf5" : "#1e150c"; ctx.font = "600 28px 'Noto Sans Georgian', sans-serif";
+    let ty = y + 44; lines.forEach(ln => { ctx.fillText(ln, x + 26, ty); ty += 40; }); y += boxH + 34;
+  });
+  ctx.fillStyle = "#7a6751"; ctx.font = "600 22px monospace"; ctx.fillText("π × ARCHITECT // AI ROAST DEBATE ARENA", 84, H - 84);
+  const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = `clash-${thA.id}-vs-${thB.id}.png`; a.click();
 }
 
 function renderFutureThinkers() {
   const grid = document.getElementById("futureThinkersGrid");
   if (!grid) return;
   const lang = currentLang === "en" ? "en" : "ge";
+  const qKey = futActiveTopic || "agi";
+  const qLabel = i18n[lang]["fut_q_" + qKey] || qKey;
+  const sorted = [...FAMOUS_THINKERS].sort((a, b) => futComputeStats(b, "all").overallAcc - futComputeStats(a, "all").overallAcc);
 
-  grid.innerHTML = FAMOUS_THINKERS.map(th => {
-    const isSelected = futureThinkerFilter === th.id;
-    const activeTopicKey = futureTopic === "all" ? "agi" : futureTopic;
-    const topicAnswer = th.answers[activeTopicKey]
-      ? `<div class="thinker-topic-ans"><span>${i18n[lang]["fut_q_" + activeTopicKey] || activeTopicKey}:</span> ${th.answers[activeTopicKey][lang]}</div>`
-      : "";
-
+  grid.innerHTML = sorted.map((th, idx) => {
+    const st = futComputeStats(th, "all");
     return `
-      <article class="surface-card interactive thinker-card ${isSelected ? "is-selected" : ""}" data-accent="${th.accent}">
-        <div class="thinker-hero-row">
-          <div class="thinker-portrait-wrap">
-            <img src="${th.img}" alt="${th.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
-            <div class="thinker-crest-fallback" style="display:none;">${th.crest}</div>
+      <article class="surface-card interactive thinker-card" data-accent="${th.accent}">
+        <div class="fut-thinker-top">
+          <div class="thinker-hero-row">
+            <div class="thinker-portrait-wrap">
+              <img src="${th.img}" alt="${th.name}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+              <div class="thinker-crest-fallback" style="display:none;">${th.crest}</div>
+            </div>
+            <div class="thinker-meta-col">
+              <h3 class="thinker-name">${th.name}</h3>
+              <span class="thinker-role">${futRoastMode ? th.roastNick[lang] : th.role[lang]}</span>
+            </div>
           </div>
-          <div class="thinker-meta-col">
-            <h3 class="thinker-name">${th.name}</h3>
-            <span class="thinker-role">${th.role[lang]}</span>
-            <span class="tag-chip" style="width:fit-content;margin-top:2px;">${th.badge[lang]}</span>
+          <div class="fut-trust-badge">
+            <span style="font-family:var(--font-mono);font-size:14px;font-weight:800;color:var(--gold);">#${idx + 1} • ${st.overallAcc}%</span>
+            <span style="font-family:var(--font-mono);font-size:8.5px;color:var(--text-muted);">${lang === "ge" ? "სიზუსტე" : "HIT RATE"}</span>
           </div>
         </div>
-
         <blockquote class="thinker-quote">${th.quote[lang]}</blockquote>
-        ${topicAnswer}
-
+        <div class="thinker-topic-ans"><span>${qLabel}:</span> ${th.answers[qKey][lang]}</div>
         <div class="deal-ledger thinker-ledger">
-          <div class="deal-cell"><span class="deal-k">${lang === "ge" ? "AGI / ვადა" : "AGI / Horizon"}</span><span class="deal-v">${th.stances.agi[lang]}</span></div>
-          <div class="deal-cell is-ticket"><span class="deal-k">${lang === "ge" ? "მთავარი ფსონი" : "Core Bet"}</span><span class="deal-v">${th.stances.bet[lang]}</span></div>
-          <div class="deal-cell"><span class="deal-k">${lang === "ge" ? "რისკი" : "Risk View"}</span><span class="deal-v">${th.stances.risk[lang]}</span></div>
+          <div class="deal-cell"><span class="deal-k">${lang === "ge" ? "სუპერ-AI" : "AGI Date"}</span><span class="deal-v">${th.stances.agi[lang]}</span></div>
+          <div class="deal-cell is-ticket"><span class="deal-k">${lang === "ge" ? "მთავარი ფსონი" : "Main Bet"}</span><span class="deal-v">${th.stances.bet[lang]}</span></div>
+          <div class="deal-cell"><span class="deal-k">${lang === "ge" ? "მთავარი რისკი" : "Top Risk"}</span><span class="deal-v">${th.stances.risk[lang]}</span></div>
         </div>
-
         <div class="thinker-foot">
           <span class="thinker-blind">${th.stances.blind[lang]}</span>
           <div class="thinker-actions-pair">
-            <button type="button" class="thinker-filter-btn" onclick="setDuelThinker('A','${th.id}')">⚔ ${lang === "ge" ? "დუელში" : "Duel"}</button>
-            <button type="button" class="thinker-filter-btn ${isSelected ? "on" : ""}" onclick="toggleThinkerForecastFilter('${th.id}')">
-              ${isSelected ? (lang === "ge" ? "✕ ფილტრი" : "✕ Clear") : (lang === "ge" ? "ფსონები →" : "Bets →")}
-            </button>
+            <button type="button" class="thinker-filter-btn" onclick="futSetDuelThinker('A','${th.id}')">⚔ ${lang === "ge" ? "დუელში" : "Duel"}</button>
+            <button type="button" class="thinker-filter-btn" onclick="futFocusPerson('${th.id}')">🏆 ${lang === "ge" ? "პროგნოზები" : "Bets"}</button>
           </div>
         </div>
       </article>`;
   }).join("");
 }
 
-function toggleThinkerForecastFilter(thinkerId) {
-  futureThinkerFilter = futureThinkerFilter === thinkerId ? "all" : thinkerId;
-  renderFutureThinkers();
-  renderFuturePredictions();
-  if (futureThinkerFilter !== "all") {
-    document.getElementById("futurePredictionsGrid")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }
-}
-
-function daysUntilDate(dateStr) {
-  const t = Date.parse(dateStr);
-  if (Number.isNaN(t)) return "";
-  const diffDays = Math.ceil((t - Date.now()) / 86400000);
-  if (diffDays > 0) return `T-${diffDays}d`;
-  if (diffDays === 0) return "TODAY";
-  return `T+${Math.abs(diffDays)}d`;
-}
-
-function renderFuturePredictions() {
-  const grid = document.getElementById("futurePredictionsGrid");
+function futRenderNominees() {
+  const grid = document.getElementById("futNomineesGrid");
   if (!grid) return;
   const lang = currentLang === "en" ? "en" : "ge";
-  const q = futureSearchQuery.toLowerCase().trim();
-
-  const list = (futureState.predictions || []).filter(p => {
-    if (futureThinkerFilter !== "all" && p.thinker !== futureThinkerFilter) return false;
-    if (futureTopic !== "all" && p.topic !== futureTopic) return false;
-    if (futureFilter === "pending" && p.status !== "pending") return false;
-    if (futureFilter === "resolved" && p.status === "pending") return false;
-    if (futureFilter === "mybets" && !p.userBet) return false;
-    if (q) {
-      const thObj = FAMOUS_THINKERS.find(t => t.id === p.thinker);
-      const hay = `${p.title.ge} ${p.title.en} ${p.criteria.ge} ${p.criteria.en} ${p.date} ${p.cat} ${thObj ? thObj.name : ""}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  }).sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-
-  if (!list.length) {
-    grid.innerHTML = `<div class="surface-card empty-state" style="grid-column:1/-1;"><i class="fa-solid fa-compass"></i><p style="color:var(--text-muted);">${lang === "ge" ? "ამ ფილტრით პროგნოზი ვერ მოიძებნა." : "No forecasts matched this filter."}</p></div>`;
-    return;
-  }
-
-  grid.innerHTML = list.map(p => {
-    const thObj = FAMOUS_THINKERS.find(t => t.id === p.thinker);
-    const thName = thObj ? thObj.name : "π × ARCHITECT";
-    const bet = p.userBet;
-    const activeProb = bet ? bet.prob : p.defaultProb;
-    const activeSide = bet ? bet.side : "yes";
-    const activeStake = bet ? bet.stake : 50;
-    const cd = p.status === "correct"
-      ? (lang === "ge" ? "✓ ახდა" : "✓ CORRECT")
-      : (p.status === "missed" ? (lang === "ge" ? "✕ აცდა" : "✕ MISSED") : daysUntilDate(p.date));
-    const stCls = p.status === "correct" ? "active" : (p.status === "missed" ? "concept" : "rnd");
-
+  const list = [...(futCommunity.nominees || [])].sort((a, b) => (b.upvotes || 0) - (a.upvotes || 0));
+  grid.innerHTML = list.map(nom => {
+    const tot = Math.max(1, (nom.agree || 0) + (nom.bs || 0));
+    const pct = Math.round(((nom.agree || 0) / tot) * 100);
+    const upKey = `up_${nom.id}`, vKey = `nom_${nom.id}`;
     return `
-      <article class="surface-card pred-card status-${p.status}" data-pred-id="${p.id}">
-        <div class="pred-top">
-          <div class="pred-badges">
-            <span class="status-pill ${stCls}">${p.date} • ${cd}</span>
-            <span class="tag-chip">${p.cat.toUpperCase()}</span>
-            <span class="tag-chip">${thName}</span>
+      <article class="surface-card fut-nom-card">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;">
+          <div>
+            <h4 style="font-family:var(--font-display);font-size:18px;color:var(--text-main);">${futEsc(nom.name)}</h4>
+            <span style="font-size:12px;color:var(--text-muted);">${futEsc(nom.role?.[lang] || nom.role?.ge || "")} • ⏳ ${futEsc(nom.target)}</span>
           </div>
-          <span class="pred-prob-big">${activeProb}%</span>
+          <button type="button" class="fut-upvote-btn ${futMyVotes[upKey] ? "voted" : ""}" onclick="futUpvoteNominee('${futEsc(nom.id)}')">▲ ${nom.upvotes || 0}</button>
         </div>
-
-        <h4 class="pred-title">${p.title[lang] || p.title.en || p.title.ge}</h4>
-        <p class="pred-criteria"><strong>${lang === "ge" ? "შემოწმების წესი:" : "Verify Criteria:"}</strong> ${p.criteria[lang] || p.criteria.en || p.criteria.ge}</p>
-
-        <div class="pred-bet-box">
-          <div class="pred-slider-row">
-            <label><span>${lang === "ge" ? "ჩემი ალბათობა" : "My Conviction"}</span><strong id="probLbl-${p.id}">${activeProb}%</strong></label>
-            <input type="range" min="1" max="99" value="${activeProb}" ${p.status !== "pending" ? "disabled" : ""} oninput="document.getElementById('probLbl-${p.id}').textContent=this.value+'%';" id="probInp-${p.id}" />
-          </div>
-
-          <div class="pred-actions-row">
-            <div class="pred-seg" id="sideSeg-${p.id}">
-              <button type="button" class="${activeSide === 'yes' ? 'on' : ''}" onclick="setPredSide('${p.id}','yes',this)">YES</button>
-              <button type="button" class="${activeSide === 'no' ? 'on' : ''}" onclick="setPredSide('${p.id}','no',this)">NO</button>
-            </div>
-            <select class="pred-stake-sel" id="stakeSel-${p.id}" ${p.status !== "pending" ? "disabled" : ""}>
-              <option value="25" ${activeStake === 25 ? "selected" : ""}>25 πC</option>
-              <option value="50" ${activeStake === 50 ? "selected" : ""}>50 πC</option>
-              <option value="100" ${activeStake === 100 ? "selected" : ""}>100 πC</option>
-              <option value="250" ${activeStake === 250 ? "selected" : ""}>250 πC</option>
-            </select>
-            ${p.status === "pending"
-              ? `<button type="button" class="btn-primary pred-lock-btn" onclick="lockFutureBet('${p.id}')">${bet ? (lang === "ge" ? "განახლება" : "Update Bet") : (lang === "ge" ? "ფსონის დადება" : "Lock Bet")}</button>`
-              : `<span class="pred-settled-tag">${bet && bet.settledPnl !== undefined ? ((bet.settledPnl >= 0 ? "+" : "") + bet.settledPnl + " πC") : "SETTLED"}</span>`
-            }
-          </div>
-
-          <div class="pred-resolve-row">
-            <span class="pred-resolve-lbl">${bet ? `${lang === "ge" ? "დადებულია" : "Locked"}: ${bet.side.toUpperCase()} @ ${bet.prob}% (${bet.stake} πC)` : (lang === "ge" ? "ფსონი არ არის დადებული" : "No bet locked yet")}</span>
-            <div class="pred-resolve-btns">
-              <button type="button" class="resolve-btn ok ${p.status === 'correct' ? 'on' : ''}" onclick="resolveFuturePrediction('${p.id}','correct')">✓ ${lang === "ge" ? "ახდა" : "Correct"}</button>
-              <button type="button" class="resolve-btn bad ${p.status === 'missed' ? 'on' : ''}" onclick="resolveFuturePrediction('${p.id}','missed')">✕ ${lang === "ge" ? "აცდა" : "Missed"}</button>
-              ${p.status !== "pending" ? `<button type="button" class="resolve-btn" onclick="resolveFuturePrediction('${p.id}','pending')">⟲</button>` : ""}
+        <p style="font-size:13.5px;line-height:1.56;color:var(--text-main);background:var(--bg-subtle);padding:10px 12px;border-radius:10px;">„${futEsc(nom.quote?.[lang] || nom.quote?.ge || "")}“</p>
+        <div class="fut-crowd-poll" style="border-top:none;padding-top:0;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span style="font-size:11px;font-weight:700;color:var(--text-muted);">${lang === "ge" ? `ხალხი: ${pct}% მჯერა (${tot})` : `Crowd: ${pct}% Believe (${tot})`}</span>
+            <div style="display:flex;gap:5px;">
+              <button type="button" class="fut-vote-btn agree ${futMyVotes[vKey] === "agree" ? "voted" : ""}" onclick="futVoteNominee('${futEsc(nom.id)}','agree')">👍 ${nom.agree || 0}</button>
+              <button type="button" class="fut-vote-btn bs ${futMyVotes[vKey] === "bs" ? "voted" : ""}" onclick="futVoteNominee('${futEsc(nom.id)}','bs')">👎 ${nom.bs || 0}</button>
             </div>
           </div>
+          <div class="fut-crowd-track"><div class="fut-crowd-fill" style="width:${pct}%"></div></div>
         </div>
+        ${nom.sourceUrl ? `<a href="${futEsc(nom.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="fut-mini-tool" style="width:fit-content;">🔗 ${lang === "ge" ? "წყარო" : "Source"}</a>` : ""}
       </article>`;
   }).join("");
 }
 
-function setPredSide(id, side, btn) {
-  const seg = document.getElementById(`sideSeg-${id}`);
-  if (!seg) return;
-  seg.dataset.side = side;
-  seg.querySelectorAll("button").forEach(b => b.classList.toggle("on", b === btn));
+async function futUpvoteNominee(id) {
+  if (futMyVotes[`up_${id}`]) return;
+  const n = (futCommunity.nominees || []).find(x => x.id === id);
+  if (!n) return;
+  n.upvotes = (n.upvotes || 0) + 1; futMyVotes[`up_${id}`] = true;
+  safeSet("pi_fut_myvotes_v2", JSON.stringify(futMyVotes));
+  safeSet("pi_fut_community_v2", JSON.stringify(futCommunity));
+  futRenderNominees();
+  try { await fetch("/api/nominate-vote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, action: "upvote" }) }); } catch (_) {}
 }
 
-function lockFutureBet(id) {
-  const p = (futureState.predictions || []).find(x => x.id === id);
-  if (!p || p.status !== "pending") return;
-  const prob = Math.max(1, Math.min(99, parseInt(document.getElementById(`probInp-${id}`)?.value || "50", 10)));
-  const seg = document.getElementById(`sideSeg-${id}`);
-  const side = seg?.dataset.side || (seg?.querySelector("button.on")?.textContent.toLowerCase()) || "yes";
-  const stake = parseInt(document.getElementById(`stakeSel-${id}`)?.value || "50", 10);
-
-  const prevStake = p.userBet ? p.userBet.stake : 0;
-  if ((futureState.bankroll + prevStake) < stake) return;
-  futureState.bankroll = futureState.bankroll + prevStake - stake;
-
-  p.userBet = { prob, side, stake, lockedAt: new Date().toISOString().slice(0, 10) };
-  futureState.history.unshift({
-    ts: new Date().toISOString().slice(0, 10),
-    textGe: `ფსონი ჩაიკეტა [${id}]: ${side.toUpperCase()} @ ${prob}% (${stake} πC)`,
-    textEn: `Locked Bet [${id}]: ${side.toUpperCase()} @ ${prob}% (${stake} πC)`
-  });
-  futureState.history = futureState.history.slice(0, 30);
-  saveFutureState();
-  renderFuturePage();
+async function futVoteNominee(id, choice) {
+  const k = `nom_${id}`, prev = futMyVotes[k];
+  if (prev === choice) return;
+  const n = (futCommunity.nominees || []).find(x => x.id === id);
+  if (!n) return;
+  if (prev === "agree") n.agree = Math.max(0, (n.agree || 0) - 1);
+  if (prev === "bs") n.bs = Math.max(0, (n.bs || 0) - 1);
+  n[choice] = (n[choice] || 0) + 1; futMyVotes[k] = choice;
+  safeSet("pi_fut_myvotes_v2", JSON.stringify(futMyVotes));
+  safeSet("pi_fut_community_v2", JSON.stringify(futCommunity));
+  futRenderNominees();
+  try { await fetch("/api/nominate-vote", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id, action: choice, prev }) }); } catch (_) {}
 }
 
-function resolveFuturePrediction(id, outcome) {
-  const p = (futureState.predictions || []).find(x => x.id === id);
-  if (!p) return;
-  if (p.userBet && typeof p.userBet.settledPnl === "number") {
-    futureState.bankroll -= (p.userBet.stake + p.userBet.settledPnl);
-    delete p.userBet.settledPnl;
+let futQuizIdx = 0, futQuizScores = {};
+function futOpenQuiz() { futQuizIdx = 0; futQuizScores = {}; futRenderQuizStep(); futOpenModal("futQuizModal"); }
+function futRenderQuizStep() {
+  const body = document.getElementById("futQuizBody");
+  if (!body) return;
+  const lang = currentLang === "en" ? "en" : "ge";
+  if (futQuizIdx < FUT_QUIZ_QUESTIONS.length) {
+    const q = FUT_QUIZ_QUESTIONS[futQuizIdx];
+    body.innerHTML = `<div style="font-family:var(--font-mono);font-size:11px;color:var(--gold);font-weight:700;">${futQuizIdx + 1} / ${FUT_QUIZ_QUESTIONS.length}</div><h4 style="font-size:17px;line-height:1.4;color:var(--text-main);">${q.q[lang]}</h4><div style="display:flex;flex-direction:column;gap:8px;">${q.opts.map((o, i) => `<button type="button" class="fut-quiz-opt" onclick="futAnswerQuiz(${i})">${o.text[lang]}</button>`).join("")}</div>`;
+    return;
   }
-  p.status = outcome;
-  if (p.userBet && (outcome === "correct" || outcome === "missed")) {
-    const betWon = (outcome === "correct" && p.userBet.side === "yes") || (outcome === "missed" && p.userBet.side === "no");
-    const oddsProb = p.userBet.side === "yes" ? (p.userBet.prob / 100) : (1 - p.userBet.prob / 100);
-    const pnl = betWon ? Math.round(p.userBet.stake * ((1 / Math.max(0.05, oddsProb)) - 1)) : -p.userBet.stake;
-    p.userBet.settledPnl = pnl;
-    futureState.bankroll += (p.userBet.stake + pnl);
-  }
-  futureState.history.unshift({
-    ts: new Date().toISOString().slice(0, 10),
-    textGe: `[${id}] სტატუსი შეიცვალა → ${outcome.toUpperCase()}`,
-    textEn: `[${id}] Resolution updated → ${outcome.toUpperCase()}`
-  });
-  futureState.history = futureState.history.slice(0, 30);
-  saveFutureState();
-  renderFuturePage();
+  let bestId = "sutskever", bestVal = -1;
+  Object.entries(futQuizScores).forEach(([id, v]) => { if (v > bestVal) { bestVal = v; bestId = id; } });
+  const th = FAMOUS_THINKERS.find(t => t.id === bestId) || FAMOUS_THINKERS[0];
+  const st = futComputeStats(th, "all");
+  const pct = Math.min(96, Math.max(72, 68 + bestVal * 2));
+  body.innerHTML = `<div style="display:flex;align-items:center;gap:14px;background:var(--bg-subtle);padding:16px;border-radius:14px;border:1px solid var(--border-accent);"><div class="fut-avatar-sm" style="width:68px;height:68px;"><img src="${th.img}" alt="${th.name}" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" /><div class="thinker-crest-fallback" style="display:none;">${th.crest}</div></div><div><div style="font-family:var(--font-mono);font-size:11px;font-weight:700;color:var(--gold);">${lang === "ge" ? `შენი დამთხვევა: ${pct}%` : `MATCH: ${pct}%`}</div><h4 style="font-family:var(--font-display);font-size:22px;">${th.name}</h4><span style="font-size:12.5px;color:var(--text-soft);">${lang === "ge" ? `ისტორიული სიზუსტე: ${st.overallAcc}%` : `Accuracy: ${st.overallAcc}%`}</span></div></div><p style="font-size:14px;line-height:1.6;color:var(--text-soft);">${th.summaryNote[lang]}</p><blockquote class="thinker-quote">${th.quote[lang]}</blockquote><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;"><button type="button" class="btn-secondary modal-btn" onclick="futOpenQuiz()">↻ ${lang === "ge" ? "თავიდან" : "Retry"}</button><button type="button" class="btn-primary modal-btn" onclick="futCloseModal('futQuizModal');futFocusPerson('${th.id}')">🏆 ${lang === "ge" ? "ნახე პროგნოზები" : "See Track Record"}</button></div>`;
 }
-
-function renderFutureHistoryAndMetrics() {
-  const m = computeFutureMetrics();
-  const elTot = document.getElementById("futureMetricTotal");
-  const elAcc = document.getElementById("futureMetricAccuracy");
-  const elBri = document.getElementById("futureMetricBrier");
-  const elBan = document.getElementById("futureMetricBankroll");
-  if (elTot) elTot.textContent = String(m.total);
-  if (elAcc) elAcc.textContent = m.accPct !== null ? `${m.accPct}% (${m.correctCount}/${m.resolvedCount})` : "—";
-  if (elBri) elBri.textContent = m.brier !== null ? m.brier.toFixed(3) : "—";
-  if (elBan) elBan.textContent = `${m.bankroll} πC`;
-
-  const logEl = document.getElementById("futureHistoryLog");
-  if (logEl) {
-    const lang = currentLang === "en" ? "en" : "ge";
-    logEl.innerHTML = (futureState.history || []).slice(0, 10).map(h =>
-      `<div class="future-log-item"><span class="future-log-dt">${h.ts}</span><span>${lang === "ge" ? h.textGe : h.textEn}</span></div>`
-    ).join("");
-  }
+function futAnswerQuiz(oi) {
+  const opt = FUT_QUIZ_QUESTIONS[futQuizIdx]?.opts[oi];
+  if (opt && opt.w) Object.entries(opt.w).forEach(([id, p]) => { futQuizScores[id] = (futQuizScores[id] || 0) + p; });
+  futQuizIdx++; futRenderQuizStep();
 }
 
 function syncFutureLanguage() {
@@ -15871,147 +16816,148 @@ function syncFutureLanguage() {
   const dict = i18n[lang] || i18n.ge;
   document.querySelectorAll("[data-fut-i18n]").forEach(el => {
     const k = el.getAttribute("data-fut-i18n");
-    if (dict[k] !== undefined) el.textContent = dict[k];
+    if (dict[k] === undefined) return;
+    if (k.startsWith("fut_guide_") && k !== "fut_guide_k") el.innerHTML = dict[k];
+    else el.textContent = dict[k];
   });
-  const srch = document.getElementById("futureSearch");
-  if (srch && dict.fut_search_ph) srch.setAttribute("placeholder", dict.fut_search_ph);
+  document.querySelectorAll("[data-fut-ph]").forEach(el => {
+    const k = el.getAttribute("data-fut-ph");
+    if (dict[k] !== undefined) el.setAttribute("placeholder", dict[k]);
+  });
+  const rTxt = document.getElementById("futRoastBtnTxt");
+  if (rTxt) rTxt.textContent = futRoastMode ? (lang === "ge" ? "ხალხური 🔥" : "Roast 🔥") : (lang === "ge" ? "სერიოზული" : "Serious");
+  futUpdateAiPill();
 }
 
 function renderFuturePage() {
   syncFutureLanguage();
+  futRenderCountdowns();
+  futRenderLeaderboard();
+  futRenderBsPresets();
   renderDuelArena();
   renderFutureThinkers();
-  renderFutureHistoryAndMetrics();
-  renderFuturePredictions();
+  futRenderNominees();
+  if (!futCdInterval) {
+    futCdInterval = setInterval(() => { if (currentView === "future") futRenderCountdowns(); }, 1000);
+  }
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("duelSelectA")?.addEventListener("change", e => setDuelThinker("A", e.target.value));
-  document.getElementById("duelSelectB")?.addEventListener("change", e => setDuelThinker("B", e.target.value));
+  document.querySelectorAll("#futLbDomainStrip .filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      futLbDomain = btn.dataset.lbDomain || "all";
+      document.querySelectorAll("#futLbDomainStrip .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+      futRenderLeaderboard();
+    });
+  });
+  document.querySelectorAll("#futLbHorizonStrip .filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      futLbHorizon = btn.dataset.lbHorizon || "all";
+      document.querySelectorAll("#futLbHorizonStrip .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+      futRenderLeaderboard();
+    });
+  });
+  document.getElementById("futLbSortSelect")?.addEventListener("change", e => {
+    futLbSort = e.target.value || "accuracy";
+    futRenderLeaderboard();
+  });
+  document.querySelectorAll("#thinkerTopicStrip .filter-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      futActiveTopic = btn.dataset.futTopic || "agi";
+      document.querySelectorAll("#thinkerTopicStrip .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
+      renderDuelArena();
+      renderFutureThinkers();
+    });
+  });
+  document.getElementById("duelSelectA")?.addEventListener("change", e => futSetDuelThinker("A", e.target.value));
+  document.getElementById("duelSelectB")?.addEventListener("change", e => futSetDuelThinker("B", e.target.value));
   document.getElementById("duelRandomBtn")?.addEventListener("click", () => {
     const ids = FAMOUS_THINKERS.map(t => t.id);
     const a = ids[Math.floor(Math.random() * ids.length)];
     const rest = ids.filter(x => x !== a);
-    duelThinkerA = a;
-    duelThinkerB = rest[Math.floor(Math.random() * rest.length)];
+    futDuelA = a; futDuelB = rest[Math.floor(Math.random() * rest.length)];
     renderDuelArena();
   });
 
-  // Mouse spotlight tracking on Thinker Cards
-  const tGrid = document.getElementById("futureThinkersGrid");
-  if (tGrid) {
-    tGrid.addEventListener("pointermove", e => {
-      if (e.pointerType !== "mouse") return;
-      const card = e.target.closest(".thinker-card");
-      if (!card) return;
-      const r = card.getBoundingClientRect();
-      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      card.style.setProperty("--my", `${e.clientY - r.top}px`);
-    }, { passive: true });
-  }
-
-  document.getElementById("futureToggleAddBtn")?.addEventListener("click", () => {
-    const pnl = document.getElementById("futureAddPanel");
-    if (pnl) pnl.hidden = !pnl.hidden;
+  document.getElementById("futBsAnalyzeBtn")?.addEventListener("click", futRunBsDetector);
+  document.getElementById("futBsClaimInput")?.addEventListener("keydown", e => { if (e.key === "Enter") futRunBsDetector(); });
+  document.getElementById("futRunMessengerBtn")?.addEventListener("click", futRunMessengerFight);
+  document.getElementById("futDownloadChatPngBtn")?.addEventListener("click", futDownloadChatPng);
+  document.getElementById("futWhatIfRunAiBtn")?.addEventListener("click", futRunWhatIfAi);
+  document.getElementById("futQuizOpenBtn")?.addEventListener("click", futOpenQuiz);
+  document.getElementById("futAiStatusBtn")?.addEventListener("click", () => {
+    const sel = document.getElementById("futCfgModel");
+    if (sel) sel.value = futAiModel;
+    futUpdateAiPill();
+    futOpenModal("futAiConfigModal");
+  });
+  document.getElementById("futSaveModelBtn")?.addEventListener("click", () => {
+    const sel = document.getElementById("futCfgModel");
+    if (sel) { futAiModel = sel.value; safeSet("pi_cf_model", futAiModel); }
+    futCloseModal("futAiConfigModal");
+    futToast(currentLang === "ge" ? "მოდელი შენახულია!" : "Model saved!");
   });
 
-  document.getElementById("futureAddForm")?.addEventListener("submit", e => {
-    e.preventDefault();
-    const title = (document.getElementById("futInpTitle")?.value || "").trim();
-    const crit = (document.getElementById("futInpCriteria")?.value || "").trim();
-    if (!title || !crit) return;
-    const cat = document.getElementById("futInpCat")?.value || "2027";
-    const date = document.getElementById("futInpDate")?.value || "2027-12-31";
-    const thinker = document.getElementById("futInpThinker")?.value || "self";
-    const prob = Math.max(1, Math.min(99, parseInt(document.getElementById("futInpProb")?.value || "65", 10)));
-    const stake = Math.max(0, parseInt(document.getElementById("futInpStake")?.value || "50", 10));
-
-    const newId = "fp_" + Date.now().toString(36);
-    const actualStake = Math.min(stake, futureState.bankroll);
-    futureState.bankroll -= actualStake;
-    futureState.predictions.unshift({
-      id: newId, date, cat, thinker, topic: "agi",
-      title: { ge: title, en: title },
-      criteria: { ge: crit, en: crit },
-      defaultProb: prob, status: "pending",
-      userBet: actualStake > 0 ? { prob, side: "yes", stake: actualStake, lockedAt: new Date().toISOString().slice(0, 10) } : null
-    });
-    futureState.history.unshift({
-      ts: new Date().toISOString().slice(0, 10),
-      textGe: `დაემატა ახალი პროგნოზი: „${title}“ (${prob}%)`,
-      textEn: `Added new forecast: "${title}" (${prob}%)`
-    });
-    saveFutureState();
-    e.target.reset();
-    const pnl = document.getElementById("futureAddPanel");
-    if (pnl) pnl.hidden = true;
+  document.getElementById("futRoastToggleBtn")?.addEventListener("click", e => {
+    futRoastMode = !futRoastMode;
+    e.currentTarget.classList.toggle("is-roast", futRoastMode);
+    e.currentTarget.firstChild.textContent = futRoastMode ? "🔥 " : "😇 ";
     renderFuturePage();
+    futToast(futRoastMode ? (currentLang === "ge" ? "🔥 დაუნდობელი რეჟიმი!" : "🔥 Roast Mode ON!") : (currentLang === "ge" ? "😇 სერიოზული რეჟიმი" : "😇 Serious Mode"));
   });
 
-  document.querySelectorAll("#futureFilterStrip .filter-pill").forEach(btn => {
-    btn.addEventListener("click", () => {
-      futureFilter = btn.dataset.futFilter || "all";
-      document.querySelectorAll("#futureFilterStrip .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
-      renderFuturePredictions();
-    });
-  });
-
-  document.querySelectorAll("#thinkerTopicStrip .filter-pill").forEach(btn => {
-    btn.addEventListener("click", () => {
-      futureTopic = btn.dataset.futTopic || "agi";
-      document.querySelectorAll("#thinkerTopicStrip .filter-pill").forEach(b => b.classList.toggle("active", b === btn));
-      renderDuelArena();
-      renderFutureThinkers();
-      renderFuturePredictions();
-    });
-  });
-
-  const fSearch = document.getElementById("futureSearch");
-  const fClear = document.getElementById("futureSearchClear");
-  if (fSearch && fClear) {
-    fSearch.addEventListener("input", () => {
-      futureSearchQuery = fSearch.value;
-      fClear.classList.toggle("visible", futureSearchQuery.trim().length > 0);
-      renderFuturePredictions();
-    });
-    fClear.addEventListener("click", () => {
-      futureSearchQuery = "";
-      fSearch.value = "";
-      fClear.classList.remove("visible");
-      renderFuturePredictions();
-    });
-  }
-
-  document.getElementById("futureExportBtn")?.addEventListener("click", () => {
-    const blob = new Blob([JSON.stringify(futureState, null, 2)], { type: "application/json" });
+  document.getElementById("futDownloadReceiptBtn")?.addEventListener("click", () => {
+    const c = document.getElementById("futReceiptCanvas");
+    if (!c) return;
     const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = `pi-architect-future-ledger-${new Date().toISOString().slice(0, 10)}.json`;
+    a.href = c.toDataURL("image/png");
+    a.download = `receipt-${futReceiptData?.p?.pid || "prediction"}.png`;
     a.click();
   });
-  document.getElementById("futureImportBtn")?.addEventListener("click", () => {
-    document.getElementById("futureImportInput")?.click();
+  document.getElementById("futCopyReceiptBtn")?.addEventListener("click", async () => {
+    if (!futReceiptData) return;
+    const { th, p, stats } = futReceiptData;
+    const lang = currentLang === "en" ? "en" : "ge";
+    const txt = `${th.name} (${p.yearMade} → ${p.target}): „${p.text[lang]}“ | ${p.outcome[lang]} | ${stats.overallAcc}%`;
+    try { await navigator.clipboard.writeText(txt); } catch (_) {}
+    futToast(lang === "ge" ? "ტექსტი დაკოპირდა!" : "Copied!");
   });
-  document.getElementById("futureImportInput")?.addEventListener("change", e => {
-    const file = e.target.files && e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const imported = JSON.parse(String(reader.result || "{}"));
-        if (imported && Array.isArray(imported.predictions)) {
-          futureState = imported;
-          saveFutureState();
-          renderFuturePage();
-        }
-      } catch (_) {}
+
+  document.getElementById("futNominateForm")?.addEventListener("submit", async e => {
+    e.preventDefault();
+    const name = document.getElementById("futNomName").value.trim();
+    const role = document.getElementById("futNomRole").value.trim();
+    const target = document.getElementById("futNomTarget").value.trim();
+    const quote = document.getElementById("futNomQuote").value.trim();
+    const sourceUrl = document.getElementById("futNomUrl").value.trim();
+    if (!name || !quote) return;
+    futToast(currentLang === "ge" ? "✨ AI ამარტივებს..." : "✨ Simplifying...");
+    const aiRes = await futCallAi("nominate_simplify", { name, role, quote, target, lang: currentLang });
+    const item = {
+      id: "nom_" + Date.now().toString(36), name, role: { ge: role, en: role },
+      domain: aiRes.domain || "ai", yearMade: new Date().getFullYear(), target,
+      quote: { ge: aiRes.simplifiedGe || quote, en: aiRes.simplifiedEn || quote },
+      sourceUrl, upvotes: 1, agree: 1, bs: 0
     };
-    reader.readAsText(file);
+    futCommunity.nominees.unshift(item);
+    safeSet("pi_fut_community_v2", JSON.stringify(futCommunity));
+    futRenderNominees();
+    e.target.reset();
+    try { await fetch("/api/nominate", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(item) }); } catch (_) {}
+    futToast(currentLang === "ge" ? "დაემატა ლიგაში!" : "Added to League!");
   });
-  document.getElementById("futureResetBtn")?.addEventListener("click", () => {
-    try { localStorage.removeItem("pi_future_ledger_v1"); } catch (_) {}
-    futureState = loadFutureState();
-    renderFuturePage();
+
+  ["futReceiptModal", "futWhatIfModal", "futQuizModal", "futAiConfigModal"].forEach(id => {
+    document.getElementById(id)?.addEventListener("click", e => { if (e.target.id === id) futCloseModal(id); });
   });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") {
+      ["futReceiptModal", "futWhatIfModal", "futQuizModal", "futAiConfigModal"].forEach(id => {
+        if (document.getElementById(id)?.classList.contains("open")) futCloseModal(id);
+      });
+    }
+  });
+
+  futSyncServerState();
 });
 /* === FUTURE_ORACLE_JS_END === */

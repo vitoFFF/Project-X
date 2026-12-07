@@ -1000,159 +1000,217 @@
     <!-- ================= VIEW 6: FUTURE ORACLE, GREAT MINDS & BETS ================= -->
     <div id="view-future" class="page-view" data-view="future">
       <section class="section page-section">
-        <div class="wrap">
-          <!-- MAIN HERO SECTION: WHAT THE WORLD'S TOP MINDS ARGUE -->
-          <div class="section-header compact-header">
-            <span class="kicker" data-fut-i18n="fut_thinkers_k">THE GREAT MINDS // 2026–2030 CORE DEBATE ARENA</span>
-            <h1 class="section-title" data-fut-i18n="fut_thinkers_t">რას ამბობენ მსოფლიოს წამყვანი მოაზროვნეები მთავარ კითხვებზე.</h1>
-            <p class="section-desc" data-fut-i18n="fut_thinkers_d">6 უდიდესი გონების რეალური 2025–2026 პოზიციები AGI-ზე, World Models-ზე, უსაფრთხოებასა და მათემატიკის საზღვრებზე. შეაჯახე ნებისმიერი ორი მოაზროვნე დუელში და გაფილტრე პროგნოზები.</p>
-          </div>
+        <div class="wrap fut-stack">
 
-          <!-- CORE QUESTION SWITCHER -->
-          <div class="surface-card proj-control-dock" style="margin-bottom: 20px;">
-            <div class="filter-strip wrap-strip" id="thinkerTopicStrip">
-              <button class="filter-pill active" type="button" data-fut-topic="agi" data-fut-i18n="fut_q_agi">⚡ AGI ვადა</button>
-              <button class="filter-pill" type="button" data-fut-topic="arch" data-fut-i18n="fut_q_arch">🧠 LLM vs World Models</button>
-              <button class="filter-pill" type="button" data-fut-topic="risk" data-fut-i18n="fut_q_risk">🛡 უსაფრთხოება &amp; კრიზისი</button>
-              <button class="filter-pill" type="button" data-fut-topic="math" data-fut-topic-key="math" data-fut-i18n="fut_q_math">∑ მათემატიკა &amp; სირთულე</button>
-              <button class="filter-pill" type="button" data-fut-topic="all" data-fut-i18n="fut_q_all">ყველა თეზისი</button>
-            </div>
-          </div>
-
-          <!-- MIND-BENDING COLLISION DUEL ARENA -->
-          <div class="surface-card duel-arena-card" id="futureDuelArena">
-            <div class="duel-arena-top">
-              <div class="duel-arena-badge">
-                <span class="pulse-dot"></span>
-                <span data-fut-i18n="fut_duel_k">IDEOLOGICAL COLLISION ARENA // HEAD-TO-HEAD</span>
+          <!-- I. CLEAN EDITORIAL HERO + VIRAL TOOLBAR -->
+          <div class="surface-card fut-hero-card">
+            <div class="fut-hero-main">
+              <div class="fut-hero-top-bar">
+                <span class="kicker" style="margin-bottom:0;" data-fut-i18n="fut_hero_k">პროგნოზების რეალური არქივი // 1990–2035</span>
+                <div class="fut-quick-pills">
+                  <button type="button" id="futQuizOpenBtn" class="pill-btn fut-pill-sm">🧠 <span data-fut-i18n="fut_btn_quiz">ტესტი: ვის ჰგავხარ?</span></button>
+                  <button type="button" id="futRoastToggleBtn" class="pill-btn fut-pill-sm">😇 <span id="futRoastBtnTxt">სერიოზული</span></button>
+                  <button type="button" id="futAiStatusBtn" class="pill-btn fut-pill-sm">⚙️ <span id="futAiStatusTxt">AI Preview</span></button>
+                </div>
               </div>
-              <div class="duel-controls">
-                <select id="duelSelectA" class="pred-stake-sel" aria-label="Thinker A"></select>
-                <span class="duel-vs-mini">VS</span>
-                <select id="duelSelectB" class="pred-stake-sel" aria-label="Thinker B"></select>
-                <button type="button" id="duelRandomBtn" class="pill-btn thinker-filter-btn" data-fut-i18n="fut_duel_rand">🎲 შემთხვევითი შეჯახება</button>
-              </div>
-            </div>
-            <div id="duelArenaBody" class="duel-arena-body"></div>
-          </div>
 
-          <!-- 6 PORTRAIT THINKER CARDS -->
-          <div id="futureThinkersGrid" class="thinkers-grid"></div>
+              <h1 class="section-title fut-hero-title" data-fut-i18n="fut_hero_t">ვინ იცნობს მომავალს ყველაზე ზუსტად — და ვის უნდა ენდო?</h1>
+              <p class="section-desc" style="max-width:740px;" data-fut-i18n="fut_hero_d">ჩვენ შევაგროვეთ 8 ცნობილი მეცნიერისა და ინოვატორის რეალური წარსული და მომავალი პროგნოზები. რთული ტერმინების გარეშე ნახავ, რა იწინასწარმეტყველეს, რა გამოიცნეს და რა აცდათ — და შეგიძლია AI-სთან ერთად გადაამოწმო ნებისმიერი ხმაურიანი სათაური.</p>
 
-          <!-- SECONDARY SECTION: PREDICTIONS & CALIBRATED BETS -->
-          <div class="section-header" style="margin-top: 52px;">
-            <span class="kicker" data-fut-i18n="fut_preds_k">LIVE CONVICTION EXCHANGE // VERIFIABLE TIMELINE</span>
-            <h2 class="section-title" data-fut-i18n="fut_preds_t">პროგნოზების ბირჟა, ფსონები &amp; სიზუსტის ჟურნალი</h2>
-            <p class="section-desc" data-fut-i18n="fut_desc">დააფიქსირე იდეა ან პროგნოზი, ჩაკეტე ალბათობითი ფსონი (π-Credits) და მონიშნე რეალური შედეგი Brier Score სიზუსტის გასაზომად.</p>
-          </div>
-
-          <div class="hero-metrics future-metrics">
-            <div class="hero-metric">
-              <span class="hero-metric-val" id="futureMetricTotal">12</span>
-              <span class="hero-metric-lbl" data-fut-i18n="fut_m1_lbl">აქტიური პროგნოზები</span>
-            </div>
-            <div class="hero-metric">
-              <span class="hero-metric-val" id="futureMetricAccuracy">—</span>
-              <span class="hero-metric-lbl" data-fut-i18n="fut_m2_lbl">ვერიფიცირებული სიზუსტე</span>
-            </div>
-            <div class="hero-metric">
-              <span class="hero-metric-val" id="futureMetricBrier">—</span>
-              <span class="hero-metric-lbl" data-fut-i18n="fut_m3_lbl">Brier Score (0.00 = იდეალი)</span>
-            </div>
-            <div class="hero-metric">
-              <span class="hero-metric-val" id="futureMetricBankroll">1000 πC</span>
-              <span class="hero-metric-lbl" data-fut-i18n="fut_m4_lbl">π-Credits ბალანსი</span>
-            </div>
-          </div>
-
-          <div class="surface-card proj-control-dock">
-            <div class="toolbar-top" style="margin-bottom: 2px;">
-              <div class="future-tl-actions">
-                <button type="button" id="futureToggleAddBtn" class="btn-primary modal-btn" data-fut-i18n="fut_add_toggle">+ ახალი პროგნოზის / იდეის დამატება</button>
-                <button type="button" id="futureExportBtn" class="btn-secondary modal-btn" data-fut-i18n="fut_exp_btn">JSON ექსპორტი</button>
-                <button type="button" id="futureImportBtn" class="btn-secondary modal-btn" data-fut-i18n="fut_imp_btn">იმპორტი</button>
-                <button type="button" id="futureResetBtn" class="btn-secondary modal-btn" data-fut-i18n="fut_reset_btn">განულება</button>
-                <input type="file" id="futureImportInput" accept=".json,application/json" hidden />
+              <div class="fut-cta-row">
+                <a href="#futLeaderboardSec" class="btn-primary" data-fut-i18n="fut_cta_lb">🏆 ნდობის ლიდერბორდი</a>
+                <a href="#futDetectorSec" class="btn-secondary" data-fut-i18n="fut_cta_bs">🕵️ შეამოწმე სიახლე AI-ით</a>
+                <a href="#futDuelSec" class="btn-secondary" data-fut-i18n="fut_cta_duel">⚔ დუელის არენა</a>
               </div>
             </div>
 
-            <div class="proj-subbar">
-              <div class="filter-strip wrap-strip" id="futureFilterStrip">
-                <button class="filter-pill active" type="button" data-fut-filter="all" data-fut-i18n="fut_f_all">ყველა</button>
-                <button class="filter-pill" type="button" data-fut-filter="pending" data-fut-i18n="fut_f_pending">მიმდინარე</button>
-                <button class="filter-pill" type="button" data-fut-filter="resolved" data-fut-i18n="fut_f_resolved">შემოწმებული</button>
-                <button class="filter-pill" type="button" data-fut-filter="mybets" data-fut-i18n="fut_f_mybets">ჩემი ფსონები</button>
+            <aside class="fut-guide-box" aria-label="Viral Tools">
+              <span class="fut-guide-k" data-fut-i18n="fut_guide_k">ვირუსული ხელსაწყოები</span>
+              <div class="fut-guide-list">
+                <div class="fut-guide-item"><span>🧾</span><span data-fut-i18n="fut_guide_1"><strong>ქვითრის გენერატორი:</strong> ჩამოტვირთე „გაარტყა / აცდა“ PNG ბარათი 1 კლიკით.</span></div>
+                <div class="fut-guide-item"><span>💬</span><span data-fut-i18n="fut_guide_2"><strong>AI მესენჯერის ჩხუბი:</strong> აჩხუბე ორი გენიოსი Cloudflare AI-ს დახმარებით.</span></div>
+                <div class="fut-guide-item"><span>💸</span><span data-fut-i18n="fut_guide_3"><strong>რომ დამეჯერებინა?:</strong> ნახე, რას დაკარგავდი ან მოიგებდი მათი რჩევით.</span></div>
               </div>
-              <div class="search-box proj-search-box">
-                <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                <input type="text" id="futureSearch" class="search-input" placeholder="მოძებნე პროგნოზი, მოაზროვნე, წელი..." />
-                <button type="button" id="futureSearchClear" class="search-clear" aria-label="Clear search"><i class="fa-solid fa-xmark"></i></button>
+            </aside>
+          </div>
+
+          <!-- II. LIVE COUNTDOWNS + TRUST LEADERBOARD -->
+          <div id="futLeaderboardSec" class="fut-block">
+            <div class="section-header compact-header">
+              <span class="kicker" data-fut-i18n="fut_lb_k">შემოწმებული შედეგების ლიდერბორდი</span>
+              <h2 class="section-title" data-fut-i18n="fut_lb_t">ნდობის ლიდერბორდი &amp; განაჩენის დღის ტაიმერები</h2>
+              <p class="section-desc" data-fut-i18n="fut_lb_d">მიეცი ხმა („👍 მჯერა / 👎 ზღაპარია“), გახსენი ფაქტები, ნახე წყაროები, გამოსცადე „რომ დამეჯერებინა?“ ან ჩამოტვირთე ქვითარი სურათად.</p>
+            </div>
+
+            <div id="futCountdownStrip" class="fut-countdown-strip"></div>
+
+            <div class="hero-metrics fut-metrics-strip">
+              <div class="hero-metric">
+                <span class="hero-metric-val" id="futLbStatTotal">41</span>
+                <span class="hero-metric-lbl" id="futLbStatTotalSub" data-fut-i18n="fut_stat_1">სულ პროგნოზები</span>
               </div>
+              <div class="hero-metric">
+                <span class="hero-metric-val" id="futLbStatAvg">74%</span>
+                <span class="hero-metric-lbl" id="futLbStatAvgSub" data-fut-i18n="fut_stat_2">საშუალო სიზუსტე</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-val" id="futLbStatTopName" style="font-size:18px;">Ilya Sutskever</span>
+                <span class="hero-metric-lbl" id="futLbStatTopSub" data-fut-i18n="fut_stat_3">#1 სანდო ლიდერი</span>
+              </div>
+              <div class="hero-metric">
+                <span class="hero-metric-val" id="futLbStatPending">4 / 7</span>
+                <span class="hero-metric-lbl" id="futLbStatPendingSub" data-fut-i18n="fut_stat_4">უახლოესი / შორეული</span>
+              </div>
+            </div>
+
+            <div class="surface-card proj-control-dock fut-controls-dock">
+              <div class="fut-filter-row">
+                <span class="fut-filter-lbl" data-fut-i18n="fut_dom_lbl">საკითხი:</span>
+                <div class="filter-strip wrap-strip" id="futLbDomainStrip">
+                  <button type="button" class="filter-pill active" data-lb-domain="all" data-fut-i18n="fut_dom_all">ყველა სფერო</button>
+                  <button type="button" class="filter-pill" data-lb-domain="ai" data-fut-i18n="fut_dom_ai">🤖 AI &amp; ტექნოლოგია</button>
+                  <button type="button" class="filter-pill" data-lb-domain="science" data-fut-i18n="fut_dom_sci">🔬 მეცნიერება &amp; მედიცინა</button>
+                  <button type="button" class="filter-pill" data-lb-domain="safety" data-fut-i18n="fut_dom_safe">🛡 უსაფრთხოება &amp; რისკები</button>
+                  <button type="button" class="filter-pill" data-lb-domain="robotics" data-fut-i18n="fut_dom_rob">🚀 კოსმოსი &amp; რობოტიკა</button>
+                </div>
+              </div>
+
+              <div class="proj-subbar">
+                <div class="fut-filter-row">
+                  <span class="fut-filter-lbl" data-fut-i18n="fut_hor_lbl">ვადა:</span>
+                  <div class="filter-strip wrap-strip" id="futLbHorizonStrip">
+                    <button type="button" class="filter-pill active" data-lb-horizon="all" data-fut-i18n="fut_hor_all">ყველა</button>
+                    <button type="button" class="filter-pill" data-lb-horizon="past" data-fut-i18n="fut_hor_past">✓ შემოწმებული</button>
+                    <button type="button" class="filter-pill" data-lb-horizon="near" data-fut-i18n="fut_hor_near">⚡ უახლოესი (2026–2028)</button>
+                    <button type="button" class="filter-pill" data-lb-horizon="far" data-fut-i18n="fut_hor_far">🔭 შორეული (2029+)</button>
+                  </div>
+                </div>
+
+                <div class="fut-filter-row">
+                  <span class="fut-filter-lbl" data-fut-i18n="fut_sort_lbl">დალაგება:</span>
+                  <select id="futLbSortSelect" class="pred-stake-sel" aria-label="Sort leaderboard">
+                    <option value="accuracy" data-fut-i18n="fut_sort_acc">სიზუსტის % (მაღლიდან)</option>
+                    <option value="hits" data-fut-i18n="fut_sort_hits">გამოცნობილების რაოდენობა</option>
+                    <option value="active" data-fut-i18n="fut_sort_active">მომავლის პროგნოზები</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <div id="futLbPodiumGrid" class="fut-podium-grid"></div>
+            <div id="futLbRowsList" class="fut-lb-list"></div>
+          </div>
+
+          <!-- III. CLOUDFLARE AI BS & HYPE DETECTOR -->
+          <div id="futDetectorSec" class="fut-block">
+            <div class="section-header compact-header">
+              <span class="kicker" data-fut-i18n="fut_bs_k">CLOUDFLARE WORKERS AI // HYPE CHECKER</span>
+              <h2 class="section-title" data-fut-i18n="fut_bs_t">🕵️ „სუფთა ჰაერის დეტექტორი“ — შეამოწმე ნებისმიერი ხმაურიანი სათაური</h2>
+              <p class="section-desc" data-fut-i18n="fut_bs_d">ჩააკოპირე ნებისმიერი სტატია, ტვიტი ან დაპირება. უფასო Cloudflare AI შეადარებს მას ექსპერტების რეალურ ისტორიას და გეტყვის: დაიჯერო თუ გაატარო.</p>
+            </div>
+
+            <div class="surface-card fut-bs-panel">
+              <div class="fut-bs-input-row">
+                <input type="text" id="futBsClaimInput" class="search-input fut-bs-input" data-fut-ph="fut_bs_ph" placeholder="მაგ: 2027 წელს AI ყველა პროგრამისტს უმუშევარს დატოვებს..." />
+                <button type="button" id="futBsAnalyzeBtn" class="btn-primary">⚡ <span data-fut-i18n="fut_bs_btn">შეამოწმე AI-ით</span></button>
+              </div>
+              <div id="futBsPresetsStrip" class="fut-bs-presets"></div>
+              <div id="futBsResultArea"></div>
             </div>
           </div>
 
-          <div id="futureAddPanel" class="surface-card future-add-card" hidden>
-            <form id="futureAddForm" class="future-form-grid">
-              <div class="future-field full">
-                <label for="futInpTitle" data-fut-i18n="fut_lbl_title">პროგნოზის / იდეის სათაური</label>
-                <input id="futInpTitle" class="search-input" type="text" required placeholder="მაგ. MedGemma 2 ინერგება ქართულ კლინიკაში..." />
+          <!-- IV. HEAD-TO-HEAD DUEL + AI MESSENGER FIGHT + 8 THINKER CARDS -->
+          <div id="futDuelSec" class="fut-block">
+            <div class="section-header compact-header">
+              <span class="kicker" data-fut-i18n="fut_arena_k">მარტივი ენით ახსნილი კამათები</span>
+              <h2 class="section-title" data-fut-i18n="fut_arena_t">დუელის არენა &amp; მესენჯერის ჩხუბი</h2>
+              <p class="section-desc" data-fut-i18n="fut_arena_d">შეადარე ორი მოაზროვნე გვერდიგვერდ და დააჭირე „დააწყებინე კამათი“, რომ Cloudflare AI-მ მათი სასაცილო და მწარე მესენჯერ-მიმოწერა დაგიგენერიროს!</p>
+            </div>
+
+            <div class="surface-card proj-control-dock" style="margin-bottom:20px;">
+              <div class="filter-strip wrap-strip" id="thinkerTopicStrip">
+                <button class="filter-pill active" type="button" data-fut-topic="agi" data-fut-i18n="fut_q_agi">⚡ როდის იქნება სუპერ-AI?</button>
+                <button class="filter-pill" type="button" data-fut-topic="arch" data-fut-i18n="fut_q_arch">🧠 ჩატბოტები vs რეალური სამყარო</button>
+                <button class="filter-pill" type="button" data-fut-topic="risk" data-fut-i18n="fut_q_risk">🛡 საფრთხეები &amp; კრიზისი</button>
+                <button class="filter-pill" type="button" data-fut-topic="math" data-fut-i18n="fut_q_math">🔬 მეცნიერება &amp; მომავალი</button>
               </div>
-              <div class="future-field">
-                <label for="futInpCat" data-fut-i18n="fut_lbl_cat">სფერო</label>
-                <select id="futInpCat" class="search-input">
-                  <option value="2027">2027 Moonshots</option>
-                  <option value="ai">AI &amp; AGI</option>
-                  <option value="science">Science &amp; Math</option>
-                  <option value="robotics">Physical AI / Robotics</option>
-                  <option value="neuro">NeuroTech / BCI</option>
-                  <option value="agtech">AgTech &amp; Climate</option>
-                </select>
+            </div>
+
+            <div class="surface-card duel-arena-card" id="futureDuelArena">
+              <div class="duel-arena-top">
+                <div class="duel-arena-badge">
+                  <span class="pulse-dot"></span>
+                  <span data-fut-i18n="fut_duel_k">აზრთა შეჯახება // პირისპირ შედარება</span>
+                </div>
+                <div class="duel-controls">
+                  <select id="duelSelectA" class="pred-stake-sel" aria-label="Thinker A"></select>
+                  <span class="duel-vs-mini">VS</span>
+                  <select id="duelSelectB" class="pred-stake-sel" aria-label="Thinker B"></select>
+                  <button type="button" id="duelRandomBtn" class="pill-btn thinker-filter-btn" data-fut-i18n="fut_duel_rand">🎲 შემთხვევითი დუელი</button>
+                </div>
               </div>
-              <div class="future-field">
-                <label for="futInpDate" data-fut-i18n="fut_lbl_date">ვერიფიკაციის თარიღი</label>
-                <input id="futInpDate" class="search-input" type="date" value="2027-12-31" required />
+              <div id="duelArenaBody" class="duel-arena-body"></div>
+
+              <!-- AI Messenger Fight -->
+              <div class="fut-messenger-box">
+                <div class="fut-messenger-bar">
+                  <div>
+                    <strong style="font-size:15px;color:var(--text-main);" data-fut-i18n="fut_msg_t">💬 მესენჯერის ჩხუბი (AI Roast Battle)</strong>
+                    <p style="font-size:12.5px;color:var(--text-muted);" data-fut-i18n="fut_msg_sub">ორივე იყენებს რეალურ ფაქტებს და ერთმანეთს წარსულ აცდენებს წამოაძახებს.</p>
+                  </div>
+                  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                    <button type="button" id="futRunMessengerBtn" class="btn-primary modal-btn">🔥 <span data-fut-i18n="fut_msg_btn">დააწყებინე კამათი (AI)</span></button>
+                    <button type="button" id="futDownloadChatPngBtn" class="btn-secondary modal-btn" style="display:none;">📸 <span data-fut-i18n="fut_msg_png">ჩატის PNG</span></button>
+                  </div>
+                </div>
+                <div id="futMessengerThreadArea"></div>
               </div>
-              <div class="future-field">
-                <label for="futInpThinker" data-fut-i18n="fut_lbl_thinker">მიბმული მოაზროვნე</label>
-                <select id="futInpThinker" class="search-input">
-                  <option value="self">π × ARCHITECT (Self)</option>
-                  <option value="wolfram">Stephen Wolfram</option>
-                  <option value="hinton">Geoffrey Hinton</option>
-                  <option value="lecun">Yann LeCun</option>
-                  <option value="bengio">Yoshua Bengio</option>
-                  <option value="hassabis">Demis Hassabis</option>
-                  <option value="sutskever">Ilya Sutskever</option>
-                </select>
-              </div>
-              <div class="future-field">
-                <label for="futInpProb" data-fut-i18n="fut_lbl_prob">შენი ალბათობა (%)</label>
-                <input id="futInpProb" class="search-input" type="number" min="1" max="99" value="70" required />
-              </div>
-              <div class="future-field">
-                <label for="futInpStake" data-fut-i18n="fut_lbl_stake">ფსონი (πC)</label>
-                <input id="futInpStake" class="search-input" type="number" min="0" max="500" step="25" value="50" />
-              </div>
-              <div class="future-field full">
-                <label for="futInpCriteria" data-fut-i18n="fut_lbl_crit">ზუსტი შემოწმების კრიტერიუმი</label>
-                <input id="futInpCriteria" class="search-input" type="text" required placeholder="კონკრეტული მეტრიკა ან ფაქტი, რითიც გადამოწმდება შედეგი..." />
-              </div>
-              <div class="future-field full" style="display:flex; justify-content:flex-end;">
-                <button type="submit" class="btn-primary" data-fut-i18n="fut_submit_add">დამატება &amp; ფსონის ჩაკეტვა</button>
-              </div>
-            </form>
+            </div>
+
+            <div class="section-header" style="margin-top:34px;">
+              <span class="kicker" data-fut-i18n="fut_cards_k">რას ფიქრობენ სინამდვილეში // მარტივად</span>
+              <h3 class="section-title" style="font-size:clamp(22px,3vw,32px);" data-fut-i18n="fut_cards_t">ვინ რას ფიქრობს სინამდვილეში — მარტივი ახსნა ყველასთვის</h3>
+            </div>
+            <div id="futureThinkersGrid" class="fut-thinkers-grid"></div>
           </div>
 
-          <div id="futurePredictionsGrid" class="predictions-grid"></div>
+          <!-- V. COMMUNITY NOMINEES ("მოიწვიე ნებისმიერი") -->
+          <div id="futNominateSec" class="fut-block">
+            <div class="section-header compact-header">
+              <span class="kicker" data-fut-i18n="fut_nom_k">GLOBAL &amp; GEORGIAN LEAGUE // OPEN SUBMISSIONS</span>
+              <h2 class="section-title" data-fut-i18n="fut_nom_t">➕ მოიწვიე ნებისმიერი — დაამატე გლობალური ან ქართველი წინასწარმეტყველი</h2>
+              <p class="section-desc" data-fut-i18n="fut_nom_d">გინდა შევამოწმოთ კონკრეტული ბიზნესმენის, კრიპტო-გურუს, პოლიტიკოსის ან ინფლუენსერის დაპირება? დაამატე აქ — AI მას მარტივ ენაზე თარგმნის და ხალხი ხმას მისცემს!</p>
+            </div>
 
-          <div class="surface-card future-log-card">
-            <span class="deeptech-code" data-fut-i18n="fut_log_k">VERIFICATION AUDIT LEDGER</span>
-            <h3 class="pillar-title" style="font-size: 17px; margin: 4px 0 12px;" data-fut-i18n="fut_log_t">შედეგებისა და ფსონების ქრონოლოგია</h3>
-            <div id="futureHistoryLog" class="future-history-list"></div>
+            <div class="surface-card fut-bs-panel">
+              <form id="futNominateForm" class="future-form-grid">
+                <div class="future-field">
+                  <input type="text" id="futNomName" class="search-input" required data-fut-ph="fut_nom_p1" placeholder="სახელი და გვარი (მაგ: Sam Altman)" />
+                </div>
+                <div class="future-field">
+                  <input type="text" id="futNomRole" class="search-input" required data-fut-ph="fut_nom_p2" placeholder="ვინ არის (მაგ: OpenAI-ს ხელმძღვანელი)" />
+                </div>
+                <div class="future-field">
+                  <input type="text" id="futNomTarget" class="search-input" required data-fut-ph="fut_nom_p3" placeholder="ვადა (მაგ: 2028)" />
+                </div>
+                <div class="future-field full">
+                  <input type="url" id="futNomUrl" class="search-input" data-fut-ph="fut_nom_p4" placeholder="წყაროს ლინკი (არასავალდებულო)" />
+                </div>
+                <div class="future-field full">
+                  <input type="text" id="futNomQuote" class="search-input" required data-fut-ph="fut_nom_p5" placeholder="რა იწინასწარმეტყველა? (ჩააკოპირე ციტატა — AI გაამარტივებს)" />
+                </div>
+                <div class="future-field full" style="display:flex;justify-content:flex-end;">
+                  <button type="submit" class="btn-primary">✨ <span data-fut-i18n="fut_nom_btn">დაამატე ლიგაში (AI გაამარტივებს)</span></button>
+                </div>
+              </form>
+            </div>
+
+            <div id="futNomineesGrid" class="fut-nominees-grid"></div>
           </div>
+
         </div>
       </section>
-    </div>
-  </main>
+    </div></main>
 
   <!-- FOOTER -->
   <footer class="site-footer">
@@ -1431,5 +1489,97 @@
     </div>
   </div>
   <!-- PWA_IOS_MODAL_END -->
+
+<!-- FUTURE_VIRAL_MODALS_START -->
+  <!-- RECEIPT PNG GENERATOR MODAL -->
+  <div class="modal-overlay" id="futReceiptModal" role="dialog" aria-modal="true" aria-labelledby="futRecModalTitle">
+    <div class="modal-box" style="width:min(640px,100%);">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges"><span class="status-pill rnd">RECEIPT GENERATOR</span></div>
+          <h3 id="futRecModalTitle" class="modal-title" data-fut-i18n="fut_rec_title">🧾 გასაზიარებელი ქვითარი (PNG)</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="futCloseModal('futReceiptModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body">
+        <div class="fut-receipt-preview">
+          <canvas id="futReceiptCanvas" width="1080" height="1350"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="futCopyReceiptBtn" class="btn-secondary modal-btn"><i class="fa-solid fa-copy"></i><span data-fut-i18n="fut_rec_copy">ტექსტის კოპირება</span></button>
+        <button type="button" id="futDownloadReceiptBtn" class="btn-primary modal-btn"><i class="fa-solid fa-download"></i><span data-fut-i18n="fut_rec_dl">ჩამოტვირთე PNG (IG / X / TikTok)</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHAT IF I LISTENED? SIMULATOR MODAL -->
+  <div class="modal-overlay" id="futWhatIfModal" role="dialog" aria-modal="true" aria-labelledby="futWhatIfTitle">
+    <div class="modal-box" style="width:min(620px,100%);">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges"><span class="status-pill active">CAREER &amp; MONEY SIMULATOR</span></div>
+          <h3 id="futWhatIfTitle" class="modal-title">💸 რომ დამეჯერებინა?</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="futCloseModal('futWhatIfModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" style="gap:14px;">
+        <div id="futWhatIfStaticBody" class="modal-summary-box" style="font-weight:500;"></div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <label class="modal-detail-label" style="margin-bottom:0;" data-fut-i18n="fut_wif_lbl">გამოსცადე შენს პროფესიაზე (Cloudflare AI):</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="futWhatIfJobInput" class="search-input" style="flex:1;min-width:190px;padding:0 14px;" data-fut-ph="fut_wif_ph" placeholder="მაგ: ვარ დიზაინერი / მძღოლი / სტუდენტი..." />
+            <button type="button" id="futWhatIfRunAiBtn" class="btn-primary modal-btn">⚡ <span data-fut-i18n="fut_wif_btn">დათვლა</span></button>
+          </div>
+        </div>
+        <div id="futWhatIfAiOut" class="modal-detail-text"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-MINUTE PERSONALITY QUIZ MODAL -->
+  <div class="modal-overlay" id="futQuizModal" role="dialog" aria-modal="true" aria-labelledby="futQuizTitle">
+    <div class="modal-box" style="width:min(580px,100%);">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges"><span class="status-pill concept">1-MINUTE MATCH</span></div>
+          <h3 id="futQuizTitle" class="modal-title" data-fut-i18n="fut_quiz_title">🧠 1-წუთიანი ტესტი: რომელ გენიოსს ჰგავხარ?</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="futCloseModal('futQuizModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" id="futQuizBody" style="gap:14px;"></div>
+    </div>
+  </div>
+
+  <!-- CLOUDFLARE WORKERS AI STATUS & MODEL MODAL -->
+  <div class="modal-overlay" id="futAiConfigModal" role="dialog" aria-modal="true" aria-labelledby="futAiCfgTitle">
+    <div class="modal-box" style="width:min(540px,100%);">
+      <div class="modal-header">
+        <div>
+          <div class="modal-badges"><span class="status-pill active">CLOUDFLARE WORKERS AI</span></div>
+          <h3 id="futAiCfgTitle" class="modal-title" data-fut-i18n="fut_ai_title">⚡ უფასო Cloudflare Workers AI</h3>
+        </div>
+        <button type="button" class="modal-close" onclick="futCloseModal('futAiConfigModal')" aria-label="Close"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div class="modal-body" style="gap:12px;">
+        <p id="futCfgStatusText" class="skill-desc" style="font-size:13.5px;"></p>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <label class="modal-detail-label" for="futCfgModel" style="margin-bottom:0;" data-fut-i18n="fut_ai_model_lbl">აირჩიე AI მოდელი (10,000 უფასო Neuron/დღეში)</label>
+          <select id="futCfgModel" class="pred-stake-sel" style="width:100%;height:40px;border-radius:12px;padding:0 12px;">
+            <option value="@cf/google/gemma-4-26b-a4b-it">Google Gemma 4 26B (საუკეთესო ქართული)</option>
+            <option value="@cf/meta/llama-3.3-70b-instruct-fp8-fast">Meta Llama 3.3 70B Fast</option>
+            <option value="@cf/zai-org/glm-4.7-flash">GLM 4.7 Flash (სუპერ ეკონომიური)</option>
+            <option value="@cf/meta/llama-3.1-8b-instruct">Meta Llama 3.1 8B (სწრაფი)</option>
+          </select>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button type="button" id="futSaveModelBtn" class="btn-primary modal-btn" data-fut-i18n="fut_ai_save">მოდელის დამახსოვრება</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="futToastBanner" class="fut-toast-banner" aria-live="polite"></div>
+  <!-- FUTURE_VIRAL_MODALS_END -->
 </body>
 </html>

@@ -138,6 +138,7 @@ async function cacheFirst(req, cacheName, capEntries = 0) {
 }
 
 self.addEventListener('fetch', (event) => {
+  if (new URL(event.request.url).pathname.startsWith('/api/')) return;
   const req = event.request;
   if (req.method !== 'GET') return;
 
