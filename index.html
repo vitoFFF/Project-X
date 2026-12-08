@@ -1015,12 +1015,13 @@
               </div>
 
               <h1 class="section-title fut-hero-title" data-fut-i18n="fut_hero_t">ვინ იცნობს მომავალს ყველაზე ზუსტად — და ვის უნდა ენდო?</h1>
-              <p class="section-desc" style="max-width:740px;" data-fut-i18n="fut_hero_d">ჩვენ შევაგროვეთ 8 ცნობილი მეცნიერისა და ინოვატორის რეალური წარსული და მომავალი პროგნოზები. რთული ტერმინების გარეშე ნახავ, რა იწინასწარმეტყველეს, რა გამოიცნეს და რა აცდათ — და შეგიძლია AI-სთან ერთად გადაამოწმო ნებისმიერი ხმაურიანი სათაური.</p>
+              <p class="section-desc" style="max-width:740px;" data-fut-i18n="fut_hero_d">ჩვენ შევაგროვეთ 18 ცნობილი მოაზროვნის და ინოვატორის რეალური წარსული და მომავალი პროგნოზები. რთული ტერმინების გარეშე ნახავ, რა იწინასწარმეტყველეს, რა გამოიცნეს და რა აცდათ — და შეგიძლია AI-სთან ერთად გადაამოწმო ნებისმიერი ხმაურიანი სათაური.</p>
 
               <div class="fut-cta-row">
                 <a href="#futLeaderboardSec" class="btn-primary" data-fut-i18n="fut_cta_lb">🏆 ნდობის ლიდერბორდი</a>
                 <a href="#futDetectorSec" class="btn-secondary" data-fut-i18n="fut_cta_bs">🕵️ შეამოწმე სიახლე AI-ით</a>
                 <a href="#futDuelSec" class="btn-secondary" data-fut-i18n="fut_cta_duel">⚔ დუელის არენა</a>
+                <a href="#futFreeWillSec" class="btn-secondary" data-fut-i18n="fut_cta_fw">🎭 თავისუფალი ნების ხაფანგი</a>
               </div>
             </div>
 
@@ -1072,6 +1073,8 @@
                   <button type="button" class="filter-pill" data-lb-domain="science" data-fut-i18n="fut_dom_sci">🔬 მეცნიერება &amp; მედიცინა</button>
                   <button type="button" class="filter-pill" data-lb-domain="safety" data-fut-i18n="fut_dom_safe">🛡 უსაფრთხოება &amp; რისკები</button>
                   <button type="button" class="filter-pill" data-lb-domain="robotics" data-fut-i18n="fut_dom_rob">🚀 კოსმოსი &amp; რობოტიკა</button>
+                  <button type="button" class="filter-pill" data-lb-domain="consciousness" data-fut-i18n="fut_dom_cons">🧠 ცნობიერება &amp; გონება</button>
+                  <button type="button" class="filter-pill" data-lb-domain="freewill" data-fut-i18n="fut_dom_fw">🎭 თავისუფალი ნება</button>
                 </div>
               </div>
 
@@ -1118,6 +1121,247 @@
               <div id="futBsResultArea"></div>
             </div>
           </div>
+          <!-- FREE_WILL_LAB_START -->
+          <div id="futFreeWillSec" class="fut-block">
+            <div class="section-header compact-header">
+              <span class="kicker" data-fw-i18n="fw2_kicker">REAL PSYCHOPHYSICS • LIBET • SCHURGER • JOHANSSON • HAGGARD • ESP32 READY</span>
+              <h2 class="section-title" data-fw-i18n="fw2_title">🎭 თავისუფალი ნებისა და ცნობიერების სამეცნიერო ლაბორატორია v2.0</h2>
+              <p class="section-desc" data-fw-i18n="fw2_desc">გამოსცადე 6 რეალური კოგნიტური ექსპერიმენტი ბრაუზერშივე — კურსორის კინემატიკიდან და 200ms ვეტოდან დაწყებული, Choice Blindness-ითა და დროის შეკუმშვით დამთავრებული. მზადაა ESP32/EEG სენსორების მისაერთებლადაც.</p>
+            </div>
+
+            <div class="surface-card fw-lab-card fw2-shell">
+              <!-- Lab Top Mode Strip & Hardware Status -->
+              <div class="fw2-topbar">
+                <div class="filter-strip wrap-strip fw2-tabs" id="fwLabTabs" role="tablist">
+                  <button type="button" class="filter-pill active" data-fwtab="libet" data-fw-i18n="fw2_tab_1">⚡ 01 · Libet &amp; კინემატიკა</button>
+                  <button type="button" class="filter-pill" data-fwtab="entropy" data-fw-i18n="fw2_tab_2">🎲 02 · AI vs ენტროპია</button>
+                  <button type="button" class="filter-pill" data-fwtab="blindness" data-fw-i18n="fw2_tab_3">🎭 03 · Choice Blindness</button>
+                  <button type="button" class="filter-pill" data-fwtab="binding" data-fw-i18n="fw2_tab_4">⏱️ 04 · დროის შეკუმშვა</button>
+                  <button type="button" class="filter-pill" data-fwtab="postdiction" data-fw-i18n="fw2_tab_5">🎨 05 · პოსტდიქცია &amp; კუბი</button>
+                  <button type="button" class="filter-pill" data-fwtab="hardware" data-fw-i18n="fw2_tab_6">🔌 06 · ESP32 / EEG Bridge</button>
+                </div>
+                <span id="fwHwBadge" class="fw2-hw-badge">📡 KINEMATICS MODE</span>
+              </div>
+
+              <!-- ================= TAB 1: LIBET + SCHURGER + MAOZ + VETO ================= -->
+              <div class="fw2-panel active" data-fwpanel="libet">
+                <div class="fw2-subcontrols">
+                  <div class="pred-seg" role="group" aria-label="Decision Mode">
+                    <button type="button" id="fwModeArbBtn" class="on" data-fw-i18n="fw2_m_arb">უაზრო არჩევანი (Schurger)</button>
+                    <button type="button" id="fwModeDelBtn" data-fw-i18n="fw2_m_del">მნიშვნელოვანი არჩევანი (Maoz)</button>
+                  </div>
+                  <button type="button" id="fwVetoModeBtn" class="pill-btn fut-pill-sm" aria-pressed="false" data-fw-i18n="fw2_veto_tog">⛔ Free Won't 200ms ტესტი: OFF</button>
+                </div>
+
+                <div class="fw2-dual-canvas">
+                  <div class="fw-eeg-wrap fw2-clock-box">
+                    <canvas id="fwLibetClock" width="170" height="170"></canvas>
+                    <span class="fw2-cvs-lbl" data-fw-i18n="fw2_clk_lbl">LIBET W-CLOCK (2560 ms)</span>
+                  </div>
+                  <div class="fw-eeg-wrap">
+                    <canvas id="fwEegCanvas" height="120"></canvas>
+                    <div class="fw-meter-top" style="margin-top:6px;">
+                      <span id="fwLivePredLbl">DRIFT ACCUMULATOR: STANDBY</span>
+                      <strong id="fwReadinessVal">0.0%</strong>
+                    </div>
+                    <div class="fut-meter-track" style="margin-top:4px;">
+                      <div id="fwBiasBar" class="fut-meter-fill" style="width:12%;"></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="fw2-kpis">
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_k_lead">პროგნოზი კლიკამდე</small><strong id="fwKpiLead">— ms</strong></div>
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_k_auc">ყოყმანი (AUC)</small><strong id="fwKpiAuc">0.00</strong></div>
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_k_vel">პიკური სიჩქარე</small><strong id="fwKpiVel">0 px/s</strong></div>
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_k_acc">სისტემის სიზუსტე</small><strong id="fwScoreReadout">0 / 0</strong></div>
+                </div>
+
+                <div id="fwTauntBar" class="fw-taunt-bar">📡 ამოძრავე კურსორი — დააკვირდი როგორ კვეთს შენი ინერცია ზღურბლს კლიკამდე...</div>
+
+                <div id="fwArenaStage" class="fw-arena-stage">
+                  <div id="fwVetoOverlay" class="fw2-veto-overlay" hidden>⛔ STOP! ABORT NOW!</div>
+                  <button type="button" id="fwRedPillBtn" class="fw-pill-btn fw-pill-red">🔴 მაქვს თავისუფალი ნება!</button>
+                  <span class="fw-or-sep">VS</span>
+                  <button type="button" id="fwBluePillBtn" class="fw-pill-btn fw-pill-blue">🔵 ფიზიკამ უკვე აირჩია</button>
+                </div>
+
+                <div id="fwEnvelopeBox" class="fw-envelope-box" hidden>
+                  <div class="fw-envelope-head">
+                    <span id="fwSealMeta" class="fw-seal-chip">🔓 SHA256 SEAL</span>
+                  </div>
+                  <h3 id="fwVerdictTitle" class="fw-verdict-title"></h3>
+                  <p id="fwVerdictBody" class="fw-verdict-body"></p>
+
+                  <div class="fw2-wtime-row">
+                    <label for="fwWTimeRange"><span data-fw-i18n="fw2_w_prompt">რომელ პოზიციაზე იყო წერტილი, როცა პირველად იგრძენი სურვილი? (W-Time)</span> <strong id="fwWTimeVal">-180 ms</strong></label>
+                    <input type="range" id="fwWTimeRange" min="-600" max="0" step="10" value="-180" />
+                    <div id="fwWTimeDiff" class="fw2-w-diff"></div>
+                  </div>
+
+                  <div class="fw-excuse-box">
+                    <span class="fw-excuse-k">GAZZANIGA LEFT-BRAIN INTERPRETER:</span>
+                    <p id="fwExcuseText" class="fw-excuse-txt"></p>
+                  </div>
+                  <div id="fwQuantumOut" class="fw-quantum-out"></div>
+                  <div class="fw-envelope-actions">
+                    <button type="button" id="fwExcuseBtn" class="pill-btn fut-pill-sm" data-fw-i18n="fw_excuse_btn">🧠 სხვა გამართლება</button>
+                    <button type="button" id="fwQuantumBtn" class="pill-btn fut-pill-sm" data-fw-i18n="fw_quantum_btn">⚛️ პენროუზის კვანტური კამათელი</button>
+                    <button type="button" id="fwResetBtn" class="btn-primary modal-btn" style="margin-left:auto;" data-fw-i18n="fw_reset_btn">↻ ახალი ცდა</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ================= TAB 2: AI VS HUMAN ENTROPY ================= -->
+              <div class="fw2-panel" data-fwpanel="entropy" hidden>
+                <p class="fw2-p" data-fw-i18n="fw2_ent_desc">შეეცადე 20-ჯერ დააჭირო L (მარცხენა) ან R (მარჯვენა) ღილაკს ისე „შემთხვევითად“, რომ მარკოვის N-gram ალგორითმმა ვერ გამოიცნოს. ადამიანები ვერ იტანენ ზედიზედ ერთნაირ არჩევანს — სწორედ აქ გიჭერს AI!</p>
+
+                <div class="fw2-kpis">
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_ent_prog">ცდები</small><strong id="fwEntCount">0 / 20</strong></div>
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_ent_acc">AI პროგნოზის %</small><strong id="fwEntAcc">50.0%</strong></div>
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_ent_h">შენონის ენტროპია</small><strong id="fwEntBits">1.000 bits</strong></div>
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_ent_bias">ცვლის ინსტინქტი</small><strong id="fwEntAlt">50%</strong></div>
+                </div>
+
+                <div class="fw2-ent-box">
+                  <div id="fwEntAiBet" class="fw2-seal-live">🔮 AI წინასწარ დებს: <strong id="fwEntNextSide">L</strong> (დაფარული ფსონი მზადაა)</div>
+                  <div class="fw2-ent-btns">
+                    <button type="button" id="fwEntLBtn" class="fw-pill-btn fw-pill-red">⬅ L (მარცხენა)</button>
+                    <button type="button" id="fwEntRBtn" class="fw-pill-btn fw-pill-blue">R (მარჯვენა) ➡</button>
+                  </div>
+                  <div id="fwEntHistory" class="fw2-ent-history"></div>
+                  <div id="fwEntVerdict" class="fw2-verdict-banner" hidden></div>
+                  <button type="button" id="fwEntResetBtn" class="pill-btn fut-pill-sm" style="align-self:flex-end;" data-fw-i18n="fw2_ent_rst">↻ თავიდან (0/20)</button>
+                </div>
+              </div>
+
+              <!-- ================= TAB 3: CHOICE BLINDNESS (JOHANSSON 2005) ================= -->
+              <div class="fw2-panel" data-fwpanel="blindness" hidden>
+                <p class="fw2-p" data-fw-i18n="fw2_cb_desc">2005 წლის *Science*-ის ცნობილი ექსპერიმენტი: აირჩიე ორი ვარიანტიდან შენთვის სასურველი. სცადე, დაიმახსოვრო რას აირჩევ — ჩვენ შევამოწმებთ, შეამჩნევ თუ არა მანიპულაციას!</p>
+                <div id="fwCbStage" class="fw2-cb-stage"></div>
+              </div>
+
+              <!-- ================= TAB 4: INTENTIONAL BINDING & PHANTOM AGENCY ================= -->
+              <div class="fw2-panel" data-fwpanel="binding" hidden>
+                <p class="fw2-p" data-fw-i18n="fw2_bind_desc">პატრიკ ჰაგარდის (2002) ექსპერიმენტი: როცა თავად აჭერ ღილაკს, ტვინი კუმშავს დროს კლიკსა და სიგნალს შორის! შეაფასე რამდენი მილიწამი გავიდა ნათებასა და ხმამდე Active vs Passive რეჟიმებში.</p>
+
+                <div class="fw2-kpis">
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_b_prog">რაუნდი</small><strong id="fwBindProg">0 / 4</strong></div>
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_b_act">Active (შენი კლიკი)</small><strong id="fwBindActMs">— ms</strong></div>
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_b_pas">Passive (ავტო)</small><strong id="fwBindPasMs">— ms</strong></div>
+                  <div class="fw2-kpi"><small data-fw-i18n="fw2_b_comp">დროის შეკუმშვა</small><strong id="fwBindCompMs">— ms</strong></div>
+                </div>
+
+                <div class="fw2-bind-stage">
+                  <div id="fwBindOrb" class="fw2-bind-orb">⚡</div>
+                  <div id="fwBindPrompt" class="fw2-bind-prompt">დააჭირე ქვედა ღილაკს — მოისმინე/დაინახე სიგნალი და შეაფასე დაყოვნება</div>
+                  <button type="button" id="fwBindActionBtn" class="btn-primary">⚡ TRIGGER ACTION</button>
+
+                  <div id="fwBindRateBox" class="fw2-bind-rate" hidden>
+                    <label for="fwBindSlider"><span data-fw-i18n="fw2_b_est">რამდენი მილიწამი გავიდა სიგნალამდე?</span> <strong id="fwBindEstLbl">250 ms</strong></label>
+                    <input type="range" id="fwBindSlider" min="50" max="600" step="10" value="250" />
+                    <button type="button" id="fwBindSubmitBtn" class="btn-secondary modal-btn" data-fw-i18n="fw2_b_sub">დაფიქსირება</button>
+                  </div>
+                  <div id="fwBindFinalBox" class="fw2-verdict-banner" hidden></div>
+                </div>
+              </div>
+
+              <!-- ================= TAB 5: POSTDICTION, NECKER & 16MS PRIME ================= -->
+              <div class="fw2-panel" data-fwpanel="postdiction" hidden>
+                <div class="fw2-post-grid">
+                  <!-- 5A. Color-Phi -->
+                  <div class="fw2-subcard">
+                    <strong class="fw2-sub-t" data-fw-i18n="fw2_phi_t">🔴→🟢 Color-Phi პოსტდიქცია</strong>
+                    <p class="fw2-sub-p" data-fw-i18n="fw2_phi_d">ჯერ ანთია წითელი მარცხნივ, 95ms-ში მწვანე მარჯვნივ. შენი ტვინი „ამონტაჟებს“ წარსულს და გზაში ფერის შეცვლას გიჩვენებს!</p>
+                    <canvas id="fwPhiCanvas" width="320" height="110" class="fw2-mini-cvs"></canvas>
+                    <div class="fw2-inline-row">
+                      <label>Gap: <strong id="fwPhiGapLbl">95 ms</strong></label>
+                      <input type="range" id="fwPhiGapRange" min="50" max="240" step="5" value="95" />
+                      <button type="button" id="fwPhiToggleBtn" class="pill-btn fut-pill-sm">⏸</button>
+                    </div>
+                  </div>
+
+                  <!-- 5B. Necker Cube -->
+                  <div class="fw2-subcard">
+                    <strong class="fw2-sub-t" data-fw-i18n="fw2_nek_t">🧊 ნეკერის კუბი (უნებლიე გადართვა)</strong>
+                    <p class="fw2-sub-p" data-fw-i18n="fw2_nek_d">უყურე ცენტრს და დააჭირე ღილაკს ყოველ ჯერზე, როცა კუბი „ამოტრიალდება“. ცნობიერება კარგავს სტაბილურობას ყოველ 3–6 წამში!</p>
+                    <canvas id="fwNeckerCanvas" width="280" height="140" class="fw2-mini-cvs"></canvas>
+                    <div class="fw2-inline-row">
+                      <button type="button" id="fwNeckerFlipBtn" class="btn-secondary modal-btn" data-fw-i18n="fw2_nek_btn">🔄 ამოტრიალდა!</button>
+                      <span id="fwNeckerRateLbl" class="fw2-mono-val">Flips: 0 • 0.00 Hz</span>
+                    </div>
+                  </div>
+
+                  <!-- 5C. 16ms Masked Subliminal Prime -->
+                  <div class="fw2-subcard fw2-subcard-wide">
+                    <strong class="fw2-sub-t" data-fw-i18n="fw2_prm_t">👁️ 16ms სუბლიმინალური პრაიმინგი (Flash Masking)</strong>
+                    <p class="fw2-sub-p" data-fw-i18n="fw2_prm_d">ეკრანი 1 კადრით (16ms) აჩვენებს ფარულ სიტყვას ორ ნიღაბს შორის. ნახე, გამოიცნობ თუ შენმა ქვეცნობიერმა წაიკითხა!</p>
+                    <div id="fwPrimeStage" class="fw2-prime-stage">READY</div>
+                    <div class="fw2-inline-row" style="justify-content:center;gap:8px;flex-wrap:wrap;">
+                      <button type="button" id="fwPrimeRunBtn" class="btn-primary modal-btn" data-fw-i18n="fw2_prm_go">⚡ გაუშვი 16ms ფლეში</button>
+                      <button type="button" id="fwPrimeGuessRed" class="pill-btn fut-pill-sm" disabled>🔴 RED</button>
+                      <button type="button" id="fwPrimeGuessBlue" class="pill-btn fut-pill-sm" disabled>🔵 BLUE</button>
+                      <button type="button" id="fwPrimeSlowBtn" class="pill-btn fut-pill-sm" disabled data-fw-i18n="fw2_prm_slow">🐢 Slow-Mo</button>
+                      <span id="fwPrimeResLbl" class="fw2-mono-val"></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- ================= TAB 6: ESP32 / EEG HARDWARE BRIDGE + DAF + SPLIT-FIELD ================= -->
+              <div class="fw2-panel" data-fwpanel="hardware" hidden>
+                <div class="fw2-post-grid">
+                  <!-- 6A. ESP32 / BCI Sensor Bridge -->
+                  <div class="fw2-subcard fw2-subcard-wide">
+                    <strong class="fw2-sub-t" data-fw-i18n="fw2_hw_t">🔌 ESP32 / EEG &amp; EMG აპარატურის Bridge (WebSerial &amp; WebSocket)</strong>
+                    <p class="fw2-sub-p" data-fw-i18n="fw2_hw_d">როგორც კი მიაერთებ ESP32-ს კუნთის (EMG) ან ტვინის (EEG) სენსორებით, შეგიძლია USB-ით (WebSerial) ან ლოკალური WebSocket-ით მიაწოდო JSON პაკეტები <code>{ emg, eeg, t }</code> და 01-ე ტაბში ნამდვილი ნერვული პოტენციალი გამოჩნდება!</p>
+                    <canvas id="fwHwCanvas" width="520" height="86" class="fw2-mini-cvs"></canvas>
+                    <div class="fw2-inline-row" style="gap:8px;flex-wrap:wrap;">
+                      <button type="button" id="fwSerialBtn" class="btn-primary modal-btn">🔌 Connect ESP32 USB (Serial)</button>
+                      <input type="text" id="fwWsUrlInput" class="search-input" style="max-width:210px;height:36px;padding:0 12px;" value="ws://localhost:8765" />
+                      <button type="button" id="fwWsBtn" class="btn-secondary modal-btn">🌐 WebSocket</button>
+                      <button type="button" id="fwSimPulseBtn" class="pill-btn fut-pill-sm">⚡ Test EMG Pulse</button>
+                      <span id="fwHwLogLbl" class="fw2-mono-val">Status: Ready (Browser Mode)</span>
+                    </div>
+                  </div>
+
+                  <!-- 6B. 170ms Delayed Auditory Feedback -->
+                  <div class="fw2-subcard">
+                    <strong class="fw2-sub-t" data-fw-i18n="fw2_daf_t">🎙️ 170ms ხმის დაყოვნების შოკი (DAF)</strong>
+                    <p class="fw2-sub-p" data-fw-i18n="fw2_daf_d">გაიკეთე ყურსასმენი! მოისმინე შენივე ხმა 170ms დაყოვნებით და სცადე წაიკითხო: „მე სრულად ვაკონტროლებ ჩემს ნებას“ — მეტყველება 3 წამში იბლოკება!</p>
+                    <div class="fw2-inline-row">
+                      <button type="button" id="fwDafBtn" class="btn-secondary modal-btn" data-fw-i18n="fw2_daf_btn">🎤 ჩართე 170ms DAF</button>
+                      <span id="fwDafStatus" class="fw2-mono-val">OFF</span>
+                    </div>
+                  </div>
+
+                  <!-- 6C. 70ms Split-Visual-Field Flash -->
+                  <div class="fw2-subcard">
+                    <strong class="fw2-sub-t" data-fw-i18n="fw2_spl_t">⚡ 70ms ნახევარსფეროების გაყოფა</strong>
+                    <p class="fw2-sub-p" data-fw-i18n="fw2_spl_d">თვალის გადატანას 200ms სჭირდება. შეხედე ცენტრში `+`-ს: 70ms-ში მარცხენა და მარჯვენა თვალში სხვადასხვა სიტყვა აინთება!</p>
+                    <div id="fwSplitStage" class="fw2-split-stage">
+                      <span id="fwSplitL" class="fw2-split-side"></span>
+                      <span class="fw2-split-cross">+</span>
+                      <span id="fwSplitR" class="fw2-split-side"></span>
+                    </div>
+                    <button type="button" id="fwSplitBtn" class="pill-btn fut-pill-sm" style="margin-top:6px;" data-fw-i18n="fw2_spl_btn">⚡ 70ms ფლეში</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- UNIFIED SCIENTIFIC PROFILE & CERTIFICATE FOOTER -->
+              <div class="fw2-dossier-foot">
+                <div class="fw2-dossier-chips" id="fwDossierChips">
+                  <span class="tag-chip" id="fwChipLibet">Libet Lead: —</span>
+                  <span class="tag-chip" id="fwChipEntropy">AI Predict: —</span>
+                  <span class="tag-chip" id="fwChipBlind">Blindness: —</span>
+                  <span class="tag-chip" id="fwChipBind">Time Binding: —</span>
+                </div>
+                <button type="button" id="fwPngBtn" class="btn-primary modal-btn" data-fw-i18n="fw2_png_all">🧾 ჩამოტვირთე სამეცნიერო სერტიფიკატი PNG</button>
+              </div>
+            </div>
+          </div>
+          <!-- FREE_WILL_LAB_END -->
 
           <!-- IV. HEAD-TO-HEAD DUEL + AI MESSENGER FIGHT + 8 THINKER CARDS -->
           <div id="futDuelSec" class="fut-block">
@@ -1127,12 +1371,25 @@
               <p class="section-desc" data-fut-i18n="fut_arena_d">შეადარე ორი მოაზროვნე გვერდიგვერდ და დააჭირე „დააწყებინე კამათი“, რომ Cloudflare AI-მ მათი სასაცილო და მწარე მესენჯერ-მიმოწერა დაგიგენერიროს!</p>
             </div>
 
+            <!-- THINKER_CAT_STRIP_START -->
+            <div class="surface-card proj-control-dock" style="margin-bottom:14px;">
+              <div class="filter-strip wrap-strip" id="futThinkerCatStrip">
+                <button class="filter-pill active" type="button" data-thinker-cat="all" data-fut-i18n="fut_cat_all">ყველა მოაზროვნე (18)</button>
+                <button class="filter-pill" type="button" data-thinker-cat="ai" data-fut-i18n="fut_cat_ai">🤖 AI &amp; ტექნოლოგია</button>
+                <button class="filter-pill" type="button" data-thinker-cat="consciousness" data-fut-i18n="fut_cat_cons">🧠 ცნობიერება</button>
+                <button class="filter-pill" type="button" data-thinker-cat="freewill" data-fut-i18n="fut_cat_fw">🎭 თავისუფალი ნება</button>
+                <button class="filter-pill" type="button" data-thinker-cat="science" data-fut-i18n="fut_cat_sci">🔬 მეცნიერება &amp; ფიზიკა</button>
+              </div>
+            </div>
+            <!-- THINKER_CAT_STRIP_END -->
             <div class="surface-card proj-control-dock" style="margin-bottom:20px;">
               <div class="filter-strip wrap-strip" id="thinkerTopicStrip">
                 <button class="filter-pill active" type="button" data-fut-topic="agi" data-fut-i18n="fut_q_agi">⚡ როდის იქნება სუპერ-AI?</button>
                 <button class="filter-pill" type="button" data-fut-topic="arch" data-fut-i18n="fut_q_arch">🧠 ჩატბოტები vs რეალური სამყარო</button>
                 <button class="filter-pill" type="button" data-fut-topic="risk" data-fut-i18n="fut_q_risk">🛡 საფრთხეები &amp; კრიზისი</button>
                 <button class="filter-pill" type="button" data-fut-topic="math" data-fut-i18n="fut_q_math">🔬 მეცნიერება &amp; მომავალი</button>
+                <button class="filter-pill" type="button" data-fut-topic="cons" data-fut-i18n="fut_q_cons">✨ რა არის ცნობიერება?</button>
+                <button class="filter-pill" type="button" data-fut-topic="fw" data-fut-i18n="fut_q_fw">🎭 გვაქვს თავისუფალი ნება?</button>
               </div>
             </div>
 
@@ -1172,6 +1429,20 @@
               <h3 class="section-title" style="font-size:clamp(22px,3vw,32px);" data-fut-i18n="fut_cards_t">ვინ რას ფიქრობს სინამდვილეში — მარტივი ახსნა ყველასთვის</h3>
             </div>
             <div id="futureThinkersGrid" class="fut-thinkers-grid"></div>
+
+  <section id="future-minds-section" class="future-section">
+  <div class="future-header">
+    <span class="future-kicker" data-i18n-ge="მომავლის არქიტექტორები" data-i18n-en="Architects of the Future">
+      Architects of the Future
+    </span>
+    <h2 class="future-title" data-i18n-ge="ცნობილი მოაზროვნეები &amp; მომავლის ხედვები" data-i18n-en="Famous Figures &amp; Future Visions">
+      Famous Figures &amp; Future Visions
+    </h2>
+  </div>
+
+  <div id="futureMindsGrid" class="future-minds-grid"></div>
+</section>
+
           </div>
 
           <!-- V. COMMUNITY NOMINEES ("მოიწვიე ნებისმიერი") -->
