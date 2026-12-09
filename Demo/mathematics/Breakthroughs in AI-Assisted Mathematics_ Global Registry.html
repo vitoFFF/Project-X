@@ -142,6 +142,33 @@ html[data-theme=brutal] .home-btn{box-shadow:3px 3px 0 #111}
 .card,.feat,.note,.pill,.search input{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
 @media(max-width:520px){.home-btn{padding:.38rem .72rem}}
 /* === MATH_PAGE_UPDATES_END === */
+/* === MATH_MOBILE_BATCH1_START === */
+.dlg{overscroll-behavior:contain}
+@media(max-width:768px){
+  .search{width:100%}
+  .search input{font-size:16px}
+  .card,.feat,.note,.pill,.search input{backdrop-filter:none;-webkit-backdrop-filter:none}
+  html[data-theme=aurora] .card,html[data-theme=aurora] .feat{background:rgba(21,19,43,.92)}
+}
+@media(max-width:640px){
+  .x{width:42px;height:42px}
+  .pill{min-height:36px;padding:.4rem .85rem}
+  .dnav .btn{padding:.6rem 1.05rem;min-height:40px}
+}
+@media(max-width:520px){
+  nav .wrap{height:56px;gap:.4rem}
+  .brand{font-size:1.12rem;gap:.5rem}
+  .mark{width:23px;height:23px}
+  .mark b{font-size:.86rem}
+  .tools{gap:.38rem}
+  .home-btn{padding:.34rem .62rem;font-size:.68rem}
+  .count{padding:.34rem .58rem;font-size:.68rem}
+  .thb{padding:.34rem .58rem;gap:.35rem}
+}
+@media(max-width:360px){
+  .count{display:none}
+}
+/* === MATH_MOBILE_BATCH1_END === */
 </style>
 </head>
 <body>
@@ -1222,7 +1249,7 @@ function applyGL() {
   const p = GLT[theme], cs = getComputedStyle(document.documentElement), c1 = new THREE.Color(cs.getPropertyValue("--gold").trim()), c2 = new THREE.Color(cs.getPropertyValue("--gold2").trim());
   for (let i = 0; i < 170; i++) { const c = c1.clone().lerp(c2, (Math.sin(i * 12.9898) + 1) / 2); GL.C.set([c.r, c.g, c.b], i * 3); }
   GL.pg.attributes.color.needsUpdate = true;
-  Object.assign(GL, {n: p.n, link: p.link, sp: still ? 0 : p.sp});
+  Object.assign(GL, {n: innerWidth <= 768 ? Math.min(p.n, 60) : p.n, link: p.link, sp: still ? 0 : p.sp});
   GL.pm.size = p.sz; GL.pm.map = p.sq ? null : GL.tex; GL.pm.blending = p.add ? THREE.AdditiveBlending : THREE.NormalBlending; GL.pm.needsUpdate = true;
   GL.lm.color = p.ink ? new THREE.Color(cs.getPropertyValue("--ink").trim()) : c1; GL.lm.opacity = p.op; GL.lm.blending = GL.pm.blending; GL.lm.needsUpdate = true;
   GL.pm.opacity = p.ink ? .9 : 1; still && frame();
@@ -1238,7 +1265,7 @@ function frame() {
   g.rotation.y += (GL.mx * .3 - g.rotation.y) * .04; g.rotation.x += (GL.my * .18 - g.rotation.x) * .04;
   GL.cam.position.y = -scrollY * .012; GL.r.render(GL.sc, GL.cam);
 }
-function loop() { frame(); requestAnimationFrame(loop); }
+let glLast = 0; function loop(ts = 0) { requestAnimationFrame(loop); if (document.hidden || $("#ov").classList.contains("on")) return; if (innerWidth <= 768 && ts - glLast < 32) return; glLast = ts; frame(); }
 still && addEventListener("scroll", () => GL.on && frame(), {passive: true});
 
 /* ── Content */

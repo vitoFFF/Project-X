@@ -1,7 +1,33 @@
+# Backups & local snapshots
 _backup_before_*/
 _backups/
-__pycache__/
-*.pyc
-.env
 .optimize_backups/
 .pwa_backups/
+Backup_pre_future/
+Demo_backup/
+
+# Local caches, IDE & CLI state
+.wrangler/
+.kilo/
+.venv/
+__pycache__/
+*.pyc
+*.bak
+
+# Environment & secrets
+.env
+.env.*
+
+# Temporary inspection & migration scripts (keeps serve_architect.py & extract_ventures.py tracked)
+project_inspect_report.txt
+inspect_project.py
+apply_updates.py
+apply_updates_v2.py
+optimize_mobile_batch1.py
+optimize_mobile_batch2.py
+fix_mobile_batch2_issues.py
+optimize_mobile_batch3.py
+
+# OS artifacts
+.DS_Store
+Thumbs.db
