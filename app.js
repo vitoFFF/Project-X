@@ -3933,8 +3933,8 @@ const allProjects = [
     "flagship": true,
     "echelon": "physical",
     "n": {
-      "ge": "KINETIC SILENCE // ხმაურის ჩამხშობი ფეროფლუიდის & პინ-მეშის კედლები",
-      "en": "KINETIC SILENCE // Active Noise-Cancelling Kinetic & Ferrofluid Walls"
+      "ge": "KINETIC SILENCE",
+      "en": "KINETIC SILENCE"
     },
     "statusLabel": {
       "ge": "2027 Luxury • Acoustic AI",
@@ -4015,8 +4015,8 @@ const allProjects = [
     "flagship": true,
     "echelon": "cashflow",
     "n": {
-      "ge": "PQC-SURGEON // 2027 წლის 15 მარტის Kill-Switch & კრიპტო-ქირურგი",
-      "en": "PQC-SURGEON // March 15, 2027 P-256 Kill-Switch & Migration Shield"
+      "ge": "PQC-SURGEON",
+      "en": "PQC-SURGEON"
     },
     "statusLabel": {
       "ge": "2027 Emergency • Security",
@@ -4097,8 +4097,8 @@ const allProjects = [
     "flagship": true,
     "echelon": "physical",
     "n": {
-      "ge": "HANDPRINT // Skill-Capture ხელთათმანი & ფიზიკური მონაცემების ბირჟა",
-      "en": "HANDPRINT // Skill-Capture Glove & Rugged VLA Dexterity Vault"
+      "ge": "HANDPRINT ",
+      "en": "HANDPRINT "
     },
     "statusLabel": {
       "ge": "2027 Physical AI • Data Moat",
@@ -4261,8 +4261,8 @@ const allProjects = [
     "flagship": true,
     "echelon": "cashflow",
     "n": {
-      "ge": "MED-ARK // ოფლაინ „ექიმი ჩემოდანში“ (MedGemma 2 + $40 სენსორები)",
-      "en": "MED-ARK // Offline Pocket Field Clinic (MedGemma 2 + Bio-Node)"
+      "ge": "MED-ARK ",
+      "en": "MED-ARK "
     },
     "statusLabel": {
       "ge": "2027 HealthTech • Field Kit",

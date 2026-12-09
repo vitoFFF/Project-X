@@ -1,4 +1,4 @@
-# Venture #85 — HANDPRINT // Skill-Capture Glove & Rugged VLA Dexterity Vault
+# Venture #85 — HANDPRINT 
 
 - **Category:** 2027 (physical)
 - **Buyer:** Foundation Robotics Companies / AgTech OEMs

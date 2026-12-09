@@ -1,4 +1,4 @@
-# Venture #87 — MED-ARK // Offline Pocket Field Clinic (MedGemma 2 + Bio-Node)
+# Venture #87 — MED-ARK 
 
 - **Category:** 2027 (cashflow)
 - **Buyer:** Rural Health Agencies / NGOs / Maritime Fleets

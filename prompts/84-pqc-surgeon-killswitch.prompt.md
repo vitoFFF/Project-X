@@ -1,4 +1,4 @@
-# Venture #84 — PQC-SURGEON // March 15, 2027 P-256 Kill-Switch & Migration Shield
+# Venture #84 — PQC-SURGEON
 
 - **Category:** 2027 (cashflow)
 - **Buyer:** Banks / Payment Rails / Industrial Operators

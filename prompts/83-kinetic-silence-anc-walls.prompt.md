@@ -1,4 +1,4 @@
-# Venture #83 — KINETIC SILENCE // Active Noise-Cancelling Kinetic & Ferrofluid Walls
+# Venture #83 — KINETIC SILENCE
 
 - **Category:** 2027 (physical)
 - **Buyer:** Architectural Studios / 5★ Hotels / Executive HQs

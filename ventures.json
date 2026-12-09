@@ -4928,8 +4928,8 @@
         "en": "2027 Luxury • Acoustic AI"
       },
       "title": {
-        "ge": "KINETIC SILENCE // ხმაურის ჩამხშობი ფეროფლუიდის & პინ-მეშის კედლები",
-        "en": "KINETIC SILENCE // Active Noise-Cancelling Kinetic & Ferrofluid Walls"
+        "ge": "KINETIC SILENCE",
+        "en": "KINETIC SILENCE"
       },
       "summary": {
         "ge": "მიკროფონების ბადე იჭერს ოთახის აკუსტიკას, DSP ქმნის უკუფაზურ ტალღას ხმაურის გასაქრობად, ხოლო ელექტრომაგნიტები ფეროფლუიდით ან კინეტიკური პინებით აცოცხლებენ გეომეტრიულ სიმფონიას.",
@@ -5030,8 +5030,8 @@
         "en": "2027 Emergency • Security"
       },
       "title": {
-        "ge": "PQC-SURGEON // 2027 წლის 15 მარტის Kill-Switch & კრიპტო-ქირურგი",
-        "en": "PQC-SURGEON // March 15, 2027 P-256 Kill-Switch & Migration Shield"
+        "ge": "PQC-SURGEON",
+        "en": "PQC-SURGEON"
       },
       "summary": {
         "ge": "ავტონომიური კრიპტო-ქირურგი: სკანირებს კოდსა და TLS/IoT Firmware-ს P-256/RSA სისუსტეებზე, აგენერირებს ML-KEM პატჩებს ProVerif-ის მტკიცებით და ფუთავს ძველ მოწყობილობებს PQC პროქსიში.",
@@ -5132,8 +5132,8 @@
         "en": "2027 Physical AI • Data Moat"
       },
       "title": {
-        "ge": "HANDPRINT // Skill-Capture ხელთათმანი & ფიზიკური მონაცემების ბირჟა",
-        "en": "HANDPRINT // Skill-Capture Glove & Rugged VLA Dexterity Vault"
+        "ge": "HANDPRINT ",
+        "en": "HANDPRINT "
       },
       "summary": {
         "ge": "$100-იანი ESP32-S3 + IMU + თითების მოხრისა და ძალის სენსორებიანი ხელთათმანი მაჯის კამერით, რომელიც სინქრონულად იწერს პროფესიონალის რეალურ მანიპულაციებს LeRobot/RLDS ფორმატში.",
@@ -5336,8 +5336,8 @@
         "en": "2027 HealthTech • Field Kit"
       },
       "title": {
-        "ge": "MED-ARK // ოფლაინ „ექიმი ჩემოდანში“ (MedGemma 2 + $40 სენსორები)",
-        "en": "MED-ARK // Offline Pocket Field Clinic (MedGemma 2 + Bio-Node)"
+        "ge": "MED-ARK ",
+        "en": "MED-ARK "
       },
       "summary": {
         "ge": "ოფლაინ მობილური/პლანშეტის ტრიაჟის სადგური MedGemma 2-ის ბაზაზე, აღჭურვილი ESP32 აკუსტიკური სტეთოსკოპითა და კლინიკური პროტოკოლების ადგილობრივი ციტირებით.",
