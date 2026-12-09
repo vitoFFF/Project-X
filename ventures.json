@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-06T19:55:39.370102+00:00",
+    "generated_at": "2026-12-09T10:21:03.146462+00:00",
     "source_file": "app.js",
     "project_root": "C:/Users/vito/Desktop/Personal Website",
     "count": 66,
@@ -5362,7 +5362,7 @@
       "demo_folder": "Demo/2027",
       "demo_filename": "87-med-ark-offline-clinic.html",
       "demo_exists": true,
-      "demo_size_bytes": 194332,
+      "demo_size_bytes": 789351,
       "prompt_path": "prompts/87-med-ark-offline-clinic.prompt.md",
       "prompt_filename": "87-med-ark-offline-clinic.prompt.md"
     },

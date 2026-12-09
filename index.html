@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-title" content="π × ARCHITECT" />
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon-180.png" />
   <!-- PWA_META_END -->
-  <meta name="theme-color" id="metaThemeColor" content="#edf3f8" />
+  <meta name="theme-color" id="metaThemeColor" content="#f8efe4" />
   <!-- PERF_THEME_BOOT_START -->
   <script>
     (function () {
@@ -26,20 +26,20 @@
         "arctic-noir": ["dark", "#050b14"],
         blueprint: ["dark", "#041526"]
       };
-      var pr = "glacier", lg = "ge";
+      var pr = "champagne", lg = "ge";
       try {
-        if (!localStorage.getItem("pi_glacier_v1")) {
-          localStorage.setItem("pi_theme_preset", "glacier");
+        if (!localStorage.getItem("pi_champagne_v1")) {
+          localStorage.setItem("pi_theme_preset", "champagne");
           localStorage.setItem("pi_theme", "light");
-          localStorage.setItem("pi_card_style", "right-inset");
-          localStorage.setItem("pi_glacier_v1", "1");
+          localStorage.setItem("pi_card_style", "left-bleed");
+          localStorage.setItem("pi_champagne_v1", "1");
         }
-        pr = localStorage.getItem("pi_theme_preset") || "glacier";
+        pr = localStorage.getItem("pi_theme_preset") || "champagne";
         lg = localStorage.getItem("pi_lang") || "ge";
       } catch (_) {}
       if (pr === "dark") pr = "obsidian";
       else if (pr === "light") pr = "botanical";
-      if (!presets[pr]) pr = "glacier";
+      if (!presets[pr]) pr = "champagne";
       r.setAttribute("data-theme", presets[pr][0]);
       r.setAttribute("data-style-theme", pr);
       r.setAttribute("lang", lg === "en" ? "en" : "ka");
@@ -56,14 +56,14 @@
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
   <link rel="preconnect" href="https://images.unsplash.com" crossorigin />
   <link rel="dns-prefetch" href="https://images.unsplash.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&family=JetBrains+Mono:wght@500;600;700&family=Noto+Sans+Georgian:wght@400;500;600;700;800&family=Noto+Serif+Georgian:wght@600;700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" onload="this.onload=null;this.rel='stylesheet'" />
   <noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" /></noscript>
   <link rel="stylesheet" href="styles.css" />
 </head>
 
 <body>
-  <!-- PERF_BODY_STYLE_START --><script>(function(){var d={botanical:"left-bleed",champagne:"corner-inset",glacier:"right-inset",obsidian:"left-bleed","emerald-noir":"left-bleed","arctic-noir":"right-inset",blueprint:"right-inset"};var pr=document.documentElement.getAttribute("data-style-theme")||"glacier";var st=d[pr]||"right-inset";try{st=localStorage.getItem("pi_card_style")||st;}catch(_){}if(st!=="left-bleed"&&st!=="right-inset"&&st!=="corner-inset")st="right-inset";document.body.dataset.cardStyle=st;})();</script><!-- PERF_BODY_STYLE_END -->
+  <!-- PERF_BODY_STYLE_START --><script>(function(){var d={botanical:"left-bleed",champagne:"left-bleed",glacier:"right-inset",obsidian:"left-bleed","emerald-noir":"left-bleed","arctic-noir":"right-inset",blueprint:"right-inset"};var pr=document.documentElement.getAttribute("data-style-theme")||"champagne";var st=d[pr]||"left-bleed";try{st=localStorage.getItem("pi_card_style")||st;}catch(_){}if(st!=="left-bleed"&&st!=="right-inset"&&st!=="corner-inset")st="left-bleed";document.body.dataset.cardStyle=st;})();</script><!-- PERF_BODY_STYLE_END -->
   <!-- Procedural Volumetric God-Light, Illuminated Motes & Cosmic Orbital Canvas -->
   <canvas id="bgCanvas" class="ambient-canvas" aria-hidden="true"></canvas>
 
@@ -121,8 +121,8 @@
         <!-- THEME_DROPDOWN_START (UNIFIED STUDIO: THEMES + FX LAB) -->
         <div class="theme-dropdown-wrap" id="themeDropdown">
           <button id="themeToggle" class="icon-btn theme-trigger" type="button" aria-label="Appearance &amp; FX Studio" aria-expanded="false" aria-haspopup="true">
-            <i id="themeIcon" class="fa-regular fa-snowflake"></i>
-            <span id="themeCurrentLabel" class="theme-trigger-label">Arctic Glass</span>
+            <i id="themeIcon" class="fa-solid fa-crown"></i>
+            <span id="themeCurrentLabel" class="theme-trigger-label">Champagne</span>
             <span id="vfxToggle" class="studio-fx-chip" aria-hidden="true">
               <span id="vfxTriggerIcon" class="vfx-trigger-ico">🧪</span>
               <span id="vfxTriggerLabel" class="studio-fx-lbl">FX</span>
@@ -370,11 +370,9 @@
               <span data-i18n="hero_eyebrow">FOUNDER SHOWCASE • DEEP-TECH IP • საინვესტიციო პორტფოლიო</span>
             </div>
 
-            <h1 class="hero-title" data-i18n="hero_title">
-              <span>ერთი მცირე ნაბიჯი საკმარისია</span>
-              <span>რომ მთელი გზა შეიცვალოს:</span>
-              <span class="gold-gradient hero-line-accent">მათემატიკა,</span>
-              <span class="gold-gradient">ფიზიკა და AI.</span>
+            <h1 id="heroTitle" class="hero-title hero-title-rotator" data-i18n="hero_title" aria-live="polite">
+              <span class="hero-quote-lead">ერთი მცირე ნაბიჯი საკმარისია,</span>
+              <span class="hero-quote-accent gold-gradient hero-line-accent">რომ მთელი გზა შეიცვალოს</span>
             </h1>
 
             <p class="hero-desc" data-i18n="hero_desc">
@@ -405,10 +403,10 @@
                 <span class="hero-metric-val" id="metricProjectCount">66</span>
                 <span class="hero-metric-lbl" data-i18n="m2_lbl">პროექტი, იდეა &amp; IP</span>
               </button>
-              <div class="hero-metric">
-                <span class="hero-metric-val">4,000+</span>
-                <span class="hero-metric-lbl" data-i18n="m3_lbl">მათემატიკური კორპუსი</span>
-              </div>
+              <button type="button" class="hero-metric clickable hero-metric-math" onclick="window.location.assign('Demo/mathematics/Breakthroughs%20in%20AI-Assisted%20Mathematics_%20Global%20Registry.html')">
+                <span class="hero-metric-val" data-i18n="m3_val">ამასობაში ⏰👀</span>
+                <span class="hero-metric-lbl" data-i18n="m3_lbl">AI-Assisted Math</span>
+              </button>
               <button type="button" class="hero-metric clickable" onclick="navigateTo('engineering')">
                 <span class="hero-metric-val">0→1</span>
                 <span class="hero-metric-lbl" data-i18n="m4_lbl">ვენჩურული მასშტაბის თეზისი</span>

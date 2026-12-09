@@ -5253,8 +5253,8 @@
     "demo_path": "Demo/2027/87-med-ark-offline-clinic.html",
     "demo_folder": "Demo/2027",
     "demo_filename": "87-med-ark-offline-clinic.html",
-    "demo_exists": false,
-    "demo_size_bytes": 0,
+    "demo_exists": true,
+    "demo_size_bytes": 789351,
     "prompt_path": "prompts/87-med-ark-offline-clinic.prompt.md",
     "prompt_filename": "87-med-ark-offline-clinic.prompt.md"
   },

@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="obsidian">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Breakthroughs in AI-Assisted Mathematics</title>
+<meta name="claude:search" content="A curated global registry of landmark computer-assisted and AI-assisted mathematics, from the 1976 Four Color Theorem to 2026 results from OpenAI, Anthropic, Google DeepMind, Axiom Math and others. Filter by category, search entries, read each in a modal, and switch between five visual themes with a three.js particle backdrop.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;800&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Hanken+Grotesk:wght@300;400;600&family=IBM+Plex+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&family=Sora:wght@300;400;600&family=Space+Grotesk:wght@300;400;600&display=swap">
+<style>
+:root{--bg:#07080B;--panel:#0C0E13;--pop:#10121A;--gold:#D4AF37;--gold2:#F2DFB3;--ink:#F5F2EB;--mute:rgba(245,242,235,.64);--line:rgba(212,175,55,.22);--hair:rgba(245,242,235,.09);--btn:#07080B;--navbg:rgba(7,8,11,.72);--ovbg:rgba(4,5,7,.78);--grad:linear-gradient(100deg,#F2DFB3,#D4AF37 50%,#F2DFB3);
+--ok:#9BC59D;--warn:#E0A458;--mid:#D4AF37;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+--r:0px;--bw:1px;--tt:none;--ls:.06em;--sh:none;--shh:0 24px 50px -24px rgba(212,175,55,.3);--hov:translateY(-6px);--h1:400;--gl:1;--cs:dark;
+--bgimg:radial-gradient(60rem 36rem at 80% -8%,rgba(212,175,55,.13),transparent 60%),radial-gradient(44rem 30rem at -5% 60%,rgba(242,223,179,.06),transparent 60%),linear-gradient(rgba(245,242,235,.035) 1px,transparent 1px) 0 0/56px 56px,linear-gradient(90deg,rgba(245,242,235,.035) 1px,transparent 1px) 0 0/56px 56px,var(--bg);
+color-scheme:var(--cs);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html[data-theme=ivory]{--bg:#F3EEE4;--panel:#FBF8F2;--pop:#FBF8F2;--gold:#8A1C2B;--gold2:#B8862B;--ink:#1A1814;--mute:rgba(26,24,20,.68);--line:rgba(138,28,43,.35);--hair:rgba(26,24,20,.14);--btn:#FBF8F2;--navbg:rgba(243,238,228,.78);--ovbg:rgba(243,238,228,.8);--grad:linear-gradient(100deg,#8A1C2B,#B8862B);--ok:#3F7A4A;--warn:#B5651D;--mid:#8A6D1F;--serif:'Playfair Display',Georgia,serif;--sans:'Hanken Grotesk',system-ui,sans-serif;--mono:'IBM Plex Mono',monospace;--sh:none;--shh:none;--hov:translateX(10px);--cs:light;--gl:.7;--bgimg:radial-gradient(50rem 30rem at 90% -10%,rgba(184,134,43,.16),transparent 60%),linear-gradient(rgba(26,24,20,.04) 1px,transparent 1px) 0 0/100% 34px,var(--bg)}
+html[data-theme=neon]{--bg:#05060B;--panel:#0A0D16;--pop:#0A0D16;--gold:#00F0FF;--gold2:#FF2BD6;--ink:#E6F7FF;--mute:rgba(230,247,255,.64);--line:rgba(0,240,255,.4);--hair:rgba(0,240,255,.13);--btn:#031014;--navbg:rgba(5,6,11,.75);--ovbg:rgba(2,3,6,.82);--grad:linear-gradient(90deg,#00F0FF,#FF2BD6);--ok:#39FFB0;--warn:#FFB020;--mid:#00F0FF;--serif:'Space Grotesk',sans-serif;--sans:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;--tt:uppercase;--ls:.12em;--shh:inset 0 0 40px rgba(0,240,255,.13);--hov:translateY(-4px);--h1:600;--bgimg:radial-gradient(50rem 30rem at 85% 0,rgba(255,43,214,.16),transparent 60%),radial-gradient(44rem 30rem at 0 70%,rgba(0,240,255,.11),transparent 60%),repeating-linear-gradient(0deg,rgba(0,240,255,.03) 0 1px,transparent 1px 3px),linear-gradient(rgba(0,240,255,.06) 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,rgba(0,240,255,.06) 1px,transparent 1px) 0 0/48px 48px,var(--bg)}
+html[data-theme=aurora]{--bg:#0B0A1A;--panel:rgba(255,255,255,.055);--pop:#15132B;--gold:#7CF2D4;--gold2:#B69CFF;--ink:#F3F1FF;--mute:rgba(243,241,255,.68);--line:rgba(182,156,255,.38);--hair:rgba(255,255,255,.12);--btn:#0B0A1A;--navbg:rgba(11,10,26,.55);--ovbg:rgba(8,7,20,.7);--grad:linear-gradient(100deg,#B69CFF,#7CF2D4);--ok:#7CF2D4;--warn:#FFC47C;--mid:#B69CFF;--serif:'Instrument Serif',Georgia,serif;--sans:'Sora',system-ui,sans-serif;--r:26px;--shh:0 30px 60px -28px rgba(124,242,212,.45);--hov:translateY(-8px) scale(1.01);--gl:.9;--bgimg:radial-gradient(40rem 30rem at 15% 5%,rgba(124,242,212,.2),transparent 60%),radial-gradient(46rem 34rem at 90% 20%,rgba(182,156,255,.26),transparent 60%),radial-gradient(40rem 30rem at 50% 105%,rgba(255,120,190,.16),transparent 60%),var(--bg)}
+html[data-theme=brutal]{--bg:#EFEBE2;--panel:#fff;--pop:#fff;--gold:#FF4B00;--gold2:#FF4B00;--ink:#111;--mute:#3a3a3a;--line:#111;--hair:#111;--btn:#fff;--navbg:#EFEBE2;--ovbg:rgba(239,235,226,.85);--grad:linear-gradient(#FF4B00,#FF4B00);--ok:#0A7A3E;--warn:#C2410C;--mid:#111;--serif:'Archivo',sans-serif;--sans:'Archivo',sans-serif;--mono:'IBM Plex Mono',monospace;--bw:3px;--tt:uppercase;--ls:.02em;--sh:6px 6px 0 #111;--shh:11px 11px 0 #111;--hov:translate(-5px,-5px);--h1:800;--cs:light;--gl:1;--bgimg:linear-gradient(rgba(17,17,17,.07) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,rgba(17,17,17,.07) 1px,transparent 1px) 0 0/40px 40px,var(--bg)}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 1rem/1.75 var(--sans);-webkit-font-smoothing:antialiased;transition:background .5s,color .5s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navbg);backdrop-filter:blur(16px);z-index:30}
+.bg{position:fixed;inset:0;z-index:-2;background:var(--bgimg)}
+#gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:var(--gl);transition:opacity .6s}
+.mono{font-family:var(--mono);font-size:.72rem;letter-spacing:var(--ls);text-transform:var(--tt)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(1.1rem,4vw,2.5rem)}
+a,button{color:inherit;font:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+main{animation:fade .5s}
+@keyframes fade{from{opacity:0}}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navbg);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);border-bottom:var(--bw) solid var(--hair)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:.8rem;height:64px}
+.brand{display:flex;align-items:center;gap:.8rem;font:600 1.35rem/1 var(--serif);letter-spacing:.02em}
+.mark{width:28px;height:28px;border:var(--bw) solid var(--gold);display:grid;place-items:center;transform:rotate(45deg);border-radius:calc(var(--r)/3)}
+.mark b{transform:rotate(-45deg);font:italic 500 1rem/1 var(--serif);color:var(--gold2)}
+.tools{display:flex;gap:.6rem;align-items:center}
+.count{display:flex;align-items:center;gap:.6rem;color:var(--mute);border:1px solid var(--hair);border-radius:99px;padding:.4rem .9rem}
+.count i{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+.count b{color:var(--gold);font-weight:500}
+.th{position:relative}
+.thb{display:flex;align-items:center;gap:.6rem;background:var(--panel);border:var(--bw) solid var(--line);border-radius:min(var(--r),99px);padding:.4rem .9rem;cursor:pointer;transition:.25s}
+html[data-theme=brutal] .thb{box-shadow:3px 3px 0 #111}
+.thb:hover{border-color:var(--gold)}
+.sw{width:16px;height:16px;border-radius:50%;border:1px solid var(--hair);flex:none}
+.thb svg{width:10px;fill:none;stroke:currentColor;stroke-width:2;transition:.25s}
+.thb[aria-expanded=true] svg{transform:rotate(180deg)}
+.thm{position:absolute;right:0;top:calc(100% + 10px);width:min(290px,86vw);background:var(--pop);border:var(--bw) solid var(--line);border-radius:min(var(--r),18px);padding:.4rem;display:none;box-shadow:0 30px 60px -20px rgba(0,0,0,.45);z-index:50}
+.thm.on{display:block;animation:fade .2s}
+.thm button{display:flex;gap:.9rem;align-items:center;width:100%;text-align:left;background:none;border:0;padding:.65rem .7rem;cursor:pointer;border-radius:min(var(--r),12px);line-height:1.3}
+.thm button:hover,.thm button:focus-visible,.thm button[aria-checked=true]{background:var(--hair)}
+.thm .sw{width:28px;height:28px}
+.thm small{display:block;color:var(--mute);font-size:.74rem;font-weight:300}
+.hero{padding:clamp(3.5rem,9vw,7rem) 0 2.5rem}
+.kicker{display:inline-flex;align-items:center;gap:.9rem;color:var(--gold);margin-bottom:1.6rem}
+.kicker::before{content:"";width:44px;height:var(--bw);background:var(--gold)}
+h1{font:var(--h1) clamp(2.8rem,8vw,6.4rem)/.98 var(--serif);letter-spacing:-.015em;margin:0 0 1.5rem;text-transform:var(--tt)}
+h1 em{display:block;font-style:italic;font-weight:inherit;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+html[data-theme=neon] h1 em{filter:drop-shadow(0 0 18px rgba(0,240,255,.4))}
+html[data-theme=brutal] h1{letter-spacing:-.04em}
+.sub{max-width:36rem;color:var(--mute);font-size:1.08rem;margin:0 0 2rem}
+.note{display:flex;gap:1rem;align-items:flex-start;border:var(--bw) solid var(--line);border-radius:min(var(--r),14px);background:var(--panel);padding:1rem 1.25rem;max-width:46rem;font-size:.88rem;color:var(--mute);backdrop-filter:blur(10px)}
+.note .mono{color:var(--gold);white-space:nowrap;padding-top:.2rem}
+.feat{display:grid;grid-template-columns:1.15fr .85fr;border:var(--bw) solid var(--line);border-radius:var(--r);background:var(--panel);box-shadow:var(--sh);position:relative;overflow:hidden;margin:2.5rem 0 4rem;backdrop-filter:blur(12px)}
+.feat .l{padding:clamp(1.6rem,4vw,3.2rem);position:relative}
+.wm{position:absolute;right:-1rem;bottom:-3rem;font:italic 500 clamp(7rem,16vw,13rem)/1 var(--serif);color:transparent;-webkit-text-stroke:1px var(--line);pointer-events:none;user-select:none;opacity:.7}
+.feat h2{font:500 clamp(1.9rem,3.6vw,2.9rem)/1.1 var(--serif);margin:.9rem 0 1rem;position:relative;text-transform:var(--tt)}
+.feat p{color:var(--mute);max-width:34rem;margin:0 0 1.8rem;position:relative}
+.feat .r{border-left:var(--bw) solid var(--line);display:flex;flex-direction:column;justify-content:center}
+.met{padding:1.1rem clamp(1.4rem,3vw,2.4rem);border-bottom:1px solid var(--hair)}
+.met:last-child{border:0}
+.met span{display:block;color:var(--gold);margin-bottom:.15rem}
+.met b{font:500 1.05rem/1.4 var(--sans)}
+.btn{background:transparent;border:var(--bw) solid var(--gold);color:var(--gold);padding:.7rem 1.4rem;cursor:pointer;transition:.3s;position:relative;border-radius:min(var(--r),99px);text-decoration:none;display:inline-block;line-height:1.4}
+.btn:hover:not(:disabled){background:var(--gold);color:var(--btn)}
+html[data-theme=brutal] .btn{box-shadow:3px 3px 0 #111;color:#111;border-color:#111;background:#fff}
+html[data-theme=brutal] .btn:hover:not(:disabled){background:var(--gold);transform:translate(-2px,-2px);box-shadow:5px 5px 0 #111}
+.sec{display:flex;justify-content:space-between;align-items:flex-end;gap:1.5rem;flex-wrap:wrap;margin-bottom:1.6rem}
+.sec h3{font:600 2.3rem/1 var(--serif);margin:0;text-transform:var(--tt)}
+.search{position:relative;width:min(100%,340px)}
+.search input{width:100%;background:var(--panel);border:var(--bw) solid var(--hair);color:var(--ink);padding:.75rem 1rem .75rem 2.6rem;font:300 .92rem var(--sans);border-radius:min(var(--r),99px);transition:.25s}
+.search input:focus{outline:0;border-color:var(--gold)}
+.search svg{position:absolute;left:.9rem;top:50%;translate:0 -50%;width:16px;stroke:var(--gold);fill:none}
+.pills{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:2rem}
+.pill{background:var(--panel);border:var(--bw) solid var(--hair);border-radius:min(var(--r),99px);padding:.4rem 1rem;cursor:pointer;color:var(--mute);transition:.25s}
+.pill:hover{border-color:var(--gold);color:var(--ink)}
+.pill[aria-pressed=true]{border-color:var(--gold);color:var(--btn);background:var(--gold)}
+.pill small{opacity:.7;margin-left:.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:1.25rem;padding-bottom:5rem}
+.card{position:relative;background:var(--panel);border:var(--bw) solid var(--hair);border-radius:var(--r);box-shadow:var(--sh);padding:1.6rem;cursor:pointer;display:flex;flex-direction:column;gap:.8rem;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .35s;backdrop-filter:blur(10px)}
+.card:hover,.card:focus-visible{transform:var(--hov);border-color:var(--gold);box-shadow:var(--shh)}
+.card .top{display:flex;justify-content:space-between;align-items:center;color:var(--mute)}
+.card .n{font:italic 500 2.4rem/1 var(--serif);color:var(--gold);opacity:.7}
+.badge{border:1px solid var(--line);color:var(--gold);padding:.2rem .65rem;border-radius:99px;display:inline-block;line-height:1.5}
+.card h4{font:600 1.45rem/1.18 var(--serif);margin:0;text-transform:var(--tt)}
+html[data-theme=neon] .card h4,html[data-theme=brutal] .card h4{font-size:1.1rem;letter-spacing:.01em}
+.card p{margin:0;color:var(--mute);font-size:.9rem;flex:1}
+.card .by{display:flex;justify-content:space-between;gap:.8rem;align-items:center;color:var(--mute);border-top:1px solid var(--hair);padding-top:.8rem}
+.st{display:inline-flex;align-items:center;gap:.45rem}
+.st::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c,var(--mid));box-shadow:0 0 8px var(--c,var(--mid))}
+.st.ok{--c:var(--ok)}.st.warn{--c:var(--warn)}.st.mid{--c:var(--mid)}
+.empty{grid-column:1/-1;text-align:center;padding:4rem 1rem;border:1px dashed var(--line);color:var(--mute)}
+html[data-theme=ivory] .grid{grid-template-columns:1fr;gap:0}
+html[data-theme=ivory] .card{background:none;border-width:0 0 1px;border-color:var(--hair);padding:1.6rem 0;display:grid;grid-template-columns:120px 1fr;column-gap:2rem;row-gap:.6rem;backdrop-filter:none}
+html[data-theme=ivory] .card>*{grid-column:2}
+html[data-theme=ivory] .card .top{grid-column:1;grid-row:1/span 4;flex-direction:column;align-items:flex-start;gap:.4rem}
+html[data-theme=ivory] .card .n{font-size:3.4rem}
+html[data-theme=ivory] .card .by{border:0;padding:0}
+html[data-theme=ivory] .card:hover{border-color:var(--gold)}
+html[data-theme=neon] .card,html[data-theme=neon] .feat{clip-path:polygon(0 0,calc(100% - 20px) 0,100% 20px,100% 100%,20px 100%,0 calc(100% - 20px))}
+html[data-theme=neon] .card:hover{background:linear-gradient(135deg,rgba(0,240,255,.09),rgba(255,43,214,.07))}
+html[data-theme=aurora] .card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03))}
+html[data-theme=aurora] h1 em,html[data-theme=aurora] .feat h2{font-style:italic}
+footer{border-top:var(--bw) solid var(--hair);padding:2rem 0;color:var(--mute)}
+footer .wrap{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.ov{position:fixed;inset:0;z-index:40;background:var(--ovbg);backdrop-filter:blur(10px);display:none;align-items:center;justify-content:center;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem calc(1rem + env(safe-area-inset-bottom,0px))}
+.ov.on{display:flex;animation:fade .3s}
+.dlg{width:min(780px,100%);max-height:100%;overflow:auto;background:var(--pop);border:var(--bw) solid var(--line);border-radius:var(--r);box-shadow:var(--sh);position:relative;animation:pop .4s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.98)}}
+.dbody{padding:clamp(1.5rem,5vw,3rem)}
+.x{position:absolute;right:1rem;top:1rem;width:38px;height:38px;border:var(--bw) solid var(--hair);background:none;cursor:pointer;border-radius:min(var(--r),99px);transition:.25s}
+.x:hover{border-color:var(--gold);color:var(--gold)}
+.dmeta{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;color:var(--mute);margin-bottom:1.2rem;padding-right:2.8rem}
+.dlg h2{font:600 clamp(1.8rem,4.6vw,2.8rem)/1.08 var(--serif);margin:0 0 1rem;text-transform:var(--tt)}
+.lede{font:italic 400 1.3rem/1.5 var(--serif);color:var(--gold);margin:0 0 1.6rem}
+html[data-theme=neon] .lede,html[data-theme=brutal] .lede{font-style:normal;font-size:1.05rem;font-family:var(--sans)}
+.dlg .t{color:var(--ink);opacity:.85;margin:0 0 1.2rem}
+.dlg dl{display:grid;grid-template-columns:130px 1fr;gap:.9rem 1.2rem;border-top:1px solid var(--hair);padding-top:1.4rem;margin:1.6rem 0 0;font-size:.92rem}
+.dlg dt{color:var(--gold)}.dlg dd{margin:0;color:var(--mute)}
+.links{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.6rem}
+.dnav{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:1rem clamp(1.5rem,5vw,3rem);border-top:var(--bw) solid var(--hair);position:sticky;bottom:0;background:var(--pop);color:var(--mute)}
+@media(max-width:820px){.feat{grid-template-columns:1fr}.feat .r{border-left:0;border-top:var(--bw) solid var(--line)}.count span,.thb .nm{display:none}.dlg dl{grid-template-columns:1fr;gap:.2rem}.dlg dd{margin-bottom:.7rem}html[data-theme=ivory] .card{grid-template-columns:70px 1fr;column-gap:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* === MATH_PAGE_UPDATES_START === */
+.home-btn{display:inline-flex;align-items:center;gap:.45rem;background:var(--panel);border:var(--bw) solid var(--line);border-radius:min(var(--r),99px);padding:.4rem .88rem;text-decoration:none;cursor:pointer;transition:.25s;white-space:nowrap}
+.home-btn svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.home-btn:hover,.home-btn:focus-visible{border-color:var(--gold);color:var(--gold)}
+.home-btn:hover svg{transform:translateX(-2px)}
+html[data-theme=brutal] .home-btn{box-shadow:3px 3px 0 #111}
+.bg{z-index:-3;filter:blur(1.5px);transform:scale(1.02)}
+#gl{z-index:-2;filter:blur(3.5px);transform:scale(1.04)}
+.bg-veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--bg);opacity:.26;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.card,.feat,.note,.pill,.search input{backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+@media(max-width:520px){.home-btn{padding:.38rem .72rem}}
+/* === MATH_PAGE_UPDATES_END === */
+</style>
+</head>
+<body>
+<div class="bg"></div><canvas id="gl" aria-hidden="true"></canvas><div class="bg-veil" aria-hidden="true"></div>
+<nav><div class="wrap">
+  <div class="brand"><span class="mark"><b>∑</b></span>Lemma</div>
+  <div class="tools">
+    <a class="home-btn mono" href="../../index.html" aria-label="Return to home page" title="Return to home page"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M9.5 3.5 5 8l4.5 4.5M5.5 8H13.5"/></svg><span>Home</span></a>
+    <div class="count mono" aria-live="polite"><i></i><span>Entries shown</span><b id="cnt">0 / 0</b></div>
+    <div class="th">
+      <button class="thb mono" id="thb" aria-haspopup="true" aria-expanded="false" aria-controls="thm"><span class="sw" id="thsw"></span><span class="nm" id="thn">Theme</span><svg viewBox="0 0 12 8"><path d="m1 1.5 5 5 5-5"/></svg></button>
+      <div class="thm" id="thm" role="menu" aria-label="Choose a visual theme"></div>
+    </div>
+  </div>
+</div></nav>
+
+<main class="wrap">
+  <header class="hero">
+    <div class="kicker mono">A global registry, 1976–2026</div>
+    <h1>Breakthroughs in <em>AI-Assisted Mathematics</em></h1>
+    <p class="sub">From the 1976 Four Color Theorem to this year’s frontier-lab results: landmark proofs, discoveries and claims, each with its system, method and verification status.</p>
+    <div class="note"><span class="mono">Archival note</span><span>Status labels follow the registry as written. Entries marked claimed, disputed or unreviewed have not been independently verified, so read them as reports rather than settled results.</span></div>
+  </header>
+  <section class="feat" id="feat" aria-label="Featured milestone"></section>
+  <div class="sec">
+    <h3>The Registry</h3>
+    <label class="search"><svg viewBox="0 0 24 24" stroke-width="1.6"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search titles, labs, authors, methods" aria-label="Search entries"></label>
+  </div>
+  <div class="pills" id="pills" role="group" aria-label="Filter by category"></div>
+  <div class="grid" id="grid"></div>
+</main>
+<footer><div class="wrap mono"><span>Lemma · Editorial registry</span><span>Paste new entries into itemsData</span></div></footer>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="mt"><div class="dlg" id="dlg"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+// ── Paste new entries into this array. Fields: title, year, company, category, system, authors, summary, significance, methodology, verification, status, domain, pdfUrl, sourceUrl, repoUrl, featured (optional)
+const itemsData = [
+ {
+  "title": "Four Color Theorem (Computer-Assisted Proof)",
+  "year": "1976",
+  "company": "University of Illinois (Academic)",
+  "category": "SAT & Exhaustive",
+  "system": "IBM 360 Exhaustive Reducibility & Discharging Software",
+  "authors": "Kenneth Appel, Wolfgang Haken, John Koch",
+  "summary": "Proved every planar map is 4-colorable via discharging and computer verification of 1,936 (later 1,482) unavoidable reducible configurations.",
+  "significance": "First major classical theorem whose proof depended fundamentally on exhaustive computer case checking.",
+  "methodology": "Discharging method + ~1,200 computer hours verifying reducibility.",
+  "verification": "Peer-reviewed in Illinois J. Math. (1977); formalized in Coq (2005).",
+  "status": "Verified",
+  "domain": "Graph Theory",
+  "pdfUrl": "https://projecteuclid.org/journals/illinois-journal-of-mathematics/volume-21/issue-3/Every-planar-map-is-four-colorable-Part-I-Discharging/10.1215/ijm/1256049011.pdf",
+  "sourceUrl": "https://doi.org/10.1215/ijm/1256049011",
+  "repoUrl": ""
+ },
+ {
+  "title": "Lam's Problem: No Projective Plane of Order 10",
+  "year": "1989 / 2021",
+  "company": "Concordia / Waterloo / Wilfrid Laurier (Academic)",
+  "category": "SAT & Exhaustive",
+  "system": "Cray-1 Search (1989); SAT+CAS with DRAT Certificates (2021)",
+  "authors": "Clement Lam, Larry Thiel, Stanley Swiercz (1989); Curtis Bright, Kevin K. H. Cheung, Brett Stevens, Ilias Kotsireas, Vijay Ganesh (2021)",
+  "summary": "Proved no finite projective plane of order 10 exists.",
+  "significance": "Upgraded a custom-assembly supercomputer search into an independently checkable SAT+CAS UNSAT certificate.",
+  "methodology": "Binary code weight-enumerator encoding into SAT combined with CAS algebraic symmetry breaking.",
+  "verification": "Peer-reviewed in AAAI 2021 (arXiv:2012.04715) with DRAT certificates.",
+  "status": "Verified",
+  "domain": "Combinatorics & Projective Geometry",
+  "pdfUrl": "https://arxiv.org/pdf/2012.04715",
+  "sourceUrl": "https://doi.org/10.1609/aaai.v35i5.16483",
+  "repoUrl": ""
+ },
+ {
+  "title": "Robbins Conjecture: Every Robbins Algebra Is Boolean",
+  "year": "1996",
+  "company": "Argonne National Laboratory",
+  "category": "SAT & Exhaustive",
+  "system": "EQP (Equational Theorem Prover) & Otter",
+  "authors": "William McCune",
+  "summary": "Settled Herbert Robbins's 1933 conjecture equating Robbins algebras with Boolean algebras.",
+  "significance": "First longstanding open mathematical conjecture proved autonomously by a general automated theorem prover.",
+  "methodology": "AC-unification paramodulation deriving a Winker condition.",
+  "verification": "Checked by Otter; peer-reviewed in J. Autom. Reason. (1997); formalized in Isabelle/HOL (2010).",
+  "status": "Verified",
+  "domain": "Universal Algebra & Logic",
+  "pdfUrl": "",
+  "sourceUrl": "https://doi.org/10.1023/A:1005843212881",
+  "repoUrl": ""
+ },
+ {
+  "title": "Four Color Theorem Formally Verified in Coq",
+  "year": "2005",
+  "company": "Microsoft Research–Inria",
+  "category": "Formal Verification",
+  "system": "Coq (Rocq) Proof Assistant",
+  "authors": "Georges Gonthier, Benjamin Werner",
+  "summary": "Delivered a complete kernel-checked Coq proof of the Four Color Theorem.",
+  "significance": "Eliminated unverified external scripts via proof-by-reflection inside Coq.",
+  "methodology": "Formal planar hypermap theory + reflective configuration reducibility checker.",
+  "verification": "Checked end-to-end by Coq's kernel (Notices AMS, 2008).",
+  "status": "Verified",
+  "domain": "Graph Theory & Formal Methods",
+  "pdfUrl": "https://www.ams.org/notices/200811/tx081101382p.pdf",
+  "sourceUrl": "https://www.ams.org/notices/200811/tx081101382p.pdf",
+  "repoUrl": "https://github.com/coq-community/fourcolor"
+ },
+ {
+  "title": "Feit–Thompson Odd Order Theorem in Coq",
+  "year": "2012",
+  "company": "Microsoft Research–Inria",
+  "category": "Formal Verification",
+  "system": "Coq (Rocq) & SSReflect / Mathematical Components",
+  "authors": "Georges Gonthier, Laurent Théry, et al.",
+  "summary": "Formally verified that every finite group of odd order is solvable (~170,000 lines of Coq).",
+  "significance": "Proved deep abstract algebra (group, character, and Galois theory) is fully formalizable.",
+  "methodology": "SSReflect tactic language & Mathematical Components hierarchy.",
+  "verification": "Checked end-to-end by Coq's kernel (ITP 2013).",
+  "status": "Verified",
+  "domain": "Group Theory",
+  "pdfUrl": "https://hal.inria.fr/hal-00816699/document",
+  "sourceUrl": "https://inria.hal.science/hal-00816699",
+  "repoUrl": ""
+ },
+ {
+  "title": "Kepler Conjecture Formally Verified (Project Flyspeck)",
+  "year": "2014 / 2017",
+  "company": "Flyspeck Collaboration (Academic)",
+  "category": "Formal Verification",
+  "system": "HOL Light & Isabelle/HOL",
+  "authors": "Thomas Hales, Mark Adams, John Harrison, Tobias Nipkow, Alexey Solovyev, Josef Urban, et al.",
+  "summary": "Formally verified optimal 3D sphere packing density pi / sqrt(18).",
+  "significance": "Resolved referee uncertainty on a 400-year-old problem requiring thousands of nonlinear inequalities.",
+  "methodology": "Isabelle/HOL reflective tame-graph enumeration + HOL Light interval/LP bounds.",
+  "verification": "Published in Forum of Mathematics, Pi (2017).",
+  "status": "Verified",
+  "domain": "Discrete Geometry",
+  "pdfUrl": "https://arxiv.org/pdf/1501.02155",
+  "sourceUrl": "https://doi.org/10.1017/fmp.2017.1",
+  "repoUrl": ""
+ },
+ {
+  "title": "Boolean Pythagorean Triples Problem",
+  "year": "2016",
+  "company": "UT Austin / Swansea / Kentucky",
+  "category": "SAT & Exhaustive",
+  "system": "Cube-and-Conquer SAT (march_cu + Glucose/Lingeling)",
+  "authors": "Marijn J. H. Heule, Oliver Kullmann, Victor W. Marek",
+  "summary": "Proved {1,...,7824} can be 2-colored without a monochromatic Pythagorean triple while {1,...,7825} cannot.",
+  "significance": "Settled Ronald Graham's prize problem via a 200 TB certified DRAT proof.",
+  "methodology": "Lookahead cubing + parallel CDCL SAT solving + verified proof checker.",
+  "verification": "Peer-reviewed in SAT 2016 (arXiv:1605.00723).",
+  "status": "Verified",
+  "domain": "Ramsey Theory",
+  "pdfUrl": "https://arxiv.org/pdf/1605.00723",
+  "sourceUrl": "https://doi.org/10.1007/978-3-319-40970-2_15",
+  "repoUrl": ""
+ },
+ {
+  "title": "Schur Number Five: S(5) = 160",
+  "year": "2018",
+  "company": "UT Austin (Academic)",
+  "category": "SAT & Exhaustive",
+  "system": "Cube-and-Conquer SAT + Formally Verified Checker",
+  "authors": "Marijn J. H. Heule",
+  "summary": "Determined S(5) = 160 for 5-colorings avoiding monochromatic a + b = c.",
+  "significance": "Produced a 2-petabyte UNSAT proof verified by a formally checked LRAT/DRAT verifier.",
+  "methodology": "Symmetry breaking + Cube-and-Conquer SAT across 2,400 cores.",
+  "verification": "Peer-reviewed in AAAI 2018 (arXiv:1711.08076).",
+  "status": "Verified",
+  "domain": "Ramsey Theory",
+  "pdfUrl": "https://arxiv.org/pdf/1711.08076",
+  "sourceUrl": "https://arxiv.org/abs/1711.08076",
+  "repoUrl": ""
+ },
+ {
+  "title": "Keller's Conjecture Resolved & Verified End-to-End in Lean 4",
+  "year": "2020 / 2026",
+  "company": "CMU / Stanford / RIT (Academic)",
+  "category": "SAT & Exhaustive",
+  "system": "CaDiCaL SAT (2020); Lean 4 + Verified SR Checker (ITP 2026)",
+  "authors": "Joshua Brakensiek, Marijn Heule, John Mackey, David Narváez (2020); James Gallicchio, Cayden Codel, Jeremy Avigad, Marijn Heule (2026)",
+  "summary": "Proved Keller's 1930 cube-tiling conjecture holds in n = 7 (true for n <= 7, false for n >= 8) and verified the full pipeline end-to-end in Lean 4.",
+  "significance": "Closed a 90-year discrete geometry problem and eliminated trusted solver/encoder gaps in Lean 4.",
+  "methodology": "Keller graph clique reduction + SAT certificates + reflective Lean 4 SR/LRAT checking.",
+  "verification": "IJCAR 2020 / J. Autom. Reason. 2022; end-to-end Lean 4 published at ITP 2026.",
+  "status": "Verified",
+  "domain": "Discrete Geometry",
+  "pdfUrl": "https://arxiv.org/pdf/1910.03740",
+  "sourceUrl": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2026.26",
+  "repoUrl": ""
+ },
+ {
+  "title": "Knot Theory Invariants via Neural Saliency",
+  "year": "2021",
+  "company": "Google DeepMind & Oxford / Sydney",
+  "category": "AI Discovery",
+  "system": "Supervised Neural Networks + Gradient Saliency",
+  "authors": "Alex Davies, Petar Veličković, András Juhász, Marc Lackenby, Geordie Williamson, Demis Hassabis, Pushmeet Kohli, et al.",
+  "summary": "Discovered an unexpected bound linking hyperbolic natural slope and algebraic knot signature, plus Kazhdan–Lusztig structure.",
+  "significance": "Showed neural saliency can guide human mathematicians to exact new theorems.",
+  "methodology": "Trained networks on >2.7M SnapPy knots and extracted salient invariants for human proof.",
+  "verification": "Peer-reviewed in Nature (2021), Geom. Topol. (2024), and Representation Theory (2022).",
+  "status": "Verified",
+  "domain": "Knot Theory & Representation Theory",
+  "pdfUrl": "",
+  "sourceUrl": "https://doi.org/10.1038/s41586-021-04086-x",
+  "repoUrl": ""
+ },
+ {
+  "title": "Riemann Hypothesis: Computational Verification to T = 3 x 10^12",
+  "year": "2021",
+  "company": "University of Bristol / UNSW Canberra",
+  "category": "Millennium & Open Frontiers",
+  "system": "ARB Interval Arithmetic & Odlyzko–Schönhage FFT",
+  "authors": "Dave Platt, Tim Trudgian",
+  "summary": "Rigorously verified the first ~12.36 trillion non-trivial zeros of zeta(s) lie on Re(s) = 1/2.",
+  "significance": "Peer-reviewed benchmark for certified numerical RH bounds (does not prove RH for all zeros).",
+  "methodology": "Turing's method + strict interval arithmetic.",
+  "verification": "Peer-reviewed in Bull. London Math. Soc. (2021).",
+  "status": "Verified (Partial Computational Floor)",
+  "domain": "Analytic Number Theory",
+  "pdfUrl": "https://arxiv.org/pdf/2004.09765",
+  "sourceUrl": "https://doi.org/10.1112/blms.12460",
+  "repoUrl": ""
+ },
+ {
+  "title": "P vs NP Foundations: Cook–Levin Theorem in Coq",
+  "year": "2021",
+  "company": "Saarland University",
+  "category": "Millennium & Open Frontiers",
+  "system": "Coq (Rocq) Proof Assistant",
+  "authors": "Lennard Gäher, Fabian Kunze",
+  "summary": "Delivered the first concrete mechanization of Cook–Levin NP-completeness in a proof assistant.",
+  "significance": "Underscores how far formal complexity theory libraries remain from P vs NP itself.",
+  "methodology": "Formalized polynomial-time reductions over weak call-by-value lambda-calculus L.",
+  "verification": "Peer-reviewed at ITP 2021 (`uds-psl/coq-library-complexity`).",
+  "status": "Verified (Foundational Infrastructure)",
+  "domain": "Computational Complexity",
+  "pdfUrl": "",
+  "sourceUrl": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2021.20",
+  "repoUrl": "https://github.com/uds-psl/coq-library-complexity"
+ },
+ {
+  "title": "Liquid Tensor Experiment",
+  "year": "2022",
+  "company": "Lean Community / Bonn / Radboud",
+  "category": "Formal Verification",
+  "system": "Lean 3 & Mathlib",
+  "authors": "Johan Commelin, Peter Scholze, Adam Topaz, et al.",
+  "summary": "Formally verified Theorem 9.1 / 9.4 of Clausen–Scholze condensed mathematics before traditional refereeing finished.",
+  "significance": "Demonstrated Lean can certify cutting-edge modern research mathematics.",
+  "methodology": "Blueprint-guided collaborative Lean 3 formalization.",
+  "verification": "Kernel-checked in Lean 3; documented in arXiv:2309.14870.",
+  "status": "Verified",
+  "domain": "Algebraic & Analytic Geometry",
+  "pdfUrl": "https://arxiv.org/pdf/2309.14870",
+  "sourceUrl": "https://leanprover-community.github.io/blog/posts/lte-final/",
+  "repoUrl": "https://github.com/leanprover-community/lean-liquid"
+ },
+ {
+  "title": "AlphaTensor: Faster Matrix Multiplication via Deep RL",
+  "year": "2022",
+  "company": "Google DeepMind",
+  "category": "AI Discovery",
+  "system": "AlphaTensor (Deep Reinforcement Learning)",
+  "authors": "Alhussein Fawzi, Matej Balog, Aja Huang, Thomas Hubert, Bernardino Romera-Paredes, David Silver, et al.",
+  "summary": "Beat Strassen's 1969 4x4 record over F_2 (47 vs. 49 scalar multiplications) and improved 70+ tensor sizes.",
+  "significance": "Showed AlphaZero-style RL can discover novel exact algebraic algorithms.",
+  "methodology": "Single-player tensor decomposition game with transformer RL policies.",
+  "verification": "Exact tensor decompositions verified symbolically; published in Nature (2022).",
+  "status": "Verified",
+  "domain": "Algebraic Complexity",
+  "pdfUrl": "",
+  "sourceUrl": "https://doi.org/10.1038/s41586-022-05172-4",
+  "repoUrl": ""
+ },
+ {
+  "title": "Polynomial Freiman–Ruzsa (PFR) Conjecture in Lean 4",
+  "year": "2023",
+  "company": "Cambridge / Oxford / UCLA / Lean Community",
+  "category": "Formal Verification",
+  "system": "Lean 4 & Mathlib + Blueprint",
+  "authors": "W. T. Gowers, Ben Green, Freddie Manners, Terence Tao; Yael Dillies, Bhavik Mehta, et al.",
+  "summary": "Proved and formally verified Marton's PFR conjecture over F_2^n in 3 weeks.",
+  "significance": "Verified a Fields-Medalist research breakthrough in real time before journal publication.",
+  "methodology": "Shannon-entropy inequalities in Lean 4 coordinated via Blueprint.",
+  "verification": "arXiv:2311.05762 (Annals of Math. 2025); kernel-checked `teorth/pfr`.",
+  "status": "Verified",
+  "domain": "Additive Combinatorics",
+  "pdfUrl": "https://arxiv.org/pdf/2311.05762",
+  "sourceUrl": "https://arxiv.org/abs/2311.05762",
+  "repoUrl": "https://github.com/teorth/pfr"
+ },
+ {
+  "title": "FunSearch: New Cap Sets via Evolutionary LLM Search",
+  "year": "2023 / 2024",
+  "company": "Google DeepMind",
+  "category": "AI Discovery",
+  "system": "FunSearch (Codey LLM + Evolutionary Evaluator)",
+  "authors": "Bernardino Romera-Paredes, Jordan S. Ellenberg, Alhussein Fawzi, et al.",
+  "summary": "Improved the cap set lower bound in (Z/3Z)^8 from 496 to 512 and advanced online bin packing.",
+  "significance": "First peer-reviewed LLM + evaluator discovery on an open extremal combinatorics problem.",
+  "methodology": "LLM evolves executable priority functions scored by a deterministic verifier.",
+  "verification": "Explicit finite construction verified; published in Nature (2024).",
+  "status": "Verified",
+  "domain": "Extremal Combinatorics",
+  "pdfUrl": "",
+  "sourceUrl": "https://doi.org/10.1038/s41586-023-06924-6",
+  "repoUrl": ""
+ },
+ {
+  "title": "AlphaGeometry: Neuro-Symbolic Olympiad Geometry",
+  "year": "2024",
+  "company": "Google DeepMind & NYU",
+  "category": "AI Discovery",
+  "system": "AlphaGeometry (LM + DD+AR Symbolic Deduction)",
+  "authors": "Trieu H. Trinh, Yuhuai Wu, Quoc V. Le, He He, Thang Luong",
+  "summary": "Solved 25/30 IMO geometry problems under contest timing (gold-medalist average: 25.9).",
+  "significance": "Demonstrated synthetic proof generation (100M theorems) pairing neural auxiliary constructions with exact deduction.",
+  "methodology": "Transformer LM trained on synthetic data + symbolic DD+AR engine.",
+  "verification": "Proofs verified by the symbolic engine; published in Nature (Jan 2024).",
+  "status": "Verified",
+  "domain": "Euclidean Geometry",
+  "pdfUrl": "",
+  "sourceUrl": "https://www.nature.com/articles/s41586-023-06747-5",
+  "repoUrl": ""
+ },
+ {
+  "title": "Empty Hexagon Number h(6) = 30 (SAT + Lean 4)",
+  "year": "2024",
+  "company": "CMU & TU Wien",
+  "category": "SAT & Exhaustive",
+  "system": "Cube-and-Conquer SAT + Lean 4",
+  "authors": "Marijn Heule, Manfred Scheucher; Bernardo Subercaseaux, Wojciech Nawrocki, James Gallicchio, Cayden Codel, Mario Carneiro",
+  "summary": "Proved every 30-point planar set in general position has an empty convex hexagon, with Lean-verified encoding/symmetry breaking.",
+  "significance": "Closed an Erdős Happy Ending problem while verifying the reduction in Lean 4.",
+  "methodology": "SAT non-existence search + ~4,700 lines of Lean 4 orientation/symmetry proofs.",
+  "verification": "Peer-reviewed at ITP 2024 (arXiv:2403.17370).",
+  "status": "Verified",
+  "domain": "Combinatorial Geometry",
+  "pdfUrl": "https://arxiv.org/pdf/2403.17370",
+  "sourceUrl": "https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.ITP.2024.35",
+  "repoUrl": "https://github.com/bsubercaseaux/EmptyHexagonLean"
+ },
+ {
+  "title": "Minimum Kochen–Specker Bound via SAT+CAS",
+  "year": "2024",
+  "company": "Waterloo & Windsor (Academic)",
+  "category": "SAT & Exhaustive",
+  "system": "MathCheck (SAT + CAS)",
+  "authors": "Zhengyu Li, Curtis Bright, Vijay Ganesh",
+  "summary": "Raised the minimum Kochen–Specker 3D vector system lower bound from 22 to 24.",
+  "significance": "Achieved ~35,000x speedup on a core quantum contextuality open problem.",
+  "methodology": "CDCL SAT + isomorph-free exhaustive generation and CAS embeddability checks.",
+  "verification": "Peer-reviewed at IJCAI 2024 (arXiv:2306.13319).",
+  "status": "Verified",
+  "domain": "Quantum Foundations",
+  "pdfUrl": "https://arxiv.org/pdf/2306.13319",
+  "sourceUrl": "https://arxiv.org/abs/2306.13319",
+  "repoUrl": ""
+ },
+ {
+  "title": "Fifth Busy Beaver Number BB(5) = 47,176,870 in Coq",
+  "year": "2024",
+  "company": "bbchallenge Collaboration",
+  "category": "Formal Verification",
+  "system": "Coq (Coq-BB5)",
+  "authors": "Tristan Stérin, mxdys, Yannick Forster, et al.",
+  "summary": "Formally proved BB(5) = 47,176,870 by certifying non-halting for 181,385,789 5-state Turing machines.",
+  "significance": "First new Busy Beaver value in 40+ years and first verified inside a proof assistant.",
+  "methodology": "Reflective Coq deciders over tree-normal-form machine enumerations.",
+  "verification": "Checked end-to-end in Coq (`arXiv:2509.12337`).",
+  "status": "Verified",
+  "domain": "Computability Theory",
+  "pdfUrl": "https://arxiv.org/pdf/2509.12337",
+  "sourceUrl": "https://arxiv.org/abs/2509.12337",
+  "repoUrl": "https://bbchallenge.org"
+ },
+ {
+  "title": "AlphaProof & AlphaGeometry 2: IMO 2024 Silver-Medal Milestone",
+  "year": "2024 / 2025",
+  "company": "Google DeepMind",
+  "category": "AI Discovery",
+  "system": "AlphaProof (Lean 4 Test-Time RL) & AlphaGeometry 2",
+  "authors": "Thomas Hubert, Rishi Mehta, Laurent Sartran, Thang Luong, David Silver, et al.",
+  "summary": "Scored 28/42 at IMO 2024 (including P6), with AlphaProof verifying 3 non-geometry solutions in Lean 4.",
+  "significance": "First AI system to achieve medal-level performance at the IMO.",
+  "methodology": "RL over 80M autoformalized statements + test-time RL on problem variants.",
+  "verification": "Lean 4 kernel-checked; published in Nature (Nov 2025 / Mar 2026).",
+  "status": "Verified",
+  "domain": "Olympiad Math & Formal RL",
+  "pdfUrl": "",
+  "sourceUrl": "https://www.nature.com/articles/s41586-025-09833-y",
+  "repoUrl": ""
+ },
+ {
+  "title": "Global Lyapunov Functions via Symbolic Transformers",
+  "year": "2024",
+  "company": "Meta FAIR & École des Ponts",
+  "category": "AI Discovery",
+  "system": "Seq2Seq Symbolic Transformers + SOS/SMT Checkers",
+  "authors": "Alberto Alfarano, François Charton, Amaury Hayat",
+  "summary": "Discovered closed-form global Lyapunov stability functions for polynomial and non-polynomial ODEs.",
+  "significance": "Surpassed classical SOS solvers and solved non-polynomial cases lacking general solvers.",
+  "methodology": "Backward synthetic ODE generation from Lyapunov templates + SOS/SMT certification.",
+  "verification": "Peer-reviewed at NeurIPS 2024 (arXiv:2410.08304).",
+  "status": "Verified",
+  "domain": "Dynamical Systems",
+  "pdfUrl": "https://arxiv.org/pdf/2410.08304",
+  "sourceUrl": "https://arxiv.org/abs/2410.08304",
+  "repoUrl": ""
+ },
+ {
+  "title": "Aharoni–Korman Disproof & Lean 4 Verification",
+  "year": "2024–2025",
+  "company": "Cambridge (Academic)",
+  "category": "Formal Verification",
+  "system": "Lean 4 & Mathlib",
+  "authors": "Lawrence Hollom; Bhavik Mehta",
+  "summary": "Disproved the 1992 Aharoni–Korman poset spine conjecture and formalized the core counterexample in Lean 4.",
+  "significance": "Demonstrated immediate Lean 4 formalization of fresh research disproofs.",
+  "methodology": "Countable FAC poset construction formalized in `b-mehta/AharoniKorman`.",
+  "verification": "arXiv:2411.16844 + kernel-checked Lean 4.",
+  "status": "Verified",
+  "domain": "Order Theory",
+  "pdfUrl": "https://arxiv.org/pdf/2411.16844",
+  "sourceUrl": "https://arxiv.org/abs/2411.16844",
+  "repoUrl": "https://github.com/b-mehta/AharoniKorman"
+ },
+ {
+  "title": "Equational Theories Project: 22M Magma Implications",
+  "year": "2024–2025",
+  "company": "UCLA / Lean Community (International)",
+  "category": "Formal Verification",
+  "system": "Lean 4 + ATPs (Vampire/Prover9) + SAT/Finite Model Finders",
+  "authors": "Matthew Bolan, Joachim Breitner, Mario Carneiro, Floris van Doorn, Pietro Monticone, Shreyas Srinivas, Terence Tao, et al.",
+  "summary": "Resolved all 22,028,942 pairwise implication questions across 4,694 magma equational laws.",
+  "significance": "Pioneered massively collaborative human–ATP–SAT–Lean research at scale.",
+  "methodology": "Automated provers, countermodel enumeration, and Lean 4 kernel certificates.",
+  "verification": "Documented in arXiv:2512.07087 with Lean 4 verification.",
+  "status": "Verified",
+  "domain": "Universal Algebra",
+  "pdfUrl": "https://arxiv.org/pdf/2512.07087",
+  "sourceUrl": "https://arxiv.org/abs/2512.07087",
+  "repoUrl": ""
+ },
+ {
+  "title": "BFS-Prover, Seed-Prover 1.0/1.5 & 3D Sticky Kakeya",
+  "year": "2025–2026",
+  "company": "ByteDance Seed (China / Singapore)",
+  "category": "AI Discovery",
+  "system": "BFS-Prover, Seed-Prover (1.0/1.5), & Lean 4",
+  "authors": "Ran Xin, Luoxin Chen, Jiangjie Chen, et al. (ByteDance Seed AI4Math); Shaoming Guo (Nankai)",
+  "summary": "Scaled best-first Lean 4 search (BFS-Prover 72.95% MiniF2F), solved 5/6 IMO 2025 in Lean 4 (Seed-Prover) and 11/12 Putnam 2025 (Seed-Prover 1.5), and co-formalized 3D Sticky Kakeya.",
+  "significance": "Established ByteDance Seed among top global formal Lean 4 provers and harmonic-analysis formalizers.",
+  "methodology": "Expert iteration with DPO + lemma-pool test-time scaling + agentic Lean reasoning.",
+  "verification": "All proofs checked by Lean 4's kernel (arXiv:2502.03438, arXiv:2507.23726, arXiv:2512.17260).",
+  "status": "Verified",
+  "domain": "Automated Reasoning & Harmonic Analysis",
+  "pdfUrl": "https://arxiv.org/pdf/2512.17260",
+  "sourceUrl": "https://arxiv.org/abs/2507.23726",
+  "repoUrl": ""
+ },
+ {
+  "title": "DeepSeek-Prover-V2 (671B Open-Weights Lean 4 Prover)",
+  "year": "2025",
+  "company": "DeepSeek (China)",
+  "category": "AI Discovery",
+  "system": "DeepSeek-Prover-V2 (671B & 7B) + DeepSeekMath-V2",
+  "authors": "Z. Z. Ren, Zhihong Shao, et al. (DeepSeek-AI)",
+  "summary": "Open-weights Lean 4 prover reaching 88.9% pass rate on MiniF2F-test and 49/658 on PutnamBench via recursive subgoal decomposition.",
+  "significance": "Flagship open-source theorem-proving milestone bridging informal DeepSeek-V3 sketches and formal Lean RL.",
+  "methodology": "Cold-start recursive subgoal synthesis with DeepSeek-V3 followed by RL in Lean 4.",
+  "verification": "Kernel-verified Lean 4 proofs; open weights & paper arXiv:2504.21801.",
+  "status": "Verified",
+  "domain": "Formal Theorem Proving",
+  "pdfUrl": "https://arxiv.org/pdf/2504.21801",
+  "sourceUrl": "https://arxiv.org/abs/2504.21801",
+  "repoUrl": ""
+ },
+ {
+  "title": "Kimina-Prover, Numina-Lean-Agent & 3D Kakeya Conjecture in Lean 4",
+  "year": "2025–2026",
+  "company": "Moonshot AI / Project Numina (China / France / International)",
+  "category": "Formal Verification",
+  "system": "Kimina-Prover (Qwen2.5-72B RL), Numina-Lean-Agent, Numina Fuse",
+  "authors": "Haiming Wang et al. (Moonshot/Numina); Justin Asher et al. (Project Numina); Nankai Univ. & ByteDance Seed",
+  "summary": "Introduced structured formal-reasoning RL (Kimina-Prover, 80.7% MiniF2F), solved 12/12 Putnam 2025 problems in Lean 4 (Numina-Lean-Agent), and completed an unconditional sorry-free Lean 4 proof of the 3D Kakeya Conjecture.",
+  "significance": "Formalized Guth–Wang–Zahl's 2025 3D Kakeya breakthrough in Lean 4 within a year of human proof.",
+  "methodology": "Formal reasoning patterns + Numina Fuse formalizing `Unconditional.KakeyaDimensionThree` atop 3D Sticky Kakeya.",
+  "verification": "Kernel-verified (`arXiv:2504.11354`, `arXiv:2610.33860`, `project-numina/kakeya-3d`).",
+  "status": "Verified",
+  "domain": "Harmonic Analysis & Geometric Measure Theory",
+  "pdfUrl": "https://arxiv.org/pdf/2610.33860",
+  "sourceUrl": "https://arxiv.org/abs/2504.11354",
+  "repoUrl": "https://github.com/project-numina/kakeya-3d"
+ },
+ {
+  "title": "AlphaEvolve: Evolutionary Coding Agent Across 67 Open Problems",
+  "year": "2025",
+  "company": "Google DeepMind",
+  "category": "AI Discovery",
+  "system": "AlphaEvolve (Gemini Evolutionary Agent)",
+  "authors": "Alexander Novikov et al.; Bogdan Georgiev, Javier Gómez-Serrano, Terence Tao, Adam Zsolt Wagner",
+  "summary": "Improved 4x4 complex matrix multiplication rank to 48, raised 11D kissing number to 593, and matched/improved bounds across 67 open problems (plus 9 Ramsey bounds in Mar 2026).",
+  "significance": "Scaled evolutionary code discovery from single combinatorial problems to broad research analysis and geometry.",
+  "methodology": "LLM mutation/crossover guided by deterministic scoring evaluators.",
+  "verification": "Exact numerical/symbolic verification (`arXiv:2506.13131`, `arXiv:2511.02864`).",
+  "status": "Verified",
+  "domain": "Algorithmic Discovery & Extremal Math",
+  "pdfUrl": "https://arxiv.org/pdf/2506.13131",
+  "sourceUrl": "https://arxiv.org/abs/2511.02864",
+  "repoUrl": ""
+ },
+ {
+  "title": "Carleson's Theorem Formally Verified in Lean 4",
+  "year": "2025",
+  "company": "Bonn / Orsay / Göttingen / Academic",
+  "category": "Formal Verification",
+  "system": "Lean 4 & Mathlib",
+  "authors": "Lars Becker, Floris van Doorn, Sébastien Gouëzel, Asgar Jamneshan, Rajula Srivastava, Christoph Thiele, et al.",
+  "summary": "Formally verified Carleson's 1966 Fourier series convergence theorem via a generalized metric-space Carleson operator theorem.",
+  "significance": "First formal verification of deep modern time-frequency harmonic analysis.",
+  "methodology": "Blueprint-coordinated Lean 4 formalization.",
+  "verification": "Completed July 2025 without sorry (`arXiv:2508.05563`).",
+  "status": "Verified",
+  "domain": "Harmonic Analysis",
+  "pdfUrl": "https://arxiv.org/pdf/2508.05563",
+  "sourceUrl": "https://arxiv.org/abs/2508.05563",
+  "repoUrl": ""
+ },
+ {
+  "title": "IMO 2025 Gold (Gemini Deep Think & Aristotle) & IMO 2026 Gold (NVIDIA Nemotron 3 Ultra)",
+  "year": "2025–2026",
+  "company": "Google DeepMind / Harmonic / NVIDIA",
+  "category": "AI Discovery",
+  "system": "Gemini Deep Think, Aristotle, Nemotron 3 Ultra",
+  "authors": "Thang Luong & Junehyuk Jung et al. (DeepMind); Tudor Achim et al. (Harmonic); Ivan Moshkov et al. (NVIDIA)",
+  "summary": "Gemini Deep Think scored official IMO 2025 gold (35/42) in natural language; Harmonic's Aristotle reached IMO 2025 gold-equivalent in Lean 4 and proved Erdős #728; NVIDIA's open-weights Nemotron 3 Ultra scored 30/42 gold at IMO 2026.",
+  "significance": "Marked autonomous gold-medal IMO reasoning across closed, formal, and open-weights recipes.",
+  "methodology": "Test-time compute scaling, parallel proof-verification loops, and Monte Carlo Lean search.",
+  "verification": "DeepMind officially graded by IMO coordinators; Aristotle Lean-checked (`arXiv:2510.01346`); NVIDIA recipe (`arXiv:2609.10712`).",
+  "status": "Verified",
+  "domain": "Olympiad Mathematics",
+  "pdfUrl": "https://arxiv.org/pdf/2609.10712",
+  "sourceUrl": "https://arxiv.org/abs/2510.01346",
+  "repoUrl": "",
+  "featured": true
+ },
+ {
+  "title": "Strong Prime Number Theorem Autoformalized by Gauss",
+  "year": "2025",
+  "company": "Math, Inc. (USA)",
+  "category": "Formal Verification",
+  "system": "Gauss Agent + Lean 4 / Mathlib",
+  "authors": "Math, Inc., atop Alex Kontorovich, Terence Tao & PrimeNumberTheoremAnd contributors",
+  "summary": "Autonomously formalized the Strong Prime Number Theorem (~25,000 lines, 1,100+ theorems) in 3 weeks.",
+  "significance": "Demonstrated AI autoformalization compressing multi-year analytic number theory formalization into weeks.",
+  "methodology": "Goal-directed agentic formalization atop PrimeNumberTheoremAnd.",
+  "verification": "Kernel-checked in Lean 4 (`math-inc/strongpnt`).",
+  "status": "Verified",
+  "domain": "Analytic Number Theory",
+  "pdfUrl": "",
+  "sourceUrl": "https://github.com/math-inc/strongpnt",
+  "repoUrl": "https://github.com/math-inc/strongpnt"
+ },
+ {
+  "title": "Unstable Fluid Singularities via Physics-Informed Neural Networks",
+  "year": "2025",
+  "company": "Google DeepMind / NYU / Rutgers / Brown / Stanford",
+  "category": "AI Discovery",
+  "system": "PINNs + High-Precision Gauss–Newton",
+  "authors": "Yongji Wang, Mehdi Bennani, James Martens, Tristan Buckmaster, Bogdan Georgiev, Javier Gómez-Serrano, Ching-Yao Lai, et al.",
+  "summary": "Discovered new unstable self-similar blow-up profiles across IPM, 2D Boussinesq, and 3D Euler to ~10^-13 precision.",
+  "significance": "Revealed a linear scaling between instability order and blow-up rate, breaking numerical bottlenecks.",
+  "methodology": "Second-order Gauss–Newton optimization of PDE residuals.",
+  "verification": "Residuals verified to ~10^-13 (`arXiv:2509.14185`).",
+  "status": "Verified",
+  "domain": "Fluid Dynamics & PDEs",
+  "pdfUrl": "https://arxiv.org/pdf/2509.14185",
+  "sourceUrl": "https://arxiv.org/abs/2509.14185",
+  "repoUrl": ""
+ },
+ {
+  "title": "PackingStar: Game-Theoretic RL for High-Dimensional Kissing Numbers",
+  "year": "2025",
+  "company": "PKU / Shanghai AI Lab / Tencent (China)",
+  "category": "AI Discovery",
+  "system": "PackingStar (Multi-Agent Matrix-Completion RL)",
+  "authors": "Chengdong Ma, Théo Tao Zhaowei, Pengyu Li, Yuan Qi, Yaodong Yang, et al.",
+  "summary": "Improved 15 decades-old kissing-number bounds (e.g. K_r(13) = 1146) and realized the Fischer group Fi22 as a spherical code.",
+  "significance": "Used exact rational Gram matrices to avoid floating-point fragility.",
+  "methodology": "Two cooperative RL agents filling and correcting cosine matrices.",
+  "verification": "Exact rational Gram inner products directly checkable (`arXiv:2511.13391`).",
+  "status": "Verified",
+  "domain": "Discrete Geometry & Group Theory",
+  "pdfUrl": "https://arxiv.org/pdf/2511.13391",
+  "sourceUrl": "https://arxiv.org/abs/2511.13391",
+  "repoUrl": ""
+ },
+ {
+  "title": "Leanstral 1.5: Open-Weight Proof Engineering Model",
+  "year": "2026",
+  "company": "Mistral AI (France)",
+  "category": "Formal Verification",
+  "system": "Leanstral 1.5 (119B Total / 6B Active MoE for Lean 4)",
+  "authors": "Mistral AI",
+  "summary": "European open-weight Mixture-of-Experts foundation model specialized for Lean 4 proof engineering and formal verification.",
+  "significance": "Brought sparse efficient MoE proof engineering into open-weight European tooling for Lean 4.",
+  "methodology": "Sparse MoE trained specifically for Lean 4 tactic/proof-engineering workflows.",
+  "verification": "Verified via Lean 4 compiler execution on generated formal code (`mistral.ai`).",
+  "status": "Verified (Tooling Platform)",
+  "domain": "Proof Engineering",
+  "pdfUrl": "",
+  "sourceUrl": "https://mistral.ai/models",
+  "repoUrl": ""
+ },
+ {
+  "title": "Fel's Conjecture on Syzygies of Numerical Semigroups",
+  "year": "2026",
+  "company": "Axiom Math (USA)",
+  "category": "AI Discovery",
+  "system": "AxiomProver + Lean 4 / Mathlib",
+  "authors": "AxiomProver; Evan Chen, Letong Hong, Ken Ono, Seewoo Lee, Jujian Zhang, et al.",
+  "summary": "Autonomously translated Fel's decade-old conjecture from LaTeX and proved it in Lean 4.",
+  "significance": "First peer-reviewed-track open conjecture both autoformalized and proved end-to-end by AI.",
+  "methodology": "Multi-agent Lean 4.26 prover discovering universal symmetric polynomial identities.",
+  "verification": "Kernel-checked (`AxiomMath/fel-polynomial`); revised after referee reports (`arXiv:2602.03716`).",
+  "status": "Verified",
+  "domain": "Commutative Algebra",
+  "pdfUrl": "https://arxiv.org/pdf/2602.03716",
+  "sourceUrl": "https://arxiv.org/abs/2602.03716",
+  "repoUrl": "https://github.com/AxiomMath/fel-polynomial"
+ },
+ {
+  "title": "De Giorgi–Nash–Moser Regularity Theory in Lean 4",
+  "year": "2026",
+  "company": "NYU Courant (Academic)",
+  "category": "Formal Verification",
+  "system": "Lean 4 / Mathlib (Human–LLM Co-Design)",
+  "authors": "Scott Armstrong, Julia Kempe",
+  "summary": "Formalized interior De Giorgi–Nash–Moser regularity, weak/Moser Harnack, and Hölder continuity for divergence-form elliptic PDEs.",
+  "significance": "First Lean 4 formalization of a foundational modern PDE regularity theorem.",
+  "methodology": "Expert-guided human–LLM decomposition in `scottnarmstrong/DeGiorgi`.",
+  "verification": "Kernel-checked in Lean 4 (`arXiv:2604.05984`).",
+  "status": "Verified",
+  "domain": "Partial Differential Equations",
+  "pdfUrl": "https://arxiv.org/pdf/2604.05984",
+  "sourceUrl": "https://arxiv.org/abs/2604.05984",
+  "repoUrl": "https://github.com/scottnarmstrong/DeGiorgi"
+ },
+ {
+  "title": "Viazovska's 8D (and 24D) Sphere Packing in Lean 4",
+  "year": "2026",
+  "company": "Imperial / EPFL / Math, Inc.",
+  "category": "Formal Verification",
+  "system": "Lean 4 / Mathlib + Gauss",
+  "authors": "Sidharth Hariharan, Christopher Birkbeck, Seewoo Lee, Ho Kiu Gareth Ma, Bhavik Mehta, Auguste Poiroux, Maryna Viazovska; Math, Inc.",
+  "summary": "Formalized E8 optimality in 8D (~200k lines Lean 4) alongside Gauss's 24D Leech lattice autoformalization.",
+  "significance": "First 21st-century Fields Medal theorem formally verified in a proof assistant.",
+  "methodology": "Two-year human blueprint completed via Gauss autoformalization.",
+  "verification": "Kernel-checked without sorry (`arXiv:2604.23468`).",
+  "status": "Verified",
+  "domain": "Discrete Geometry & Modular Forms",
+  "pdfUrl": "https://arxiv.org/pdf/2604.23468",
+  "sourceUrl": "https://arxiv.org/abs/2604.23468",
+  "repoUrl": ""
+ },
+ {
+  "title": "Aletheia & AlphaProof Nexus: Erdős, OEIS & FirstProof",
+  "year": "2026",
+  "company": "Google DeepMind",
+  "category": "AI Discovery",
+  "system": "Aletheia (Gemini Deep Think) & AlphaProof Nexus (Lean 4)",
+  "authors": "Tony Feng, Trieu H. Trinh, Junehyuk Jung, Thang Luong, George Tsoukalas, Swarat Chaudhuri, et al.",
+  "summary": "Aletheia solved 4 open Erdős problems and 6/10 FirstProof lemmas; AlphaProof Nexus proved 9/353 Erdős problems and 44/492 OEIS conjectures in Lean 4.",
+  "significance": "Peer-reviewed benchmark of autonomous research proving (including dual-kernel Erdős replay in Science).",
+  "methodology": "Generate-verify-revise agents + multi-agent evolutionary Lean 4 search.",
+  "verification": "Published in Science (Oct 2026, arXiv:2605.22763); 3 OEIS items later noted to have prior literature proofs.",
+  "status": "Verified",
+  "domain": "Number Theory & Combinatorics",
+  "pdfUrl": "https://arxiv.org/pdf/2605.22763",
+  "sourceUrl": "https://arxiv.org/abs/2602.10177",
+  "repoUrl": ""
+ },
+ {
+  "title": "Knuth's 'Claude's Cycles': Directed Hamiltonian Cycle Decomposition",
+  "year": "2026",
+  "company": "Anthropic / OpenAI / Stanford",
+  "category": "AI Discovery",
+  "system": "Claude Opus 4.6 + GPT-5.3-Codex / 5.4 Pro + Lean 4 Comparator",
+  "authors": "Donald E. Knuth, Filip Stappers, Claude Opus 4.6; Kim Morrison (Lean)",
+  "summary": "Solved an open TAOCP digraph problem decomposing m x m x m torus arcs into three directed Hamiltonian cycles.",
+  "significance": "Formally proved in full generality by Donald Knuth and verified in Lean 4.",
+  "methodology": "Modular coordinate rules uncovered over 31 explorations, generalized to 760 decompositions.",
+  "verification": "Knuth paper + Lean 4 Comparator (`kim-em/KnuthClaudeLean`).",
+  "status": "Verified",
+  "domain": "Combinatorics & Graph Theory",
+  "pdfUrl": "https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf",
+  "sourceUrl": "https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf",
+  "repoUrl": "https://github.com/kim-em/KnuthClaudeLean"
+ },
+ {
+  "title": "Disproof of the 1946 Erdős Unit Distance Conjecture",
+  "year": "2026",
+  "company": "OpenAI (+ Academic Consortium)",
+  "category": "AI Discovery",
+  "system": "OpenAI Internal Reasoning Model",
+  "authors": "OpenAI; Noga Alon, Thomas F. Bloom, W. T. Gowers, Daniel Litt, Will Sawin, Arul Shankar, Jacob Tsimerman, Victor Wang, Melanie Matchett Wood",
+  "summary": "Constructed planar point sets with >= n^{1+eps} unit distances via Golod–Shafarevich class field towers.",
+  "significance": "Refuted an 80-year-old discrete geometry conjecture via algebraic number theory.",
+  "methodology": "Single-shot AI construction verified and refined to eps = 0.014 by 9 mathematicians.",
+  "verification": "Independently verified and written up in arXiv:2605.20695.",
+  "status": "Verified",
+  "domain": "Discrete Geometry & Algebraic Number Theory",
+  "pdfUrl": "https://arxiv.org/pdf/2605.20695",
+  "sourceUrl": "https://arxiv.org/abs/2605.20695",
+  "repoUrl": ""
+ },
+ {
+  "title": "Proof of the 1973 Cycle Double Cover Conjecture",
+  "year": "2026",
+  "company": "OpenAI (+ Academic Verification)",
+  "category": "AI Discovery",
+  "system": "OpenAI GPT-5.6 Sol Ultra + Lean 4",
+  "authors": "OpenAI; Jim Geelen, Sang-il Oum",
+  "summary": "Proved every finite bridgeless graph admits a cycle double cover via F_2^3 nowhere-zero flows.",
+  "significance": "Settled a 53-year-old graph theory conjecture in three pages.",
+  "methodology": "Jaeger's 8-flow theorem + linear-algebraic vertex-potential bicoloring.",
+  "verification": "Lean 4 formalization + independent expositions by Jim Geelen (`arXiv:2607.15399`) & Sang-il Oum.",
+  "status": "Verified",
+  "domain": "Graph Theory",
+  "pdfUrl": "https://arxiv.org/pdf/2607.15399",
+  "sourceUrl": "https://arxiv.org/abs/2607.15399",
+  "repoUrl": ""
+ },
+ {
+  "title": "Counterexample to the 1939 Jacobian Conjecture (n >= 3)",
+  "year": "2026",
+  "company": "Anthropic / Independent",
+  "category": "AI Discovery",
+  "system": "Claude Fable 5",
+  "authors": "Levent Alpöge & Claude Fable 5; Shuhong Gao, Terence Tao, David Speyer",
+  "summary": "Exhibits explicit degree-7 polynomial map C^3 -> C^3 with Jacobian -2 and 3-point collision (planar n=2 remains open).",
+  "significance": "Refuted an 87-year-old algebraic geometry problem (Smale's 16th) with a compact explicit map.",
+  "methodology": "Weighted skew-product tangent-sweep construction.",
+  "verification": "Exact arithmetic check + generalizations by Shuhong Gao (`arXiv:2608.00222`), Tao, and Speyer.",
+  "status": "Verified",
+  "domain": "Algebraic Geometry",
+  "pdfUrl": "https://arxiv.org/pdf/2608.00222",
+  "sourceUrl": "https://arxiv.org/abs/2608.00222",
+  "repoUrl": ""
+ },
+ {
+  "title": "Existence of Non-Sofic Groups (& Connes Rigidity Claim)",
+  "year": "2026",
+  "company": "OpenAI (+ Academic Verification)",
+  "category": "AI Discovery",
+  "system": "OpenAI Astra + Lean 4",
+  "authors": "OpenAI; Gábor Kun, Andreas Thom, Francesco Fournier-Facio; M. & K. Sienicki",
+  "summary": "Constructed the first explicit non-sofic groups in OpenAI's Aug 1 'Ten Advances' collection alongside a claimed disproof of Connes's rigidity conjecture.",
+  "significance": "Resolved Gromov–Weiss's non-soficity question while triggering debate over attribution and formalization audits.",
+  "methodology": "Centralizer rigidity + binary Leavitt unit groups + Lean 4 certificates.",
+  "verification": "Non-soficity independently verified/strengthened by Kun–Thom and Fournier-Facio (`arXiv:2608.02025`); audit in `arXiv:2608.14673`.",
+  "status": "Verified",
+  "domain": "Geometric Group Theory",
+  "pdfUrl": "https://arxiv.org/pdf/2608.02025",
+  "sourceUrl": "https://arxiv.org/abs/2608.14673",
+  "repoUrl": ""
+ },
+ {
+  "title": "Borsuk's Conjecture Counterexample in Dimension 63",
+  "year": "2026",
+  "company": "OpenAI / Anthropic (Independent Discoveries)",
+  "category": "AI Discovery",
+  "system": "GPT-5.6 Sol; Claude",
+  "authors": "Yibo Ji (`arXiv:2608.12561`); Max Grinsztajn / N. Konz",
+  "summary": "Constructed a 321-point set in R^63 requiring >= 65 smaller-diameter parts (also see openai/math #156 claiming dim 9).",
+  "significance": "Improved the 2014 dimension-64 discrete counterexample bound to 63.",
+  "methodology": "Finite combinatorial coordinate certificate.",
+  "verification": "Checkable finite distances; arXiv:2608.12561 v2 withdrawn by author upon noting prior independent AI posting.",
+  "status": "Claimed / Under Review",
+  "domain": "Combinatorial Geometry",
+  "pdfUrl": "https://arxiv.org/pdf/2608.12561v1",
+  "sourceUrl": "https://arxiv.org/abs/2608.12561",
+  "repoUrl": ""
+ },
+ {
+  "title": "Bounded Gaps Between Primes: <= 186 / 212 / 240 & Lean 246",
+  "year": "2026",
+  "company": "OpenAI / Axiom Math / Oxford (Julia Stadlmann)",
+  "category": "AI Discovery",
+  "system": "OpenAI GPT-6 Astra + Lean 4 + FLINT; AxiomProver + Lean 4",
+  "authors": "OpenAI (<= 186); Axiom Math (<= 212 & Lean 246); Julia Stadlmann (human <= 240)",
+  "summary": "Improved the 2014 Polymath 8b prime gap bound 246 via Stadlmann (240), Axiom Math (212 & Lean 246), and OpenAI (186).",
+  "significance": "Rapid human–AI interplay on Maynard–Tao/Zhang sieve bounds (Twin Prime Conjecture remains open).",
+  "methodology": "Refined equidistribution + Selberg sieve weights + FLINT numerical bounds + conditional Lean 4.",
+  "verification": "Axiom 246 checked by Comparator (`AxiomMath/PrimeGapsLib`); OpenAI 186 Lean conditional on Kloosterman/Deligne axioms + FLINT integrals.",
+  "status": "Verified (246 Lean) / Preprint (212, 186)",
+  "domain": "Analytic Number Theory",
+  "pdfUrl": "https://cdn.openai.com/pdf/51126fac-1b68-4128-9666-c908bcc16033/short_gaps.pdf",
+  "sourceUrl": "https://primegaps.axiommath.ai/bgp212.pdf",
+  "repoUrl": "https://github.com/openai/PrimeGaps186"
+ },
+ {
+  "title": "Hopf Problem on S^6: Complex Structures on the Six-Sphere",
+  "year": "2026",
+  "company": "Anthropic (+ Academic Verification)",
+  "category": "AI Discovery",
+  "system": "Claude + Lean 4 Formalization",
+  "authors": "Levent Alpöge & Claude; Philip Engel, Jeff Viaclovsky, Yang; Boris Alexeev (Lean 4)",
+  "summary": "Constructed compact complex threefolds diffeomorphic to S^6 via logarithmic modifications of the (3,4,infinity) modular family.",
+  "significance": "Resolved Hopf's 1948 problem after 78 years.",
+  "methodology": "Elliptic fibration completion + logarithmic surgery invariants.",
+  "verification": "Three independent mathematical preprints (`arXiv:2609.38442`, `2609.29666`, `2609.33785`) + Lean 4 (`plby/HopfProblem`).",
+  "status": "Verified",
+  "domain": "Complex & Differential Geometry",
+  "pdfUrl": "https://arxiv.org/pdf/2609.38442",
+  "sourceUrl": "https://arxiv.org/abs/2609.38442",
+  "repoUrl": "https://github.com/plby/HopfProblem"
+ },
+ {
+  "title": "Fermat's Last Theorem Formally Verified in Lean 4",
+  "year": "2026",
+  "company": "Anthropic & Columbia (atop Imperial FLT)",
+  "category": "Formal Verification",
+  "system": "Claude / Prove2Me + Lean 4 / Mathlib",
+  "authors": "Anthropic Science Team, Tianyi Peng (atop Kevin Buzzard's Imperial FLT project & flt-regular)",
+  "summary": "First complete sorry-free Lean 4 proof of Wiles's proof of FLT (~13M lines, later shrunk ~7x in 30h by Claude Fable 5.2).",
+  "significance": "Showed end-to-end machine-scale formalization of modern Langlands/Galois-deformation arithmetic geometry.",
+  "methodology": "Prove2Me DAG orchestration generating Lean 4 atop Imperial FLT foundations.",
+  "verification": "Compiles cleanly in Lean using standard axioms (`anthropics/fermats-last-theorem`), confirmed by Kevin Buzzard.",
+  "status": "Verified",
+  "domain": "Number Theory & Algebraic Geometry",
+  "pdfUrl": "https://www-cdn.anthropic.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf",
+  "sourceUrl": "https://www.anthropic.com/research/formalizing-fermats-last-theorem",
+  "repoUrl": "https://github.com/anthropics/fermats-last-theorem"
+ },
+ {
+  "title": "Anthropic formal-math Suite (Zeta 67.2%, 3SUM/APSP, Lattices, Invariant Subspace, ETH, VP!=VNP)",
+  "year": "2026",
+  "company": "Anthropic (USA)",
+  "category": "Millennium & Open Frontiers",
+  "system": "Claude + Lean 4 / Comparator",
+  "authors": "Anthropic + external collaborators (Alpöge, Furman, Alman, Vassilevska Williams, et al.)",
+  "summary": "Public Lean 4 formal-math repository spanning 6 major areas: 67.2% zeta critical-line zeros (`zeta23/`, arXiv:2608.13637), sub-cubic APSP & sub-quadratic 3SUM (`3sum-apsp/`, arXiv:2610.06783), 4 lattice-crypto quantum algorithms (~900k lines `lattices/`), Hilbert-space Invariant Subspace counterexample (`isp-hilbert-spaces/`, Dec 2026), ETH refutation (`eth/`), and VP != VNP (`vp-vnp/`).",
+  "significance": "Concentrated Anthropic's Lean-verified algorithmic, analytic, and complexity breakthroughs alongside unreviewed frontier claims.",
+  "methodology": "Multi-agent Claude formalization compiled and checked in Lean 4 against Comparator.",
+  "verification": "Mixed: `zeta23` and `3sum-apsp` have human/arXiv expositions (`2608.13637`, `2610.06783`) and `lattices` underwent CIRG/ANSSI/NCSC assessment; `eth`, `vp-vnp`, and `isp-hilbert-spaces` remain unreviewed claims.",
+  "status": "Mixed (Verified Subprojects / Unreviewed Frontier Claims)",
+  "domain": "Number Theory, Complexity & Operator Theory",
+  "pdfUrl": "https://arxiv.org/pdf/2610.06783",
+  "sourceUrl": "https://github.com/anthropics/formal-math",
+  "repoUrl": "https://github.com/anthropics/formal-math"
+ },
+ {
+  "title": "3D Poincaré Conjecture & Thurston Geometrization in Lean 4",
+  "year": "2026",
+  "company": "Academic & Peking University Teams",
+  "category": "Formal Verification",
+  "system": "Lean 4 / Mathlib + AI Coding Agents",
+  "authors": "Ziyang Qin, Yuan Liao, Ayush Khaitan, Bennett Chow; Zhiyuan Zhang, Axel Delaval, Leheng Chen, Chunlei Liu, Bin Dong (PKU)",
+  "summary": "Two independent teams formalized the Hamilton–Perelman Ricci-flow-with-surgery proof of the 3D Poincaré Conjecture and Thurston Geometrization in Lean 4.",
+  "significance": "Formally verified Perelman's Millennium Prize theorem using geometric analysis and 3-manifold topology.",
+  "methodology": "Expert-designed geometric analysis blueprints paired with AI Lean formalization.",
+  "verification": "Standard-axiom Lean 4 builds matching Mathlib's statement (`arXiv:2609.33842`, `arXiv:2610.08329`, `arXiv:2610.13897`).",
+  "status": "Verified",
+  "domain": "Differential Geometry & 3-Manifold Topology",
+  "pdfUrl": "https://arxiv.org/pdf/2609.33842",
+  "sourceUrl": "https://arxiv.org/abs/2610.08329",
+  "repoUrl": ""
+ },
+ {
+  "title": "OpenAI Bulk Release (`openai/math`): 736 Manuscripts Across 376 Result Families",
+  "year": "2026",
+  "company": "OpenAI (USA)",
+  "category": "AI Discovery",
+  "system": "Unreleased OpenAI Frontier Model + Lean 4 (~42% Top-Line Coverage)",
+  "authors": "OpenAI (Oct 6 – Dec 4, 2026); oai-math-revised community audit",
+  "summary": "Massive bulk release testing ~4,000 open problems, yielding 736 manuscripts across 376 families (from Goldfeld/BSD 2-converse, CM Hodge, Quasi-RH, Unique Games, Free Group Factors, Hilbert 10 over Q, Kakeya, Navier–Stokes universal computation, to ETH, VP!=VNP, Matrix Mult 9/4, LP, and Exotic 4-Spheres). See full 376-family dataset below.",
+  "significance": "Largest single-lab output of frontier mathematical manuscripts ever published, catalyzing both new follow-ups (e.g. Pintz–Althöfer arXiv:2610.15559) and an acute peer-review bottleneck.",
+  "methodology": "Frontier reasoning (~3h ChatGPT Pro compute per problem) + automated Lean 4 attempts (~42% claimed).",
+  "verification": "UNEVEN: Explicitly raw research data; 3 Oct 6 papers retracted Oct 7 for sign error; ~24–42% Lean-checked; unformalized claims unreviewed.",
+  "status": "Mixed / Bulk Release (Partial Lean Coverage)",
+  "domain": "All Mathematics & Theoretical CS",
+  "pdfUrl": "https://github.com/openai/math/raw/main/overview.pdf",
+  "sourceUrl": "https://github.com/openai/math",
+  "repoUrl": "https://github.com/openai/math"
+ },
+ {
+  "title": "Classification of Finite Simple Groups (43.1M Lines) & Stacks Project (16M Lines) in Lean 4",
+  "year": "2026",
+  "company": "Axiom Math (USA)",
+  "category": "Formal Verification",
+  "system": "AxiomProver Agent Swarms + Lean 4 / Mathlib",
+  "authors": "Axiom Math (consulting Richard Lyons & Ronald Solomon; Colin Defant & Ken Ono)",
+  "summary": "Formalized the 15,000-page CFSG proof in 43.1M lines of Lean 4 in 24 days (exposing errata including a flaw in Walter's 1986 Unbalanced Group Theorem), plus 16M lines for the Stacks Project.",
+  "significance": "Largest formalizations in history, uncovering real errors inside classical reference proofs.",
+  "methodology": "Agent swarms coordinated across a 108-milestone blueprint atop Mathlib/TauCeti.",
+  "verification": "Zero sorry, standard axioms, no `native_decide` (`AxiomMath/CFSG`); external rebuild/statement-fidelity audit pending.",
+  "status": "Kernel-Checked (Pending External Rebuild)",
+  "domain": "Group Theory & Algebraic Geometry",
+  "pdfUrl": "https://cfsg.axiommath.ai/CFSG_errata.pdf",
+  "sourceUrl": "https://axiommath.ai/research/the-enormous-theorem-formalized/",
+  "repoUrl": "https://github.com/AxiomMath/CFSG"
+ },
+ {
+  "title": "Axiom Math Late-2026 Lean Corpus (ERH Totally Real, Faltings, MMP, Ramanujan–Petersson, Moonshine, Collatz Bound)",
+  "year": "2026",
+  "company": "Axiom Math / Independent",
+  "category": "Formal Verification",
+  "system": "AxiomProver + Lean 4 / Mathlib",
+  "authors": "Axiom Math; Jin-Cheng Guu (Moonshine arXiv:2611.27001)",
+  "summary": "Formalized conditional ERH for totally real fields (on 3 published theorems), Faltings' Theorem, Minimal Model Program (dim <= 4), Ramanujan–Petersson (weight k >= 2), Monstrous Moonshine (`arXiv:2611.27001`), and a Lean-checked Collatz stopping-time lower bound (full Collatz remains open).",
+  "significance": "Extended Lean 4 across core algebraic/arithmetic geometry while highlighting community scrutiny of statement definitions.",
+  "methodology": "Automated Lean 4 formalization atop Mathlib.",
+  "verification": "Kernel-checked in Lean 4 (`hexagonmath.org/2611.01389v1`, `arXiv:2611.27001`, `AxiomMath/erh-totally-real`).",
+  "status": "Kernel-Checked (Community Audit Ongoing)",
+  "domain": "Number Theory, Geometry & Algebra",
+  "pdfUrl": "https://arxiv.org/pdf/2611.27001",
+  "sourceUrl": "https://hexagonmath.org/2611.01389v1",
+  "repoUrl": "https://github.com/AxiomMath/erh-totally-real"
+ },
+ {
+  "title": "DeepMind Formal Papers: ~25,000–28,000 Autoformalized Works in Lean 4",
+  "year": "2026",
+  "company": "Google DeepMind",
+  "category": "Formal Verification",
+  "system": "Gemini 4 + Lean 4 / PaperLib",
+  "authors": "Google DeepMind",
+  "summary": "Released `formal-papers` + `PaperLib`: sorry-free Lean 4 translations of ~25,051–27,939 open-licensed papers across math, CS, and quantum physics.",
+  "significance": "Created a massive formal corpus while warning that 'agent-reviewed' translations can exhibit statement drift.",
+  "methodology": "Gemini 4 formalization atop an 85,000+ file shared Lean library.",
+  "verification": "Kernel-checked without sorry, explicitly NOT human-audited for semantic statement fidelity.",
+  "status": "Automated Corpus (Semantic Fidelity Unaudited)",
+  "domain": "Multi-Disciplinary Formal Mathematics",
+  "pdfUrl": "",
+  "sourceUrl": "https://github.com/google-deepmind/formal-papers",
+  "repoUrl": "https://github.com/google-deepmind/formal-papers"
+ },
+ {
+  "title": "Riemann Hypothesis & Dirichlet GRH — Alpöge & Claude Lean 4 Claim (vs. Masullo Draft)",
+  "year": "2026",
+  "company": "Anthropic / Independent (Certified by Lean FRO & Mathlib)",
+  "category": "Millennium & Open Frontiers",
+  "system": "Claude + Lean 4 / Mathlib / con-leche / con-ron",
+  "authors": "Levent Alpöge & Claude; Luke Sernau (76k/300k refactoring); Michael Rubinstein (outline); Alessandro Masullo (simultaneous human draft)",
+  "summary": "Released a ~17M-line (later 76k/300k-line) Lean 4 proof claiming classical RH and Dirichlet GRH via Weil-conjecture methods; Lean FRO & Mathlib certified it matches Mathlib's `RiemannHypothesis` cleanly, while no human-readable complete paper exists yet.",
+  "significance": "First Millennium Prize claim to pass independent proof-assistant kernel and statement-matching verification ahead of human peer review.",
+  "methodology": "Weil-inspired theta/quadratic-twist prime estimates formalized directly onto Mathlib's `RiemannHypothesis`.",
+  "verification": "Certified by Lean FRO/Mathlib/nanoda/con-leche/con-ron (Nov 21–25, 2026). HOWEVER, Rubinstein's outline notes unproven classical steps in prose, and the Clay Mathematics Institute (Dec 4, 2026) still lists RH as Unsolved.",
+  "status": "Kernel-Checked (Pending Peer Review & CMI)",
+  "domain": "Analytic Number Theory (Millennium Problem)",
+  "pdfUrl": "https://alpo.ge/remark.pdf",
+  "sourceUrl": "https://www.math.uwaterloo.ca/~mrubinst/alpoge_claude_grh/rh-outline.pdf",
+  "repoUrl": "https://github.com/lsernau/grh-lean"
+ },
+ {
+  "title": "Anthropic / Alpöge Dec 7, 2026 Number-Theory Wave (abc, Vojta, Mordell, Zilber–Pink, ERH — Statements Only)",
+  "year": "2026",
+  "company": "Anthropic / Independent",
+  "category": "Millennium & Open Frontiers",
+  "system": "Claude + Lean 4 Statements (100% `sorry` Stubs)",
+  "authors": "Levent Alpöge & anonymous colleague (with Claude)",
+  "summary": "Announced claimed proofs of effective abc, Szpiro, Roth/Subspace, effective Mordell/Shafarevich, Vojta/Bombieri–Lang, effective Zilber–Pink, and ERH/Artin/Dedekind—releasing ONLY 41 `sorry`-placeholder Lean signature files (7,424 lines) with zero proofs.",
+  "significance": "Demonstrates the importance of distinguishing unverified announcements from released, auditable proofs.",
+  "methodology": "Claimed 'absolute shtuki' / Stepanov-type methods; only formal Lean theorem statements have been released.",
+  "verification": "UNVERIFIED CLAIM: `statements_only.tar.gz` contains ONLY `sorry` stubs; Riccardo Brasca verified the stubs compile and imply DeepMind's Formal Conjectures statements, with custom hand-defined notions noted. Zero proofs released.",
+  "status": "Claimed / Statements Only (No Proof Released)",
+  "domain": "Diophantine Geometry & Number Theory",
+  "pdfUrl": "",
+  "sourceUrl": "https://alpo.ge/statements_only.tar.gz",
+  "repoUrl": "https://github.com/riccardobrasca/statements_12_07"
+ },
+ {
+  "title": "Navier–Stokes Blow-Up Claims & Autoformalization Verification Gaps",
+  "year": "2026",
+  "company": "OpenAI / Princeton (Buckmaster & Alpöge)",
+  "category": "Millennium & Open Frontiers",
+  "system": "OpenAI Multi-Agent System & Buckmaster–Alpöge Workflow + Lean 4",
+  "authors": "OpenAI (Sept 8); Tristan Buckmaster & Levent Alpöge (Nov 20); Alexander Bastounis, Fabian Circelli, Anders C. Hansen (critique)",
+  "summary": "OpenAI claimed forced 3D Navier–Stokes blow-up; Buckmaster & Alpöge later claimed unforced 3D blow-up on R^3 (with pending numerical certificates).",
+  "significance": "Highlighted the 'autoformalization gap' (arXiv:2610.08144) where Lean code can compile while differing mathematically from its prose.",
+  "methodology": "Multi-agent search (OpenAI) vs. asymptotic blow-up analysis (Buckmaster–Alpöge).",
+  "verification": "Neither peer-reviewed; KCL/Cambridge audit (`arXiv:2610.08144`) exposed Lean/prose mismatches in OpenAI's paper; Buckmaster–Alpöge repo lacks numerical certificates. CMI (Dec 4, 2026) still lists Navier–Stokes as Unsolved.",
+  "status": "Claimed / Disputed & Pending Review",
+  "domain": "Fluid Dynamics & PDEs (Millennium Problem)",
+  "pdfUrl": "https://arxiv.org/pdf/2610.08144",
+  "sourceUrl": "https://cdn.openai.com/pdf/32d9f210-8b73-45e0-91bc-82a30aef8a9a/navier-stokes.pdf",
+  "repoUrl": "https://github.com/tristanbuckmaster/navier-stokes"
+ },
+ {
+  "title": "Yang–Mills Existence Claim (Excluding Mass Gap) & ETH / VP!=VNP Claims",
+  "year": "2026",
+  "company": "OpenAI & Anthropic",
+  "category": "Millennium & Open Frontiers",
+  "system": "Frontier Reasoning Models + Lean 4",
+  "authors": "OpenAI; Anthropic",
+  "summary": "Unreviewed Oct–Nov 2026 claims: OpenAI 4D Yang–Mills/QCD existence (explicitly omitting uniqueness and mass gap), plus separate OpenAI and Anthropic refutations of ETH (`2^{o(n)}` 3-SAT) and separations of Valiant's VP != VNP.",
+  "significance": "High-profile frontier claims explicitly falling outside Millennium Prize resolution (no mass gap; VP!=VNP and ETH!=P!=NP).",
+  "methodology": "AI-generated constructions with Lean 4 formalizations.",
+  "verification": "Unreviewed by peer-reviewed journals; ETH crossover analyses (`arXiv:2610.41622`, `2611.00517`) note astronomical thresholds; Yang–Mills Mass Gap & P vs NP remain Unsolved.",
+  "status": "Claimed / Unreviewed",
+  "domain": "Complexity & Mathematical Physics (Millennium Frontiers)",
+  "pdfUrl": "https://arxiv.org/pdf/2611.00517",
+  "sourceUrl": "https://github.com/openai/math",
+  "repoUrl": "https://github.com/anthropics/formal-math"
+ }
+];
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const pad = n => String(n).padStart(2, "0");
+const url = u => /^https?:\/\//i.test(u || "") ? esc(u) : "";
+const num = it => pad(itemsData.indexOf(it) + 1);
+const stc = s => /^(Verified|Kernel)/.test(s) ? "ok" : /^Claimed/.test(s) ? "warn" : "mid";
+let cat = "All", term = "", view = [], list = [], cur = 0, opener = null;
+
+/* ── Themes */
+const THEMES = [
+  {id:"obsidian",name:"Obsidian Gold",sub:"Dark luxury editorial",sw:"linear-gradient(135deg,#D4AF37,#07080B 70%)"},
+  {id:"ivory",name:"Ivory Atelier",sub:"Light paper, ledger index",sw:"linear-gradient(135deg,#8A1C2B,#F3EEE4 70%)"},
+  {id:"neon",name:"Neon Terminal",sub:"Cyber grid, chamfered panels",sw:"linear-gradient(135deg,#00F0FF,#FF2BD6)"},
+  {id:"aurora",name:"Aurora Glass",sub:"Soft glass, flowing light",sw:"linear-gradient(135deg,#7CF2D4,#B69CFF)"},
+  {id:"brutal",name:"Swiss Brutalist",sub:"Hard borders, signal orange",sw:"linear-gradient(135deg,#FF4B00 50%,#111 50%)"}
+];
+const GLT = {obsidian:{n:150,sz:2.2,link:15,sp:.02,add:1,op:.5,sq:0,ink:0},ivory:{n:90,sz:1.7,link:17,sp:.012,add:0,op:.3,sq:0,ink:1},neon:{n:170,sz:2.2,link:16,sp:.05,add:1,op:.55,sq:1,ink:0},aurora:{n:70,sz:8,link:21,sp:.02,add:1,op:.22,sq:0,ink:0},brutal:{n:50,sz:3.4,link:23,sp:.03,add:0,op:.85,sq:1,ink:1}};
+let theme = "obsidian";
+try { const t = localStorage.getItem("lemma-theme"); if (THEMES.some(x => x.id === t)) theme = t; } catch (e) {}
+
+$("#thm").innerHTML = THEMES.map(t => `<button role="menuitemradio" data-th="${t.id}" aria-checked="false"><span class="sw" style="background:${t.sw}"></span><span><b class="mono">${t.name}</b><small>${t.sub}</small></span></button>`).join("");
+function setTheme(id, save) {
+  theme = id; document.documentElement.dataset.theme = id;
+  const t = THEMES.find(x => x.id === id);
+  $("#thsw").style.background = t.sw; $("#thn").textContent = t.name;
+  document.querySelectorAll("[data-th]").forEach(b => b.setAttribute("aria-checked", b.dataset.th === id));
+  if (save) try { localStorage.setItem("lemma-theme", id); } catch (e) {}
+  const m = $("main"); m.style.animation = "none"; void m.offsetWidth; m.style.animation = "";
+  GL.on && applyGL();
+}
+const menu = $("#thm"), thb = $("#thb");
+function toggleMenu(on) { menu.classList.toggle("on", on); thb.setAttribute("aria-expanded", on); if (on) menu.querySelector("[aria-checked=true]").focus(); }
+thb.addEventListener("click", () => toggleMenu(!menu.classList.contains("on")));
+menu.addEventListener("click", e => { const b = e.target.closest("[data-th]"); if (b) { setTheme(b.dataset.th, true); toggleMenu(false); thb.focus(); } });
+menu.addEventListener("keydown", e => {
+  const bs = [...menu.querySelectorAll("button")], i = bs.indexOf(document.activeElement);
+  if (e.key === "ArrowDown") { e.preventDefault(); bs[(i + 1) % bs.length].focus(); }
+  if (e.key === "ArrowUp") { e.preventDefault(); bs[(i - 1 + bs.length) % bs.length].focus(); }
+  if (e.key === "Escape") { toggleMenu(false); thb.focus(); e.stopPropagation(); }
+});
+document.addEventListener("click", e => { if (!e.target.closest(".th")) toggleMenu(false); });
+
+/* ── three.js backdrop: a drifting proof graph, restyled per theme */
+const GL = {};
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+function initGL() {
+  if (!window.THREE) return;
+  let r; try { r = new THREE.WebGLRenderer({canvas: $("#gl"), alpha: true, antialias: true}); } catch (e) { return; }
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(55, 1, 1, 300); cam.position.z = 70;
+  const N = 170, P = new Float32Array(N * 3), C = new Float32Array(N * 3), V = [];
+  for (let i = 0; i < N; i++) { P[i*3] = (Math.random() - .5) * 130; P[i*3+1] = (Math.random() - .5) * 80; P[i*3+2] = (Math.random() - .5) * 50; V.push([Math.random() - .5, Math.random() - .5, Math.random() - .5]); }
+  const pg = new THREE.BufferGeometry(); pg.setAttribute("position", new THREE.BufferAttribute(P, 3)); pg.setAttribute("color", new THREE.BufferAttribute(C, 3));
+  const cv = document.createElement("canvas"); cv.width = cv.height = 64; const x = cv.getContext("2d"), gr = x.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,"#fff"); gr.addColorStop(.35,"rgba(255,255,255,.9)"); gr.addColorStop(1,"rgba(255,255,255,0)"); x.fillStyle = gr; x.fillRect(0,0,64,64);
+  const tex = new THREE.CanvasTexture(cv);
+  const pm = new THREE.PointsMaterial({size: 2, vertexColors: true, transparent: true, depthWrite: false, map: tex, alphaTest: .01});
+  const MS = 800, LP = new Float32Array(MS * 6), lg = new THREE.BufferGeometry(); lg.setAttribute("position", new THREE.BufferAttribute(LP, 3));
+  const lm = new THREE.LineBasicMaterial({transparent: true, depthWrite: false});
+  const g = new THREE.Group(); g.add(new THREE.Points(pg, pm), new THREE.LineSegments(lg, lm)); sc.add(g);
+  Object.assign(GL, {on: 1, r, sc, cam, P, C, V, pg, pm, lg, lm, LP, g, tex, MS, n: 100, link: 15, sp: .02, mx: 0, my: 0});
+  addEventListener("pointermove", e => { GL.mx = e.clientX / innerWidth - .5; GL.my = e.clientY / innerHeight - .5; });
+  addEventListener("resize", size); size(); applyGL();
+  still ? frame() : requestAnimationFrame(loop);
+}
+function size() { GL.r.setSize(innerWidth, innerHeight, false); GL.cam.aspect = innerWidth / innerHeight; GL.cam.updateProjectionMatrix(); still && frame(); }
+function applyGL() {
+  const p = GLT[theme], cs = getComputedStyle(document.documentElement), c1 = new THREE.Color(cs.getPropertyValue("--gold").trim()), c2 = new THREE.Color(cs.getPropertyValue("--gold2").trim());
+  for (let i = 0; i < 170; i++) { const c = c1.clone().lerp(c2, (Math.sin(i * 12.9898) + 1) / 2); GL.C.set([c.r, c.g, c.b], i * 3); }
+  GL.pg.attributes.color.needsUpdate = true;
+  Object.assign(GL, {n: p.n, link: p.link, sp: still ? 0 : p.sp});
+  GL.pm.size = p.sz; GL.pm.map = p.sq ? null : GL.tex; GL.pm.blending = p.add ? THREE.AdditiveBlending : THREE.NormalBlending; GL.pm.needsUpdate = true;
+  GL.lm.color = p.ink ? new THREE.Color(cs.getPropertyValue("--ink").trim()) : c1; GL.lm.opacity = p.op; GL.lm.blending = GL.pm.blending; GL.lm.needsUpdate = true;
+  GL.pm.opacity = p.ink ? .9 : 1; still && frame();
+}
+function frame() {
+  const {P, V, LP, n, link, sp, g} = GL, B = [65, 40, 25]; let s = 0;
+  for (let i = 0; i < n; i++) for (let k = 0; k < 3; k++) { P[i*3+k] += V[i][k] * sp; if (Math.abs(P[i*3+k]) > B[k]) V[i][k] *= -1; }
+  for (let i = 0; i < n; i++) for (let j = i + 1; j < n && s < GL.MS; j++) {
+    const dx = P[i*3] - P[j*3], dy = P[i*3+1] - P[j*3+1], dz = P[i*3+2] - P[j*3+2];
+    if (dx*dx + dy*dy + dz*dz < link * link) { LP.set([P[i*3], P[i*3+1], P[i*3+2], P[j*3], P[j*3+1], P[j*3+2]], s++ * 6); }
+  }
+  GL.lg.setDrawRange(0, s * 2); GL.lg.attributes.position.needsUpdate = true; GL.pg.setDrawRange(0, n); GL.pg.attributes.position.needsUpdate = true;
+  g.rotation.y += (GL.mx * .3 - g.rotation.y) * .04; g.rotation.x += (GL.my * .18 - g.rotation.x) * .04;
+  GL.cam.position.y = -scrollY * .012; GL.r.render(GL.sc, GL.cam);
+}
+function loop() { frame(); requestAnimationFrame(loop); }
+still && addEventListener("scroll", () => GL.on && frame(), {passive: true});
+
+/* ── Content */
+const cats = ["All", ...new Set(itemsData.map(i => i.category))];
+$("#pills").innerHTML = cats.map(c => `<button class="pill mono" aria-pressed="${c === "All"}" data-c="${esc(c)}">${esc(c)}<small>${c === "All" ? itemsData.length : itemsData.filter(i => i.category === c).length}</small></button>`).join("");
+
+(function () {
+  const f = itemsData.find(i => i.featured) || itemsData[0]; if (!f) return;
+  const row = (l, v) => v ? `<div class="met"><span class="mono">${l}</span><b>${esc(v)}</b></div>` : "";
+  $("#feat").innerHTML = `<div class="l"><span class="wm" aria-hidden="true">${esc(f.year.slice(0, 4))}</span>
+    <div class="mono" style="color:var(--gold)">Featured milestone · No. ${num(f)}</div>
+    <h2>${esc(f.title)}</h2><p>${esc(f.summary)}</p>
+    <button class="btn mono" data-id="${itemsData.indexOf(f)}">Read the full entry</button></div>
+    <div class="r">${row("Lead", f.company)}${row("System", f.system)}${row("Domain", f.domain)}${row("Status", f.status)}</div>`;
+})();
+
+function render() {
+  const t = term.trim().toLowerCase();
+  view = itemsData.filter(i => (cat === "All" || i.category === cat) && (!t || Object.values(i).join(" ").toLowerCase().includes(t)));
+  $("#cnt").textContent = `${view.length} / ${itemsData.length}`;
+  $("#grid").innerHTML = view.length ? view.map(i => `<article class="card" tabindex="0" role="button" data-id="${itemsData.indexOf(i)}" aria-label="Open: ${esc(i.title)}">
+    <div class="top"><span class="n">${num(i)}</span><span class="mono">${esc(i.year)}</span></div>
+    <div><span class="badge mono">${esc(i.category)}</span></div>
+    <h4>${esc(i.title)}</h4><p>${esc(i.summary)}</p>
+    <div class="by mono"><span>${esc(i.company)}</span><span class="st ${stc(i.status)}">${esc(i.status.split(" (")[0].split(" / ")[0])}</span></div></article>`).join("")
+    : `<div class="empty">No entries match “${esc(term)}”. Try another word or clear the category filter.</div>`;
+}
+
+function open(idx) {
+  const it = itemsData[idx]; if (!it) return;
+  list = view.includes(it) ? view : itemsData; cur = list.indexOf(it);
+  opener = document.activeElement; show();
+  $("#ov").classList.add("on"); document.body.style.overflow = "hidden"; $("#dlg").scrollTop = 0; $(".x").focus();
+}
+function show() {
+  const it = list[cur], d = (l, v) => v ? `<dt class="mono">${l}</dt><dd>${esc(v)}</dd>` : "", lk = (l, u) => url(u) ? `<a class="btn mono" href="${url(u)}" target="_blank" rel="noopener noreferrer">${l}</a>` : "";
+  $("#dlg").innerHTML = `<button class="x" aria-label="Close">✕</button><div class="dbody">
+    <div class="dmeta mono"><span>No. ${num(it)}</span><span class="badge">${esc(it.category)}</span><span>${esc(it.year)}</span><span class="st ${stc(it.status)}">${esc(it.status)}</span></div>
+    <h2 id="mt">${esc(it.title)}</h2><p class="lede">${esc(it.significance)}</p><p class="t">${esc(it.summary)}</p>
+    <dl>${d("Lead", it.company)}${d("Authors", it.authors)}${d("System", it.system)}${d("Domain", it.domain)}${d("Method", it.methodology)}${d("Verification", it.verification)}</dl>
+    <div class="links">${lk("Paper PDF", it.pdfUrl)}${lk("Source", it.sourceUrl)}${lk("Repository", it.repoUrl)}</div></div>
+    <div class="dnav"><button class="btn mono" data-nav="-1">Previous</button><span class="mono">${cur + 1} / ${list.length}</span><button class="btn mono" data-nav="1">Next</button></div>`;
+}
+const step = d => { cur = (cur + d + list.length) % list.length; show(); $("#dlg").scrollTop = 0; };
+function close() { $("#ov").classList.remove("on"); document.body.style.overflow = ""; opener?.focus(); }
+
+$("#pills").addEventListener("click", e => { const b = e.target.closest(".pill"); if (!b) return; cat = b.dataset.c; document.querySelectorAll(".pill").forEach(p => p.setAttribute("aria-pressed", p === b)); render(); });
+$("#q").addEventListener("input", e => { term = e.target.value; render(); });
+document.addEventListener("click", e => {
+  const o = e.target.closest("[data-id]"); if (o) return open(+o.dataset.id);
+  const n = e.target.closest("[data-nav]"); if (n) return step(+n.dataset.nav);
+  if (e.target.closest(".x") || e.target.id === "ov") close();
+});
+document.addEventListener("keydown", e => {
+  if (!$("#ov").classList.contains("on")) { if (e.key === "Enter" && e.target.classList?.contains("card")) open(+e.target.dataset.id); return; }
+  if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") step(-1); else if (e.key === "ArrowRight") step(1);
+  else if (e.key === "Tab") { const f = [...$("#dlg").querySelectorAll("button,a")], a = document.activeElement;
+    if (e.shiftKey && a === f[0]) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && a === f.at(-1)) { e.preventDefault(); f[0].focus(); } }
+});
+setTheme(theme, false); render(); initGL();
+</script>
+</body>
+</html>

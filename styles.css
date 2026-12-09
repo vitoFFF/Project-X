@@ -7917,3 +7917,202 @@ body:has(#view-future.active-view) #bgCanvas {
   #view-future .fw-or-sep { display: none; }
 }
 /* === FREE_WILL_LAB_STYLE_END === */
+
+/* === HERO_UPDATES_STYLE_START === */
+/* 1. Minimalistic & Clear AI-Assisted Math Metric Button */
+.hero-metric.hero-metric-math {
+  position: relative;
+  cursor: pointer;
+  padding: 13px 13px;
+  justify-content: center;
+  gap: 4px;
+  transition: background-color 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.hero-metric.hero-metric-math:hover {
+  background: var(--bg-card-solid);
+}
+
+.hero-metric.hero-metric-math:active {
+  transform: scale(0.985);
+}
+
+.hero-metric.hero-metric-math .hero-metric-val {
+  font-family: 'Noto Sans Georgian', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: clamp(12px, 1.02vw, 14px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.32;
+  color: var(--gold);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: color 0.2s ease;
+}
+
+.hero-metric.hero-metric-math .hero-metric-lbl {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans Georgian', sans-serif;
+  font-size: clamp(10.5px, 0.88vw, 11.5px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease;
+}
+
+.hero-metric.hero-metric-math .hero-metric-lbl::after {
+  content: "↗";
+  font-size: 0.92em;
+  opacity: 0.45;
+  transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+}
+
+.hero-metric.hero-metric-math:hover .hero-metric-lbl {
+  color: var(--text-main);
+}
+
+.hero-metric.hero-metric-math:hover .hero-metric-lbl::after {
+  opacity: 1;
+  transform: translate(1.5px, -1.5px);
+}
+
+@media (max-width: 640px) {
+  .hero-metric.hero-metric-math {
+    padding: 10px 12px;
+  }
+  .hero-metric.hero-metric-math .hero-metric-val {
+    font-size: clamp(12.5px, 3.3vw, 14.5px);
+  }
+  .hero-metric.hero-metric-math .hero-metric-lbl {
+    font-size: 10.5px;
+  }
+}
+
+/* 3. Snappy Looping Editorial Hero Title (Zero-Jump + Theme Colors) */
+.hero-title.hero-title-rotator {
+  min-height: var(--hero-title-min-h, auto);
+  justify-content: center;
+  font-family: 'Noto Serif Georgian', 'Playfair Display', Georgia, serif;
+  font-size: clamp(1.38rem, 4.6vw, 2.02rem);
+  font-weight: 700;
+  line-height: 1.28;
+  letter-spacing: -0.018em;
+}
+
+@media (min-width: 1025px) {
+  .hero-title.hero-title-rotator {
+    font-size: clamp(1.86rem, 2.52vw, 2.68rem);
+    line-height: 1.24;
+  }
+}
+
+html[lang="en"] .hero-title.hero-title-rotator {
+  font-family: 'Playfair Display', 'Noto Serif Georgian', Georgia, serif;
+  letter-spacing: -0.014em;
+}
+
+.hero-title-rotator .hero-quote-lead,
+.hero-title-rotator .hero-quote-accent {
+  display: block;
+  max-width: 100%;
+  will-change: opacity, transform, filter;
+  transition:
+    opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.38s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.hero-title-rotator .hero-quote-lead {
+  color: var(--text-main);
+  transition-delay: 0ms;
+}
+
+:root[data-theme="dark"] .hero-title-rotator .hero-quote-lead {
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.42);
+}
+
+.hero-title-rotator .hero-quote-accent {
+  margin-top: 0.06em;
+  transition-delay: 35ms;
+}
+
+html[lang="en"] .hero-title-rotator .hero-quote-accent {
+  font-style: italic;
+  font-weight: 700;
+}
+
+html[lang="ka"] .hero-title-rotator .hero-quote-accent {
+  font-style: normal;
+  font-weight: 700;
+}
+
+html:not([data-fx-style]):not([data-style-theme="botanical"]):not([data-style-theme="champagne"]):not([data-style-theme="blueprint"])
+  .hero-title-rotator[data-quote-tone="1"] .hero-quote-accent {
+  background: linear-gradient(135deg, var(--gold-bright, var(--gold)) 0%, var(--blue) 58%, var(--cyan) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html:not([data-fx-style]):not([data-style-theme="botanical"]):not([data-style-theme="champagne"]):not([data-style-theme="blueprint"])
+  .hero-title-rotator[data-quote-tone="2"] .hero-quote-accent {
+  background: linear-gradient(135deg, var(--emerald) 0%, var(--gold-bright, var(--gold)) 52%, var(--violet) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html:not([data-fx-style]):not([data-style-theme="botanical"]):not([data-style-theme="champagne"]):not([data-style-theme="blueprint"])
+  .hero-title-rotator[data-quote-tone="4"] .hero-quote-accent {
+  background: linear-gradient(135deg, var(--violet) 0%, var(--pink) 52%, var(--gold) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+html:not([data-fx-style]):not([data-style-theme="botanical"]):not([data-style-theme="champagne"]):not([data-style-theme="blueprint"])
+  .hero-title-rotator[data-quote-tone="5"] .hero-quote-accent {
+  background: linear-gradient(135deg, var(--cyan) 0%, var(--indigo, var(--blue)) 55%, var(--gold-bright, var(--gold)) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-title-rotator.is-transitioning-out .hero-quote-lead,
+.hero-title-rotator.is-transitioning-out .hero-quote-accent {
+  opacity: 0;
+  transform: translateY(-8px);
+  filter: blur(3px);
+}
+
+.hero-title-rotator.is-transitioning-out .hero-quote-lead {
+  transition-duration: 0.21s;
+  transition-delay: 0ms;
+}
+
+.hero-title-rotator.is-transitioning-out .hero-quote-accent {
+  transition-duration: 0.21s;
+  transition-delay: 25ms;
+}
+
+.hero-title-rotator.is-transitioning-in .hero-quote-lead,
+.hero-title-rotator.is-transitioning-in .hero-quote-accent {
+  opacity: 0;
+  transform: translateY(10px);
+  filter: blur(3px);
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title-rotator .hero-quote-lead,
+  .hero-title-rotator .hero-quote-accent {
+    transition: opacity 0.2s ease !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+/* === HERO_UPDATES_STYLE_END === */

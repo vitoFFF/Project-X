@@ -5,9 +5,9 @@
    - Normalizes '/' and '/index.html' navigation requests to canonical './'
    ========================================================================== */
 
-const SHELL_CACHE = 'pi-arch-shell-v8';
-const RUNTIME_CACHE = 'pi-arch-runtime-v8';
-const MEDIA_CACHE = 'pi-arch-media-v8';
+const SHELL_CACHE = 'pi-arch-shell-v10';
+const RUNTIME_CACHE = 'pi-arch-runtime-v10';
+const MEDIA_CACHE = 'pi-arch-media-v10';
 const MAX_MEDIA_ENTRIES = 85;
 
 const PRECACHE_URLS = [

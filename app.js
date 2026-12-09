@@ -5575,12 +5575,12 @@ const i18n = {
     nav_home: "დედამიწა", nav_cap: "არსენალი", nav_proj: "პროექტები &amp; IP", nav_toy: "სათამაშოები", nav_eng: "ხედვა & კაპიტალი",
     nav_deliv: "სწრაფი დანერგვა", nav_deep: "DeepTech მონოპოლია", nav_opp: "კაპიტალი & ROI",
     hero_eyebrow: "FOUNDER SHOWCASE • DEEP-TECH IP ",
-    hero_title: '<span>ერთი მცირე ნაბიჯი საკმარისია,</span><span></span><span class="gold-gradient hero-line-accent">რომ მთელი გზა შეიცვალოს</span><span class="gold-gradient"></span>',
-    hero_desc: `ჩემი პირადი R&D ეკოსისტემა, ${allProjects.length} ინტელექტუალური პროექტი და გარღვევითი იდეა — თეორიული საზღვრების დასარღვევად, რეალური სამყაროს ავტომატიზაციისთვის და ექსპონენციალური კაპიტალის შესაქმნელად.`,
+    hero_title: '<span class="hero-quote-lead">ერთი მცირე ნაბიჯი საკმარისია,</span><span class="hero-quote-accent gold-gradient hero-line-accent">რომ მთელი გზა შეიცვალოს</span>',
+    hero_desc: "პირადი კვლევითი ძრავა, რომელიც წმინდა მათემატიკას, ფიზიკურ კანონზომიერებებსა და ქაოსურ ტრაექტორიებს გარდაქმნის საინჟინრო ტექნიკურ საშუალებებად, ავტონომიურ აგენტებსა და ასიმეტრიულ წამოწყებებად.",
     hero_btn_proj: `პროექტები & იდეები (${allProjects.length})`,
     hero_btn_caps: "ტექნოლოგიური არსენალი (18)",
     hero_btn_contact: "საინვესტიციო ბრიფი",
-    m1_lbl: "სამეცნიერო & AI დომენი", m2_lbl: "პროექტი, იდეა & IP", m3_lbl: "მათემატიკური კორპუსი", m4_lbl: "ვენჩურული მასშტაბის თეზისი",
+    m1_lbl: "სამეცნიერო & AI დომენი", m2_lbl: "პროექტი, იდეა & IP", m3_val: "ამასობაში ⏰👀", m3_lbl: "AI-Assisted Math", m4_lbl: "ვენჩურული მასშტაბის თეზისი",
     sim_pause: "პაუზა", sim_resume: "გაგრძელება", sim_reset: "თავიდან", sim_cam: "3D ხედის გასწორება",
     pil_kicker: "00 // FOUNDER MANIFESTO & UNFAIR MOAT",
     pil_title: "ქაოსიდან მონოპოლიამდე: 0.01 სიზუსტე ქმნის ახალ რეალობას.",
@@ -5671,12 +5671,12 @@ const i18n = {
     nav_home: "Earth", nav_cap: "Tech Arsenal", nav_proj: "Ventures & IP", nav_toy: "Toy", nav_eng: "Roadmap",
     nav_deliv: "Delivery", nav_deep: "DeepTech Moats", nav_opp: "Capital & ROI",
     hero_eyebrow: "FOUNDER SHOWCASE • DEEP-TECH IP •",
-    hero_title: '<span>One Small Shift </span><span></span><span class="gold-gradient hero-line-accent">Changes the Whole Road</span><span class="gold-gradient"></span>',
-    hero_desc: `My personal R&D engine, ${allProjects.length} deep-tech systems, and moonshot concepts — built from first principles to command physical reality, automate complexity, and generate exponential venture scale.`,
+    hero_title: '<span class="hero-quote-lead">One Small Shift</span><span class="hero-quote-accent gold-gradient hero-line-accent">Changes the Whole Road</span>',
+    hero_desc: "A personal research engine turning pure mathematics, physical law, and chaotic trajectories into engineered hardware, autonomous agents, and asymmetric ventures.",
     hero_btn_proj: `Ventures & Projects (${allProjects.length})`,
     hero_btn_caps: "Tech Arsenal (18)",
     hero_btn_contact: "Investor Brief",
-    m1_lbl: "Deep-Tech Domains", m2_lbl: "Projects, Ideas & IP", m3_lbl: "Indexed Math Texts", m4_lbl: "Zero-to-One Venture Moat",
+    m1_lbl: "Deep-Tech Domains", m2_lbl: "Projects, Ideas & IP", m3_val: "Meanwhile ⏰👀", m3_lbl: "AI-Assisted Math", m4_lbl: "Zero-to-One Venture Moat",
     sim_pause: "Pause", sim_resume: "Resume", sim_reset: "Reset", sim_cam: "Reset 3D View",
     pil_kicker: "00 // FOUNDER MANIFESTO & UNFAIR MOAT",
     pil_title: "From Chaos to Category Monopoly: How 0.01 Precision Splits the Future.",
@@ -6259,7 +6259,7 @@ function initPinModalHandlers() {
 /* === THEME_SUITE_START === */
 const THEME_PRESETS = {
   botanical:      { polarity: 'light', label: { ge: 'Botanical', en: 'Botanical' },       meta: '#eaefe9', defaultStyle: 'left-bleed',   icon: 'fa-solid fa-leaf' },
-  champagne:      { polarity: 'light', label: { ge: 'Champagne', en: 'Champagne' },       meta: '#f8efe4', defaultStyle: 'corner-inset', icon: 'fa-solid fa-crown' },
+  champagne:      { polarity: 'light', label: { ge: 'Champagne', en: 'Champagne' },       meta: '#f8efe4', defaultStyle: 'left-bleed', icon: 'fa-solid fa-crown' },
   glacier:        { polarity: 'light', label: { ge: 'Arctic Glass', en: 'Arctic Glass' }, meta: '#edf3f8', defaultStyle: 'right-inset',  icon: 'fa-regular fa-snowflake' },
   obsidian:       { polarity: 'dark',  label: { ge: 'Obsidian', en: 'Obsidian' },         meta: '#06080e', defaultStyle: 'left-bleed',   icon: 'fa-solid fa-sun' },
   'emerald-noir': { polarity: 'dark',  label: { ge: 'Emerald Noir', en: 'Emerald Noir' }, meta: '#070b09', defaultStyle: 'left-bleed',   icon: 'fa-solid fa-gem' },
@@ -6614,7 +6614,7 @@ const PROJECT_MEDIA_MAP = {
     "cap": "VOICE-TO-CAD · 3S FEA SURROGATE"
   },
   "87": {
-    "img": "https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "img": "Demo/2027/87-med-ark-offline-clinic.webp",
     "cap": "MED-ARK · OFFLINE MEDGEMMA 2"
   },
   "88": {
@@ -6886,6 +6886,7 @@ function applyLanguage(lang) {
     const k = el.getAttribute('data-i18n');
     if (i18n[currentLang]?.[k] !== undefined) el.innerHTML = i18n[currentLang][k];
   });
+  if (typeof window.__syncHeroTitleLang === 'function') window.__syncHeroTitleLang();
   document.querySelectorAll('[data-i18n-ph]').forEach(el => {
     const k = el.getAttribute('data-i18n-ph');
     if (i18n[currentLang]?.[k] !== undefined) el.setAttribute('placeholder', i18n[currentLang][k]);
@@ -9574,13 +9575,13 @@ function observeReveals() {
 
 /* ---------------- BOOTSTRAP ---------------- */
 document.addEventListener('DOMContentLoaded', () => {
-  if (!safeGet('pi_glacier_v1')) {
-    safeSet('pi_theme_preset', 'glacier');
+  if (!safeGet('pi_champagne_v1')) {
+    safeSet('pi_theme_preset', 'champagne');
     safeSet('pi_theme', 'light');
-    safeSet('pi_card_style', 'right-inset');
-    safeSet('pi_glacier_v1', '1');
+    safeSet('pi_card_style', 'left-bleed');
+    safeSet('pi_champagne_v1', '1');
   }
-  const savedPreset = safeGet('pi_theme_preset') || 'glacier';
+  const savedPreset = safeGet('pi_theme_preset') || 'champagne';
   const savedStyle = safeGet('pi_card_style') || (THEME_PRESETS[savedPreset]?.defaultStyle) || 'left-bleed';
 
   initAmbientBackdrop();
@@ -19436,3 +19437,220 @@ Object.assign(i18n.en, {
 })();
 /* === FREE_WILL_LAB_V2_END === */
 /* === CONS_FW_PATCH_END === */
+
+/* === HERO_UPDATES_JS_START === */
+(function initHeroTitleRotator() {
+  const HERO_QUOTES = [
+    {
+      tone: '0',
+      ge: {
+        lead: 'ერთი მცირე ნაბიჯი საკმარისია,',
+        accent: 'რომ მთელი გზა შეიცვალოს'
+      },
+      en: {
+        lead: 'One Small Shift',
+        accent: 'Changes the Whole Road'
+      }
+    },
+    {
+      tone: '1',
+      ge: {
+        lead: 'იდეასა და რეალობას შორის უმოკლესი გზა',
+        accent: 'იშვიათად არის სწორი ხაზი.'
+      },
+      en: {
+        lead: 'The shortest path between an idea and reality',
+        accent: 'is rarely a straight line.'
+      }
+    },
+    {
+      tone: '2',
+      ge: {
+        lead: 'თუ სისტემა მშვიდად გამოიყურება,',
+        accent: 'შეამოწმე ლიაპუნოვის მაჩვენებელი.'
+      },
+      en: {
+        lead: 'If the system looks calm,',
+        accent: 'check the Lyapunov exponent.'
+      }
+    },
+    {
+      tone: '3',
+      ge: {
+        lead: 'არაფერია სტატიკური; უძრაობაც კი',
+        accent: 'მხოლოდ მაღალი სიჩქარის ორბიტაა.'
+      },
+      en: {
+        lead: 'Nothing is static; even stillness',
+        accent: 'is just a high-speed orbit.'
+      }
+    },
+    {
+      tone: '4',
+      ge: {
+        lead: 'მტკიცებები დროის მიღმაა.',
+        accent: 'განხორციელებას კი ვადები აქვს.'
+      },
+      en: {
+        lead: 'Proofs are timeless.',
+        accent: 'Implementations have deadlines.'
+      }
+    },
+    {
+      tone: '5',
+      ge: {
+        lead: 'ორი იდენტური საწყისი წერტილიც კი',
+        accent: 'შეიძლება სხვადასხვა სამყაროში აღმოჩნდეს.'
+      },
+      en: {
+        lead: 'Two identical starting points',
+        accent: 'can still end up in different worlds.'
+      }
+    }
+  ];
+
+  function buildQuoteMarkup(q, lang) {
+    const data = q[lang === 'en' ? 'en' : 'ge'];
+    return `<span class="hero-quote-lead">${data.lead}</span><span class="hero-quote-accent gold-gradient hero-line-accent">${data.accent}</span>`;
+  }
+
+  let quoteIdx = 0;
+  let timerId = null;
+  let swapTimeoutId = null;
+  let hovered = false;
+
+  function getTitleEl() {
+    return document.getElementById('heroTitle') || document.querySelector('#view-home .hero-title');
+  }
+
+  function updateHeroTitleMinHeight() {
+    const h1 = getTitleEl();
+    if (!h1) return;
+    const width = h1.getBoundingClientRect().width;
+    if (width <= 20) return;
+
+    const lang = typeof currentLang === 'string' && currentLang === 'en' ? 'en' : 'ge';
+    const cs = getComputedStyle(h1);
+    const probe = document.createElement('div');
+    probe.className = h1.className;
+    probe.style.cssText = [
+      'position:fixed',
+      'left:-99999px',
+      'top:0',
+      'visibility:hidden',
+      'pointer-events:none',
+      'min-height:0',
+      `width:${width}px`,
+      `font-family:${cs.fontFamily}`,
+      `font-size:${cs.fontSize}`,
+      `font-weight:${cs.fontWeight}`,
+      `line-height:${cs.lineHeight}`,
+      `letter-spacing:${cs.letterSpacing}`
+    ].join(';');
+    document.body.appendChild(probe);
+
+    let maxH = 0;
+    for (const q of HERO_QUOTES) {
+      probe.setAttribute('data-quote-tone', q.tone);
+      probe.innerHTML = buildQuoteMarkup(q, lang);
+      const h = probe.getBoundingClientRect().height;
+      if (h > maxH) maxH = h;
+    }
+    probe.remove();
+
+    if (maxH > 0) {
+      h1.style.setProperty('--hero-title-min-h', `${Math.ceil(maxH)}px`);
+    }
+  }
+
+  function applyQuoteInstant(idx) {
+    const h1 = getTitleEl();
+    if (!h1) return;
+    const q = HERO_QUOTES[idx % HERO_QUOTES.length];
+    const lang = typeof currentLang === 'string' && currentLang === 'en' ? 'en' : 'ge';
+    h1.classList.remove('is-transitioning-out', 'is-transitioning-in');
+    h1.setAttribute('data-quote-tone', q.tone);
+    h1.innerHTML = buildQuoteMarkup(q, lang);
+  }
+
+  function isFxSplittingTitle() {
+    return Boolean(window.__fxLabEngine && window.__fxLabEngine.getMode && window.__fxLabEngine.getMode() !== 'normal');
+  }
+
+  function stepNextQuote() {
+    if (document.hidden || hovered || isFxSplittingTitle()) return;
+    if (typeof currentView === 'string' && currentView !== 'home') return;
+    const h1 = getTitleEl();
+    if (!h1) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nextIdx = (quoteIdx + 1) % HERO_QUOTES.length;
+
+    if (reduceMotion) {
+      quoteIdx = nextIdx;
+      applyQuoteInstant(quoteIdx);
+      return;
+    }
+
+    clearTimeout(swapTimeoutId);
+    h1.classList.remove('is-transitioning-in');
+    h1.classList.add('is-transitioning-out');
+
+    swapTimeoutId = setTimeout(() => {
+      if (isFxSplittingTitle()) {
+        h1.classList.remove('is-transitioning-out');
+        return;
+      }
+      quoteIdx = nextIdx;
+      const q = HERO_QUOTES[quoteIdx];
+      const lang = typeof currentLang === 'string' && currentLang === 'en' ? 'en' : 'ge';
+
+      h1.classList.remove('is-transitioning-out');
+      h1.classList.add('is-transitioning-in');
+      h1.setAttribute('data-quote-tone', q.tone);
+      h1.innerHTML = buildQuoteMarkup(q, lang);
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          h1.classList.remove('is-transitioning-in');
+        });
+      });
+    }, 235);
+  }
+
+  function startLoop() {
+    clearInterval(timerId);
+    timerId = setInterval(stepNextQuote, 4000);
+  }
+
+  window.__syncHeroTitleLang = function () {
+    clearTimeout(swapTimeoutId);
+    if (!isFxSplittingTitle()) {
+      applyQuoteInstant(quoteIdx);
+    }
+    updateHeroTitleMinHeight();
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const h1 = getTitleEl();
+    if (!h1) return;
+
+    applyQuoteInstant(quoteIdx);
+    updateHeroTitleMinHeight();
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => updateHeroTitleMinHeight()).catch(() => {});
+    }
+
+    let rzTimer = 0;
+    window.addEventListener('resize', () => {
+      clearTimeout(rzTimer);
+      rzTimer = setTimeout(updateHeroTitleMinHeight, 140);
+    }, { passive: true });
+
+    h1.addEventListener('pointerenter', () => { hovered = true; });
+    h1.addEventListener('pointerleave', () => { hovered = false; });
+
+    startLoop();
+  });
+})();
+/* === HERO_UPDATES_JS_END === */

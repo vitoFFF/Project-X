@@ -11,8 +11,8 @@
     "minimal-ui"
   ],
   "orientation": "any",
-  "background_color": "#edf3f8",
-  "theme_color": "#edf3f8",
+  "background_color": "#f8efe4",
+  "theme_color": "#f8efe4",
   "lang": "ka",
   "categories": [
     "technology",
