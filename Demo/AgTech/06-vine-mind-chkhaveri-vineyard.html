@@ -2353,6 +2353,11 @@
       if (distToFarmRoad(x, z) < p) return true;
       if (Math.hypot(x - HOUSE_POS.x, z - HOUSE_POS.z) < 9.5) return true;
       if (Math.hypot(x - TRACTOR_POS.x, z - TRACTOR_POS.z) < 6.0) return true;
+      if (Math.hypot(x - BRIDGE_X, z - BRIDGE_Z) < 8.5) return true;
+      if (Math.hypot(x - BRIDGE2_X, z - BRIDGE2_Z) < 9.5) return true;
+      var dx2r = x - BRIDGE2_X, dz2r = z - BRIDGE2_Z;
+      var u2r = dx2r * b2Ca + dz2r * b2Sa, v2r = -dx2r * b2Sa + dz2r * b2Ca;
+      if (u2r >= -13.0 && u2r <= 12.5 && Math.abs(v2r) < 4.8) return true;
       return false;
     }
     function creekXAt(z) {
@@ -2363,12 +2368,25 @@
     }
     function creekDist(x, z) { return Math.abs(x - creekXAt(z)); }
 
-    var BRIDGE_Z = 109.5;
+    var BRIDGE_Z = 110.55;
     var BRIDGE_X = creekXAt(BRIDGE_Z);
     var BRIDGE_ANG = Math.atan2(
       southRoadZAt(BRIDGE_X + 3.0) - southRoadZAt(BRIDGE_X - 3.0),
       6.0
     );
+    var B1_HALF_SPAN = 8.2;
+    var B1_WIDTH = 6.8;
+    var b1Ca = Math.cos(BRIDGE_ANG), b1Sa = Math.sin(BRIDGE_ANG);
+
+    var BRIDGE2_Z = -100.5;
+    var BRIDGE2_X = creekXAt(BRIDGE2_Z);
+    var BRIDGE2_ANG = Math.atan2(
+      -(creekXAt(BRIDGE2_Z + 2.5) - creekXAt(BRIDGE2_Z - 2.5)),
+      5.0
+    );
+    var B2_HALF_SPAN = 7.4;
+    var B2_WIDTH = 7.6;
+    var b2Ca = Math.cos(BRIDGE2_ANG), b2Sa = Math.sin(BRIDGE2_ANG);
 
     function evalTerrainHeightRaw(x, z) {
       // Real Google Earth relief: ~180 m ASL on SW ridge sloping down to ~160.6 m ASL in North block & creek
@@ -2415,12 +2433,45 @@
       return h0 + (h1 - h0) * fz;
     }
 
+    function b1MaxBankY(uCenter) {
+      var m = -1e9;
+      for (var du = 0; du <= 2.4; du += 1.2) {
+        var u = uCenter < 0 ? (uCenter - du) : (uCenter + du);
+        for (var v = -3.4; v <= 3.41; v += 1.7) {
+          var h = terrainHeight(BRIDGE_X + u * b1Ca - v * b1Sa, BRIDGE_Z + u * b1Sa + v * b1Ca);
+          if (h > m) m = h;
+        }
+      }
+      return m;
+    }
+    var b1WestY = b1MaxBankY(-B1_HALF_SPAN) + 0.28;
+    var b1EastY = b1MaxBankY(B1_HALF_SPAN) + 0.28;
+    var b1ArchRise = Math.max(1.15, (terrainHeight(BRIDGE_X, BRIDGE_Z) + 2.55) - (b1WestY + b1EastY) * 0.5);
+    function bridge1DeckY(u) {
+      var t = Math.max(0, Math.min(1, (u + B1_HALF_SPAN) / (B1_HALF_SPAN * 2)));
+      return b1WestY * (1 - t) + b1EastY * t + 0.12 + b1ArchRise * Math.sin(t * Math.PI);
+    }
+
+    var b2WestY = terrainHeight(BRIDGE2_X - B2_HALF_SPAN * b2Ca, BRIDGE2_Z - B2_HALF_SPAN * b2Sa);
+    var b2EastY = terrainHeight(BRIDGE2_X + B2_HALF_SPAN * b2Ca, BRIDGE2_Z + B2_HALF_SPAN * b2Sa);
+    var b2ArchRise = Math.max(1.25, (terrainHeight(BRIDGE2_X, BRIDGE2_Z) + 2.45) - (b2WestY + b2EastY) * 0.5);
+    function bridge2DeckY(u) {
+      var t = Math.max(0, Math.min(1, (u + B2_HALF_SPAN) / (B2_HALF_SPAN * 2)));
+      return b2WestY * (1 - t) + b2EastY * t + 0.14 + b2ArchRise * Math.sin(t * Math.PI);
+    }
+
     function walkableHeight(x, z) {
       var dx = x - BRIDGE_X, dz = z - BRIDGE_Z;
-      var ca = Math.cos(BRIDGE_ANG), sa = Math.sin(BRIDGE_ANG);
-      var lx = dx * ca + dz * sa, lz = -dx * sa + dz * ca;
-      if (Math.abs(lx) < 4.5 && Math.abs(lz) < 3.4) {
-        return terrainHeight(BRIDGE_X, BRIDGE_Z) + 1.85 + Math.cos((lx / 4.5) * Math.PI * 0.5) * 1.1;
+      var u1 = dx * b1Ca + dz * b1Sa, v1 = -dx * b1Sa + dz * b1Ca;
+      if (Math.abs(u1) <= B1_HALF_SPAN + 2.4 && Math.abs(v1) <= B1_WIDTH * 0.52) {
+        if (Math.abs(u1) <= B1_HALF_SPAN) return Math.max(terrainHeight(x, z), bridge1DeckY(u1) + 0.03);
+        var tR = (Math.abs(u1) - B1_HALF_SPAN) / 2.4, sR = tR * tR * (3 - 2 * tR);
+        return Math.max(terrainHeight(x, z), (bridge1DeckY(Math.sign(u1) * B1_HALF_SPAN) + 0.03) * (1 - sR) + terrainHeight(x, z) * sR);
+      }
+      var dx2 = x - BRIDGE2_X, dz2 = z - BRIDGE2_Z;
+      var u2 = dx2 * b2Ca + dz2 * b2Sa, v2 = -dx2 * b2Sa + dz2 * b2Ca;
+      if (Math.abs(u2) <= B2_HALF_SPAN && Math.abs(v2) <= B2_WIDTH * 0.52) {
+        return Math.max(terrainHeight(x, z), bridge2DeckY(u2));
       }
       return terrainHeight(x, z);
     }
@@ -2521,8 +2572,19 @@
       var southRoad = [];
       for (var sx = -130; sx <= 130; sx += 3.0) southRoad.push([sx, southRoadZAt(sx)]);
 
-      // Draw farm dirt road + flared driveway junction BEFORE southRoad so it merges cleanly underneath the asphalt
-      var farmExt = [[45.0, southRoadZAt(45.0) + 1.8]].concat(FARM_ROAD_PTS);
+      // Draw farm dirt road with smooth Catmull-Rom curve aligned into Bridge-2 centerline
+      var b2AppOut = [BRIDGE2_X - (B2_HALF_SPAN + 3.4) * b2Ca, BRIDGE2_Z - (B2_HALF_SPAN + 3.4) * b2Sa];
+      var b2AppIn  = [BRIDGE2_X - (B2_HALF_SPAN - 0.5) * b2Ca, BRIDGE2_Z - (B2_HALF_SPAN - 0.5) * b2Sa];
+      var b2BendCurve = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(10.0, 0, -30.0),
+        new THREE.Vector3(-6.0, 0, -64.0),
+        new THREE.Vector3(-11.2, 0, -84.5),
+        new THREE.Vector3(-11.5, 0, -90.8),
+        new THREE.Vector3(b2AppOut[0], 0, b2AppOut[1]),
+        new THREE.Vector3(b2AppIn[0], 0, b2AppIn[1])
+      ], false, "centripetal", 0.5);
+      var b2BendPts = b2BendCurve.getPoints(36).slice(1).map(function (pt) { return [pt.x, pt.z]; });
+      var farmExt = [[45.0, southRoadZAt(45.0) + 1.8]].concat(FARM_ROAD_PTS.slice(0, -2)).concat(b2BendPts);
       strokePath(farmExt, 42, "rgba(86, 72, 54, 0.34)");
       strokePath(farmExt, 30, "#6a5943");
       strokePath(farmExt, 20, "#948166");
@@ -2537,12 +2599,7 @@
       strokePath(southRoad, 42, "#78736c");
       strokePath(southRoad, 26, "#928b82");
 
-      var wallPts = [];
-      for (var wx = -44; wx <= 66; wx += 2.0) {
-        if (wx > 38 && wx < 52) { if (wallPts.length > 1) strokePath(wallPts, 16, "#262520"); wallPts = []; continue; }
-        wallPts.push([wx, wallZAt(wx)]);
-      }
-      if (wallPts.length > 1) strokePath(wallPts, 16, "#262520");
+
 
       var hPad = w2p(HOUSE_POS.x, HOUSE_POS.z);
       var hg = cx.createRadialGradient(hPad.x, hPad.y, 26, hPad.x, hPad.y, 76);
@@ -2555,11 +2612,50 @@
 
       var creekPts = [];
       for (var cz = -150; cz <= 150; cz += 3.0) creekPts.push([creekXAt(cz), cz]);
-      strokePath(creekPts, 76, "#263426"); strokePath(creekPts, 52, "#1a221f"); strokePath(creekPts, 34, "#101718");
-      for (var pb = 0; pb < 900; pb++) {
-        var pzW = (Math.random() - 0.5) * 296, pxW = creekXAt(pzW) + (Math.random() - 0.5) * 8.5, q = w2p(pxW, pzW), pr = 1.8 + Math.random() * 4.0, sh = 42 + Math.floor(Math.random() * 44);
-        cx.fillStyle = "rgba(" + sh + "," + (sh + 6) + "," + (sh + 4) + ", 0.72)"; cx.beginPath(); cx.ellipse(q.x, q.y, pr, pr * 0.72, Math.random() * 3, 0, Math.PI * 2); cx.fill();
+      strokePath(creekPts, 96, "rgba(44, 62, 34, 0.45)");
+      strokePath(creekPts, 78, "#293826");
+      strokePath(creekPts, 58, "#3e3a2d");
+      strokePath(creekPts, 40, "#1b2829");
+      strokePath(creekPts, 22, "#0f1c20");
+      for (var pb = 0; pb < 1600; pb++) {
+        var pzW = (Math.random() - 0.5) * 296, off = (Math.random() - 0.5) * 9.6, pxW = creekXAt(pzW) + off;
+        var q = w2p(pxW, pzW), pr = 1.6 + Math.random() * 3.8, tone = Math.random();
+        var rC = tone < 0.35 ? 64 : (tone < 0.7 ? 92 : 48), gC = tone < 0.35 ? 72 : (tone < 0.7 ? 84 : 56), bC = tone < 0.35 ? 66 : (tone < 0.7 ? 68 : 62);
+        var j = Math.round((Math.random() - 0.5) * 26);
+        cx.fillStyle = "rgba(" + (rC + j) + "," + (gC + j) + "," + (bC + j) + "," + (Math.abs(off) < 2.2 ? 0.52 : 0.78) + ")";
+        cx.beginPath(); cx.ellipse(q.x, q.y, pr, pr * 0.70, Math.random() * 3.14, 0, Math.PI * 2); cx.fill();
       }
+      // Crisp flared west apron flush against bridge deck & soft fading east meadow path
+      var b2WThroat = [BRIDGE2_X - (B2_HALF_SPAN + 2.4) * b2Ca, BRIDGE2_Z - (B2_HALF_SPAN + 2.4) * b2Sa];
+      var b2WAbut   = [BRIDGE2_X - (B2_HALF_SPAN - 0.4) * b2Ca, BRIDGE2_Z - (B2_HALF_SPAN - 0.4) * b2Sa];
+      var b2EAbut   = [BRIDGE2_X + (B2_HALF_SPAN - 0.4) * b2Ca, BRIDGE2_Z + (B2_HALF_SPAN - 0.4) * b2Sa];
+      var b2EOut    = [BRIDGE2_X + (B2_HALF_SPAN + 5.2) * b2Ca, BRIDGE2_Z + (B2_HALF_SPAN + 5.2) * b2Sa];
+      function strokeButt(pA, pB, w, col) {
+        var qA = w2p(pA[0], pA[1]), qB = w2p(pB[0], pB[1]);
+        cx.save(); cx.strokeStyle = col; cx.lineWidth = w; cx.lineCap = "butt";
+        cx.beginPath(); cx.moveTo(qA.x, qA.y); cx.lineTo(qB.x, qB.y); cx.stroke(); cx.restore();
+      }
+      strokeButt(b2WThroat, b2WAbut, 36, "#6a5943");
+      strokeButt(b2WThroat, b2WAbut, 26, "#948166");
+      strokeButt(b2WThroat, b2WAbut, 16, "#a39177");
+      var qEA = w2p(b2EAbut[0], b2EAbut[1]), qEO = w2p(b2EOut[0], b2EOut[1]);
+      var eGradO = cx.createLinearGradient(qEA.x, qEA.y, qEO.x, qEO.y);
+      eGradO.addColorStop(0.0, "rgba(106, 89, 67, 0.85)"); eGradO.addColorStop(1.0, "rgba(106, 89, 67, 0.0)");
+      strokeButt(b2EAbut, b2EOut, 34, eGradO);
+      var eGradI = cx.createLinearGradient(qEA.x, qEA.y, qEO.x, qEO.y);
+      eGradI.addColorStop(0.0, "rgba(163, 145, 119, 0.90)"); eGradI.addColorStop(1.0, "rgba(163, 145, 119, 0.0)");
+      strokeButt(b2EAbut, b2EOut, 20, eGradI);
+
+      // Connect Mshvidobauri main road flush under both Bridge-1 entrance ramps
+      var b1WOut = [BRIDGE_X - (B1_HALF_SPAN + 2.8) * b1Ca, BRIDGE_Z - (B1_HALF_SPAN + 2.8) * b1Sa];
+      var b1WIn  = [BRIDGE_X - (B1_HALF_SPAN - 0.5) * b1Ca, BRIDGE_Z - (B1_HALF_SPAN - 0.5) * b1Sa];
+      var b1EIn  = [BRIDGE_X + (B1_HALF_SPAN - 0.5) * b1Ca, BRIDGE_Z + (B1_HALF_SPAN - 0.5) * b1Sa];
+      var b1EOut = [BRIDGE_X + (B1_HALF_SPAN + 2.8) * b1Ca, BRIDGE_Z + (B1_HALF_SPAN + 2.8) * b1Sa];
+      [[b1WOut, b1WIn], [b1EIn, b1EOut]].forEach(function (pair) {
+        strokeButt(pair[0], pair[1], 56, "#4a4640");
+        strokeButt(pair[0], pair[1], 42, "#78736c");
+        strokeButt(pair[0], pair[1], 26, "#928b82");
+      });
       for (var g = 0; g < 26000; g++) {
         cx.fillStyle = g % 2 === 0 ? "rgba(255,248,220,0.045)" : "rgba(0,0,0,0.06)";
         cx.fillRect(Math.random() * W, Math.random() * H, 2, 2);
@@ -2670,9 +2766,30 @@
     }
 
     function makeWaterRippleTexture() {
-      var c = document.createElement("canvas"); c.width = 256; c.height = 256; var cx = c.getContext("2d"); cx.fillStyle = "#8080ff"; cx.fillRect(0, 0, 256, 256);
-      for (var i = 0; i < 480; i++) { cx.fillStyle = i % 2 === 0 ? "rgba(180,210,255,0.28)" : "rgba(80,100,255,0.25)"; cx.fillRect(Math.random() * 256, Math.random() * 256, 18 + Math.random() * 26, 2.5); }
-      var t = new THREE.CanvasTexture(c); t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 2); return t;
+      var S = 256, c = document.createElement("canvas"); c.width = S; c.height = S;
+      var cx = c.getContext("2d"), img = cx.createImageData(S, S), d = img.data;
+      var TAU = Math.PI * 2;
+      for (var y = 0; y < S; y++) {
+        var v = (y / S) * TAU;
+        for (var x = 0; x < S; x++) {
+          var u = (x / S) * TAU;
+          var h = 0.50
+            + 0.16 * Math.sin(u * 2.0 + v * 3.0)
+            + 0.13 * Math.cos(u * 3.0 - v * 5.0 + 0.7)
+            + 0.10 * Math.sin(u * 5.0 + v * 7.0 + 1.9)
+            + 0.07 * Math.cos(u * 7.0 - v * 11.0 + 2.4)
+            + 0.04 * Math.sin(u * 11.0 + v * 13.0);
+          var val = Math.max(0, Math.min(255, Math.round(h * 255)));
+          var idx = (y * S + x) * 4;
+          d[idx] = val; d[idx + 1] = val; d[idx + 2] = val; d[idx + 3] = 255;
+        }
+      }
+      cx.putImageData(img, 0, 0);
+      var t = new THREE.CanvasTexture(c);
+      t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.RepeatWrapping;
+      t.repeat.set(2, 34);
+      t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+      return t;
     }
     function makeBarkTexture() {
       var S = 512, c = document.createElement("canvas"); c.width = S; c.height = S; var cx = c.getContext("2d");
@@ -2819,18 +2936,119 @@
     world.add(contourGroup);
 
     var auroraWaterUniform = { uTime: { value: 0.0 }, uAuroraRefl: { value: 0.0 } };
-    var waterMat = new THREE.MeshPhysicalMaterial({ color: 0x165e63, bumpMap: waterRippleTex, bumpScale: 0.032, metalness: 0.18, roughness: 0.04, clearcoat: 1.0, clearcoatRoughness: 0.03, transparent: true, opacity: 0.64 });
+    var waterUniforms = {
+      uTime: auroraWaterUniform.uTime,
+      uAuroraRefl: auroraWaterUniform.uAuroraRefl,
+      uStorm: { value: 0.0 },
+      uSnow: { value: 0.0 },
+      uNight: { value: 0.0 },
+      uSunDir: { value: new THREE.Vector3(-0.6, 0.4, -0.6).normalize() }
+    };
+    var waterMat = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
+      bumpMap: waterRippleTex,
+      bumpScale: 0.015,
+      metalness: 0.02,
+      roughness: 0.26,
+      clearcoat: 0.24,
+      clearcoatRoughness: 0.36,
+      envMapIntensity: 0.48,
+      transparent: true,
+      opacity: 0.92,
+      depthWrite: false
+    });
     waterMat.onBeforeCompile = function (shader) {
-      shader.uniforms.uTime = auroraWaterUniform.uTime;
-      shader.uniforms.uAuroraRefl = auroraWaterUniform.uAuroraRefl;
+      shader.uniforms.uTime = waterUniforms.uTime;
+      shader.uniforms.uAuroraRefl = waterUniforms.uAuroraRefl;
+      shader.uniforms.uStorm = waterUniforms.uStorm;
+      shader.uniforms.uSnow = waterUniforms.uSnow;
+      shader.uniforms.uNight = waterUniforms.uNight;
+      shader.uniforms.uSunDir = waterUniforms.uSunDir;
       shader.vertexShader = shader.vertexShader
-        .replace("#include <common>", "#include <common>\nvarying vec3 vWaterWPos;")
-        .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWaterWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;");
+        .replace("#include <common>", "#include <common>\nattribute vec2 aWaterMeta;\nuniform float uTime, uStorm, uSnow;\nvarying vec3 vWaterWPos;\nvarying vec2 vWaterMeta;")
+        .replace(
+          "#include <begin_vertex>",
+          "#include <begin_vertex>\n" +
+          "vWaterMeta = aWaterMeta;\n" +
+          "float _wvAmp = 0.015 + uStorm * 0.020 - uSnow * 0.008;\n" +
+          "float _wvEdge = smoothstep(0.05, 0.45, aWaterMeta.y);\n" +
+          "transformed.y += (sin(position.z * 1.45 + uTime * 3.1 + position.x * 1.2) * 0.65 + cos(position.z * 2.7 - uTime * 2.3) * 0.35) * _wvAmp * _wvEdge;\n" +
+          "vWaterWPos = (modelMatrix * vec4(transformed, 1.0)).xyz;"
+        );
       shader.fragmentShader = shader.fragmentShader
-        .replace("#include <common>", "#include <common>\nuniform float uTime, uAuroraRefl;\nvarying vec3 vWaterWPos;")
+        .replace(
+          "#include <common>",
+          "#include <common>\n" +
+          "uniform float uTime, uAuroraRefl, uStorm, uSnow, uNight;\n" +
+          "uniform vec3 uSunDir;\n" +
+          "varying vec3 vWaterWPos;\n" +
+          "varying vec2 vWaterMeta;\n" +
+          "float _wHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }\n" +
+          "float _wNoise(vec2 p) {\n" +
+          "  vec2 i = floor(p), f = fract(p);\n" +
+          "  f = f * f * (3.0 - 2.0 * f);\n" +
+          "  return mix(mix(_wHash(i), _wHash(i + vec2(1.0, 0.0)), f.x), mix(_wHash(i + vec2(0.0, 1.0)), _wHash(i + vec2(1.0, 1.0)), f.x), f.y);\n" +
+          "}"
+        )
+        .replace(
+          "#include <color_fragment>",
+          "#include <color_fragment>\n" +
+          "float _crossN = vWaterMeta.x;\n" +
+          "float _rawDepth = vWaterMeta.y;\n" +
+          "float _flowSpd = 1.45 + uStorm * 1.25 - uSnow * 0.65;\n" +
+          "float _zAdv = vWaterWPos.z + uTime * _flowSpd * 1.85;\n" +
+          "float _bankJitter = (_wNoise(vec2(vWaterWPos.z * 0.28, vWaterWPos.x * 0.22)) - 0.5) * 0.16;\n" +
+          "float _shoreDist = clamp(1.0 - abs(_crossN) + _bankJitter, 0.0, 1.0);\n" +
+          "float _depthFade = smoothstep(0.015, 0.26, _rawDepth + 0.04 * _shoreDist);\n" +
+          "float _bankFade = smoothstep(0.025, 0.24, _shoreDist);\n" +
+          "float _edgeMask = min(_depthFade, _bankFade);\n" +
+          "if (_edgeMask < 0.008) discard;\n" +
+          "float _depthNorm = clamp((_rawDepth - 0.04) / 0.86, 0.0, 1.0) * smoothstep(0.05, 0.45, _shoreDist);\n" +
+          "vec3 _colShallow = mix(vec3(0.11, 0.37, 0.33), vec3(0.24, 0.36, 0.42), uSnow * 0.72);\n" +
+          "vec3 _colDeep = mix(vec3(0.018, 0.145, 0.195), vec3(0.10, 0.21, 0.30), uSnow * 0.74);\n" +
+          "_colShallow = mix(_colShallow, vec3(0.10, 0.22, 0.20), uStorm * 0.55);\n" +
+          "_colDeep = mix(_colDeep, vec3(0.04, 0.12, 0.13), uStorm * 0.55);\n" +
+          "vec3 _waterCol = mix(_colShallow, _colDeep, smoothstep(0.08, 0.85, _depthNorm));\n" +
+          "float _streamNoise = _wNoise(vec2(_crossN * 4.8 + sin(vWaterWPos.z * 0.12) * 0.6, _zAdv * 0.55));\n" +
+          "float _streamBand = smoothstep(0.62, 0.90, _streamNoise) * smoothstep(0.22, 0.55, _shoreDist);\n" +
+          "_waterCol = mix(_waterCol, _waterCol + vec3(0.05, 0.14, 0.15), _streamBand * 0.55);\n" +
+          "float _foamTex = _wNoise(vec2(vWaterWPos.x * 2.2, _zAdv * 1.45)) * 0.65 + _wNoise(vec2(vWaterWPos.x * 5.1, _zAdv * 2.9)) * 0.35;\n" +
+          "float _shoreRim = smoothstep(0.025, 0.14, _edgeMask) * (1.0 - smoothstep(0.14, 0.38, _edgeMask));\n" +
+          "float _foamAmt = _shoreRim * smoothstep(0.36, 0.76, _foamTex + uStorm * 0.14) * (1.0 - uSnow * 0.55);\n" +
+          "vec3 _foamCol = mix(vec3(0.78, 0.89, 0.91), vec3(0.45, 0.56, 0.64), uNight * 0.75);\n" +
+          "_waterCol = mix(_waterCol, _foamCol, _foamAmt * 0.65);\n" +
+          "diffuseColor.rgb = _waterCol;\n" +
+          "diffuseColor.a = clamp(_edgeMask * mix(0.38, 0.88, _depthNorm) + _foamAmt * 0.38, 0.0, 0.94);"
+        )
+        .replace(
+          "#include <normal_fragment_maps>",
+          "#include <normal_fragment_maps>\n" +
+          "float _zF1 = vWaterWPos.z * 2.25 + uTime * _flowSpd * 2.2;\n" +
+          "float _zF2 = vWaterWPos.z * 4.10 + uTime * _flowSpd * 3.1;\n" +
+          "float _nxW = cos(vWaterWPos.x * 3.6 + _zF1 * 0.68) * 0.038 + sin(vWaterWPos.x * 6.4 - _zF2 * 0.52) * 0.022;\n" +
+          "float _nzW = cos(_zF1 + sin(vWaterWPos.x * 2.8) * 1.35) * 0.042 + sin(_zF2 + vWaterWPos.x * 4.6) * 0.024;\n" +
+          "vec3 _wPerturbV = (viewMatrix * vec4(_nxW, 0.0, _nzW, 0.0)).xyz;\n" +
+          "normal = normalize(normal + _wPerturbV);"
+        )
+        .replace(
+          "#include <clearcoat_normal_fragment_maps>",
+          "#include <clearcoat_normal_fragment_maps>\n" +
+          "#ifdef USE_CLEARCOAT\n" +
+          "clearcoatNormal = normalize(clearcoatNormal + _wPerturbV * 0.55);\n" +
+          "#endif"
+        )
         .replace(
           "#include <emissivemap_fragment>",
           "#include <emissivemap_fragment>\n" +
+          "float _dayVis = (1.0 - uNight * 0.88) * (1.0 - uStorm * 0.70) * (1.0 - uSnow * 0.55);\n" +
+          "float _c1 = _wNoise(vec2(vWaterWPos.x * 1.85 + sin(_zAdv * 0.35) * 0.6, _zAdv * 1.15));\n" +
+          "float _c2 = _wNoise(vec2(vWaterWPos.x * 2.35 - 1.4, _zAdv * 1.45 + 3.1));\n" +
+          "float _caustic = pow(clamp(1.0 - abs(_c1 - _c2) * 3.4, 0.0, 1.0), 3.0) * smoothstep(0.15, 0.55, _edgeMask) * (1.0 - _depthNorm * 0.55);\n" +
+          "totalEmissiveRadiance += vec3(0.06, 0.20, 0.18) * _caustic * _dayVis * 0.36;\n" +
+          "vec3 _vToCam = normalize(cameraPosition - vWaterWPos);\n" +
+          "float _fres = pow(1.0 - max(0.0, _vToCam.y), 3.4);\n" +
+          "vec3 _skyTint = mix(vec3(0.06, 0.13, 0.18), vec3(0.02, 0.04, 0.08), uNight);\n" +
+          "totalEmissiveRadiance += _skyTint * _fres * _edgeMask * 0.20;\n" +
           "if (uAuroraRefl > 0.01) {\n" +
           "  float _rw1 = sin(vWaterWPos.z * 0.14 - uTime * 1.35 + sin(vWaterWPos.x * 0.65 + uTime * 0.7) * 1.8);\n" +
           "  float _rw2 = cos(vWaterWPos.z * 0.28 + uTime * 0.95 - vWaterWPos.x * 0.85);\n" +
@@ -2838,7 +3056,7 @@
           "  float _sparkle = pow(max(0.0, sin(vWaterWPos.z * 1.6 - uTime * 2.8 + vWaterWPos.x * 2.1)), 6.0);\n" +
           "  vec3 _auCol = mix(vec3(0.08, 0.85, 0.58), vec3(0.18, 0.72, 1.15), 0.5 + 0.5 * sin(vWaterWPos.z * 0.06 + uTime * 0.4));\n" +
           "  _auCol = mix(_auCol, vec3(0.68, 0.22, 1.05), 0.35 * (0.5 + 0.5 * cos(vWaterWPos.z * 0.09 - uTime * 0.3)));\n" +
-          "  totalEmissiveRadiance += _auCol * (_band * 0.26 + _sparkle * 0.40) * uAuroraRefl;\n" +
+          "  totalEmissiveRadiance += _auCol * (_band * 0.26 + _sparkle * 0.40) * uAuroraRefl * _edgeMask;\n" +
           "}"
         );
     };
@@ -2856,58 +3074,60 @@
       shader.uniforms.uSnow = snowCapUniform.uSnow;
       shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nuniform float uSnow;").replace("#include <begin_vertex>", "#include <begin_vertex>\ntransformed.y += uSnow * 0.026 * max(0.0, normal.y);\ntransformed.xz += normal.xz * (uSnow * 0.010);");
     };
-    var treeSnowMeshes = [], foamWakes = [];
+    var treeSnowMeshes = [], foamWakes = [], gateAnimUpdater = null;
 
     (function buildWallCreekAndBridge() {
-      var wGeo = new THREE.PlaneGeometry(7.2, 298.0, 6, 96); wGeo.rotateX(-Math.PI / 2);
+      var WATER_W = 9.4;
+      var wGeo = new THREE.PlaneGeometry(WATER_W, 298.0, 14, 144); wGeo.rotateX(-Math.PI / 2);
       var wp = wGeo.attributes.position;
+      var wMetaArr = new Float32Array(wp.count * 2);
       for (var i = 0; i < wp.count; i++) {
         var ox = wp.getX(i), wz = wp.getZ(i), cx = creekXAt(wz);
-        wp.setX(i, cx + ox); wp.setY(i, terrainHeight(cx, wz) + 1.15);
+        var waterY = terrainHeight(cx, wz) + 0.92;
+        var bankY = terrainHeight(cx + ox, wz);
+        wMetaArr[i * 2] = ox / (WATER_W * 0.5);
+        wMetaArr[i * 2 + 1] = Math.max(0.0, waterY - bankY);
+        wp.setX(i, cx + ox); wp.setY(i, waterY);
       }
+      wGeo.setAttribute("aWaterMeta", new THREE.BufferAttribute(wMetaArr, 2));
       wGeo.computeVertexNormals();
-      var wm = new THREE.Mesh(wGeo, waterMat); wm.raycast = function () {}; world.add(wm);
+      var wm = new THREE.Mesh(wGeo, waterMat); wm.renderOrder = 2; wm.raycast = function () {}; world.add(wm);
       [-149.0, 149.0].forEach(function (ez) {
-        var ex = creekXAt(ez), eySurf = terrainHeight(ex, ez) + 1.15, eyBed = terrainHeight(ex, ez) + 0.05;
-        var capH = Math.max(0.8, eySurf - eyBed);
-        var cap = new THREE.Mesh(new THREE.PlaneGeometry(7.0, capH), new THREE.MeshPhysicalMaterial({ color: 0x104e54, transparent: true, opacity: 0.72, roughness: 0.1, side: THREE.DoubleSide }));
+        var ex = creekXAt(ez), eySurf = terrainHeight(ex, ez) + 0.92, eyBed = terrainHeight(ex, ez) + 0.04;
+        var capH = Math.max(0.7, eySurf - eyBed);
+        var cap = new THREE.Mesh(new THREE.PlaneGeometry(7.6, capH), new THREE.MeshPhysicalMaterial({ color: 0x0c3e45, transparent: true, opacity: 0.80, roughness: 0.12, side: THREE.DoubleSide }));
         cap.position.set(ex, eyBed + capH * 0.5, ez); cap.raycast = function () {}; world.add(cap);
       });
 
       var stoneMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.03 }), false);
-      var wallCoords = [];
-      for (var sx = -44; sx <= 66; sx += 1.55) {
-        if (sx > 38 && sx < 52) continue;
-        var wz = wallZAt(sx);
-        for (var tier = 0; tier < 2; tier++) wallCoords.push([sx + (tier % 2) * 0.65, terrainHeight(sx, wz) + 0.45 + tier * 0.85, wz]);
-      }
-      var wInst = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.78, 1), stoneMat, wallCoords.length);
-      wInst.castShadow = true; wInst.receiveShadow = true;
       var d = new THREE.Object3D(), c = new THREE.Color();
-      wallCoords.forEach(function (p, idx) {
-        d.position.set(p[0], p[1], p[2]); d.rotation.set(idx * 0.45, idx * 0.85, idx * 0.15); d.scale.set(1.50, 0.52, 0.78); d.updateMatrix();
-        wInst.setMatrixAt(idx, d.matrix);
-        var isMoss = idx % 3 === 0, v = 0.048 + (idx % 5) * 0.012;
-        c.setRGB(isMoss ? v * 0.82 : v * 1.15, isMoss ? v * 1.25 : v * 1.02, v * 0.72);
-        wInst.setColorAt(idx, c);
-      });
-      wInst.instanceMatrix.needsUpdate = true; if (wInst.instanceColor) wInst.instanceColor.needsUpdate = true;
-      wInst.raycast = function () {}; world.add(wInst);
 
+      var wakeStreamTex = (function () {
+        var wc = document.createElement("canvas"); wc.width = 64; wc.height = 128;
+        var wcx = wc.getContext("2d"); wcx.clearRect(0, 0, 64, 128);
+        var wg = wcx.createRadialGradient(32, 42, 4, 32, 64, 30);
+        wg.addColorStop(0.0, "rgba(235, 248, 255, 0.72)");
+        wg.addColorStop(0.45, "rgba(210, 238, 250, 0.34)");
+        wg.addColorStop(1.0, "rgba(195, 230, 245, 0.0)");
+        wcx.fillStyle = wg; wcx.beginPath(); wcx.ellipse(32, 64, 24, 52, 0, 0, Math.PI * 2); wcx.fill();
+        var wt = new THREE.CanvasTexture(wc); wt.colorSpace = THREE.SRGBColorSpace; return wt;
+      })();
       var boulderInst = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.85, 1), stoneMat, 72);
       boulderInst.castShadow = true; boulderInst.receiveShadow = true;
       for (var k = 0; k < 72; k++) {
-        var cz = -142 + (k / 71) * 284; if (Math.abs(cz - BRIDGE_Z) < 6.5) cz += 11.0;
+        var cz = -142 + (k / 71) * 284;
+        if (Math.abs(cz - BRIDGE_Z) < 7.5) cz += 12.0;
+        if (Math.abs(cz - BRIDGE2_Z) < 6.8) cz += 13.5;
         var inStream = k % 5 === 0, side = inStream ? (Math.sin(k) * 1.1) : ((k % 2 === 0 ? 1 : -1) * (2.6 + (k % 3) * 0.7)), cx = creekXAt(cz) + side;
-        d.position.set(cx, terrainHeight(cx, cz) + (inStream ? 0.75 : 0.20), cz);
+        d.position.set(cx, terrainHeight(cx, cz) + (inStream ? 0.65 : 0.20), cz);
         d.rotation.set(k * 0.6, k * 1.2, k * 0.3);
         var bsc = 0.72 + (k % 4) * 0.26; d.scale.set(bsc * 0.92, bsc * 0.54, bsc * 1.25); d.updateMatrix();
         boulderInst.setMatrixAt(k, d.matrix);
         var cv = 0.036 + (k % 4) * 0.011; c.setRGB(cv * 0.92, cv * 1.12, cv * 0.82); boulderInst.setColorAt(k, c);
         if (inStream) {
-          var fm = new THREE.MeshBasicMaterial({ color: 0xdbeafe, transparent: true, opacity: 0.22, depthWrite: false });
-          var wake = new THREE.Mesh(new THREE.PlaneGeometry(0.55 * bsc, 2.4 * bsc), fm);
-          wake.rotation.x = -Math.PI / 2; wake.position.set(cx, terrainHeight(cx, cz) + 1.18, cz + 0.8); wake.raycast = function () {};
+          var fm = new THREE.MeshBasicMaterial({ map: wakeStreamTex, color: 0xe6f6ff, transparent: true, opacity: 0.34, depthWrite: false });
+          var wake = new THREE.Mesh(new THREE.PlaneGeometry(1.45 * bsc, 2.8 * bsc), fm);
+          wake.rotation.x = -Math.PI / 2; wake.position.set(cx, terrainHeight(cx, cz) + 0.945, cz - 0.3); wake.renderOrder = 3; wake.raycast = function () {};
           world.add(wake); foamWakes.push({ mesh: wake, mat: fm, phase: k * 0.31, baseZ: cz });
         }
       }
@@ -2915,37 +3135,653 @@
       boulderInst.raycast = function () {}; world.add(boulderInst);
 
       var bridgeGroup = new THREE.Group();
-      bridgeGroup.position.set(BRIDGE_X, terrainHeight(BRIDGE_X, BRIDGE_Z), BRIDGE_Z);
-      bridgeGroup.rotation.y = Math.PI * 0.5 - BRIDGE_ANG;
-      bridgeGroup.scale.setScalar(5.0);
-      var bTimber = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x4d3420, roughness: 0.78 }), false);
-      var bStone = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x3f3b35, roughness: 0.90 }), false);
-      [-0.78, 0.78].forEach(function (az) {
-        var abut = new THREE.Mesh(new THREE.BoxGeometry(1.36, 0.44, 0.30), bStone); abut.position.set(0, 0.16, az); abut.castShadow = true; abut.receiveShadow = true; bridgeGroup.add(abut);
-        var ramp = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.06, 0.56), bTimber);
-        ramp.position.set(0, 0.21, az + (az > 0 ? 0.30 : -0.30)); ramp.rotation.x = az > 0 ? 0.34 : -0.34;
-        ramp.castShadow = true; ramp.receiveShadow = true; bridgeGroup.add(ramp);
-      });
-      for (var p = -8; p <= 8; p++) {
-        var pz = (p / 8) * 0.78, archY = 0.32 + Math.cos((p / 8) * Math.PI * 0.5) * 0.22;
-        var plank = new THREE.Mesh(new THREE.BoxGeometry(1.20, 0.045, 0.088), bTimber);
-        plank.position.set(0, archY, pz); plank.rotation.x = -Math.sin((p / 8) * Math.PI * 0.5) * 0.25; plank.castShadow = true; plank.receiveShadow = true; bridgeGroup.add(plank);
-      }
-      [-0.58, 0.58].forEach(function (rx) {
-        for (var s = -4; s < 4; s++) {
-          var z0 = (s / 4) * 0.76, z1 = ((s + 1) / 4) * 0.76, y0 = 0.32 + Math.cos((s / 4) * Math.PI * 0.5) * 0.22, y1 = 0.32 + Math.cos(((s + 1) / 4) * Math.PI * 0.5) * 0.22;
-          var midZ = (z0 + z1) * 0.5, midY = (y0 + y1) * 0.5, len = Math.hypot(z1 - z0, y1 - y0), ang = Math.atan2(y1 - y0, z1 - z0);
-          var stringer = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.09, len + 0.03), bTimber); stringer.position.set(rx, midY - 0.03, midZ); stringer.rotation.x = -ang; stringer.castShadow = true; bridgeGroup.add(stringer);
-          var topRail = new THREE.Mesh(new THREE.BoxGeometry(0.055, 0.045, len + 0.03), bTimber); topRail.position.set(rx, midY + 0.36, midZ); topRail.rotation.x = -ang; topRail.castShadow = true; bridgeGroup.add(topRail);
-          var braceLen = Math.hypot(len, 0.32), braceA = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.025, braceLen), bTimber);
-          braceA.position.set(rx, midY + 0.18, midZ); braceA.rotation.x = Math.atan2(0.32, len);
-          var braceB = braceA.clone(); braceB.rotation.x = -Math.atan2(0.32, len); bridgeGroup.add(braceA, braceB);
+      bridgeGroup.position.set(BRIDGE_X, 0, BRIDGE_Z);
+      bridgeGroup.rotation.y = -BRIDGE_ANG;
+
+      var b1PlankTex = (function () {
+        var pc = document.createElement("canvas"); pc.width = 256; pc.height = 256;
+        var pcx = pc.getContext("2d"); pcx.fillStyle = "#c89b6e"; pcx.fillRect(0, 0, 256, 256);
+        for (var g = 0; g < 180; g++) {
+          var gy = Math.random() * 256;
+          pcx.strokeStyle = g % 3 === 0 ? "rgba(68, 38, 16, 0.24)" : "rgba(235, 198, 152, 0.24)";
+          pcx.lineWidth = 1 + Math.random() * 2.4;
+          pcx.beginPath(); pcx.moveTo(0, gy); pcx.bezierCurveTo(85, gy + (Math.random() - 0.5) * 6, 170, gy + (Math.random() - 0.5) * 6, 256, gy); pcx.stroke();
         }
-        [-0.76, -0.38, 0, 0.38, 0.76].forEach(function (rz) {
-          var post = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.40, 0.06), bTimber); post.position.set(rx, 0.32 + Math.cos((rz / 0.76) * Math.PI * 0.5) * 0.22 + 0.18, rz); post.castShadow = true; bridgeGroup.add(post);
+        var pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace; return pt;
+      })();
+      var b1PlankMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0xffffff, map: b1PlankTex, roughness: 0.76, metalness: 0.02 }), false);
+      var b1RampTex = (function () {
+        var rc = document.createElement("canvas"); rc.width = 256; rc.height = 256;
+        var rcx = rc.getContext("2d"); rcx.fillStyle = "#c99f74"; rcx.fillRect(0, 0, 256, 256);
+        for (var p = 0; p < 6; p++) {
+          var px = Math.round(p * (256 / 6));
+          rcx.fillStyle = p % 2 === 0 ? "rgba(255,235,205,0.08)" : "rgba(65,38,18,0.06)";
+          rcx.fillRect(px, 0, Math.ceil(256 / 6), 256);
+          rcx.fillStyle = "rgba(48,26,12,0.34)";
+          rcx.fillRect(px, 0, 3, 256);
+        }
+        var rt = new THREE.CanvasTexture(rc); rt.colorSpace = THREE.SRGBColorSpace; return rt;
+      })();
+      var b1RampMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0xcca47c, map: b1RampTex, roughness: 0.78, metalness: 0.02 }), false);
+      var b1BeamMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x5c3c24, map: b1PlankTex, roughness: 0.82, metalness: 0.03 }), false);
+      var b1TrimMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x452b18, roughness: 0.84, metalness: 0.04 }), false);
+      var b1StoneMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x5d564b, roughness: 0.92, metalness: 0.03 }), false);
+      var b1LanternMat = new THREE.MeshStandardMaterial({ color: 0xffd584, emissive: 0xffa726, emissiveIntensity: 1.5, roughness: 0.2 });
+      var b1HalfW = B1_WIDTH * 0.5;
+
+      // Grounded stone abutments tucked neatly underneath outer arch piers
+      [-7.45, 7.45].forEach(function (au) {
+        var abutTopY = bridge1DeckY(au) - 0.16;
+        var abut = new THREE.Mesh(new THREE.BoxGeometry(1.45, 4.8, B1_WIDTH - 0.16), b1StoneMat);
+        abut.position.set(au, abutTopY - 2.4, 0); abut.castShadow = true; abut.receiveShadow = true; bridgeGroup.add(abut);
+        var cope = new THREE.Mesh(new THREE.BoxGeometry(1.60, 0.14, B1_WIDTH - 0.06), b1StoneMat);
+        cope.position.set(au, abutTopY + 0.01, 0); cope.castShadow = true; cope.receiveShadow = true; bridgeGroup.add(cope);
+      });
+
+      // Heavy timber creek pilings, cross-caps & diagonal sway braces
+      [-2.95, 2.95].forEach(function (pu) {
+        var topY = bridge1DeckY(pu) - 0.24;
+        [-b1HalfW * 0.84, 0, b1HalfW * 0.84].forEach(function (pv) {
+          var piling = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.25, 5.4, 12), b1TrimMat);
+          piling.position.set(pu, topY - 2.65, pv); piling.castShadow = true; piling.receiveShadow = true; bridgeGroup.add(piling);
+        });
+        var capBeam = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.34, B1_WIDTH - 0.16), b1TrimMat);
+        capBeam.position.set(pu, topY - 0.12, 0); capBeam.castShadow = true; capBeam.receiveShadow = true; bridgeGroup.add(capBeam);
+        [-1, 1].forEach(function (bs) {
+          var brace = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, B1_WIDTH * 0.78), b1TrimMat);
+          brace.position.set(pu, topY - 1.35, 0); brace.rotation.x = bs * 0.26; bridgeGroup.add(brace);
         });
       });
+
+      // 4 arched structural stringers + solid dark timber sub-deck + side wheel-kerb runners
+      var B1_SEGS = 16;
+      for (var sIdx = 0; sIdx < B1_SEGS; sIdx++) {
+        var su0 = -B1_HALF_SPAN + (sIdx / B1_SEGS) * (B1_HALF_SPAN * 2);
+        var su1 = -B1_HALF_SPAN + ((sIdx + 1) / B1_SEGS) * (B1_HALF_SPAN * 2);
+        var sy0 = bridge1DeckY(su0), sy1 = bridge1DeckY(su1);
+        var sMidU = (su0 + su1) * 0.5, sMidY = (sy0 + sy1) * 0.5;
+        var sLen = Math.hypot(su1 - su0, sy1 - sy0) + 0.08, sAng = Math.atan2(sy1 - sy0, su1 - su0);
+        [-b1HalfW * 0.82, -b1HalfW * 0.28, b1HalfW * 0.28, b1HalfW * 0.82].forEach(function (sv) {
+          var str = new THREE.Mesh(new THREE.BoxGeometry(sLen, 0.28, 0.24), b1TrimMat);
+          str.position.set(sMidU, sMidY - 0.20, sv); str.rotation.z = sAng; str.castShadow = true; bridgeGroup.add(str);
+        });
+        var subDeck = new THREE.Mesh(new THREE.BoxGeometry(sLen, 0.08, B1_WIDTH - 0.28), b1TrimMat);
+        subDeck.position.set(sMidU, sMidY - 0.075, 0); subDeck.rotation.z = sAng; subDeck.receiveShadow = true; bridgeGroup.add(subDeck);
+        [-b1HalfW + 0.34, b1HalfW - 0.34].forEach(function (kv) {
+          var kerb = new THREE.Mesh(new THREE.BoxGeometry(sLen, 0.14, 0.22), b1TrimMat);
+          kerb.position.set(sMidU, sMidY + 0.075, kv); kerb.rotation.z = sAng; kerb.castShadow = true; kerb.receiveShadow = true; bridgeGroup.add(kerb);
+        });
+      }
+
+      // Wide 2.4m terrain-tucked timber entrance ramps (always above deck & smoothly buried 7cm into road)
+      [-1, 1].forEach(function (eSign) {
+        var edgeU = eSign * B1_HALF_SPAN, rampLen = 2.40;
+        var rGeo = new THREE.BoxGeometry(rampLen, 0.16, B1_WIDTH - 0.16, 16, 1, 16);
+        var rp = rGeo.attributes.position;
+        for (var vi = 0; vi < rp.count; vi++) {
+          var lx = rp.getX(vi), ly = rp.getY(vi), lz = rp.getZ(vi);
+          var tFrac = eSign < 0 ? ((rampLen * 0.5 - lx) / rampLen) : ((lx + rampLen * 0.5) / rampLen);
+          tFrac = Math.max(0.0, Math.min(1.0, tFrac));
+          var uLocal = edgeU + eSign * tFrac * rampLen;
+          var wx = BRIDGE_X + uLocal * b1Ca - lz * b1Sa;
+          var wz = BRIDGE_Z + uLocal * b1Sa + lz * b1Ca;
+          var yDeck = bridge1DeckY(edgeU) + 0.030;
+          var yGround = terrainHeight(wx, wz) - 0.07;
+          var s = tFrac * tFrac * (3.0 - 2.0 * tFrac);
+          var topY = yDeck * (1.0 - s) + yGround * s;
+          var thick = 0.16 * (1.0 - 0.60 * tFrac);
+          rp.setXYZ(vi, uLocal, ly > 0 ? topY : (topY - thick), lz);
+        }
+        rGeo.computeVertexNormals();
+        var rampMesh = new THREE.Mesh(rGeo, b1RampMat);
+        rampMesh.castShadow = true; rampMesh.receiveShadow = true; bridgeGroup.add(rampMesh);
+
+        var thresh = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.10, B1_WIDTH - 0.14), b1TrimMat);
+        thresh.position.set(edgeU, bridge1DeckY(edgeU) + 0.01, 0);
+        thresh.castShadow = true; thresh.receiveShadow = true; bridgeGroup.add(thresh);
+      });
+
+      // 38 dense warm weathered oak deck planks (crisp 1.5 cm shadow joints, zero see-through gaps)
+      var B1_PLANKS = 38;
+      var b1PlankInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.415, 0.12, B1_WIDTH - 0.18), b1PlankMat, B1_PLANKS);
+      b1PlankInst.castShadow = true; b1PlankInst.receiveShadow = true;
+      var b1Dummy = new THREE.Object3D(), b1Col = new THREE.Color();
+      var b1Tones = [0xd4b28e, 0xc6a17c, 0xba936d, 0xceaa84];
+      for (var pk = 0; pk < B1_PLANKS; pk++) {
+        var pu = -B1_HALF_SPAN + 0.21 + (pk / (B1_PLANKS - 1)) * (B1_HALF_SPAN * 2 - 0.42);
+        var pSlope = Math.atan2(bridge1DeckY(pu + 0.25) - bridge1DeckY(pu - 0.25), 0.50);
+        b1Dummy.position.set(pu, bridge1DeckY(pu) - 0.028, 0);
+        b1Dummy.rotation.set(0, 0, pSlope);
+        b1Dummy.scale.set(1, 1, 1);
+        b1Dummy.updateMatrix();
+        b1PlankInst.setMatrixAt(pk, b1Dummy.matrix);
+        b1Col.setHex(b1Tones[pk % b1Tones.length]);
+        b1PlankInst.setColorAt(pk, b1Col);
+      }
+      b1PlankInst.instanceMatrix.needsUpdate = true;
+      if (b1PlankInst.instanceColor) b1PlankInst.instanceColor.needsUpdate = true;
+      bridgeGroup.add(b1PlankInst);
+
+      // Arched balustrade posts, post caps, corner lanterns, curved handrails & aligned X-braces
+      var B1_BAYS = 10, b1RailV = b1HalfW - 0.14, b1PostUs = [];
+      for (var bi = 0; bi <= B1_BAYS; bi++) b1PostUs.push(-B1_HALF_SPAN + 0.22 + (bi / B1_BAYS) * (B1_HALF_SPAN * 2 - 0.44));
+      [-b1RailV, b1RailV].forEach(function (rv) {
+        b1PostUs.forEach(function (pu, pi) {
+          var dy = bridge1DeckY(pu), isCorner = (pi === 0 || pi === B1_BAYS), pH = isCorner ? 1.54 : 1.26;
+          var post = new THREE.Mesh(new THREE.BoxGeometry(0.21, pH, 0.21), b1BeamMat);
+          post.position.set(pu, dy + pH * 0.5 - 0.26, rv); post.castShadow = true; post.receiveShadow = true; bridgeGroup.add(post);
+          var cap = new THREE.Mesh(new THREE.BoxGeometry(0.27, 0.08, 0.27), b1TrimMat);
+          cap.position.set(pu, dy + pH - 0.22, rv); cap.castShadow = true; bridgeGroup.add(cap);
+          if (isCorner) {
+            var lantFrame = new THREE.Mesh(new THREE.BoxGeometry(0.20, 0.24, 0.20), darkMetalMat);
+            lantFrame.position.set(pu, dy + pH - 0.06, rv); bridgeGroup.add(lantFrame);
+            var lantGlow = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, 0.14), b1LanternMat);
+            lantGlow.position.set(pu, dy + pH - 0.06, rv); bridgeGroup.add(lantGlow);
+          }
+        });
+        for (var bi2 = 0; bi2 < B1_BAYS; bi2++) {
+          var u0 = b1PostUs[bi2], u1 = b1PostUs[bi2 + 1], y0 = bridge1DeckY(u0), y1 = bridge1DeckY(u1);
+          var mU = (u0 + u1) * 0.5, mY = (y0 + y1) * 0.5, rLen = Math.hypot(u1 - u0, y1 - y0) + 0.06, rAng = Math.atan2(y1 - y0, u1 - u0);
+          var topRail = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.13, 0.20), b1BeamMat);
+          topRail.position.set(mU, mY + 0.98, rv); topRail.rotation.z = rAng; topRail.castShadow = true; bridgeGroup.add(topRail);
+          var midRail = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.085, 0.14), b1BeamMat);
+          midRail.position.set(mU, mY + 0.50, rv); midRail.rotation.z = rAng; midRail.castShadow = true; bridgeGroup.add(midRail);
+          var spanU = u1 - u0, xDiagLen = Math.hypot(spanU, 0.48), xAng = Math.atan2(0.48, spanU);
+          var xA = new THREE.Mesh(new THREE.BoxGeometry(xDiagLen, 0.075, 0.075), b1TrimMat);
+          xA.position.set(mU, mY + 0.74, rv); xA.rotation.z = rAng + xAng;
+          var xB = new THREE.Mesh(new THREE.BoxGeometry(xDiagLen, 0.075, 0.075), b1TrimMat);
+          xB.position.set(mU, mY + 0.74, rv); xB.rotation.z = rAng - xAng;
+          bridgeGroup.add(xA, xB);
+          var snowStrip = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.06, 0.18), snowCapMat);
+          snowStrip.position.set(mU, mY + 1.07, rv); snowStrip.rotation.z = rAng;
+          treeSnowMeshes.push(snowStrip); bridgeGroup.add(snowStrip);
+        }
+      });
       tagInspect(bridgeGroup, { key: "bridge", k_ge: "ინფრასტრუქტურა • სამხრეთ გზა", k_en: "INFRASTRUCTURE • MSHVIDOBAURI", t_ge: "მშვიდობაურის ხიდი", t_en: "Mshvidobauri Bridge", d_ge: "სამხრეთის მთავარ გზაზე აღმოსავლეთის ნაკადულზე გადებული თაღოვანი ხიდი და სამეურნეო მისასვლელი.", d_en: "Arched timber-and-stone crossing over the eastern valley stream along Mshvidobauri Road." }); world.add(bridgeGroup);
+
+      // Wide arched wooden bridge near Lindon Yellow Tree (red X marker)
+      var bridge2Group = new THREE.Group();
+      bridge2Group.position.set(BRIDGE2_X, 0, BRIDGE2_Z);
+      bridge2Group.rotation.y = -BRIDGE2_ANG;
+
+      var b2PlankTex = (function () {
+        var pc = document.createElement("canvas"); pc.width = 256; pc.height = 256;
+        var pcx = pc.getContext("2d"); pcx.fillStyle = "#8a603d"; pcx.fillRect(0, 0, 256, 256);
+        for (var g = 0; g < 160; g++) {
+          var gy = Math.random() * 256;
+          pcx.strokeStyle = g % 3 === 0 ? "rgba(42, 24, 12, 0.28)" : "rgba(182, 134, 92, 0.22)";
+          pcx.lineWidth = 1 + Math.random() * 2.5;
+          pcx.beginPath(); pcx.moveTo(0, gy); pcx.bezierCurveTo(85, gy + (Math.random() - 0.5) * 6, 170, gy + (Math.random() - 0.5) * 6, 256, gy); pcx.stroke();
+        }
+        var pt = new THREE.CanvasTexture(pc); pt.colorSpace = THREE.SRGBColorSpace; return pt;
+      })();
+      var b2PlankMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0xffffff, map: b2PlankTex, roughness: 0.80, metalness: 0.02 }), false);
+      var b2BeamMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x452d1a, roughness: 0.84, metalness: 0.03 }), false);
+      var b2StoneMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x4f4940, roughness: 0.92, metalness: 0.03 }), false);
+      var b2HalfW = B2_WIDTH * 0.5;
+
+      // Stone abutments & wing walls seated deep into both riverbanks
+      [-6.15, 6.15].forEach(function (au) {
+        var abutY = bridge2DeckY(au) - 0.16;
+        var abut = new THREE.Mesh(new THREE.BoxGeometry(1.65, 4.2, B2_WIDTH + 0.55), b2StoneMat);
+        abut.position.set(au, abutY - 2.1, 0); abut.castShadow = true; abut.receiveShadow = true; bridge2Group.add(abut);
+        [-1, 1].forEach(function (sSide) {
+          var wing = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.85, 0.48), b2StoneMat);
+          wing.position.set(au + (au < 0 ? -0.95 : 0.95), abutY - 0.65, sSide * (b2HalfW + 0.22));
+          wing.rotation.y = (au < 0 ? -1 : 1) * sSide * 0.28;
+          wing.castShadow = true; wing.receiveShadow = true; bridge2Group.add(wing);
+        });
+      });
+
+      // Heavy timber river pilings & cross-caps
+      [-2.85, 2.85].forEach(function (pu) {
+        var topY = bridge2DeckY(pu) - 0.22;
+        [-b2HalfW * 0.86, -b2HalfW * 0.28, b2HalfW * 0.28, b2HalfW * 0.86].forEach(function (pv) {
+          var piling = new THREE.Mesh(new THREE.CylinderGeometry(0.21, 0.25, 5.2, 10), b2BeamMat);
+          piling.position.set(pu, topY - 2.55, pv); piling.castShadow = true; piling.receiveShadow = true; bridge2Group.add(piling);
+        });
+        var capBeam = new THREE.Mesh(new THREE.BoxGeometry(0.40, 0.34, B2_WIDTH - 0.22), b2BeamMat);
+        capBeam.position.set(pu, topY - 0.12, 0); capBeam.castShadow = true; capBeam.receiveShadow = true; bridge2Group.add(capBeam);
+        var braceL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.16, B2_WIDTH * 0.78), b2BeamMat);
+        braceL.position.set(pu, topY - 1.35, 0); braceL.rotation.x = 0.24;
+        var braceR = braceL.clone(); braceR.rotation.x = -0.24;
+        bridge2Group.add(braceL, braceR);
+      });
+
+      // 4 arched longitudinal structural stringers + 2 side kerb runners
+      var B2_SEGS = 14;
+      for (var sIdx = 0; sIdx < B2_SEGS; sIdx++) {
+        var su0 = -B2_HALF_SPAN + (sIdx / B2_SEGS) * (B2_HALF_SPAN * 2);
+        var su1 = -B2_HALF_SPAN + ((sIdx + 1) / B2_SEGS) * (B2_HALF_SPAN * 2);
+        var sy0 = bridge2DeckY(su0), sy1 = bridge2DeckY(su1);
+        var sMidU = (su0 + su1) * 0.5, sMidY = (sy0 + sy1) * 0.5;
+        var sLen = Math.hypot(su1 - su0, sy1 - sy0) + 0.08, sAng = Math.atan2(sy1 - sy0, su1 - su0);
+        [-b2HalfW * 0.82, -b2HalfW * 0.28, b2HalfW * 0.28, b2HalfW * 0.82].forEach(function (sv) {
+          var str = new THREE.Mesh(new THREE.BoxGeometry(sLen, 0.28, 0.26), b2BeamMat);
+          str.position.set(sMidU, sMidY - 0.20, sv); str.rotation.z = sAng; str.castShadow = true; bridge2Group.add(str);
+        });
+        [-b2HalfW + 0.34, b2HalfW - 0.34].forEach(function (kv) {
+          var kerb = new THREE.Mesh(new THREE.BoxGeometry(sLen, 0.14, 0.22), b2BeamMat);
+          kerb.position.set(sMidU, sMidY + 0.07, kv); kerb.rotation.z = sAng; kerb.castShadow = true; kerb.receiveShadow = true; bridge2Group.add(kerb);
+        });
+      }
+
+      // Entry approach ramps fitted cleanly to each bank's ground slope
+      [-1, 1].forEach(function (eSign) {
+        var edgeU = eSign * B2_HALF_SPAN, outU = eSign * (B2_HALF_SPAN + 0.95);
+        var yDeckEdge = bridge2DeckY(edgeU) - 0.03;
+        var yGroundOut = terrainHeight(BRIDGE2_X + outU * b2Ca, BRIDGE2_Z + outU * b2Sa) - 0.03;
+        var rampLen = Math.hypot(outU - edgeU, yGroundOut - yDeckEdge) + 0.08;
+        var rampAng = Math.atan2(yGroundOut - yDeckEdge, outU - edgeU);
+        var ramp = new THREE.Mesh(new THREE.BoxGeometry(rampLen, 0.14, B2_WIDTH - 0.16), b2BeamMat);
+        ramp.position.set((edgeU + outU) * 0.5, (yDeckEdge + yGroundOut) * 0.5 - 0.03, 0);
+        ramp.rotation.z = rampAng;
+        ramp.castShadow = true; ramp.receiveShadow = true; bridge2Group.add(ramp);
+      });
+
+      // 30 wide weathered timber planks (InstancedMesh = 1 draw call)
+      var B2_PLANKS = 30;
+      var b2PlankInst = new THREE.InstancedMesh(new THREE.BoxGeometry(0.43, 0.14, B2_WIDTH - 0.18), b2PlankMat, B2_PLANKS);
+      b2PlankInst.castShadow = true; b2PlankInst.receiveShadow = true;
+      var b2Dummy = new THREE.Object3D(), b2Col = new THREE.Color();
+      var b2Tones = [0x785032, 0x6b462b, 0x5f3d24, 0x724c2e];
+      for (var pk = 0; pk < B2_PLANKS; pk++) {
+        var pu = -B2_HALF_SPAN + 0.25 + (pk / (B2_PLANKS - 1)) * (B2_HALF_SPAN * 2 - 0.50);
+        var pSlope = Math.atan2(bridge2DeckY(pu + 0.25) - bridge2DeckY(pu - 0.25), 0.50);
+        b2Dummy.position.set(pu, bridge2DeckY(pu) - 0.04, 0);
+        b2Dummy.rotation.set(0, 0, pSlope);
+        b2Dummy.scale.set(1, 1, 1);
+        b2Dummy.updateMatrix();
+        b2PlankInst.setMatrixAt(pk, b2Dummy.matrix);
+        b2Col.setHex(b2Tones[pk % b2Tones.length]);
+        b2PlankInst.setColorAt(pk, b2Col);
+      }
+      b2PlankInst.instanceMatrix.needsUpdate = true;
+      if (b2PlankInst.instanceColor) b2PlankInst.instanceColor.needsUpdate = true;
+      bridge2Group.add(b2PlankInst);
+
+      // Side balustrade posts, handrails, mid-rails, X-braces, snow caps & entrance lanterns
+      var B2_BAYS = 8, b2RailV = b2HalfW - 0.14;
+      var b2PostUs = [];
+      for (var bi = 0; bi <= B2_BAYS; bi++) b2PostUs.push(-B2_HALF_SPAN + 0.22 + (bi / B2_BAYS) * (B2_HALF_SPAN * 2 - 0.44));
+      [-b2RailV, b2RailV].forEach(function (rv) {
+        b2PostUs.forEach(function (pu, pi) {
+          var dy = bridge2DeckY(pu), isCorner = (pi === 0 || pi === B2_BAYS), pH = isCorner ? 1.48 : 1.24;
+          var post = new THREE.Mesh(new THREE.BoxGeometry(0.22, pH, 0.22), b2BeamMat);
+          post.position.set(pu, dy + pH * 0.5 - 0.28, rv); post.castShadow = true; post.receiveShadow = true; bridge2Group.add(post);
+          var cap = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.08, 0.28), b2BeamMat);
+          cap.position.set(pu, dy + pH - 0.24, rv); cap.castShadow = true; bridge2Group.add(cap);
+          if (isCorner) {
+            var lantFrame = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.24, 0.22), darkMetalMat);
+            lantFrame.position.set(pu, dy + pH - 0.08, rv); bridge2Group.add(lantFrame);
+            var lantGlow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), pavilionGlowMat);
+            lantGlow.position.set(pu, dy + pH - 0.08, rv); bridge2Group.add(lantGlow);
+          }
+        });
+        for (var bi2 = 0; bi2 < B2_BAYS; bi2++) {
+          var u0 = b2PostUs[bi2], u1 = b2PostUs[bi2 + 1], y0 = bridge2DeckY(u0), y1 = bridge2DeckY(u1);
+          var mU = (u0 + u1) * 0.5, mY = (y0 + y1) * 0.5, rLen = Math.hypot(u1 - u0, y1 - y0) + 0.06, rAng = Math.atan2(y1 - y0, u1 - u0);
+          var topRail = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.12, 0.20), b2BeamMat);
+          topRail.position.set(mU, mY + 0.94, rv); topRail.rotation.z = rAng; topRail.castShadow = true; bridge2Group.add(topRail);
+          var midRail = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.09, 0.14), b2BeamMat);
+          midRail.position.set(mU, mY + 0.48, rv); midRail.rotation.z = rAng; midRail.castShadow = true; bridge2Group.add(midRail);
+          var spanU = u1 - u0, xDiagLen = Math.hypot(spanU, 0.46), xAng = Math.atan2(0.46, spanU);
+          var xA = new THREE.Mesh(new THREE.BoxGeometry(xDiagLen, 0.075, 0.075), b2BeamMat);
+          xA.position.set(mU, mY + 0.70, rv); xA.rotation.z = rAng + xAng;
+          var xB = new THREE.Mesh(new THREE.BoxGeometry(xDiagLen, 0.075, 0.075), b2BeamMat);
+          xB.position.set(mU, mY + 0.70, rv); xB.rotation.z = rAng - xAng;
+          bridge2Group.add(xA, xB);
+          var snowStrip = new THREE.Mesh(new THREE.BoxGeometry(rLen, 0.065, 0.18), snowCapMat);
+          snowStrip.position.set(mU, mY + 1.02, rv); snowStrip.rotation.z = rAng;
+          treeSnowMeshes.push(snowStrip); bridge2Group.add(snowStrip);
+        }
+      });
+
+      tagInspect(bridge2Group, {
+        key: "bridge",
+        k_ge: "ინფრასტრუქტურა • ლინდონის გადასასვლელი",
+        k_en: "INFRASTRUCTURE • LINDON TIMBER BRIDGE",
+        t_ge: "ლინდონის ფართო ხის ხიდი",
+        t_en: "Lindon Meadow Wide Timber Bridge",
+        d_ge: "ნაკადულზე გადებული ფართო ხის ხიდი ქვის საყრდენებით — სამეურნეო გზას აკავშირებს ლინდონის ოქროს ხის მდელოსთან.",
+        d_en: "Wide arched timber-and-stone bridge spanning the valley stream, connecting the farm road directly to the Golden Tree of Lindon meadow."
+      });
+      world.add(bridge2Group);
+
+      // -----------------------------------------------------------------------
+      // WOODEN VINEYARD ENTRANCE GATE (Red X) & ROADSIDE TIMBER FENCE (Blue Line)
+      // -----------------------------------------------------------------------
+      var fenceWoodTex = (function () {
+        var fc = document.createElement("canvas"); fc.width = 256; fc.height = 256;
+        var fcx = fc.getContext("2d"); fcx.fillStyle = "#8d633f"; fcx.fillRect(0, 0, 256, 256);
+        for (var i = 0; i < 180; i++) {
+          var fy = Math.random() * 256;
+          fcx.strokeStyle = i % 3 === 0 ? "rgba(42, 24, 12, 0.28)" : "rgba(186, 138, 92, 0.22)";
+          fcx.lineWidth = 1 + Math.random() * 2.4;
+          fcx.beginPath(); fcx.moveTo(0, fy);
+          fcx.bezierCurveTo(85, fy + (Math.random() - 0.5) * 6, 170, fy + (Math.random() - 0.5) * 6, 256, fy);
+          fcx.stroke();
+        }
+        var ft = new THREE.CanvasTexture(fc); ft.colorSpace = THREE.SRGBColorSpace;
+        ft.wrapS = THREE.RepeatWrapping; ft.wrapT = THREE.RepeatWrapping;
+        return ft;
+      })();
+
+      var fWoodMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0xffffff, map: fenceWoodTex, roughness: 0.80, metalness: 0.03 }), false);
+      var fDarkWoodMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x462d1b, map: fenceWoodTex, roughness: 0.84, metalness: 0.03 }), false);
+      var fWarmWoodMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x764f2f, map: fenceWoodTex, roughness: 0.78, metalness: 0.02 }), false);
+      var gStoneMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ color: 0x524c43, roughness: 0.92, metalness: 0.03 }), false);
+      var gRoofMat = enhanceWeatherMaterial(new THREE.MeshStandardMaterial({ map: roofTileTex, color: 0xb07c58, roughness: 0.76, metalness: 0.04 }), false);
+      var gateLanternMat = new THREE.MeshStandardMaterial({ color: 0xffd584, emissive: 0xffa726, emissiveIntensity: 1.6, roughness: 0.2 });
+
+      // 1) Grand Wooden Entrance Gate at Main Road / Farm Driveway Junction
+      var GATE_X = 45.0;
+      var GATE_Z = southRoadZAt(GATE_X) - 3.95;
+      var GATE_ANG = Math.atan2(southRoadZAt(GATE_X + 2.0) - southRoadZAt(GATE_X - 2.0), 4.0);
+      var gCa = Math.cos(GATE_ANG), gSa = Math.sin(GATE_ANG);
+      var gPierSpan = 3.75;
+      var gPierLx = GATE_X - gPierSpan * gCa, gPierLz = GATE_Z - gPierSpan * gSa;
+      var gPierRx = GATE_X + gPierSpan * gCa, gPierRz = GATE_Z + gPierSpan * gSa;
+      var gYL = terrainHeight(gPierLx, gPierLz), gYR = terrainHeight(gPierRx, gPierRz);
+      var gateBaseY = Math.min(gYL, gYR);
+      var gateDeckRel = Math.max(gYL, gYR) - gateBaseY;
+
+      var gateGroup = new THREE.Group();
+      gateGroup.position.set(GATE_X, gateBaseY, GATE_Z);
+      gateGroup.rotation.y = -GATE_ANG;
+
+      // Twin Fieldstone Plinths + Heavy Timber Portal Piers + Knee Braces + Warm Lanterns
+      [-gPierSpan, gPierSpan].forEach(function (px, pIdx) {
+        var sideSign = px < 0 ? -1 : 1;
+        var stoneBase = new THREE.Mesh(new THREE.BoxGeometry(1.16, 1.85, 1.16), gStoneMat);
+        stoneBase.position.set(px, gateDeckRel + 0.12, 0);
+        stoneBase.castShadow = true; stoneBase.receiveShadow = true; gateGroup.add(stoneBase);
+
+        var stoneCap = new THREE.Mesh(new THREE.BoxGeometry(1.26, 0.16, 1.26), gStoneMat);
+        stoneCap.position.set(px, gateDeckRel + 1.08, 0);
+        stoneCap.castShadow = true; stoneCap.receiveShadow = true; gateGroup.add(stoneCap);
+
+        var pierPost = new THREE.Mesh(new THREE.BoxGeometry(0.48, 3.35, 0.48), fDarkWoodMat);
+        pierPost.position.set(px, gateDeckRel + 2.75, 0);
+        pierPost.castShadow = true; pierPost.receiveShadow = true; gateGroup.add(pierPost);
+
+        [gateDeckRel + 1.32, gateDeckRel + 4.18].forEach(function (cy) {
+          var collar = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.14, 0.58), fWarmWoodMat);
+          collar.position.set(px, cy, 0); collar.castShadow = true; gateGroup.add(collar);
+        });
+
+        // Diagonal inward & outward knee braces under the overhead lintel
+        var braceIn = new THREE.Mesh(new THREE.BoxGeometry(1.18, 0.18, 0.22), fDarkWoodMat);
+        braceIn.position.set(px - sideSign * 0.48, gateDeckRel + 3.74, 0);
+        braceIn.rotation.z = sideSign * 0.72;
+        braceIn.castShadow = true; gateGroup.add(braceIn);
+
+        // Wrought-iron bracket & warm glowing lantern on the roadside face
+        var lArm = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.08, 0.34), darkMetalMat);
+        lArm.position.set(px, gateDeckRel + 2.65, 0.36); gateGroup.add(lArm);
+        var lCage = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.32, 0.24), darkMetalMat);
+        lCage.position.set(px, gateDeckRel + 2.46, 0.48); gateGroup.add(lCage);
+        var lGlow = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.16), gateLanternMat);
+        lGlow.position.set(px, gateDeckRel + 2.46, 0.48); gateGroup.add(lGlow);
+      });
+
+      // Overhead Heavy Timber Portal Beam + Traditional Clay-Tile Gable Canopy + Estate Sign
+      var portalY = gateDeckRel + 4.32;
+      var mainLintel = new THREE.Mesh(new THREE.BoxGeometry(8.90, 0.34, 0.46), fDarkWoodMat);
+      mainLintel.position.set(0, portalY, 0); mainLintel.castShadow = true; mainLintel.receiveShadow = true; gateGroup.add(mainLintel);
+
+      var topLintel = new THREE.Mesh(new THREE.BoxGeometry(9.20, 0.22, 0.32), fWarmWoodMat);
+      topLintel.position.set(0, portalY + 0.32, 0); topLintel.castShadow = true; gateGroup.add(topLintel);
+
+      var roofSlope = 0.42, roofSpanZ = 1.28;
+      [-1, 1].forEach(function (rSide) {
+        var rPlane = new THREE.Mesh(new THREE.BoxGeometry(9.60, 0.11, roofSpanZ), gRoofMat);
+        rPlane.position.set(0, portalY + 0.64, rSide * 0.54);
+        rPlane.rotation.x = rSide * roofSlope;
+        rPlane.castShadow = true; rPlane.receiveShadow = true; gateGroup.add(rPlane);
+
+        var rSnow = new THREE.Mesh(new THREE.BoxGeometry(9.50, 0.065, roofSpanZ - 0.08), snowCapMat);
+        rSnow.position.set(0, portalY + 0.71, rSide * 0.54);
+        rSnow.rotation.x = rSide * roofSlope;
+        treeSnowMeshes.push(rSnow); gateGroup.add(rSnow);
+      });
+      var ridgeCap = new THREE.Mesh(new THREE.BoxGeometry(9.68, 0.14, 0.22), fDarkWoodMat);
+      ridgeCap.position.set(0, portalY + 0.90, 0); ridgeCap.castShadow = true; gateGroup.add(ridgeCap);
+
+      for (var rf = -4.2; rf <= 4.21; rf += 1.4) {
+        var rafter = new THREE.Mesh(new THREE.BoxGeometry(0.10, 0.12, 2.24), fDarkWoodMat);
+        rafter.position.set(rf, portalY + 0.46, 0); gateGroup.add(rafter);
+      }
+
+      // Carved Wooden Estate Nameplate ("VINE MIND") centered on arch
+      var signBoard = new THREE.Mesh(new THREE.BoxGeometry(4.0, 0.68, 0.14), fDarkWoodMat);
+      signBoard.position.set(0, portalY - 0.24, 0); signBoard.castShadow = true; gateGroup.add(signBoard);
+      var signTex = (function () {
+        var sc = document.createElement("canvas"); sc.width = 512; sc.height = 128;
+        var scx = sc.getContext("2d");
+        scx.fillStyle = "#2b1a0e"; scx.fillRect(0, 0, 512, 128);
+        scx.strokeStyle = "#d4a024"; scx.lineWidth = 6; scx.strokeRect(10, 10, 492, 108);
+        scx.fillStyle = "#f7dfa0"; scx.font = "700 54px Georgia, serif"; scx.textAlign = "center";
+        scx.fillText("VINE MIND", 256, 74);
+        scx.fillStyle = "#a3e635"; scx.font = "600 22px monospace";
+        scx.fillText("CHKHAVERI ESTATE • BAKHVI", 256, 104);
+        var st = new THREE.CanvasTexture(sc); st.colorSpace = THREE.SRGBColorSpace; return st;
+      })();
+      var signFaceMat = new THREE.MeshBasicMaterial({ map: signTex });
+      var signFront = new THREE.Mesh(new THREE.PlaneGeometry(3.84, 0.56), signFaceMat);
+      signFront.position.set(0, portalY - 0.24, 0.075); gateGroup.add(signFront);
+      var signBack = new THREE.Mesh(new THREE.PlaneGeometry(3.84, 0.56), signFaceMat);
+      signBack.position.set(0, portalY - 0.24, -0.075); signBack.rotation.y = Math.PI; gateGroup.add(signBack);
+
+      // Twin Swinging Arched-Top Timber Gate Leaves
+      function buildGateLeaf(dirSign) {
+        var leaf = new THREE.Group();
+        leaf.position.set(-dirSign * 3.20, gateDeckRel + 0.14, 0);
+        var leafLen = 3.16;
+
+        // Outer hinge stile & tall inner center stile
+        var outerStile = new THREE.Mesh(new THREE.BoxGeometry(0.15, 1.80, 0.12), fDarkWoodMat);
+        outerStile.position.set(dirSign * 0.08, 0.90, 0); outerStile.castShadow = true; leaf.add(outerStile);
+        var innerStile = new THREE.Mesh(new THREE.BoxGeometry(0.14, 2.26, 0.12), fDarkWoodMat);
+        innerStile.position.set(dirSign * (leafLen - 0.07), 1.13, 0); innerStile.castShadow = true; leaf.add(innerStile);
+
+        // Bottom & middle horizontal rails
+        var botRail = new THREE.Mesh(new THREE.BoxGeometry(leafLen, 0.18, 0.10), fWarmWoodMat);
+        botRail.position.set(dirSign * leafLen * 0.5, 0.22, 0); botRail.castShadow = true; leaf.add(botRail);
+        var midRail = new THREE.Mesh(new THREE.BoxGeometry(leafLen, 0.15, 0.10), fWarmWoodMat);
+        midRail.position.set(dirSign * leafLen * 0.5, 0.96, 0); midRail.castShadow = true; leaf.add(midRail);
+
+        // Sweeping curved top arch rail rising toward center
+        function topProfileY(frac) { return 1.66 + 0.50 * Math.pow(frac, 1.35); }
+        for (var seg = 0; seg < 6; seg++) {
+          var f0 = seg / 6, f1 = (seg + 1) / 6;
+          var x0 = dirSign * f0 * leafLen, x1 = dirSign * f1 * leafLen;
+          var y0 = topProfileY(f0), y1 = topProfileY(f1);
+          var sl = Math.hypot(x1 - x0, y1 - y0) + 0.04;
+          var topSeg = new THREE.Mesh(new THREE.BoxGeometry(sl, 0.14, 0.11), fDarkWoodMat);
+          topSeg.position.set((x0 + x1) * 0.5, (y0 + y1) * 0.5, 0);
+          topSeg.rotation.z = Math.atan2(y1 - y0, x1 - x0);
+          topSeg.castShadow = true; leaf.add(topSeg);
+        }
+
+        // Diagonal brace strut for classic timber gate silhouette
+        var diagLen = Math.hypot(leafLen * 0.92, 1.65);
+        var diag = new THREE.Mesh(new THREE.BoxGeometry(diagLen, 0.12, 0.08), fDarkWoodMat);
+        diag.position.set(dirSign * leafLen * 0.5, 1.05, 0);
+        diag.rotation.z = dirSign * Math.atan2(1.65, leafLen * 0.92);
+        diag.castShadow = true; leaf.add(diag);
+
+        // 10 Vertical chamfered pickets matching the arch curve
+        for (var pk = 1; pk <= 10; pk++) {
+          var fracP = pk / 11;
+          var pTop = topProfileY(fracP) - 0.04;
+          var pH = pTop - 0.24;
+          var picket = new THREE.Mesh(new THREE.BoxGeometry(0.11, pH, 0.055), fWarmWoodMat);
+          picket.position.set(dirSign * fracP * leafLen, 0.24 + pH * 0.5, 0);
+          picket.castShadow = true; leaf.add(picket);
+        }
+
+        // Wrought-iron strap hinges & brass ring handle
+        [0.32, 1.48].forEach(function (hy) {
+          var strap = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.075, 0.13), darkMetalMat);
+          strap.position.set(dirSign * 0.32, hy, 0); leaf.add(strap);
+        });
+        var ring = new THREE.Mesh(new THREE.TorusGeometry(0.08, 0.018, 6, 14), goldMat);
+        ring.position.set(dirSign * (leafLen - 0.22), 1.08, 0.08); leaf.add(ring);
+        return leaf;
+      }
+
+      var gateLeafL = buildGateLeaf(1);
+      var gateLeafR = buildGateLeaf(-1);
+      gateGroup.add(gateLeafL, gateLeafR);
+
+      tagInspect(gateGroup, {
+        key: "gate",
+        k_ge: "ინფრასტრუქტურა • ვენახის მთავარი შესასვლელი",
+        k_en: "INFRASTRUCTURE • VINEYARD MAIN GATE",
+        t_ge: "VINE MIND • ხის თაღოვანი ჭიშკარი",
+        t_en: "VINE MIND • Timber Archway Gate",
+        d_ge: "სამხრეთის მთავარი გზიდან ვენახში შემავალი ქვა-ხის კარიბჭე კრამიტის ფარდულით, ფარნებითა და როვერებზე ავტომატურად გამღები ფრთებით.",
+        d_en: "Timber-and-fieldstone estate portal with clay-tile canopy, wrought-iron lanterns, and twin arched gate leaves that open automatically for approaching rovers."
+      });
+      world.add(gateGroup);
+
+      // 2) Continuous Wooden Fence along the Main Road (Blue Line Segments)
+      var fenceSegments = [];
+      function addFenceRun(xStart, zStart, xEnd, zEnd, bays) {
+        var pts = [];
+        for (var bi = 0; bi <= bays; bi++) {
+          var f = bi / bays;
+          var fx = xStart + (xEnd - xStart) * f;
+          var fz = bi === 0 && zStart !== null ? zStart : (bi === bays && zEnd !== null ? zEnd : (southRoadZAt(fx) - 3.95));
+          pts.push({ x: fx, y: terrainHeight(fx, fz), z: fz });
+        }
+        fenceSegments.push(pts);
+      }
+      addFenceRun(-128.0, null, gPierLx, gPierLz, 56);
+      addFenceRun(gPierRx, gPierRz, 75.6, null, 10);
+
+      var totalPosts = 0, totalBays = 0;
+      fenceSegments.forEach(function (seg) { totalPosts += seg.length; totalBays += seg.length - 1; });
+      var totalRailParts = totalBays * 5; // top cap + mid rail + bot rail + 2 X-braces
+
+      var fPostInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), fWoodMat, totalPosts);
+      var fCapInst = new THREE.InstancedMesh(new THREE.ConeGeometry(0.18, 0.14, 4), fDarkWoodMat, totalPosts);
+      var fRailInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), fWoodMat, totalRailParts);
+      var fSnowInst = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), snowCapMat, totalBays);
+      fPostInst.castShadow = true; fPostInst.receiveShadow = true;
+      fCapInst.castShadow = true;
+      fRailInst.castShadow = true; fRailInst.receiveShadow = true;
+      fPostInst.raycast = function () {}; fCapInst.raycast = function () {};
+      fRailInst.raycast = function () {}; fSnowInst.raycast = function () {};
+
+      var fDummy = new THREE.Object3D(), fCol = new THREE.Color();
+      var fTones = [0x96673f, 0x885b35, 0x9f7046, 0x7b512e];
+      var pIdxC = 0, rIdxC = 0, sIdxC = 0;
+      var fFwd = new THREE.Vector3(), fSide = new THREE.Vector3(), fUp = new THREE.Vector3(), fWorldUp = new THREE.Vector3(0, 1, 0);
+      var fMat4 = new THREE.Matrix4(), fBaseQ = new THREE.Quaternion(), fTiltQ = new THREE.Quaternion(), fZAxis = new THREE.Vector3(0, 0, 1);
+
+      fenceSegments.forEach(function (seg) {
+        for (var i = 0; i < seg.length; i++) {
+          var pt = seg[i], isMajor = (i % 4 === 0);
+          var pH = isMajor ? 2.28 : 2.10, pW = isMajor ? 0.24 : 0.19;
+          var yaw = 0;
+          if (i < seg.length - 1) yaw = -Math.atan2(seg[i + 1].z - pt.z, seg[i + 1].x - pt.x);
+          else if (i > 0) yaw = -Math.atan2(pt.z - seg[i - 1].z, pt.x - seg[i - 1].x);
+
+          fDummy.position.set(pt.x, pt.y + pH * 0.5 - 0.30, pt.z);
+          fDummy.rotation.set(0, yaw, 0);
+          fDummy.scale.set(pW, pH, pW);
+          fDummy.updateMatrix();
+          fPostInst.setMatrixAt(pIdxC, fDummy.matrix);
+          fCol.setHex(fTones[pIdxC % fTones.length]);
+          fPostInst.setColorAt(pIdxC, fCol);
+
+          fDummy.position.set(pt.x, pt.y + pH - 0.23, pt.z);
+          fDummy.rotation.set(0, yaw + Math.PI * 0.25, 0);
+          fDummy.scale.set(isMajor ? 1.18 : 0.94, 1.0, isMajor ? 1.18 : 0.94);
+          fDummy.updateMatrix();
+          fCapInst.setMatrixAt(pIdxC, fDummy.matrix);
+          pIdxC++;
+
+          if (i < seg.length - 1) {
+            var nxt = seg[i + 1];
+            var dx = nxt.x - pt.x, dy = nxt.y - pt.y, dz = nxt.z - pt.z;
+            var bayLen = Math.hypot(dx, dy, dz);
+            var midX = (pt.x + nxt.x) * 0.5, midY = (pt.y + nxt.y) * 0.5, midZ = (pt.z + nxt.z) * 0.5;
+            fFwd.set(dx, dy, dz).normalize();
+            fSide.crossVectors(fWorldUp, fFwd).normalize();
+            fUp.crossVectors(fFwd, fSide).normalize();
+            fMat4.makeBasis(fFwd, fUp, fSide);
+            fBaseQ.setFromRotationMatrix(fMat4);
+
+            // Top cap rail + Mid rail + Bottom rail (raised cleanly)
+            [
+              { yOff: 1.66, h: 0.105, th: 0.18, lenAdd: 0.05 },
+              { yOff: 1.04, h: 0.115, th: 0.085, lenAdd: 0.02 },
+              { yOff: 0.42, h: 0.115, th: 0.085, lenAdd: 0.02 }
+            ].forEach(function (rl, rli) {
+              fDummy.position.set(midX, midY + rl.yOff, midZ);
+              fDummy.quaternion.copy(fBaseQ);
+              fDummy.scale.set(bayLen + rl.lenAdd, rl.h, rl.th);
+              fDummy.updateMatrix();
+              fRailInst.setMatrixAt(rIdxC, fDummy.matrix);
+              fCol.setHex(fTones[(i + rli) % fTones.length]);
+              fRailInst.setColorAt(rIdxC, fCol);
+              rIdxC++;
+            });
+
+            // Diagonal estate X-braces inside each taller fence bay
+            var braceH = 1.22, braceLen = Math.hypot(bayLen, braceH), braceAng = Math.atan2(braceH, bayLen);
+            [-1, 1].forEach(function (bSign, bsi) {
+              fTiltQ.setFromAxisAngle(fZAxis, bSign * braceAng);
+              fDummy.position.set(midX, midY + 1.03, midZ);
+              fDummy.quaternion.copy(fBaseQ).multiply(fTiltQ);
+              fDummy.scale.set(braceLen, 0.075, 0.06);
+              fDummy.updateMatrix();
+              fRailInst.setMatrixAt(rIdxC, fDummy.matrix);
+              fCol.setHex(fTones[(i + bsi + 2) % fTones.length]);
+              fRailInst.setColorAt(rIdxC, fCol);
+              rIdxC++;
+            });
+
+            // Winter snow ribbon along top rail
+            fDummy.position.set(midX, midY + 1.74, midZ);
+            fDummy.quaternion.copy(fBaseQ);
+            fDummy.scale.set(bayLen + 0.04, 0.055, 0.15);
+            fDummy.updateMatrix();
+            fSnowInst.setMatrixAt(sIdxC++, fDummy.matrix);
+          }
+        }
+      });
+
+      fPostInst.instanceMatrix.needsUpdate = true; if (fPostInst.instanceColor) fPostInst.instanceColor.needsUpdate = true;
+      fCapInst.instanceMatrix.needsUpdate = true;
+      fRailInst.instanceMatrix.needsUpdate = true; if (fRailInst.instanceColor) fRailInst.instanceColor.needsUpdate = true;
+      fSnowInst.instanceMatrix.needsUpdate = true;
+      treeSnowMeshes.push(fSnowInst);
+      world.add(fPostInst, fCapInst, fRailInst, fSnowInst);
+
+      // Gate proximity auto-open & night lantern animation
+      var gateOpenAng = 0.0;
+      gateAnimUpdater = function (dt, t) {
+        var nearGate = false;
+        if (typeof rovers !== "undefined") {
+          for (var ri = 0; ri < rovers.length; ri++) {
+            if (Math.hypot(rovers[ri].x - GATE_X, rovers[ri].z - GATE_Z) < 17.5) { nearGate = true; break; }
+          }
+        }
+        if (!nearGate && typeof gameMode !== "undefined" && gameMode !== "orbit") {
+          if (Math.hypot(camera.position.x - GATE_X, camera.position.z - GATE_Z) < 15.5) nearGate = true;
+        }
+        var targetAng = nearGate ? 1.34 : 0.0;
+        gateOpenAng += (targetAng - gateOpenAng) * Math.min(1, dt * 3.6);
+        gateLeafL.rotation.y = gateOpenAng;
+        gateLeafR.rotation.y = -gateOpenAng;
+        var nf = (typeof weatherState !== "undefined" && weatherState) ? weatherState.nightFactor : 0.0;
+        var sf = (typeof weatherState !== "undefined" && weatherState) ? weatherState.snow : 0.0;
+        gateLanternMat.emissiveIntensity = 0.9 + nf * 2.2 + sf * 0.8 + Math.sin(t * 2.6) * 0.12;
+      };
     })();
 
     // VINE_MIND_NEW_YEAR_V1
@@ -3821,6 +4657,10 @@
             if (Math.hypot(tx - HOUSE_POS.x, tz - HOUSE_POS.z) < 13.5) return;
             if (Math.hypot(tx - TRACTOR_POS.x, tz - TRACTOR_POS.z) < 12.0) return;
             if (Math.hypot(tx - BRIDGE_X, tz - BRIDGE_Z) < 13.0) return;
+            if (Math.hypot(tx - BRIDGE2_X, tz - BRIDGE2_Z) < 10.5) {
+              tz -= 4.0;
+              tx = creekXAt(tz) + side * (8.5 + ((Math.abs(rz) * 7 + si * 5) % 9));
+            }
             if (Math.abs(tz - southRoadZAt(tx)) < 7.5) return;
             if (pointInPoly(tx, tz, LOWER_POLY) || pointInPoly(tx, tz, UPPER_POLY)) return;
             if (isOnAnyRoad(tx, tz, 6.0)) return;
@@ -5624,7 +6464,8 @@
     rovers.push(createAgroRover({
       waypoints: [
         [BRIDGE_X - 4.0, BRIDGE_Z], [45.0, southRoadZAt(45.0)], [46.0, 74.0],
-        [43.5, 52.0], [38.0, 32.0], [26.0, 4.0], [10.0, -30.0], [-6.0, -64.0], [-11.0, -96.0],
+        [43.5, 52.0], [38.0, 32.0], [26.0, 4.0], [10.0, -30.0], [-6.0, -64.0],
+        [-11.2, -89.5], [BRIDGE2_X - (B2_HALF_SPAN + 3.4) * b2Ca, BRIDGE2_Z - (B2_HALF_SPAN + 3.4) * b2Sa], [-11.2, -89.5],
         [-6.0, -64.0], [10.0, -30.0], [26.0, 4.0], [38.0, 32.0], [43.5, 52.0], [46.0, 74.0], [45.0, southRoadZAt(45.0)]
       ],
       startWp: 1, baseSpeed: 3.8
@@ -6797,7 +7638,7 @@ legsGroup: legsGroup
         perchSpots.push({ pos: maraniWorld(1.02, 2.11, -0.46), occupied: -1, label: "Marani Chimney" });
         perchSpots.push({ pos: maraniWorld(-0.85, 1.61, 0.15), occupied: -1, label: "Marani Ridge" });
         perchSpots.push({ pos: new THREE.Vector3(54.5 - 0.22 * 3.4, terrainHeight(54.5, 64.5) + 2.08 * 3.4, 64.5), occupied: -1, label: "LoRa Rain Mast" });
-        perchSpots.push({ pos: new THREE.Vector3(BRIDGE_X, terrainHeight(BRIDGE_X, BRIDGE_Z) + 0.80 * 5.0, BRIDGE_Z + 2.5), occupied: -1, label: "Mshvidobauri Bridge" });
+        perchSpots.push({ pos: new THREE.Vector3(BRIDGE_X, bridge1DeckY(0) + 1.02, BRIDGE_Z + B1_WIDTH * 0.5 - 0.14), occupied: -1, label: "Mshvidobauri Bridge" });
         perchSpots.push({ pos: new THREE.Vector3(TRACTOR_POS.x, terrainHeight(TRACTOR_POS.x, TRACTOR_POS.z) + 3.10, TRACTOR_POS.z), occupied: -1, label: "Tractor Cab Roof" });
         if (typeof lindonPerchPos !== "undefined" && lindonPerchPos) perchSpots.push({ pos: lindonPerchPos, occupied: -1, label: "Golden Tree of Lindon" });
 
@@ -7761,7 +8602,11 @@ whooshCooldown: 0.0
       scene.environment = nightFactor > 0.5 || storm > 0.5 ? envCool : envWarm;
       scene.fog.color.copy(horCol); scene.fog.density = 0.00009 + ((hVal - 35) / 63) * 0.00014 + snow * 0.00020 + storm * 0.00024;
 
-      waterMat.color.setHex(0x165e63).lerp(new THREE.Color(0x7696b3), snow * 0.72); waterMat.roughness = 0.04 + snow * 0.24;
+      waterUniforms.uStorm.value = storm;
+      waterUniforms.uSnow.value = snow;
+      waterUniforms.uNight.value = nightFactor;
+      waterUniforms.uSunDir.value.copy(sunVec);
+      waterMat.roughness = 0.26 + snow * 0.18;
       if (pavilionGlowMat) pavilionGlowMat.emissiveIntensity = 1.1 + nightFactor * 2.1 + goldenFactor * 0.9 + storm * 0.9 + snow * 0.85;
       if (maraniPointLight) maraniPointLight.intensity = 1.0 + nightFactor * 2.2 + goldenFactor * 0.8 + storm * 0.9 + snow * 0.95;
 
@@ -8310,6 +9155,7 @@ whooshCooldown: 0.0
       if (Math.abs(x) > TERRAIN_W * 0.5 || Math.abs(z) > TERRAIN_D * 0.5) return lang === "ge" ? "სივრცითი ჰორიზონტი" : "Spatial Grid";
       if (Math.hypot(x - HOUSE_POS.x, z - HOUSE_POS.z) < 8.5) return lang === "ge" ? "სახლი (Edge Hub)" : "House / Edge Hub";
       if (Math.hypot(x - BRIDGE_X, z - BRIDGE_Z) < 6.5) return lang === "ge" ? "მშვიდობაურის ხიდი" : "Mshvidobauri Bridge";
+      if (Math.hypot(x - BRIDGE2_X, z - BRIDGE2_Z) < 8.5) return lang === "ge" ? "ლინდონის ხის ხიდი" : "Lindon Timber Bridge";
       if (creekDist(x, z) < 4.5) return lang === "ge" ? "აღმოსავლეთის ნაკადული" : "East Creek";
       if (pointInPoly(x, z, LOWER_POLY)) return lang === "ge" ? "ჩხავერი (8,608 მ²)" : "Chkhaveri (8,608 m²)";
       if (pointInPoly(x, z, UPPER_POLY)) return lang === "ge" ? "ჩრდილოეთ ბლოკი (2,101 მ²)" : "North Block (2,101 m²)";
@@ -8622,17 +9468,18 @@ whooshCooldown: 0.0
         });
       }
 
-      waterRippleTex.offset.x += dt * 0.16; waterRippleTex.offset.y += dt * 0.04;
-      waterMat.opacity = 0.62 + Math.sin(t * 1.8) * 0.03;
+      waterRippleTex.offset.y -= dt * (0.30 + weatherState.storm * 0.24 - weatherState.snow * 0.14);
+      waterRippleTex.offset.x += Math.sin(t * 0.45) * dt * 0.025;
       foamWakes.forEach(function (fw) {
-        fw.phase = (fw.phase + dt * 0.75) % 1;
-        fw.mesh.position.z = fw.baseZ + 0.8 + fw.phase * 1.8;
-        fw.mat.opacity = Math.sin(fw.phase * Math.PI) * 0.22 * (1.0 - weatherState.snow * 0.75);
+        fw.phase = (fw.phase + dt * (0.65 + weatherState.storm * 0.35)) % 1;
+        fw.mesh.position.z = fw.baseZ - 0.15 - fw.phase * 1.55;
+        fw.mat.opacity = Math.sin(fw.phase * Math.PI) * 0.20 * (1.0 - weatherState.snow * 0.72);
       });
 
       flowPackets.forEach(function (fp) { fp.t = (fp.t + dt * 0.42) % 1; fp.curve.getPointAt(fp.t, fp.mesh.position); });
       rfPulseRings.forEach(function (rp) { rp.phase = (rp.phase + dt * 0.55) % 1; rp.mesh.scale.setScalar(1.0 + rp.phase * 7.5); rp.mat.opacity = (1.0 - rp.phase) * 0.36; });
       if (anemometerRotor) anemometerRotor.rotation.y += dt * (2.8 + weatherState.storm * 7.5 + Math.sin(t * 0.8) * 0.9);
+      if (gateAnimUpdater) gateAnimUpdater(dt, t);
       var smokeNeed = Math.max(0.45, weatherState.snow, weatherState.storm * 0.75, weatherState.nightFactor * 0.55);
       chimneySmokePool.forEach(function (smk) {
         smk.phase = (smk.phase + dt * 0.24) % 1; var p = smk.phase;
