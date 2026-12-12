@@ -8741,9 +8741,15 @@ whooshCooldown: 0.0
     if (liveWeatherBtn) liveWeatherBtn.addEventListener("click", triggerLiveWeatherSync);
     if (fsLiveWeatherBtn) fsLiveWeatherBtn.addEventListener("click", triggerLiveWeatherSync);
 
+    function syncDayWithSeason(seasonValue) {
+      daySlider.value = Number(seasonValue) < 25 ? "22.5" : "12";
+      if (fsDaySlider) fsDaySlider.value = daySlider.value;
+      update4DState();
+    }
     seasonSlider.addEventListener("input", function () {
       clearLiveWeatherOverride();
       seasonTarget = Number(this.value); seasonGlideRate = 14.0;
+      syncDayWithSeason(this.value);
     });
     humiditySlider.addEventListener("input", function () {
       clearLiveWeatherOverride();
@@ -8759,6 +8765,7 @@ whooshCooldown: 0.0
         seasonTarget = Number(btn.dataset.season);
         seasonGlideRate = 4.2;
         humidityTarget = btn.dataset.season === "37" ? 90 : (btn.dataset.season === "10" ? 72 : (btn.dataset.season === "62" ? 58 : 68));
+        syncDayWithSeason(btn.dataset.season);
         closeAllDropdowns();
       });
     });
@@ -8780,6 +8787,7 @@ whooshCooldown: 0.0
       fsSeasonSlider.addEventListener("input", function () {
         clearLiveWeatherOverride();
         seasonTarget = Number(this.value); seasonGlideRate = 14.0;
+        syncDayWithSeason(this.value);
       });
     }
     if (fsDaySlider) {

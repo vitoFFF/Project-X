@@ -4269,7 +4269,7 @@ const allProjects = [
       "guard": {
         "ge": "საფრენი და კრიტიკული ნაწილები საბოლოოდ მოწმდება სტანდარტული Ansys/CalculiX გამშვებით.",
         "en": "Safety-critical aerospace parts undergo final classical solver verification prior to CNC milling."
-      }
+      } 
     },
     "demoLive": false
   },
