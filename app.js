@@ -42,7 +42,7 @@ window.__onDomReady = function (fn) {
     if (name === 'toy' && window.__toyChunkLoaded) return Promise.resolve(true);
     if (name === 'future' && window.__futureChunkLoaded) return Promise.resolve(true);
     if (name === 'fxlab' && window.__fxLabChunkLoaded) return Promise.resolve(true);
-    return loadScriptOnce('chunk:' + name, 'chunks/' + name + '.js?v=14');
+    return loadScriptOnce('chunk:' + name, 'chunks/' + name + '.js?v=20');
   };
 })();
 /* === BATCH3_LAZY_LOADERS_END === */
@@ -1311,7 +1311,7 @@ const allProjects = [
   },
   {
     "id": "30",
-    "cat": "neuro",
+    "cat": "science",
     "s": "rnd",
     "flagship": false,
     "n": {
@@ -1393,7 +1393,7 @@ const allProjects = [
   },
   {
     "id": "31",
-    "cat": "neuro",
+    "cat": "science",
     "s": "rnd",
     "flagship": false,
     "n": {
@@ -3103,7 +3103,7 @@ const allProjects = [
   },
   {
     "id": "73",
-    "cat": "astro",
+    "cat": "science",
     "s": "rnd",
     "flagship": true,
     "n": {
@@ -3189,7 +3189,7 @@ const allProjects = [
   },
   {
     "id": "74",
-    "cat": "astro",
+    "cat": "science",
     "s": "concept",
     "flagship": true,
     "n": {
@@ -3271,7 +3271,7 @@ const allProjects = [
   },
   {
     "id": "75",
-    "cat": "astro",
+    "cat": "science",
     "s": "prototype",
     "flagship": false,
     "n": {
@@ -3353,7 +3353,7 @@ const allProjects = [
   },
   {
     "id": "76",
-    "cat": "astro",
+    "cat": "science",
     "s": "rnd",
     "flagship": false,
     "n": {
@@ -3435,7 +3435,7 @@ const allProjects = [
   },
   {
     "id": "77",
-    "cat": "astro",
+    "cat": "science",
     "s": "concept",
     "flagship": false,
     "n": {
@@ -5605,7 +5605,7 @@ const allProjects = [
 
 
 
-const categoryOrder = ['2027', 'agtech', 'astro', 'ai', 'vision', 'robotics', 'science', 'apps', 'neuro'];
+const categoryOrder = ['agtech', '2027', 'ai', 'vision', 'robotics', 'science', 'apps'];
 const categoryMeta = {
   '2027':   { icon: '⚡', ge: '2027 Moonshots', en: '2027 Moonshots' },
   agtech:   { icon: '🌱', ge: 'AgTech', en: 'AgTech' },
@@ -5613,7 +5613,7 @@ const categoryMeta = {
   ai:       { icon: '🤖', ge: 'AI & Automation', en: 'AI & Automation' },
   vision:   { icon: '👁️', ge: 'Computer Vision', en: 'Computer Vision' },
   robotics: { icon: '⚙️', ge: 'Robotics & Hardware', en: 'Robotics & Hardware' },
-  science:  { icon: '🔬', ge: 'Science', en: 'Science & Math' },
+  science:  { icon: '🔬', ge: 'Science', en: 'Science' },
   apps:     { icon: '📱', ge: 'Apps & Platforms', en: 'Apps & Platforms' },
   neuro:    { icon: '🧠', ge: 'NeuroTech', en: 'NeuroTech' }
 };

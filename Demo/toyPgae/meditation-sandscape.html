@@ -1,0 +1,3161 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Meditation Sandscape — 3D Kinetic &amp; Engineering Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#060505',
+            surface: '#100e0c',
+            card: '#171412',
+            ember: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #060505;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #060505; }
+    ::-webkit-scrollbar-thumb { background: #2c2621; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.13);
+      height: 4px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f59e0b;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
+      border: 2px solid #fff;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.16); }
+
+    .glass-panel {
+      background: rgba(20, 17, 15, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .hud-dock {
+      background: rgba(15, 13, 11, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 22px 54px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .hud-fade {
+      transition: opacity 0.55s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cinema-idle .hud-fade {
+      opacity: 0.28;
+    }
+    .cinema-idle .hud-fade:hover {
+      opacity: 1 !important;
+    }
+    .popover-panel {
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s;
+    }
+    .popover-panel.is-closed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.98);
+    }
+    .popover-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    /* CRITICAL INLINE LOADING SCREEN CSS */
+    #ms-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.09) 0%, #060505 58%);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+    }
+    #ms-loader.is-ready {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .ms-loader-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      width: min(330px, 86vw);
+    }
+    .ms-rings {
+      position: relative;
+      width: 86px;
+      height: 86px;
+      margin-bottom: 20px;
+      display: grid;
+      place-items: center;
+    }
+    .ms-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(245, 158, 11, 0.50);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.18), inset 0 0 10px rgba(245, 158, 11, 0.10);
+      animation: msPulse 2.2s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .ms-ring-1 { width: 86px; height: 86px; opacity: 0.32; animation-delay: 0s; }
+    .ms-ring-2 { width: 60px; height: 60px; opacity: 0.56; animation-delay: 0.28s; }
+    .ms-ring-3 { width: 34px; height: 34px; opacity: 0.85; animation-delay: 0.56s; }
+    .ms-sphere {
+      width: 14px;
+      height: 14px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #cbd5e1 45%, #334155 82%, #fbbf24 100%);
+      box-shadow: 0 0 16px rgba(245, 158, 11, 0.55);
+    }
+    @keyframes msPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.32; }
+      50% { transform: scale(1.06); opacity: 0.92; }
+    }
+    .ms-loader-title {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #f9fafb;
+      margin-bottom: 8px;
+    }
+    .ms-loader-stage {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: rgba(251, 191, 36, 0.88);
+      margin-bottom: 14px;
+      min-height: 16px;
+    }
+    .ms-bar-track {
+      width: 185px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .ms-bar-fill {
+      width: 12%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    /* SANDSCAPE_XRAY_AUDIO_V4 */
+    .ms-eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 1.5px;
+      height: 11px;
+    }
+    .ms-eq span {
+      display: block;
+      width: 2px;
+      height: 3px;
+      border-radius: 999px;
+      background: currentColor;
+      transition: height 0.2s ease;
+    }
+    .ms-eq.is-playing span:nth-child(1) { animation: msEq 0.9s ease-in-out infinite 0.0s; }
+    .ms-eq.is-playing span:nth-child(2) { animation: msEq 0.9s ease-in-out infinite 0.25s; }
+    .ms-eq.is-playing span:nth-child(3) { animation: msEq 0.9s ease-in-out infinite 0.50s; }
+    @keyframes msEq {
+      0%, 100% { height: 3px; }
+      50% { height: 11px; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- MINIMALISTIC ZEN PORTAL LOADING SCREEN -->
+  <div id="ms-loader" aria-live="polite" aria-label="Loading Meditation Sandscape Studio">
+    <div class="ms-loader-card">
+      <div class="ms-rings" aria-hidden="true">
+        <span class="ms-ring ms-ring-1"></span>
+        <span class="ms-ring ms-ring-2"></span>
+        <span class="ms-ring ms-ring-3"></span>
+        <span class="ms-sphere"></span>
+      </div>
+      <div class="ms-loader-title">MEDITATION SANDSCAPE</div>
+      <div id="ms-loader-stage" class="ms-loader-stage">01 / PREPARING ZEN SANCTUARY</div>
+      <div class="ms-bar-track">
+        <div id="ms-loader-bar" class="ms-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLOATING TOP BAR -->
+  <header id="top-hud" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-gradient-to-b from-[#060505]/90 via-[#060505]/55 to-transparent">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#simulator" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-600 to-amber-300 p-[1.5px] shadow-md shadow-amber-500/20 group-hover:scale-105 transition">
+          <div class="w-full h-full rounded-full bg-[#090807] flex items-center justify-center">
+            <div class="w-3.5 h-3.5 rounded-full bg-gradient-to-tr from-slate-500 via-slate-200 to-white shadow-[0_0_8px_rgba(245,158,11,0.7)]"></div>
+          </div>
+        </div>
+        <span class="text-xs sm:text-sm font-bold tracking-[0.14em] text-white uppercase">Meditation Sandscape</span>
+      </a>
+
+      <!-- Right Controls: Telemetry Micro-Pill + Links -->
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <button id="btn-telemetry-toggle" type="button" title="Click for Live Kinetic &amp; Business Telemetry"
+          class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/12 hover:border-amber-500/45 transition min-w-0">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span id="canvas-badge-title" class="hidden md:inline text-[11px] font-mono text-gray-200 truncate">POLAR &bull; ZEN RINGS &bull; 42cm &bull; WALNUT</span>
+          <span id="telemetry-pill-val" class="text-[11px] font-mono text-amber-300 whitespace-nowrap">21.2 dBA</span>
+          <svg class="w-3 h-3 text-gray-400 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+
+        <nav class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <a href="#decision" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-full text-xs font-medium text-gray-300 hover:text-white hover:bg-white/10 transition">Strategy</a>
+          <a href="#bom-section" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">BOM &amp; ROI</a>
+          <a id="back-to-toy-store" href="../../index.html#/toy" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15 hover:border-amber-500/40 hover:text-amber-300 transition whitespace-nowrap">&larr; Toy<span class="hidden sm:inline"> Store</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- LIVE TELEMETRY & VERDICT POPOVER -->
+    <div id="telemetry-popover" class="popover-panel is-closed fixed top-16 right-4 z-50 w-[min(360px,calc(100vw-24px))] hud-dock rounded-2xl overflow-hidden">
+      <div class="px-3.5 py-2.5 border-b border-white/10 flex items-center justify-between">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Live Kinetic &amp; Manufacturing Telemetry</span>
+        <button id="btn-telemetry-close" type="button" class="text-xs text-gray-400 hover:text-white px-1.5 py-0.5 rounded">&times;</button>
+      </div>
+      <div class="grid grid-cols-2 divide-x divide-y divide-white/10">
+        <div class="p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400">Magnetic Coupling</div>
+          <div id="metric-coupling" class="text-sm font-mono font-bold text-emerald-400 mt-0.5">3.1&times; Margin</div>
+          <div id="metric-coupling-note" class="text-[10px] text-gray-400 font-mono">Gap 5.5 mm &bull; Zero slip</div>
+        </div>
+        <div class="p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400">Acoustic Noise</div>
+          <div id="metric-noise" class="text-sm font-mono font-bold text-emerald-400 mt-0.5">21.2 dBA</div>
+          <div id="metric-noise-note" class="text-[10px] text-gray-400 font-mono">TMC2209 StealthChop</div>
+        </div>
+        <div class="p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400">Sphere Velocity</div>
+          <div id="metric-speed" class="text-sm font-mono font-bold text-amber-400 mt-0.5">28 mm/s</div>
+          <div id="metric-cycle" class="text-[10px] text-gray-400 font-mono">Progress 72% &bull; 14m cycle</div>
+        </div>
+        <div class="p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400">Est. COGS / Mass</div>
+          <div id="metric-cogs" class="text-sm font-mono font-bold text-white mt-0.5">$82 / 3.4 kg</div>
+          <div id="metric-cogs-note" class="text-[10px] text-emerald-400 font-mono">High-margin build</div>
+        </div>
+      </div>
+      <div id="sim-verdict-box" class="p-3 bg-emerald-500/10 border-t border-white/10 text-[11px] text-emerald-100/90 leading-relaxed">
+        Loading kinetic studio...
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: FULL-SCREEN 100dvh 3D SANDSCAPE STUDIO -->
+  <section id="simulator" class="relative w-full h-[100dvh] min-h-[560px] bg-[#060505] overflow-hidden select-none">
+
+    <div id="three-container" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+    <!-- Bottom-Right Camera & Guide Quick Actions -->
+    <div id="corner-actions" class="hud-fade absolute bottom-4 right-4 z-20 hidden lg:flex items-center gap-1.5">
+      <div class="hud-dock rounded-full p-1 flex items-center gap-0.5">
+        <button id="btn-cam-out" type="button" title="Zoom Out" class="w-7 h-7 rounded-full text-xs font-mono text-gray-300 hover:text-white hover:bg-white/10 transition">&minus;</button>
+        <button id="btn-cam-in" type="button" title="Zoom In" class="w-7 h-7 rounded-full text-xs font-mono text-gray-300 hover:text-white hover:bg-white/10 transition">+</button>
+        <button id="btn-cam-reset" type="button" title="Reset Camera Angle" class="w-7 h-7 rounded-full text-xs font-mono text-gray-300 hover:text-amber-300 hover:bg-white/10 transition">&#x27F2;</button>
+      </div>
+      <a href="#decision" title="Scroll to Strategy &amp; BOM"
+        class="hud-dock rounded-full px-3 h-9 inline-flex items-center gap-1.5 text-[11px] font-mono text-gray-300 hover:text-amber-300 transition">
+        <span>BOM &amp; ROI</span>
+        <span>&darr;</span>
+      </a>
+    </div>
+
+    <!-- MANDALA PATTERN POPOVER -->
+    <div id="pattern-popover" class="popover-panel is-closed absolute bottom-20 left-1/2 -translate-x-1/2 z-30 w-[min(360px,calc(100vw-24px))] max-h-[60dvh] overflow-y-auto hud-dock rounded-2xl p-3.5 space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Autonomous Mandala Library</span>
+        <button id="btn-pattern-close" type="button" class="text-sm text-gray-400 hover:text-white px-1.5 rounded">&times;</button>
+      </div>
+      <div>
+        <span class="block text-[10px] font-mono uppercase tracking-wider text-gray-400 mb-1.5">Zen Classics</span>
+        <div class="grid grid-cols-2 gap-1.5" id="pattern-grid-zen"></div>
+      </div>
+      <div>
+        <span class="block text-[10px] font-mono uppercase tracking-wider text-amber-300/80 mb-1.5">Sacred &amp; Executive Mandalas</span>
+        <div class="grid grid-cols-2 gap-1.5" id="pattern-grid-sacred"></div>
+      </div>
+    </div>
+
+    <!-- ZEN MEDITATION AUDIO POPOVER -->
+    <div id="audio-popover" class="popover-panel is-closed absolute bottom-20 left-1/2 -translate-x-1/2 z-30 w-[min(330px,calc(100vw-24px))] hud-dock rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Meditation Soundscape</span>
+        <div class="flex items-center gap-2">
+          <button id="btn-audio-mute" type="button" class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-white/10 text-gray-300 hover:text-white transition">Off</button>
+          <button id="btn-audio-close" type="button" class="text-sm text-gray-400 hover:text-white px-1.5 rounded">&times;</button>
+        </div>
+      </div>
+
+      <div class="space-y-1.5">
+        <span class="block text-[11px] text-gray-400 font-medium">Procedural Soundscape (Free &amp; Offline)</span>
+        <div class="grid grid-cols-1 gap-1.5">
+          <button type="button" data-sound="bowls" class="sound-mode-btn flex items-center justify-between px-3 py-2 rounded-xl text-[11.5px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition">
+            <span>Tibetan Singing Bowls (432 Hz)</span>
+            <span class="text-[10px] font-mono opacity-80">Om + Chimes</span>
+          </button>
+          <button type="button" data-sound="rain" class="sound-mode-btn flex items-center justify-between px-3 py-2 rounded-xl text-[11.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">
+            <span>Zen Shoji Rain &amp; Bamboo</span>
+            <span class="text-[10px] font-mono opacity-75">Warm Drops</span>
+          </button>
+          <button type="button" data-sound="theta" class="sound-mode-btn flex items-center justify-between px-3 py-2 rounded-xl text-[11.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">
+            <span>Theta Focus Sanctuary</span>
+            <span class="text-[10px] font-mono opacity-75">6 Hz Binaural</span>
+          </button>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex justify-between text-[11px] mb-1">
+          <label for="slider-audio-vol" class="text-gray-300">Soundscape Volume</label>
+          <span id="val-audio-vol" class="font-mono font-semibold text-amber-400">65%</span>
+        </div>
+        <input id="slider-audio-vol" type="range" min="5" max="100" step="5" value="65" class="w-full">
+      </div>
+
+      <div class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/10">
+        <span class="text-[11px] text-gray-300">Tactile Sand Whisper</span>
+        <button id="toggle-sand-audio" type="button" class="w-9 h-5 rounded-full bg-amber-500 p-0.5 transition-colors relative">
+          <span id="toggle-sand-audio-dot" class="block w-4 h-4 rounded-full bg-black transition-transform translate-x-4"></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- PRECISION TUNE POPOVER -->
+    <div id="tune-popover" class="popover-panel is-closed absolute bottom-20 left-1/2 -translate-x-1/2 z-30 w-[min(360px,calc(100vw-24px))] max-h-[60dvh] overflow-y-auto hud-dock rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div class="inline-flex p-0.5 rounded-lg bg-black/50 border border-white/10 gap-1">
+          <button id="ctrl-tab-craft" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">Craft &amp; Frame</button>
+          <button id="ctrl-tab-phys" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-gray-400 hover:text-white transition">Sand &amp; Physics</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-reset-sim" type="button" class="text-[11px] font-mono text-amber-400 hover:underline">Reset</button>
+          <button id="btn-tune-close" type="button" class="text-sm text-gray-400 hover:text-white px-1.5 rounded">&times;</button>
+        </div>
+      </div>
+
+      <!-- PANEL 1: CRAFT & HARDWARE -->
+      <div id="panel-craft" class="space-y-3">
+        <div>
+          <span class="block text-[11px] text-gray-400 font-medium mb-1.5">Craftsmanship Material</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-wood="walnut" class="wood-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition">American Walnut</button>
+            <button data-wood="oak" class="wood-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Ebonized Oak</button>
+            <button data-wood="travertine" class="wood-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Warm Travertine</button>
+            <button data-wood="bronze" class="wood-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Brushed Bronze</button>
+          </div>
+        </div>
+
+        <div>
+          <span class="block text-[11px] text-gray-400 font-medium mb-1.5">Top Enclosure</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-cover="open" class="cover-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-amber-500 bg-amber-500/20 text-amber-200 transition">Open Zen Tactile</button>
+            <button data-cover="glass" class="cover-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Low-Iron Glass Lid</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <label for="slider-diameter" class="text-gray-300">Vessel Diameter</label>
+            <span id="val-diameter" class="font-mono font-semibold text-amber-400">42 cm (16.5")</span>
+          </div>
+          <input id="slider-diameter" type="range" min="28" max="66" step="2" value="42" class="w-full">
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <label for="slider-explode" class="text-gray-300">Exploded Stack</label>
+            <span id="val-explode" class="font-mono font-semibold text-amber-400">0%</span>
+          </div>
+          <input id="slider-explode" type="range" min="0" max="100" step="1" value="0" class="w-full">
+        </div>
+      </div>
+
+      <!-- PANEL 2: SAND & PHYSICS -->
+      <div id="panel-phys" class="space-y-3 hidden">
+        <div>
+          <span class="block text-[11px] text-gray-400 font-medium mb-1.5">Mineral Sand Medium</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-sand="taupe" class="sand-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition">Zen Taupe Quartz</button>
+            <button data-sand="white" class="sand-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Carrara White</button>
+            <button data-sand="basalt" class="sand-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Black Basalt</button>
+            <button data-sand="gold" class="sand-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Sahara Silica</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] mb-1.5">
+            <span class="text-gray-300">Chrome Sphere Size</span>
+            <span id="val-ball" class="font-mono font-semibold text-amber-400">14 mm</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button data-ball="10" class="ball-btn py-1 rounded-lg text-[11px] font-mono border border-white/10 bg-white/5 text-gray-300 transition">10 mm</button>
+            <button data-ball="12" class="ball-btn py-1 rounded-lg text-[11px] font-mono border border-white/10 bg-white/5 text-gray-300 transition">12 mm</button>
+            <button data-ball="14" class="ball-btn py-1 rounded-lg text-[11px] font-mono border border-amber-500 bg-amber-500/20 text-amber-300 font-semibold transition">14 mm</button>
+            <button data-ball="16" class="ball-btn py-1 rounded-lg text-[11px] font-mono border border-white/10 bg-white/5 text-gray-300 transition">16 mm</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label for="slider-speed" class="text-gray-300">Time Speed</label>
+              <span id="val-speed" class="font-mono font-semibold text-amber-400">4&times;</span>
+            </div>
+            <input id="slider-speed" type="range" min="1" max="12" step="1" value="4" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label for="slider-sanddepth" class="text-gray-300">Sand Depth</label>
+              <span id="val-sanddepth" class="font-mono font-semibold text-amber-400">3.5 mm</span>
+            </div>
+            <input id="slider-sanddepth" type="range" min="2.0" max="7.5" step="0.5" value="3.5" class="w-full">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label for="slider-ledpwr" class="text-gray-300">Grazing LED</label>
+              <span id="val-ledpwr" class="font-mono font-semibold text-amber-400">100%</span>
+            </div>
+            <input id="slider-ledpwr" type="range" min="0" max="100" step="2" value="100" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label for="slider-ambient" class="text-gray-300">Room Light</label>
+              <span id="val-ambient" class="font-mono font-semibold text-amber-400">45%</span>
+            </div>
+            <input id="slider-ambient" type="range" min="5" max="100" step="5" value="45" class="w-full">
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/10">
+          <span class="text-[11px] text-gray-300">TMC2209 StealthChop (Silent)</span>
+          <button id="toggle-stealth" type="button" class="w-9 h-5 rounded-full bg-amber-500 p-0.5 transition-colors relative">
+            <span id="toggle-stealth-dot" class="block w-4 h-4 rounded-full bg-black transition-transform translate-x-4"></span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM CENTER FLOATING DYNAMIC DOCK -->
+    <div id="studio-dock" class="hud-fade absolute bottom-4 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-20px)]">
+      <div class="hud-dock rounded-2xl px-2.5 py-2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+
+        <!-- 1. Mandala Pattern Picker -->
+        <button id="btn-pattern-toggle" type="button" aria-expanded="false"
+          class="px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold bg-white/10 hover:bg-amber-500/20 text-white hover:text-amber-300 border border-white/15 hover:border-amber-500/40 inline-flex items-center gap-1.5 transition">
+          <span id="pattern-trigger-ico" class="w-3.5 h-3.5 inline-flex items-center justify-center text-amber-400">
+            <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4.2"/><circle cx="10" cy="10" r="1.6"/></svg>
+          </span>
+          <span id="pattern-trigger-lbl">Zen Rings</span>
+          <svg class="w-3 h-3 opacity-70" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+
+        <span class="hidden sm:block w-px h-5 bg-white/10"></span>
+
+        <!-- 2. Kinematics Architecture Switcher -->
+        <div class="inline-flex items-center gap-0.5 bg-white/[0.04] p-0.5 rounded-xl border border-white/10">
+          <button id="btn-kin-polar" type="button" title="Polar (r, theta) Dual-Arm — Simplest Mfg"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500 text-black transition">Polar</button>
+          <button id="btn-kin-corexy" type="button" title="CoreXY (x, y) Cartesian Belts"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-gray-300 hover:text-white transition">CoreXY</button>
+        </div>
+
+        <span class="hidden sm:block w-px h-5 bg-white/10"></span>
+
+        <!-- 3. Inspection View Mode -->
+        <div class="inline-flex items-center gap-0.5 bg-white/[0.04] p-0.5 rounded-xl border border-white/10">
+          <button id="mode-assembled" type="button"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-500 text-black transition">3D</button>
+          <button id="mode-xray" type="button" title="See live Polar/CoreXY magnet carriage beneath sand"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-gray-300 hover:text-white transition">X-Ray</button>
+          <button id="mode-exploded" type="button"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-gray-300 hover:text-white transition">Explode</button>
+        </div>
+
+        <span class="hidden sm:block w-px h-5 bg-white/10"></span>
+
+        <!-- 4. LED Swatches + Erase + Play/Pause -->
+        <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl bg-white/[0.04] border border-white/10">
+          <button type="button" data-led-hex="#ffad5c" data-led-name="Ember 2400K" title="Ember 2400K"
+            class="led-swatch-btn w-3.5 h-3.5 rounded-full ring-2 ring-white scale-110 transition" style="background:#ffad5c"></button>
+          <button type="button" data-led-hex="#ffe4b8" data-led-name="Soft Gold 3000K" title="Soft Gold 3000K"
+            class="led-swatch-btn w-3.5 h-3.5 rounded-full opacity-75 hover:opacity-100 transition" style="background:#ffe4b8"></button>
+          <button type="button" data-led-hex="#d8ecff" data-led-name="Moonlight 5500K" title="Moonlight 5500K"
+            class="led-swatch-btn w-3.5 h-3.5 rounded-full opacity-75 hover:opacity-100 transition" style="background:#d8ecff"></button>
+          <button type="button" data-led-hex="#5ce1e6" data-led-name="Serene Aqua" title="Serene Aqua"
+            class="led-swatch-btn w-3.5 h-3.5 rounded-full opacity-75 hover:opacity-100 transition" style="background:#5ce1e6"></button>
+          <input id="led-color-picker" type="color" value="#ffad5c" title="Custom LED Ring Color"
+            class="w-4 h-4 rounded-full cursor-pointer bg-transparent border-0 p-0 ml-0.5">
+          <span class="w-px h-3.5 bg-white/15 mx-0.5"></span>
+          <button id="btn-play-toggle" type="button" title="Pause / Resume Kinetic Sculpture"
+            class="w-6 h-6 rounded-lg grid place-items-center text-[11px] text-amber-300 hover:bg-white/10 transition">&#10074;&#10074;</button>
+          <button id="btn-wipe-sand" type="button" title="Smooth &amp; Restart Mandala"
+            class="px-2 h-6 rounded-lg text-[10px] font-mono text-gray-300 hover:text-amber-300 hover:bg-white/10 transition">Wipe</button>
+        </div>
+
+        <!-- 5. Meditational Audio Control -->
+        <button id="btn-audio-toggle" type="button" aria-expanded="false" title="Meditational Background Soundscape"
+          class="px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold bg-white/10 hover:bg-amber-500/20 text-gray-200 hover:text-amber-300 border border-white/15 hover:border-amber-500/40 inline-flex items-center gap-1.5 transition">
+          <span id="audio-eq-bars" class="ms-eq" aria-hidden="true"><span></span><span></span><span></span></span>
+          <span id="audio-btn-lbl">Sound</span>
+        </button>
+
+        <!-- 6. Precision Tune Trigger -->
+        <button id="btn-tune-toggle" type="button" aria-expanded="false"
+          class="px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold bg-white/10 hover:bg-amber-500/20 text-white hover:text-amber-300 border border-white/15 hover:border-amber-500/40 inline-flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>Tune</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+
+    <!-- SECTION 2: MANUFACTURING & RECURRING REVENUE STRATEGY -->
+    <section id="decision" class="space-y-6 scroll-mt-20">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Engineering &amp; Business Strategy</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Architecture Choice &amp; Recurring Revenue Blueprint</h2>
+        <p class="text-sm text-gray-400 mt-1">
+          An autonomous kinetic sculpture engineered for corner offices and executive sanctuaries—combining simplest-possible manufacturing with defensible recurring revenue.
+        </p>
+      </div>
+
+      <!-- Interactive 3-Question Strategy & Architecture Wizard -->
+      <div class="glass-panel rounded-2xl p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-gray-400">1. Vessel Shape &amp; Size</label>
+              <select id="wiz-size" onchange="runWizard()" class="w-full bg-[#0e0c0a] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="round-desk">Round Desk Bowl (28–45 cm)</option>
+                <option value="round-coffee">Large Coffee Table (60+ cm)</option>
+                <option value="square">Square / Architectural Slab</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-gray-400">2. Manufacturing Goal</label>
+              <select id="wiz-mfg" onchange="runWizard()" class="w-full bg-[#0e0c0a] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="simple">Simplest Assembly &amp; Highest Margin</option>
+                <option value="precision">Uniform Edge-to-Center Resolution</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-gray-400">3. Subscription Pillar</label>
+              <select id="wiz-biz" onchange="runWizard()" class="w-full bg-[#0e0c0a] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="exec">Executive Biometric Sync + Sand Club</option>
+                <option value="b2b">B2B Hospitality / Clinic Fleet SaaS</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="wizard-result" class="lg:col-span-5 p-5 rounded-xl bg-gradient-to-br from-amber-500/20 via-[#171412] to-[#0c0a08] border border-amber-500/40">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-amber-400">Recommended Architecture</span>
+            <span id="wiz-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-black">OPTION A: POLAR</span>
+          </div>
+          <h3 id="wiz-title" class="text-lg font-bold text-white mt-2">Polar (r, &theta;) Rotary Arm + Walnut Sanctuary</h3>
+          <p id="wiz-desc" class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+            A circular vessel requires only 2 standard rotary bearings, a dual-arm linkage, and TMC2209 silent steppers—delivering minimal assembly time and 70%+ hardware gross margins.
+          </p>
+        </div>
+      </div>
+
+      <!-- Polar vs CoreXY Comparison -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-panel rounded-2xl p-6 border-t-4 border-t-amber-500 space-y-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-mono text-amber-400">OPTION A &bull; SIMPLEST MANUFACTURING</span>
+              <h3 class="text-xl font-bold text-white mt-1">Polar (r, &theta;) SCARA / Rotary Mechanism</h3>
+            </div>
+            <span class="text-xs font-mono bg-white/5 px-2.5 py-1 rounded-md text-gray-300">~21 dBA Silent</span>
+          </div>
+          <p class="text-sm text-gray-400">
+            Coaxial dual-stepper rotary geometry built around standard off-the-shelf bearings. Matches circular Zen bowls naturally with a super-slim 55 mm profile.
+          </p>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start gap-2 text-gray-200"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong>Minimal Part Count:</strong> Zero linear rails or corner idlers—just rotary bearings, printed/CNC arms, and N52 magnet.</span></li>
+            <li class="flex items-start gap-2 text-gray-200"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong>Ultra-Low Profile:</strong> Easily fits inside sleek carved walnut desk bowls without bulky boxy undersides.</span></li>
+            <li class="flex items-start gap-2 text-gray-400"><span class="text-amber-400 font-bold">!</span><span><strong>Design Note:</strong> Requires inverse kinematics firmware on ESP32-S3 and works exclusively for round vessels.</span></li>
+          </ul>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 border-t-4 border-t-cyan-400 space-y-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-mono text-cyan-400">OPTION B &bull; STATEMENT FURNITURE SCALE</span>
+              <h3 class="text-xl font-bold text-white mt-1">CoreXY (x, y) Cartesian Gantry</h3>
+            </div>
+            <span class="text-xs font-mono bg-white/5 px-2.5 py-1 rounded-md text-gray-300">Uniform Precision</span>
+          </div>
+          <p class="text-sm text-gray-400">
+            Stationary dual motors driving a continuous GT2 belt carriage along linear rails. Proven industrial accuracy across large 60–100 cm coffee tables or square vessels.
+          </p>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start gap-2 text-gray-200"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong>Uniform Resolution:</strong> Identical step density at the dead center and outer rim—ideal for crisp logos &amp; fine typography.</span></li>
+            <li class="flex items-start gap-2 text-gray-200"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong>Any Table Silhouette:</strong> Supports circular, oval, square, or custom architectural slate cutouts effortlessly.</span></li>
+            <li class="flex items-start gap-2 text-gray-400"><span class="text-amber-400 font-bold">!</span><span><strong>Watch Out:</strong> Requires precise belt tensioning and ~35% higher assembly labor &amp; enclosure height.</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Market Differentiation & Subscription Moat -->
+      <div class="glass-panel rounded-2xl p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Market Reality &amp; Subscription Moat</span>
+            <h3 class="text-lg font-bold text-white mt-0.5">How to Win Recurring Revenue Against Sisyphus, Oasis Mini &amp; HoMedics Drift</h3>
+          </div>
+          <span class="text-xs font-mono px-2.5 py-1 rounded-md bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 self-start sm:self-auto">Hybrid Hardware + Ritual SaaS</span>
+        </div>
+        <p class="text-xs text-gray-400 leading-relaxed">
+          Customers push back against paying monthly just for basic algorithmic lines (which free tools like Sandify already generate). High-retention recurring revenue comes from pairing luxury hardwood hardware with executive utility and physical consumables:
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
+          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+            <div class="text-xs font-mono font-bold text-amber-400">01 &bull; BIOMETRIC CALM SYNC</div>
+            <p class="text-xs text-gray-300 leading-relaxed">Syncs with Apple Watch / Oura / Calendar: automatically slows sphere cadence and warms grazing LEDs to 2200K ahead of high-stakes meetings or elevated HRV stress.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+            <div class="text-xs font-mono font-bold text-cyan-400">02 &bull; MINERAL SAND &amp; SPHERE CLUB</div>
+            <p class="text-xs text-gray-300 leading-relaxed">Quarterly tactile drops: rare Japanese white silica, Icelandic black basalt, rose quartz dust, plus brushed brass &amp; titanium spheres with paired seasonal mandalas.</p>
+          </div>
+          <div class="p-4 rounded-xl bg-white/[0.03] border border-white/10 space-y-1.5">
+            <div class="text-xs font-mono font-bold text-emerald-400">03 &bull; B2B HOSPITALITY &amp; CLINIC FLEET</div>
+            <p class="text-xs text-gray-300 leading-relaxed">Cloud fleet management for luxury spas, dental/longevity clinics, and executive lobbies—schedule branded VIP welcome crests and timed meditation cycles remotely.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: DUAL BOM + RECURRING REVENUE ROI CALCULATOR -->
+    <section id="bom-section" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Manufacturing Bill of Materials &amp; Unit Economics</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Dual-Option BOM (42 cm Executive Build)</h2>
+          <p class="text-sm text-gray-400 mt-1">
+            Compare Polar vs CoreXY part lists, track prototype sourcing via AliExpress/Temu, or export clean .md / .csv BOM specs.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="downloadMarkdownBOM('polar')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-black hover:bg-amber-400 transition shadow-lg shadow-amber-500/20">
+            Polar BOM (.md)
+          </button>
+          <button onclick="downloadMarkdownBOM('corexy')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-black hover:bg-cyan-400 transition shadow-lg shadow-cyan-500/20">
+            CoreXY BOM (.md)
+          </button>
+          <button onclick="downloadCSVBOM()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white border border-white/15 hover:bg-white/15 transition">
+            Both BOMs (.csv)
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-white/10 bg-[#0d0b09] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="inline-flex p-1 rounded-xl bg-[#171412] border border-white/10 self-start">
+            <button id="tab-bom-polar" onclick="switchBomTab('polar')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-black transition">
+              Option A: Polar Build BOM (Simplest)
+            </button>
+            <button id="tab-bom-corexy" onclick="switchBomTab('corexy')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition">
+              Option B: CoreXY Build BOM
+            </button>
+          </div>
+
+          <div class="flex items-center gap-6">
+            <div>
+              <span class="text-[11px] uppercase text-gray-400 block">Checked Items</span>
+              <span id="bom-progress-text" class="text-sm font-mono font-bold text-white">0 / 8 Sourced</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] uppercase text-gray-400 block">Est. Unit COGS (Prototype)</span>
+              <span id="bom-total-cost" class="text-lg font-mono font-bold text-amber-400">$82.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-[11px] font-mono uppercase tracking-wider text-gray-400 bg-white/[0.02]">
+                <th class="py-3.5 px-4 w-10">Done</th>
+                <th class="py-3.5 px-4">Component</th>
+                <th class="py-3.5 px-4">Specification (42 cm Executive)</th>
+                <th class="py-3.5 px-4">Qty</th>
+                <th class="py-3.5 px-4">Est. Cost</th>
+                <th class="py-3.5 px-4 text-right">Sourcing Links</th>
+              </tr>
+            </thead>
+            <tbody id="bom-table-body" class="divide-y divide-white/5 text-sm"></tbody>
+          </table>
+        </div>
+
+        <div class="p-4 bg-amber-500/5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-gray-300">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-mono font-bold">PRO TIP</span>
+            <span>Mount the grazing <strong>COB LED ring</strong> recessed 4–6 mm above the sand surface with a frosted diffuser; horizontal shadow angles create 3&times; deeper perceived ridge height.</span>
+          </div>
+          <button onclick="copyBomToClipboard()" class="text-amber-400 hover:text-amber-300 font-mono underline shrink-0 text-left sm:text-right">
+            Copy BOM Markdown
+          </button>
+        </div>
+      </div>
+
+      <!-- SUBSCRIPTION & MARGIN CALCULATOR -->
+      <div class="glass-panel rounded-2xl p-6 space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Unit Economics &amp; Recurring Revenue</span>
+            <h3 class="text-lg font-bold text-white mt-0.5">Hardware Margin + Subscription LTV Simulator</h3>
+          </div>
+          <span id="roi-scale-note" class="text-xs font-mono text-gray-400">Using active BOM COGS (at scale COGS drops ~35–45%)</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <label for="roi-retail" class="text-gray-300">Hardware Retail</label>
+              <span id="roi-retail-val" class="font-mono font-bold text-amber-400">$590</span>
+            </div>
+            <input id="roi-retail" type="range" min="290" max="1490" step="20" value="590" oninput="updateROI()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <label for="roi-sub" class="text-gray-300">Monthly Sub</label>
+              <span id="roi-sub-val" class="font-mono font-bold text-amber-400">$19/mo</span>
+            </div>
+            <input id="roi-sub" type="range" min="0" max="49" step="1" value="19" oninput="updateROI()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <label for="roi-retain" class="text-gray-300">Avg Retention</label>
+              <span id="roi-retain-val" class="font-mono font-bold text-amber-400">18 mo</span>
+            </div>
+            <input id="roi-retain" type="range" min="3" max="36" step="1" value="18" oninput="updateROI()" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1.5">
+              <label for="roi-units" class="text-gray-300">Active Subscribers</label>
+              <span id="roi-units-val" class="font-mono font-bold text-amber-400">1,000 units</span>
+            </div>
+            <input id="roi-units" type="range" min="100" max="10000" step="100" value="1000" oninput="updateROI()" class="w-full">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
+          <div class="p-4 rounded-xl bg-black/35 border border-white/10">
+            <div class="text-[11px] uppercase text-gray-400">Hardware Margin / Unit</div>
+            <div id="roi-hw-margin" class="text-xl font-mono font-bold text-emerald-400 mt-1">$508 (86%)</div>
+          </div>
+          <div class="p-4 rounded-xl bg-black/35 border border-white/10">
+            <div class="text-[11px] uppercase text-gray-400">Subscription LTV / Unit</div>
+            <div id="roi-sub-ltv" class="text-xl font-mono font-bold text-amber-400 mt-1">$342</div>
+          </div>
+          <div class="p-4 rounded-xl bg-black/35 border border-white/10">
+            <div class="text-[11px] uppercase text-gray-400">Annual Recurring (ARR)</div>
+            <div id="roi-arr" class="text-xl font-mono font-bold text-cyan-400 mt-1">$228,000/yr</div>
+          </div>
+          <div class="p-4 rounded-xl bg-black/35 border border-white/10">
+            <div class="text-[11px] uppercase text-gray-400">Combined Net LTV Pool</div>
+            <div id="roi-total-ltv" class="text-xl font-mono font-bold text-white mt-1">$850,000</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#171412] border border-amber-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm">
+      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+      <span id="toast-msg">BOM File Downloaded!</span>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-gray-500">
+    <p>The Meditation Sandscape Studio &bull; Real-Time Sand Heightfield Physics &amp; Kinetic Craftsmanship</p>
+  </footer>
+
+  <script>
+    const BOM_DATA = {
+      polar: [
+        { id: 'pol-1', category: 'Craftsmanship', name: 'CNC American Walnut Bowl Rim (42 cm)', spec: '420mm OD, 55mm height, recessed LED lip & satin oil finish', qty: '1 ring', price: 24.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-walnut-round-wooden-tray-40cm.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=round%20walnut%20wooden%20tray' },
+        { id: 'pol-2', category: 'Controller + Silent', name: 'ESP32-S3 + Dual TMC2209 Silent Drivers', spec: 'Wi-Fi/BLE 5.0 MCU + StealthChop2 (<22 dBA) UART stepper board', qty: '1 board', price: 14.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-esp32-tmc2209-stepper-controller.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=esp32%20stepper%20driver%20tmc2209' },
+        { id: 'pol-3', category: 'Actuators', name: 'NEMA 14 / 17 Slim Stepper Motors (0.9°/1.8°)', spec: '20–28mm pancake bipolar stepper motors for compact base height', qty: '2 pcs', price: 13.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-nema-14-pancake-stepper-motor.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=nema%2017%20pancake%20stepper%20motor' },
+        { id: 'pol-4', category: 'Polar Linkage', name: '608ZZ / 6805 Rotary Bearings + Timing Pulleys', spec: 'Standard deep-groove bearings + coaxial rotary arm + GT2 loop', qty: '1 kit', price: 7.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-608zz-bearing-gt2-pulley-belt.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=608zz%20bearing%20gt2%20pulley' },
+        { id: 'pol-5', category: 'Magnetic Drive', name: 'N52 Neodymium Magnet + 14mm Chrome Sphere', spec: '20x6mm N52 axial disc magnet + mirror-grade 14mm bearing ball', qty: '1 set', price: 4.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-n52-neodymium-magnet-14mm-steel-ball.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=neodymium%20magnet%20steel%20ball%2014mm' },
+        { id: 'pol-6', category: 'Sand Bed & Base', name: '2mm Aluminum Platter + Fine Quartz Silica Sand', spec: '400mm non-magnetic disc + 600g 0.15mm dust-free Zen silica sand', qty: '1 set', price: 8.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-fine-silica-sand-zen-garden.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=zen%20garden%20fine%20white%20sand' },
+        { id: 'pol-7', category: 'Grazing Lighting', name: '2400K High-CRI COB LED Strip + Silicone Diffuser', spec: '1.3m 12V dotless 480 LED/m warm amber strip + opal diffuser channel', qty: '1.3 m', price: 5.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-cob-led-strip-2400k-silicone-diffuser.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=cob%20led%20strip%20warm%20white%20diffuser' },
+        { id: 'pol-8', category: 'Power', name: '12V 2.5A Low-Noise USB-C PD / DC Adapter', spec: 'UL/CE regulated silent PSU + braided fabric executive cable', qty: '1 set', price: 4.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-12v-2a-usb-c-pd-trigger-cable.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=12v%20power%20adapter%20braided' }
+      ],
+      corexy: [
+        { id: 'cxy-1', category: 'Craftsmanship', name: 'CNC Hardwood Frame + Deeper Base Plinth (42 cm)', spec: '420mm OD, 75mm height to clear CoreXY rails & belt tensioners', qty: '1 ring', price: 29.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-walnut-round-wooden-tray-40cm.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=round%20walnut%20wooden%20tray' },
+        { id: 'cxy-2', category: 'Controller + Silent', name: 'ESP32-S3 + Dual TMC2209 Silent Drivers', spec: 'CoreXY firmware + StealthChop2 + OTA cloud sync capability', qty: '1 board', price: 14.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-esp32-tmc2209-stepper-controller.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=esp32%20stepper%20driver%20tmc2209' },
+        { id: 'cxy-3', category: 'Linear Motion', name: 'MGN9H / 8mm Linear Rails + Idler Pulleys', spec: '2x Y-axis + 1x X-axis rails + 6x GT2 flanged idler bearings', qty: '1 kit', price: 24.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-mgn9h-linear-rail-300mm-gt2-idler.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=mgn9%20linear%20rail%20300mm' },
+        { id: 'cxy-4', category: 'Actuators & Belts', name: '2x NEMA 17 Steppers + 2.5m GT2 Fiberglass Belt', spec: 'Low-stretch GT2 6mm open timing belt + 2x 20T drive pulleys', qty: '1 set', price: 16.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-nema-17-stepper-gt2-belt-pulley.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=nema%2017%20gt2%20belt%20pulley' },
+        { id: 'cxy-5', category: 'Magnetic Drive', name: 'N52 Neodymium Magnet + 14mm Chrome Sphere', spec: '20x6mm N52 axial disc + precision bearing sphere', qty: '1 set', price: 4.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-n52-neodymium-magnet-14mm-steel-ball.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=neodymium%20magnet%20steel%20ball%2014mm' },
+        { id: 'cxy-6', category: 'Sand Bed & Base', name: '2mm Aluminum Platter + Fine Quartz Silica Sand', spec: '400mm non-ferrous plate + 600g 0.15mm Zen silica sand', qty: '1 set', price: 8.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-fine-silica-sand-zen-garden.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=zen%20garden%20fine%20white%20sand' },
+        { id: 'cxy-7', category: 'Grazing Lighting', name: '2400K COB LED Strip + Silicone Diffuser Channel', spec: '1.3m warm grazing light ring around perimeter', qty: '1.3 m', price: 5.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-cob-led-strip-2400k-silicone-diffuser.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=cob%20led%20strip%20warm%20white%20diffuser' },
+        { id: 'cxy-8', category: 'Power', name: '12V 3A Low-Noise PSU + Braided Cord', spec: 'Regulated power adapter + optical endstops for X/Y homing', qty: '1 set', price: 6.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-12v-3a-power-adapter-optical-endstop.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=12v%203a%20power%20adapter' }
+      ]
+    };
+
+    let activeBomTab = 'polar';
+    const checkedItems = {};
+
+    function getCurrentBomCost() {
+      return BOM_DATA[activeBomTab].reduce((s, item) => s + item.price, 0);
+    }
+
+    function runWizard() {
+      const size = document.getElementById('wiz-size').value;
+      const mfg = document.getElementById('wiz-mfg').value;
+      const biz = document.getElementById('wiz-biz').value;
+      const badge = document.getElementById('wiz-badge');
+      const title = document.getElementById('wiz-title');
+      const desc = document.getElementById('wiz-desc');
+
+      const bizSuffix = biz === 'exec'
+        ? 'Pair with Biometric Calm Sync + Quarterly Rare Sand Club ($19/mo) for durable LTV.'
+        : 'Pair with B2B Hospitality Fleet SaaS ($29/mo per unit) + branded guest crests.';
+
+      if (size === 'round-desk' && mfg === 'simple') {
+        badge.textContent = 'OPTION A: POLAR';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-black';
+        title.textContent = 'Polar (r, \u03b8) Rotary Arm + Walnut Sanctuary';
+        desc.textContent = `A circular 28–45 cm bowl needs only 2 standard rotary bearings, coaxial linkage, and TMC2209 silent steppers (~$82 COGS). ${bizSuffix}`;
+        switchBomTab('polar');
+      } else {
+        badge.textContent = 'OPTION B: COREXY';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-400 text-black';
+        title.textContent = 'CoreXY (x, y) Gantry + Architectural Frame';
+        desc.textContent = `For large coffee tables, non-round frames, or razor-sharp logo precision near the perimeter, CoreXY delivers uniform step density everywhere. ${bizSuffix}`;
+        switchBomTab('corexy');
+      }
+    }
+
+    function switchBomTab(tab) {
+      activeBomTab = tab;
+      const btnP = document.getElementById('tab-bom-polar');
+      const btnC = document.getElementById('tab-bom-corexy');
+      if (tab === 'polar') {
+        btnP.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-black transition';
+        btnC.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition';
+      } else {
+        btnC.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-400 text-black transition';
+        btnP.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition';
+      }
+      renderBomTable();
+      updateROI();
+    }
+
+    function toggleCheckItem(id) {
+      checkedItems[id] = !checkedItems[id];
+      renderBomTable();
+    }
+
+    function renderBomTable() {
+      const items = BOM_DATA[activeBomTab];
+      const tbody = document.getElementById('bom-table-body');
+      tbody.innerHTML = '';
+      let total = 0;
+      let checkedCount = 0;
+
+      items.forEach(item => {
+        total += item.price;
+        const isDone = !!checkedItems[item.id];
+        if (isDone) checkedCount++;
+        const tr = document.createElement('tr');
+        tr.className = `transition-colors ${isDone ? 'bg-emerald-500/5 text-gray-500' : 'hover:bg-white/[0.02] text-gray-200'}`;
+        tr.innerHTML = `
+          <td class="py-3.5 px-4">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+              class="w-4 h-4 rounded border-white/20 bg-black text-amber-500 focus:ring-amber-500 cursor-pointer">
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400/90 block">${item.category}</span>
+            <span class="font-semibold ${isDone ? 'line-through text-gray-500' : 'text-white'}">${item.name}</span>
+          </td>
+          <td class="py-3.5 px-4 text-xs text-gray-400 max-w-xs">${item.spec}</td>
+          <td class="py-3.5 px-4 font-mono text-xs whitespace-nowrap">${item.qty}</td>
+          <td class="py-3.5 px-4 font-mono text-xs font-semibold text-gray-200 whitespace-nowrap">$${item.price.toFixed(2)}</td>
+          <td class="py-3.5 px-4 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5">
+              <a href="${item.aliUrl}" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#ff4747]/15 text-[#ff6b6b] border border-[#ff4747]/30 hover:bg-[#ff4747]/25 transition">AliExpress &nearr;</a>
+              <a href="${item.temuUrl}" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#fb7701]/15 text-[#ff9436] border border-[#fb7701]/30 hover:bg-[#fb7701]/25 transition">Temu &nearr;</a>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('bom-progress-text').textContent = `${checkedCount} / ${items.length} Sourced`;
+      document.getElementById('bom-total-cost').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('bom-total-cost').className = activeBomTab === 'polar'
+        ? 'text-lg font-mono font-bold text-amber-400'
+        : 'text-lg font-mono font-bold text-cyan-400';
+    }
+
+    function updateROI() {
+      const cogs = getCurrentBomCost();
+      const retail = parseFloat(document.getElementById('roi-retail').value);
+      const sub = parseFloat(document.getElementById('roi-sub').value);
+      const retain = parseFloat(document.getElementById('roi-retain').value);
+      const units = parseFloat(document.getElementById('roi-units').value);
+
+      document.getElementById('roi-retail-val').textContent = `$${retail}`;
+      document.getElementById('roi-sub-val').textContent = `$${sub}/mo`;
+      document.getElementById('roi-retain-val').textContent = `${retain} mo`;
+      document.getElementById('roi-units-val').textContent = `${units.toLocaleString()} units`;
+
+      const hwProfit = Math.max(0, retail - cogs);
+      const hwPct = Math.round((hwProfit / Math.max(1, retail)) * 100);
+      const subLtv = sub * retain;
+      const arr = sub * 12 * units;
+      const combinedPool = (hwProfit + subLtv * 0.82) * units;
+
+      document.getElementById('roi-hw-margin').textContent = `$${Math.round(hwProfit)} (${hwPct}%)`;
+      document.getElementById('roi-sub-ltv').textContent = `$${Math.round(subLtv)}`;
+      document.getElementById('roi-arr').textContent = `$${Math.round(arr).toLocaleString()}/yr`;
+      document.getElementById('roi-total-ltv').textContent = `$${Math.round(combinedPool).toLocaleString()}`;
+    }
+
+    function generateMarkdownContent(optionKey) {
+      const isPol = optionKey === 'polar';
+      const title = isPol
+        ? '# Meditation Sandscape — Option A: Polar (r, theta) BOM (42 cm Executive Build)'
+        : '# Meditation Sandscape — Option B: CoreXY (x, y) BOM (42 cm Executive Build)';
+      const items = BOM_DATA[optionKey];
+      let total = 0;
+      const rows = items.map(i => {
+        total += i.price;
+        return `| ${i.category} | **${i.name}** | ${i.spec} | ${i.qty} | $${i.price.toFixed(2)} | [AliExpress](${i.aliUrl}) • [Temu](${i.temuUrl}) |`;
+      }).join('\n');
+      return `${title}\n\n| Category | Component | Specification | Qty | Est. Cost | Direct Sourcing Links |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n${rows}\n\n**Estimated Unit COGS (Prototype):** $${total.toFixed(2)} USD`;
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    function downloadMarkdownBOM(optionKey) {
+      triggerDownload(optionKey === 'polar' ? 'sandscape_BOM_polar.md' : 'sandscape_BOM_corexy.md', generateMarkdownContent(optionKey), 'text/markdown;charset=utf-8');
+    }
+
+    function downloadCSVBOM() {
+      let csv = 'Architecture,Category,Component,Specification,Quantity,Est Cost (USD),AliExpress Search URL,Temu Search URL\n';
+      ['polar', 'corexy'].forEach(opt => {
+        const label = opt === 'polar' ? 'Option A: Polar (r, theta)' : 'Option B: CoreXY (x, y)';
+        BOM_DATA[opt].forEach(item => {
+          csv += `"${label}","${item.category}","${item.name}","${item.spec}","${item.qty}",${item.price.toFixed(2)},"${item.aliUrl}","${item.temuUrl}"\n`;
+        });
+      });
+      triggerDownload('sandscape_dual_BOM.csv', csv, 'text/csv;charset=utf-8');
+    }
+
+    function copyBomToClipboard() {
+      const md = generateMarkdownContent(activeBomTab);
+      navigator.clipboard?.writeText(md).then(() => showToast('Copied Markdown BOM to clipboard!')).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = md;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Copied Markdown BOM to clipboard!');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      runWizard();
+      renderBomTable();
+      updateROI();
+    });
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // 1. CATALOG DEFINITIONS: PATTERNS, WOODS, SAND MEDIA
+    const PATTERNS = [
+      { id: 'concentric', label: 'Zen Rings',   group: 'zen',    svg: '<circle cx="10" cy="10" r="7"/><circle cx="10" cy="10" r="4.2"/><circle cx="10" cy="10" r="1.6"/>' },
+      { id: 'spiral',     label: 'Archimedes',  group: 'zen',    svg: '<path d="M10,10 C11.5,10 11.5,8 10,8 C7.5,8 7.5,12 10,12 C13.5,12 13.5,6.5 10,6.5 C5.5,6.5 5.5,14 10,14 C15.5,14 15.5,4.5 10,4.5"/>' },
+      { id: 'dunes',      label: 'Zen Dunes',   group: 'zen',    svg: '<path d="M3,7 Q6.5,4.5 10,7 T17,7"/><path d="M3,10.5 Q6.5,8 10,10.5 T17,10.5"/><path d="M3,14 Q6.5,11.5 10,14 T17,14"/>' },
+      { id: 'fibonacci',  label: 'Fibonacci',   group: 'zen',    svg: '<circle cx="10" cy="10" r="1.5"/><circle cx="13.2" cy="8.5" r="1.1"/><circle cx="7.4" cy="12.4" r="1.1"/><circle cx="12.5" cy="13.8" r="1.1"/><circle cx="6.2" cy="7.5" r="1.1"/><circle cx="15.4" cy="11.2" r="1"/>' },
+      { id: 'lotus',      label: 'Lotus Mandala', group: 'sacred', svg: '<path d="M10,2.6 C12,5 15,4.2 15.8,6.6 C17.5,8.5 17.5,11.5 15.8,13.4 C15,15.8 12,15 10,17.4 C8,15 5,15.8 4.2,13.4 C2.5,11.5 2.5,8.5 4.2,6.6 C5,4.2 8,5 10,2.6 Z"/>' },
+      { id: 'spirograph', label: 'Spirograph',  group: 'sacred', svg: '<ellipse cx="10" cy="10" rx="7" ry="2.8" transform="rotate(0 10 10)"/><ellipse cx="10" cy="10" rx="7" ry="2.8" transform="rotate(60 10 10)"/><ellipse cx="10" cy="10" rx="7" ry="2.8" transform="rotate(120 10 10)"/>' },
+      { id: 'starweave',  label: 'Star Weave',  group: 'sacred', svg: '<polygon points="10,2.4 12.2,6.9 17.2,7.6 13.5,11.2 14.5,16.2 10,13.8 5.5,16.2 6.5,11.2 2.8,7.6 7.8,6.9"/>' },
+      { id: 'vortex',     label: 'Vortex Eye',  group: 'sacred', svg: '<polygon points="10,2.5 16.5,6.2 16.5,13.8 10,17.5 3.5,13.8 3.5,6.2"/><polygon points="10,5.2 14,10 10,14.8 6,10"/>' }
+    ];
+    const PATTERN_MAP = Object.fromEntries(PATTERNS.map(p => [p.id, p]));
+
+    /* SANDSCAPE_QUALITY_V2 */
+    /* SANDSCAPE_PREMIUM_SAND_V3 */
+    const WOODS = {
+      walnut:     { label: 'Walnut',     color: 0xc29e80, rough: 0.58, metal: 0.03, cogsAdd: 0 },
+      oak:        { label: 'Ebonized',   color: 0x4e4a47, rough: 0.60, metal: 0.05, cogsAdd: 2 },
+      travertine: { label: 'Travertine', color: 0xd6c7b4, rough: 0.68, metal: 0.03, cogsAdd: 12 },
+      bronze:     { label: 'Bronze',     color: 0x8f6b47, rough: 0.30, metal: 0.78, cogsAdd: 18 }
+    };
+
+    const SANDS = {
+      taupe:  { label: 'Zen Taupe',     base: [0.50, 0.46, 0.42], ridge: [0.58, 0.54, 0.49], trough: [0.39, 0.36, 0.32] },
+      white:  { label: 'Carrara White', base: [0.78, 0.77, 0.75], ridge: [0.88, 0.87, 0.85], trough: [0.64, 0.63, 0.61] },
+      basalt: { label: 'Black Basalt',  base: [0.13, 0.135, 0.145], ridge: [0.19, 0.20, 0.22], trough: [0.075, 0.08, 0.085] },
+      gold:   { label: 'Sahara Silica', base: [0.64, 0.52, 0.38], ridge: [0.75, 0.63, 0.47], trough: [0.50, 0.40, 0.28] }
+    };
+
+    const sim = {
+      pattern: 'concentric',
+      kinematics: 'polar',
+      wood: 'walnut',
+      cover: 'open',
+      sand: 'taupe',
+      diameterCm: 42,
+      ballMm: 14,
+      sandDepthMm: 3.5,
+      speedMult: 4,
+      ledPower: 1.0,
+      ambientLight: 0.45,
+      ledColorHex: '#ffad5c',
+      silentDriver: true,
+      inspectMode: 'assembled',
+      explodeFrac: 0.0,
+      isPlaying: true,
+      // Live path state
+      tParam: 0.0,
+      ballX: 0.0,
+      ballY: 0.0,
+      prevBallX: 0.0,
+      prevBallY: 0.0
+    };
+
+    // 2. SAND HEIGHTFIELD ENGINE (768x768 Capsule-SDF -> 16-bit RG DataTexture)
+    const GRID_N = 768;
+    const sandHeight = new Float32Array(GRID_N * GRID_N);
+    const sandRGBA = new Uint8Array(GRID_N * GRID_N * 4);
+    const sandDataTex = new THREE.DataTexture(sandRGBA, GRID_N, GRID_N, THREE.RGBAFormat, THREE.UnsignedByteType);
+    sandDataTex.minFilter = THREE.NearestFilter;
+    sandDataTex.magFilter = THREE.NearestFilter;
+    sandDataTex.wrapS = THREE.ClampToEdgeWrapping;
+    sandDataTex.wrapT = THREE.ClampToEdgeWrapping;
+    sandDataTex.generateMipmaps = false;
+
+    function resetSandHeightfield() {
+      sandHeight.fill(0.5);
+      for (let i = 0; i < GRID_N * GRID_N; i++) {
+        const idx = i * 4;
+        sandRGBA[idx]     = 128;
+        sandRGBA[idx + 1] = 0;
+        sandRGBA[idx + 2] = 0;
+        sandRGBA[idx + 3] = 255;
+      }
+      sandDataTex.needsUpdate = true;
+    }
+
+    function evalPatternPoint(patternId, t, rMax) {
+      const u = t % 1.0;
+      if (patternId === 'concentric') {
+        const rings = 9;
+        const idx = Math.min(rings - 1, Math.floor(u * rings));
+        const local = u * rings - idx;
+        const rInner = 0.04 * rMax;
+        const rSpan = rMax * 0.87;
+        const rA = rInner + (idx / rings) * rSpan;
+        const rB = rInner + ((idx + 1) / rings) * rSpan;
+        const s = local < 0.86 ? 0.0 : (local - 0.86) / 0.14;
+        const smoothS = s * s * (3.0 - 2.0 * s);
+        const r = rA + (rB - rA) * smoothS;
+        const theta = local * Math.PI * 2.0;
+        return [r * Math.cos(theta), r * Math.sin(theta)];
+      }
+      if (patternId === 'spiral') {
+        const turns = 10.5;
+        const th = u * Math.PI * 2.0 * turns;
+        const r = rMax * 0.91 * (0.04 + 0.96 * u);
+        return [r * Math.cos(th), r * Math.sin(th)];
+      }
+      if (patternId === 'dunes') {
+        // Smooth rounded U-turn Karesansui dunes clamped inside circular rim
+        const passes = 11.0;
+        const p = u * passes;
+        const row = Math.floor(p);
+        const frac = p - row;
+        const sFrac = frac * frac * (3.0 - 2.0 * frac);
+        const dir = (row % 2 === 0) ? (sFrac * 2.0 - 1.0) : (1.0 - sFrac * 2.0);
+        const turnBlend = Math.max(0.0, (frac - 0.84) / 0.16);
+        const smoothRow = row + 0.5 + turnBlend * turnBlend * (3.0 - 2.0 * turnBlend);
+        const yNorm = (smoothRow / passes) * 2.0 - 1.0;
+        const yMaxAtX = Math.sqrt(Math.max(0.04, 1.0 - yNorm * yNorm * 0.88));
+        const x = dir * yMaxAtX * rMax * 0.88;
+        const y = yNorm * rMax * 0.84 + Math.sin(dir * Math.PI * 1.6) * (rMax * 0.065) * yMaxAtX;
+        const d = Math.hypot(x, y);
+        const lim = rMax * 0.91;
+        return d > lim ? [x * (lim / d), y * (lim / d)] : [x, y];
+      }
+      if (patternId === 'fibonacci') {
+        // Smooth phyllotaxis rose-spiral (12 turns with golden-harmonic petals)
+        const th = u * Math.PI * 2.0 * 12.0;
+        const r = rMax * 0.90 * (0.08 + 0.92 * Math.sqrt(u)) * (0.88 + 0.12 * Math.cos(13.0 * th * 0.381966));
+        return [r * Math.cos(th), r * Math.sin(th)];
+      }
+      if (patternId === 'lotus') {
+        // Crisp 10-layer nested concentric Sacred Lotus petals
+        const th = u * Math.PI * 2.0 * 10.0;
+        const rBase = 0.08 + 0.84 * u;
+        const petal = 0.72 + 0.28 * Math.cos(6.0 * th);
+        const r = rMax * 0.92 * rBase * petal;
+        return [r * Math.cos(th), r * Math.sin(th)];
+      }
+      if (patternId === 'spirograph') {
+        const th = u * Math.PI * 2.0 * 8.0;
+        const R = 0.55, rr = 0.16, d = 0.34;
+        const x = (R - rr) * Math.cos(th) + d * Math.cos(((R - rr) / rr) * th);
+        const y = (R - rr) * Math.sin(th) - d * Math.sin(((R - rr) / rr) * th);
+        return [x * rMax * 1.05, y * rMax * 1.05];
+      }
+      if (patternId === 'starweave') {
+        const th = u * Math.PI * 2.0 * 11.0;
+        const radialGrow = 0.12 + 0.86 * u;
+        const star = 0.78 + 0.22 * Math.cos(5.0 * th - u * Math.PI * 2.5);
+        const r = rMax * 0.91 * radialGrow * star;
+        return [r * Math.cos(th), r * Math.sin(th)];
+      }
+      // vortex
+      const th = u * Math.PI * 2.0 * 11.0;
+      const twist = th + 0.35 * Math.sin(6.0 * th - u * Math.PI * 3.0);
+      const r = rMax * 0.91 * (0.10 + 0.88 * u) * (0.78 + 0.22 * Math.cos(6.0 * th - u * Math.PI * 3.0));
+      return [r * Math.cos(twist), r * Math.sin(twist)];
+    }
+
+    function getBedRadiusM() {
+      return (sim.diameterCm / 100) * 0.5 * 0.90;
+    }
+
+    function carveSandSegment(nx0, ny0, nx1, ny1, ballRadiusM, bedRadiusM) {
+      const x0p = (nx0 * 0.5 + 0.5) * (GRID_N - 1);
+      const y0p = (ny0 * 0.5 + 0.5) * (GRID_N - 1);
+      const x1p = (nx1 * 0.5 + 0.5) * (GRID_N - 1);
+      const y1p = (ny1 * 0.5 + 0.5) * (GRID_N - 1);
+
+      const groovePx = Math.max(7.0, (ballRadiusM / bedRadiusM) * (GRID_N * 0.5) * 1.15);
+      const outerPx = groovePx * 1.72;
+      const maxR2 = outerPx * outerPx;
+
+      const minX = Math.max(1, Math.floor(Math.min(x0p, x1p) - outerPx));
+      const maxX = Math.min(GRID_N - 2, Math.ceil(Math.max(x0p, x1p) + outerPx));
+      const minY = Math.max(1, Math.floor(Math.min(y0p, y1p) - outerPx));
+      const maxY = Math.min(GRID_N - 2, Math.ceil(Math.max(y0p, y1p) + outerPx));
+
+      const vx = x1p - x0p;
+      const vy = y1p - y0p;
+      const segLen2 = vx * vx + vy * vy;
+      const invSegLen2 = segLen2 > 1e-8 ? 1.0 / segLen2 : 0.0;
+
+      const depthGain = 0.21;
+      const ridgeGain = 0.135;
+
+      for (let iy = minY; iy <= maxY; iy++) {
+        const rowOff = iy * GRID_N;
+        const py0 = iy - y0p;
+        for (let ix = minX; ix <= maxX; ix++) {
+          const px0 = ix - x0p;
+          let proj = segLen2 > 1e-8 ? (px0 * vx + py0 * vy) * invSegLen2 : 0.0;
+          if (proj < 0.0) proj = 0.0;
+          else if (proj > 1.0) proj = 1.0;
+
+          const dx = px0 - vx * proj;
+          const dy = py0 - vy * proj;
+          const d2 = dx * dx + dy * dy;
+          if (d2 >= maxR2) continue;
+
+          const d = Math.sqrt(d2);
+          const u = d / groovePx;
+          const idx = rowOff + ix;
+          let h = sandHeight[idx];
+
+          if (u < 1.0) {
+            const c = 0.5 * (1.0 + Math.cos(u * Math.PI));
+            const trough = 0.5 - depthGain * c;
+            if (trough < h) h = trough;
+          } else if (h > 0.45) {
+            const s = (u - 1.0) / 0.72;
+            const bump = 0.5 * (1.0 - Math.cos(s * Math.PI * 2.0));
+            const ridgeTarget = 0.5 + ridgeGain * bump;
+            if (h < ridgeTarget) h = ridgeTarget;
+          }
+
+          if (h < 0.02) h = 0.02;
+          else if (h > 0.98) h = 0.98;
+          sandHeight[idx] = h;
+          const q16 = (h * 65535 + 0.5) | 0;
+          const rgbaIdx = idx * 4;
+          sandRGBA[rgbaIdx]     = (q16 >> 8) & 255;
+          sandRGBA[rgbaIdx + 1] = q16 & 255;
+        }
+      }
+      sandDataTex.needsUpdate = true;
+    }
+
+    function precarveInitialPattern(targetFrac = 0.92) {
+      resetSandHeightfield();
+      const bedR = getBedRadiusM();
+      const ballR = (sim.ballMm / 1000) * 0.5;
+      const steps = 4200;
+      let [prevX, prevY] = evalPatternPoint(sim.pattern, 0.0, bedR);
+      carveSandSegment(prevX / bedR, prevY / bedR, prevX / bedR, prevY / bedR, ballR, bedR);
+      for (let i = 1; i <= steps; i++) {
+        const t = (i / steps) * targetFrac;
+        const [px, py] = evalPatternPoint(sim.pattern, t, bedR);
+        carveSandSegment(prevX / bedR, prevY / bedR, px / bedR, py / bedR, ballR, bedR);
+        prevX = px;
+        prevY = py;
+      }
+      sim.ballX = prevX;
+      sim.ballY = prevY;
+      sim.prevBallX = prevX;
+      sim.prevBallY = prevY;
+      sim.tParam = targetFrac;
+    }
+
+    function initWipedPattern() {
+      resetSandHeightfield();
+      sim.tParam = 0.0;
+      const bedR = getBedRadiusM();
+      const [px, py] = evalPatternPoint(sim.pattern, 0.0, bedR);
+      sim.ballX = px;
+      sim.ballY = py;
+      sim.prevBallX = px;
+      sim.prevBallY = py;
+      const ballR = (sim.ballMm / 1000) * 0.5;
+      carveSandSegment(px / bedR, py / bedR, px / bedR, py / bedR, ballR, bedR);
+    }
+
+    // 3. THREE.JS SCENE, ZEN SANCTUARY & PMREM ENVIRONMENT
+    const container = document.getElementById('three-container');
+    const MAX_CANVAS_PIXELS = 2000000;
+    function getClampedDpr(w, h) {
+      let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const rawPixels = Math.max(1, w * h) * dpr * dpr;
+      if (rawPixels > MAX_CANVAS_PIXELS) {
+        dpr = Math.max(0.5, dpr * Math.sqrt(MAX_CANVAS_PIXELS / rawPixels));
+      }
+      return dpr;
+    }
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(getClampedDpr(container.clientWidth || 1, container.clientHeight || 1));
+    renderer.setSize(container.clientWidth, container.clientHeight, false);
+    renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;';
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.05;
+    if (window.__sandscapeRafId) cancelAnimationFrame(window.__sandscapeRafId);
+    if (window.__sandscapeRenderer) { window.__sandscapeRenderer.dispose(); }
+    container.querySelectorAll('canvas').forEach(c => c.remove());
+    window.__sandscapeRenderer = renderer;
+    container.appendChild(renderer.domElement);
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x130f0c);
+    scene.fog = new THREE.FogExp2(0x130f0c, 0.20);
+
+    const camera = new THREE.PerspectiveCamera(36, container.clientWidth / Math.max(1, container.clientHeight), 0.02, 20);
+    camera.position.set(0.0, 0.26, 0.56);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.enableZoom = false;
+    controls.minDistance = 0.24;
+    controls.maxDistance = 1.65;
+    controls.maxPolarAngle = Math.PI * 0.47;
+
+    container.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey) {
+        e.preventDefault();
+        const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+        const factor = e.deltaY > 0 ? 1.09 : 0.91;
+        dir.setLength(Math.max(0.28, Math.min(1.4, dir.length() * factor)));
+        camera.position.copy(controls.target).add(dir);
+        controls.update();
+        requestSceneRender();
+      }
+    }, { passive: false });
+
+    container.addEventListener('touchstart', (e) => {
+      controls.enableZoom = e.touches && e.touches.length >= 2;
+    }, { passive: true });
+    container.addEventListener('touchend', (e) => {
+      if (!e.touches || e.touches.length < 2) controls.enableZoom = false;
+    }, { passive: true });
+
+    const ambLight = new THREE.AmbientLight(0xfff5e8, 0.55);
+    const keyLight = new THREE.DirectionalLight(0xfff1dc, 1.55);
+    keyLight.position.set(0.6, 1.4, 1.2);
+    const fillLight = new THREE.DirectionalLight(0xc7dcff, 0.55);
+    fillLight.position.set(-1.1, 0.8, -0.9);
+    const rimPointLight = new THREE.PointLight(0xffad5c, 1.4, 1.8, 1.4);
+    rimPointLight.position.set(0, 0.08, 0);
+    scene.add(ambLight, keyLight, fillLight, rimPointLight);
+
+    const contextGroup = new THREE.Group();
+    const vesselGroup  = new THREE.Group();
+    scene.add(contextGroup, vesselGroup);
+
+    const grpBasePCB   = new THREE.Group();
+    const grpMechanism = new THREE.Group();
+    const grpPlatter   = new THREE.Group();
+    const grpRim       = new THREE.Group();
+    const grpLed       = new THREE.Group();
+    const grpSand      = new THREE.Group();
+    const grpBall      = new THREE.Group();
+    const grpCover     = new THREE.Group();
+    vesselGroup.add(grpBasePCB, grpMechanism, grpPlatter, grpRim, grpLed, grpSand, grpBall, grpCover);
+
+    let dirtyRender = true;
+    let dirtyRebuild = false;
+    let simVisible = true;
+    let bootCompleted = false;
+    function requestSceneRender() { dirtyRender = true; }
+    function scheduleRebuild() { dirtyRebuild = true; dirtyRender = true; }
+
+    renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      if (window.__sandscapeRafId) cancelAnimationFrame(window.__sandscapeRafId);
+    });
+    renderer.domElement.addEventListener('webglcontextrestored', () => {
+      rebuildSceneGeometry();
+      requestSceneRender();
+      animate();
+    });
+
+    // Procedural Studio PMREM Environment for Mirror-Chrome Sphere Reflection
+    const pmremGen = new THREE.PMREMGenerator(renderer);
+    let currentEnvRT = null;
+    function rebuildChromeEnvMap() {
+      const envScene = new THREE.Scene();
+      envScene.background = new THREE.Color(0x14100d);
+
+      // Crisp overhead shoji & daylight sanctuary skylights for photographic chrome sphere reflection
+      const shojiGeo = new THREE.PlaneGeometry(4.2, 2.4);
+      const shojiMat = new THREE.MeshBasicMaterial({ color: 0xfff8ee, side: THREE.DoubleSide });
+      const shoji = new THREE.Mesh(shojiGeo, shojiMat);
+      shoji.position.set(0.25, 1.85, -1.65);
+      shoji.lookAt(0, 0, 0);
+      envScene.add(shoji);
+
+      const win2 = new THREE.Mesh(new THREE.PlaneGeometry(3.2, 1.8), new THREE.MeshBasicMaterial({ color: 0xe6eef6, side: THREE.DoubleSide }));
+      win2.position.set(-2.0, 1.65, -0.7);
+      win2.lookAt(0, 0, 0);
+      envScene.add(win2);
+
+      // Refined warm LED horizon crescent reflected along the bottom curve of the sphere
+      const ringCol = new THREE.Color(sim.ledColorHex).multiplyScalar(1.05 * (0.15 + 0.85 * sim.ledPower));
+      const ledRing = new THREE.Mesh(
+        new THREE.TorusGeometry(1.25, 0.042, 12, 64),
+        new THREE.MeshBasicMaterial({ color: ringCol })
+      );
+      ledRing.rotation.x = Math.PI * 0.5;
+      ledRing.position.set(0, -0.06, 0);
+      envScene.add(ledRing);
+
+      // Ground sand bounce plane
+      const sCol = SANDS[sim.sand].base;
+      const gnd = new THREE.Mesh(
+        new THREE.CircleGeometry(3.0, 32),
+        new THREE.MeshBasicMaterial({ color: new THREE.Color(sCol[0] * 0.7, sCol[1] * 0.7, sCol[2] * 0.7) })
+      );
+      gnd.rotation.x = -Math.PI * 0.5;
+      gnd.position.y = -0.5;
+      envScene.add(gnd);
+
+      const newRT = pmremGen.fromScene(envScene, 0.015);
+      if (currentEnvRT) currentEnvRT.dispose();
+      currentEnvRT = newRT;
+      scene.environment = newRT.texture;
+
+      shojiGeo.dispose(); shojiMat.dispose();
+      win2.geometry.dispose(); win2.material.dispose();
+      ledRing.geometry.dispose(); ledRing.material.dispose();
+      gnd.geometry.dispose(); gnd.material.dispose();
+    }
+
+    // Procedural Walnut Table & Shoji Sanctuary Textures (Lazy)
+    let walnutTex = null, shojiTex = null, shadowSpriteTex = null;
+    function createWalnutTexture() {
+      const c = document.createElement('canvas');
+      c.width = 1024; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#5f3f29';
+      g.fillRect(0, 0, 1024, 512);
+      for (let i = 0; i < 640; i++) {
+        const y = (i / 640) * 512;
+        const wave = Math.sin(i * 0.09) * 14 + ((i * 37) % 16);
+        const r = Math.min(165, Math.max(38, 86 + Math.floor(wave)));
+        const gr = Math.min(120, Math.max(26, 56 + Math.floor(wave * 0.72)));
+        const b = Math.min(90, Math.max(18, 36 + Math.floor(wave * 0.52)));
+        g.strokeStyle = `rgba(${r}, ${gr}, ${b}, 0.36)`;
+        g.lineWidth = 1.2 + (i % 3);
+        g.beginPath();
+        g.moveTo(0, y);
+        g.bezierCurveTo(340, y + Math.sin(i * 0.5) * 7, 680, y - Math.cos(i * 0.4) * 7, 1024, y);
+        g.stroke();
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 3);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createStoneTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      g.fillStyle = '#2d2b2a';
+      g.fillRect(0, 0, 256, 256);
+      for (let i = 0; i < 3600; i++) {
+        const x = (i * 73) % 256;
+        const y = (i * 139 + Math.floor(i / 7)) % 256;
+        const v = 26 + ((i * 29) % 42);
+        g.fillStyle = `rgba(${v + 4}, ${v + 2}, ${v}, 0.35)`;
+        g.fillRect(x, y, 2, 2);
+      }
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createShojiTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 256;
+      const g = c.getContext('2d');
+      const gr = g.createLinearGradient(0, 0, 0, 256);
+      gr.addColorStop(0, '#eee4d6');
+      gr.addColorStop(1, '#9c8a76');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 512, 256);
+      g.strokeStyle = 'rgba(34, 24, 18, 0.78)';
+      g.lineWidth = 7;
+      for (let x = 0; x <= 512; x += 64) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x, 256); g.stroke(); }
+      for (let y = 0; y <= 256; y += 64) { g.beginPath(); g.moveTo(0, y); g.lineTo(512, y); g.stroke(); }
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createShadowSpriteTexture() {
+      const c = document.createElement('canvas');
+      c.width = 128; c.height = 128;
+      const g = c.getContext('2d');
+      const gr = g.createRadialGradient(64, 64, 6, 64, 64, 62);
+      gr.addColorStop(0.0, 'rgba(0, 0, 0, 0.72)');
+      gr.addColorStop(0.45, 'rgba(0, 0, 0, 0.35)');
+      gr.addColorStop(1.0, 'rgba(0, 0, 0, 0.0)');
+      g.fillStyle = gr;
+      g.fillRect(0, 0, 128, 128);
+      return new THREE.CanvasTexture(c);
+    }
+
+    // 4. GPU 3D VERTEX-DISPLACED SAND HEIGHTFIELD + GRAZING COB LED SHADER
+    const sandVertexShader = /* glsl */`
+      uniform sampler2D uHeightMap;
+      uniform float uGridSize;
+      varying vec2 vUv;
+      varying vec3 vLocalPos;
+
+      float decodeHV(vec2 texCoord) {
+        vec4 s = texture2D(uHeightMap, clamp(texCoord, 0.0, 1.0));
+        return (s.r * 255.0 * 256.0 + s.g * 255.0) / 65535.0;
+      }
+
+      float sampleHeight16V(vec2 uv) {
+        vec2 texel = uv * (uGridSize - 1.0);
+        vec2 i0 = floor(texel);
+        vec2 f = texel - i0;
+        vec2 inv = vec2(1.0 / uGridSize);
+        vec2 c00 = (i0 + 0.5) * inv;
+        vec2 c10 = c00 + vec2(inv.x, 0.0);
+        vec2 c01 = c00 + vec2(0.0, inv.y);
+        vec2 c11 = c00 + inv;
+        return mix(
+          mix(decodeHV(c00), decodeHV(c10), f.x),
+          mix(decodeHV(c01), decodeHV(c11), f.x),
+          f.y
+        );
+      }
+
+      void main() {
+        vUv = uv;
+        float h = sampleHeight16V(uv);
+        vec3 displaced = position;
+        displaced.z += (h - 0.5) * 0.0046;
+        vLocalPos = displaced;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(displaced, 1.0);
+      }
+    `;
+
+    const sandFragmentShader = /* glsl */`
+      precision highp float;
+
+      varying vec2 vUv;
+      varying vec3 vLocalPos;
+
+      uniform sampler2D uHeightMap;
+      uniform float uGridSize;
+      uniform float uBedRadius;
+      uniform vec3 uSandBase;
+      uniform vec3 uSandRidge;
+      uniform vec3 uSandTrough;
+      uniform vec3 uLedColor;
+      uniform float uLedPower;
+      uniform float uAmbient;
+      uniform vec2 uBallUV;
+      uniform float uBallRadUV;
+      uniform float uXrayOpacity;
+      uniform vec3 uLocalCamPos;
+
+      float decodeH(vec2 texCoord) {
+        vec4 s = texture2D(uHeightMap, clamp(texCoord, 0.0, 1.0));
+        return (s.r * 255.0 * 256.0 + s.g * 255.0) / 65535.0;
+      }
+
+      float sampleHeight16(vec2 uv) {
+        vec2 texel = uv * (uGridSize - 1.0);
+        vec2 i0 = floor(texel);
+        vec2 f = texel - i0;
+        vec2 inv = vec2(1.0 / uGridSize);
+        vec2 c00 = (i0 + 0.5) * inv;
+        vec2 c10 = c00 + vec2(inv.x, 0.0);
+        vec2 c01 = c00 + vec2(0.0, inv.y);
+        vec2 c11 = c00 + inv;
+        float h00 = decodeH(c00);
+        float h10 = decodeH(c10);
+        float h01 = decodeH(c01);
+        float h11 = decodeH(c11);
+        return mix(mix(h00, h10, f.x), mix(h01, h11, f.x), f.y);
+      }
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(127.1, 311.7));
+        p += dot(p, p + 41.3);
+        return fract(p.x * p.y);
+      }
+
+      float wrapDiff(vec3 n, vec3 l, float wrap) {
+        return clamp((dot(n, l) + wrap) / (1.0 + wrap), 0.0, 1.0);
+      }
+
+      vec3 acesFilmic(vec3 x) {
+        return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+      }
+
+      void main() {
+        float stepUv = 1.65 / uGridSize;
+        float hC = sampleHeight16(vUv);
+        float hL = sampleHeight16(vUv - vec2(stepUv, 0.0));
+        float hR = sampleHeight16(vUv + vec2(stepUv, 0.0));
+        float hD = sampleHeight16(vUv - vec2(0.0, stepUv));
+        float hU = sampleHeight16(vUv + vec2(0.0, stepUv));
+
+        // Derivative footprint for shimmer-free velvety sand grain
+        vec2 pxFoot = max(abs(dFdx(vUv)), abs(dFdy(vUv)));
+        float foot = max(pxFoot.x, pxFoot.y);
+        float medFade  = exp(-foot * 340.0);
+        float fineFade = exp(-foot * 720.0);
+
+        // Multi-scale mineral quartz grain & micro-normal perturbation
+        vec2 gCell1 = floor(vUv * 540.0);
+        vec2 gCell2 = floor(vUv * 1280.0);
+        float r1 = hash21(gCell1);
+        float r2 = hash21(gCell2);
+        float nxGrain = (hash21(gCell2 + vec2(17.0, 3.0)) - 0.5) * 0.24 * fineFade;
+        float nyGrain = (hash21(gCell2 + vec2(5.0, 29.0)) - 0.5) * 0.24 * fineFade;
+
+        float reliefScale = 4.2;
+        vec3 nSand = normalize(vec3(
+          (hL - hR) * reliefScale + nxGrain,
+          (hD - hU) * reliefScale + nyGrain,
+          1.0
+        ));
+
+        // Subtle salt-and-pepper mineral albedo variation (looks like real quartz sand)
+        float relH = hC - 0.5;
+        vec3 albedo = mix(uSandTrough, uSandBase, smoothstep(-0.20, 0.0, relH));
+        albedo = mix(albedo, uSandRidge, smoothstep(0.0, 0.14, relH));
+        float grainVal = (r1 - 0.5) * 0.040 * medFade + (r2 - 0.5) * 0.065 * fineFade;
+        albedo = max(albedo + vec3(grainVal), vec3(0.02));
+
+        // Powdery wrapped diffuse sanctuary daylight + soft ambient bounce
+        vec3 viewDir = normalize(uLocalCamPos - vLocalPos);
+        vec3 topDir = normalize(vec3(0.20, 0.45, 0.87));
+        float topDiff = wrapDiff(nSand, topDir, 0.42);
+        vec3 lit = albedo * (0.28 + 0.68 * topDiff) * (0.45 + 0.72 * uAmbient);
+
+        // Soft 360-degree grazing COB LED ring with subsurface-like wrap scattering
+        vec2 pXY = vLocalPos.xy;
+        float rDist = length(pXY);
+        vec2 radOut = rDist > 1e-5 ? (pXY / rDist) : vec2(1.0, 0.0);
+
+        float distToRim = max(uBedRadius - rDist, 0.015);
+        float ledZ = 0.0085;
+        vec3 dirNear = normalize(vec3(radOut * distToRim, ledZ));
+        float attenNear = 0.0046 / (distToRim * distToRim + 0.012);
+        float grazNear = wrapDiff(nSand, dirNear, 0.28);
+
+        vec3 dirOpp = normalize(vec3(-radOut * (uBedRadius + rDist), ledZ));
+        float attenOpp = 0.011 / (pow(uBedRadius + rDist, 2.0) + 0.036);
+        float grazOpp = wrapDiff(nSand, dirOpp, 0.28);
+
+        // Ultra-subtle powdery silica micro-glint (no shiny plastic look)
+        float crystalGlint = step(0.92, r2) * pow(max(dot(nSand, normalize(dirNear + viewDir)), 1e-4), 22.0) * 0.18 * fineFade;
+
+        // Soft ambient shadow under chrome sphere
+        float dBall = length(vUv - uBallUV);
+        float ballShadow = smoothstep(uBallRadUV * 0.45, uBallRadUV * 1.55, dBall);
+        float shadowFactor = mix(0.40, 1.0, ballShadow);
+
+        vec3 ringContrib = uLedColor * uLedPower * (
+          albedo * (grazNear * attenNear * 0.98 + grazOpp * attenOpp * 0.78 + attenNear * 0.14) +
+          vec3(crystalGlint * attenNear)
+        );
+
+        vec3 finalLinear = (lit + ringContrib) * shadowFactor;
+
+        // Subtle inner rim vignette
+        float lipAO = smoothstep(uBedRadius, uBedRadius - 0.012, rDist);
+        finalLinear *= mix(0.72, 1.0, lipAO);
+
+        vec3 mapped = acesFilmic(finalLinear);
+        mapped = pow(max(mapped, vec3(1e-6)), vec3(1.0 / 2.2));
+
+        gl_FragColor = vec4(mapped, uXrayOpacity);
+      }
+    `;
+
+    const sandUniforms = {
+      uHeightMap:   { value: sandDataTex },
+      uGridSize:    { value: GRID_N },
+      uBedRadius:   { value: 0.19 },
+      uSandBase:    { value: new THREE.Vector3(...SANDS.taupe.base) },
+      uSandRidge:   { value: new THREE.Vector3(...SANDS.taupe.ridge) },
+      uSandTrough:  { value: new THREE.Vector3(...SANDS.taupe.trough) },
+      uLedColor:    { value: new THREE.Color(sim.ledColorHex) },
+      uLedPower:    { value: 1.0 },
+      uAmbient:     { value: 0.45 },
+      uBallUV:      { value: new THREE.Vector2(0.5, 0.5) },
+      uBallRadUV:   { value: 0.04 },
+      uXrayOpacity: { value: 1.0 },
+      uLocalCamPos: { value: new THREE.Vector3(0, 0.3, 0.5) }
+    };
+
+    const sandMaterial = new THREE.ShaderMaterial({
+      vertexShader: sandVertexShader,
+      fragmentShader: sandFragmentShader,
+      uniforms: sandUniforms,
+      transparent: true,
+      toneMapped: false,
+      side: THREE.DoubleSide
+    });
+
+    const PROTECTED_MATERIALS = new Set([sandMaterial]);
+    function clearGroup(grp) {
+      while (grp.children.length > 0) {
+        const obj = grp.children.pop();
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) {
+            obj.material.forEach(mt => { if (!PROTECTED_MATERIALS.has(mt)) mt.dispose(); });
+          } else if (!PROTECTED_MATERIALS.has(obj.material)) {
+            obj.material.dispose();
+          }
+        }
+      }
+    }
+
+    // Live animated mechanical parts references
+    let mechPolarArm1 = null;
+    let mechPolarArm2 = null;
+    let mechPolarMagnet = null;
+    let mechCoreRailX = null;
+    let mechCoreCarriage = null;
+    let mechBeltXLeft = null;
+    let mechBeltXRight = null;
+    let mechFluxBeam = null;
+    let ballMeshRef = null;
+    let ballShadowRef = null;
+    let platterMatRef = null;
+    let rimMatRef = null;
+
+    function ensureStaticSceneAssets() {
+      if (walnutTex) return;
+      walnutTex = createWalnutTexture();
+      shojiTex = createShojiTexture();
+      shadowSpriteTex = createShadowSpriteTexture();
+
+      const stoneTex = createStoneTexture();
+
+      // Build serene executive walnut table & Japanese sanctuary backdrop once
+      const tableMat = new THREE.MeshStandardMaterial({
+        map: walnutTex, color: 0x9b7a5e, roughness: 0.50, metalness: 0.05
+      });
+      const tableTop = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.06, 2.8), tableMat);
+      tableTop.position.set(0, -0.032, 0.15);
+      contextGroup.add(tableTop);
+
+      // Warm backlit distant shoji screen wall
+      const shojiMat = new THREE.MeshStandardMaterial({
+        map: shojiTex, emissive: 0x62503e, emissiveIntensity: 0.56, roughness: 0.92
+      });
+      const shojiWall = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 2.2), shojiMat);
+      shojiWall.position.set(0, 0.90, -1.28);
+      contextGroup.add(shojiWall);
+
+      // Minimalist stacked matte basalt Zen river stones + soft contact shadow
+      const stoneMat = new THREE.MeshStandardMaterial({
+        map: stoneTex, color: 0xc2beb8, roughness: 0.88, metalness: 0.03
+      });
+      const s1 = new THREE.Mesh(new THREE.SphereGeometry(0.056, 28, 18), stoneMat);
+      s1.scale.set(1.30, 0.40, 1.05);
+      s1.rotation.y = 0.25;
+      s1.position.set(0.36, 0.019, -0.25);
+
+      const s2 = new THREE.Mesh(new THREE.SphereGeometry(0.042, 28, 18), stoneMat);
+      s2.scale.set(1.22, 0.40, 0.96);
+      s2.rotation.y = -0.35;
+      s2.position.set(0.365, 0.055, -0.248);
+
+      const s3 = new THREE.Mesh(new THREE.SphereGeometry(0.028, 28, 18), stoneMat);
+      s3.scale.set(1.16, 0.42, 0.92);
+      s3.rotation.y = 0.5;
+      s3.position.set(0.361, 0.082, -0.251);
+
+      const stoneShadowMat = new THREE.MeshBasicMaterial({
+        map: shadowSpriteTex, transparent: true, opacity: 0.65, depthWrite: false
+      });
+      const stoneShadow = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.18), stoneShadowMat);
+      stoneShadow.rotation.x = -Math.PI * 0.5;
+      stoneShadow.position.set(0.36, -0.001, -0.25);
+
+      contextGroup.add(stoneShadow, s1, s2, s3);
+
+      PROTECTED_MATERIALS.add(tableMat);
+      PROTECTED_MATERIALS.add(shojiMat);
+      PROTECTED_MATERIALS.add(stoneMat);
+      PROTECTED_MATERIALS.add(stoneShadowMat);
+    }
+
+    function rebuildSceneGeometry() {
+      ensureStaticSceneAssets();
+
+      const outerR = (sim.diameterCm / 100) * 0.5;
+      const bedR = outerR * 0.90;
+      const wallH = sim.kinematics === 'polar' ? 0.036 : 0.056;
+      const ballR = (sim.ballMm / 1000) * 0.5;
+      const wInfo = WOODS[sim.wood];
+      const sInfo = SANDS[sim.sand];
+      const isXray = sim.inspectMode === 'xray';
+
+      clearGroup(grpBasePCB);
+      clearGroup(grpMechanism);
+      clearGroup(grpPlatter);
+      clearGroup(grpRim);
+      clearGroup(grpLed);
+      clearGroup(grpSand);
+      clearGroup(grpBall);
+      clearGroup(grpCover);
+
+      // Update uniforms
+      sandUniforms.uBedRadius.value = bedR;
+      sandUniforms.uSandBase.value.set(...sInfo.base);
+      sandUniforms.uSandRidge.value.set(...sInfo.ridge);
+      sandUniforms.uSandTrough.value.set(...sInfo.trough);
+      sandUniforms.uLedColor.value.set(sim.ledColorHex);
+      sandUniforms.uLedPower.value = sim.ledPower;
+      sandUniforms.uAmbient.value = sim.ambientLight;
+      sandUniforms.uBallRadUV.value = ballR / (2.0 * bedR);
+      sandUniforms.uXrayOpacity.value = isXray ? 0.25 : 1.0;
+      sandMaterial.depthWrite = !isXray;
+
+      ambLight.intensity = 0.28 + 0.72 * sim.ambientLight;
+      keyLight.intensity = 0.90 + 1.35 * sim.ambientLight;
+      rimPointLight.color.set(sim.ledColorHex);
+      rimPointLight.intensity = 0.85 * sim.ledPower;
+
+      // 1. Sleek Low-Profile Beveled CNC Hardwood / Stone Dish Rim
+      const prof = [
+        new THREE.Vector2(bedR * 0.97, 0.0),
+        new THREE.Vector2(outerR * 0.93, 0.0),
+        new THREE.Vector2(outerR * 0.985, 0.008),
+        new THREE.Vector2(outerR, wallH - 0.006),
+        new THREE.Vector2(outerR - 0.005, wallH),
+        new THREE.Vector2(bedR + 0.003, wallH),
+        new THREE.Vector2(bedR + 0.002, wallH - 0.011),
+        new THREE.Vector2(bedR - 0.001, wallH - 0.013),
+        new THREE.Vector2(bedR - 0.001, 0.009),
+        new THREE.Vector2(bedR * 0.97, 0.0)
+      ];
+      const rimGeo = new THREE.LatheGeometry(prof, 96);
+      const rimMat = new THREE.MeshStandardMaterial({
+        map: (sim.wood === 'walnut' || sim.wood === 'oak') ? walnutTex : null,
+        color: wInfo.color,
+        roughness: wInfo.rough,
+        metalness: wInfo.metal,
+        transparent: isXray,
+        opacity: isXray ? 0.16 : 1.0,
+        depthWrite: !isXray
+      });
+      rimMatRef = rimMat;
+      const rimMesh = new THREE.Mesh(rimGeo, rimMat);
+      grpRim.add(rimMesh);
+      if (isXray) {
+        const wireRim = new THREE.Mesh(
+          new THREE.TorusGeometry(outerR - 0.004, 0.0011, 8, 96),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.45 })
+        );
+        wireRim.rotation.x = Math.PI * 0.5;
+        wireRim.position.y = wallH;
+        grpRim.add(wireRim);
+      }
+
+      // 2. Soft Recessed Opal-Silicone COB LED Diffuser Ring
+      const ledCol = new THREE.Color(sim.ledColorHex);
+      const ledMat = new THREE.MeshBasicMaterial({
+        color: sim.ledPower > 0.03 ? ledCol.clone().multiplyScalar(0.38 + 0.78 * sim.ledPower) : new THREE.Color(0x282421)
+      });
+      const ledRing = new THREE.Mesh(new THREE.TorusGeometry(bedR + 0.0012, 0.0024, 12, 96), ledMat);
+      ledRing.rotation.x = Math.PI * 0.5;
+      ledRing.position.y = wallH - 0.0095;
+      grpLed.add(ledRing);
+
+      // 3. High-Density Polar Sand Disc for Silky 3D Vertex Relief
+      const radialSegs = 112, angularSegs = 200;
+      const sPos = [], sUv = [], sIdx = [];
+      sPos.push(0, 0, 0);
+      sUv.push(0.5, 0.5);
+      for (let r = 1; r <= radialSegs; r++) {
+        const rad = (r / radialSegs) * bedR;
+        for (let a = 0; a <= angularSegs; a++) {
+          const th = (a / angularSegs) * Math.PI * 2;
+          const x = rad * Math.cos(th);
+          const y = rad * Math.sin(th);
+          sPos.push(x, y, 0);
+          sUv.push(x / (2 * bedR) + 0.5, y / (2 * bedR) + 0.5);
+        }
+      }
+      const sStride = angularSegs + 1;
+      for (let a = 0; a < angularSegs; a++) sIdx.push(0, 1 + a, 1 + a + 1);
+      for (let r = 1; r < radialSegs; r++) {
+        const r0 = 1 + (r - 1) * sStride;
+        const r1 = 1 + r * sStride;
+        for (let a = 0; a < angularSegs; a++) {
+          const a0 = r0 + a, a1 = r0 + a + 1, b0 = r1 + a, b1 = r1 + a + 1;
+          sIdx.push(a0, b0, a1, a1, b0, b1);
+        }
+      }
+      const sandGeo = new THREE.BufferGeometry();
+      sandGeo.setAttribute('position', new THREE.Float32BufferAttribute(sPos, 3));
+      sandGeo.setAttribute('uv', new THREE.Float32BufferAttribute(sUv, 2));
+      sandGeo.setIndex(sIdx);
+      const sandMesh = new THREE.Mesh(sandGeo, sandMaterial);
+      sandMesh.rotation.x = -Math.PI * 0.5;
+      sandMesh.position.y = wallH - 0.013;
+      grpSand.add(sandMesh);
+
+      // 4. Aluminum Platter positioned safely 5.5mm BELOW deepest carved valley
+      const platterMat = new THREE.MeshStandardMaterial({
+        color: 0x333740, metalness: 0.82, roughness: 0.35,
+        transparent: isXray, opacity: isXray ? 0.11 : 1.0, depthWrite: !isXray
+      });
+      platterMatRef = platterMat;
+      const platterMesh = new THREE.Mesh(new THREE.CylinderGeometry(bedR, bedR, 0.003, 64), platterMat);
+      platterMesh.position.y = wallH - 0.022;
+      grpPlatter.add(platterMesh);
+      if (isXray) {
+        [0.33, 0.66, 0.96].forEach(frac => {
+          const ringHud = new THREE.Mesh(
+            new THREE.RingGeometry(bedR * frac - 0.0007, bedR * frac + 0.0007, 96),
+            new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+          );
+          ringHud.rotation.x = -Math.PI * 0.5;
+          ringHud.position.y = wallH - 0.0202;
+          grpPlatter.add(ringHud);
+        });
+      }
+
+      // 5. Chrome Steel Sphere nestled inside the carved furrow + Soft Contact Shadow
+      const ballMat = new THREE.MeshStandardMaterial({
+        color: 0xf8fafc, metalness: 1.0, roughness: 0.028, envMapIntensity: 1.38
+      });
+      ballMeshRef = new THREE.Mesh(new THREE.SphereGeometry(ballR, 36, 24), ballMat);
+      ballMeshRef.position.y = (wallH - 0.013) - 0.0007 + ballR * 0.68;
+      grpBall.add(ballMeshRef);
+
+      const shadowMat = new THREE.MeshBasicMaterial({
+        map: shadowSpriteTex, transparent: true, opacity: 0.42, depthWrite: false
+      });
+      ballShadowRef = new THREE.Mesh(new THREE.PlaneGeometry(ballR * 2.8, ballR * 2.8), shadowMat);
+      ballShadowRef.rotation.x = -Math.PI * 0.5;
+      ballShadowRef.position.y = wallH - 0.0134;
+      grpBall.add(ballShadowRef);
+
+      // Bowl Contact AO Shadow on Tabletop
+      const bowlShadowMat = new THREE.MeshBasicMaterial({
+        map: shadowSpriteTex, transparent: true, opacity: 0.72, depthWrite: false
+      });
+      const bowlShadow = new THREE.Mesh(new THREE.PlaneGeometry(outerR * 2.42, outerR * 2.42), bowlShadowMat);
+      bowlShadow.rotation.x = -Math.PI * 0.5;
+      bowlShadow.position.y = 0.0004;
+      grpBasePCB.add(bowlShadow);
+
+      // 6. Optional Low-Iron Glass Top Cover
+      if (sim.cover === 'glass') {
+        const glassMat = new THREE.MeshStandardMaterial({
+          color: 0xdbeafe, roughness: 0.06, metalness: 0.15,
+          transparent: true, opacity: 0.16, depthWrite: false
+        });
+        const glassDisc = new THREE.Mesh(new THREE.CylinderGeometry(bedR, bedR, 0.0025, 64), glassMat);
+        glassDisc.position.y = wallH - 0.003;
+        grpCover.add(glassDisc);
+      }
+
+      // 7. High-Detail Kinetic Mechanism + Bearings + GT2 Belts + N52 Magnetic Flux
+      const mechY = wallH - 0.026;
+      const alumMat = new THREE.MeshStandardMaterial({ color: 0xb8c4d0, metalness: 0.88, roughness: 0.24 });
+      const gunmetalMat = new THREE.MeshStandardMaterial({ color: 0x2c313c, metalness: 0.80, roughness: 0.34 });
+      const brassMat = new THREE.MeshStandardMaterial({ color: 0xd4a246, metalness: 0.90, roughness: 0.22 });
+      const beltMat = new THREE.MeshStandardMaterial({ color: 0x18191c, metalness: 0.15, roughness: 0.82 });
+      const magMat = new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.98, roughness: 0.08 });
+      const armLen = bedR * 0.52;
+
+      mechPolarArm1 = null; mechPolarArm2 = null; mechPolarMagnet = null;
+      mechCoreRailX = null; mechCoreCarriage = null;
+      mechBeltXLeft = null; mechBeltXRight = null; mechFluxBeam = null;
+
+      function makeBearingAssembly(rOuter, h) {
+        const g = new THREE.Group();
+        const outerRace = new THREE.Mesh(new THREE.CylinderGeometry(rOuter, rOuter, h, 28, 1, true), alumMat);
+        const capRing = new THREE.Mesh(new THREE.RingGeometry(rOuter * 0.45, rOuter, 28), gunmetalMat);
+        capRing.rotation.x = -Math.PI * 0.5;
+        capRing.position.y = h * 0.5 + 0.0002;
+        const innerRace = new THREE.Mesh(new THREE.CylinderGeometry(rOuter * 0.46, rOuter * 0.46, h + 0.001, 20), brassMat);
+        g.add(outerRace, capRing, innerRace);
+        for (let b = 0; b < 8; b++) {
+          const ang = (b / 8) * Math.PI * 2;
+          const bBall = new THREE.Mesh(new THREE.SphereGeometry(rOuter * 0.13, 10, 8), magMat);
+          bBall.position.set(Math.cos(ang) * rOuter * 0.72, h * 0.5, Math.sin(ang) * rOuter * 0.72);
+          g.add(bBall);
+        }
+        return g;
+      }
+
+      if (sim.kinematics === 'polar') {
+        // Coaxial central turret with stacked 6805/608ZZ rotary bearings & driven GT2 pulleys
+        const hubBase = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 0.012, 32), gunmetalMat);
+        hubBase.position.y = mechY - 0.008;
+        const pulleyLower = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.019, 0.004, 28), brassMat);
+        pulleyLower.position.y = mechY - 0.005;
+        const mainBearing = makeBearingAssembly(0.015, 0.005);
+        mainBearing.position.y = mechY - 0.001;
+        grpMechanism.add(hubBase, pulleyLower, mainBearing);
+
+        // Two offset NEMA 14 pancake motors with GT2 belts driving the coaxial hub
+        const motX = Math.min(0.068, bedR * 0.44);
+        const motZ = -Math.min(0.052, bedR * 0.34);
+        [-1, 1].forEach(side => {
+          const mx = side * motX;
+          const mBody = new THREE.Mesh(new THREE.CylinderGeometry(0.017, 0.017, 0.014, 24), gunmetalMat);
+          mBody.position.set(mx, mechY - 0.011, motZ);
+          const mPulley = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.005, 18), brassMat);
+          mPulley.position.set(mx, mechY - 0.005, motZ);
+          grpMechanism.add(mBody, mPulley);
+
+          // Tensioned GT2 belt spans from motor pulley to central turret pulley
+          const bLen = Math.hypot(mx, motZ);
+          const bAng = Math.atan2(mx, motZ);
+          [-0.007, 0.007].forEach(off => {
+            const belt = new THREE.Mesh(new THREE.BoxGeometry(0.0018, 0.003, bLen), beltMat);
+            belt.position.set(mx * 0.5 + Math.cos(bAng) * off, mechY - 0.005, motZ * 0.5 - Math.sin(bAng) * off);
+            belt.rotation.y = bAng;
+            grpMechanism.add(belt);
+          });
+        });
+
+        // Sculpted CNC Primary & Secondary Polar Arms
+        mechPolarArm1 = new THREE.Group();
+        mechPolarArm1.position.y = mechY;
+        const bar1 = new THREE.Mesh(new THREE.BoxGeometry(armLen, 0.004, 0.014), alumMat);
+        bar1.position.x = armLen * 0.5;
+        const slot1 = new THREE.Mesh(new THREE.BoxGeometry(armLen * 0.62, 0.0045, 0.006), gunmetalMat);
+        slot1.position.x = armLen * 0.5;
+        const elbowBearing = makeBearingAssembly(0.010, 0.005);
+        elbowBearing.position.set(armLen, 0.002, 0);
+        mechPolarArm1.add(bar1, slot1, elbowBearing);
+
+        mechPolarArm2 = new THREE.Group();
+        mechPolarArm2.position.set(armLen, 0.005, 0);
+        const bar2 = new THREE.Mesh(new THREE.BoxGeometry(armLen, 0.0035, 0.011), alumMat);
+        bar2.position.x = armLen * 0.5;
+        const magCup = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.014, 0.004, 24), brassMat);
+        magCup.position.set(armLen, 0.003, 0);
+        mechPolarMagnet = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.005, 24), magMat);
+        mechPolarMagnet.position.set(armLen, 0.005, 0);
+        mechPolarArm2.add(bar2, magCup, mechPolarMagnet);
+        mechPolarArm1.add(mechPolarArm2);
+        grpMechanism.add(mechPolarArm1);
+      } else {
+        // CoreXY Linear Rails, Flanged Corner Idlers, Rear Steppers & Live Tensioned Belts
+        const span = bedR * 1.44;
+        const railX = bedR * 0.72;
+        const rodGeo = new THREE.CylinderGeometry(0.0032, 0.0032, span, 16);
+        rodGeo.rotateX(Math.PI * 0.5);
+        const railGeo = new THREE.BoxGeometry(0.008, 0.005, span);
+        [-railX, railX].forEach(rx => {
+          const baseRail = new THREE.Mesh(railGeo, gunmetalMat);
+          baseRail.position.set(rx, mechY - 0.006, 0);
+          const steelRod = new THREE.Mesh(rodGeo, magMat);
+          steelRod.position.set(rx, mechY - 0.001, 0);
+          const yBelt = new THREE.Mesh(new THREE.BoxGeometry(0.002, 0.004, span), beltMat);
+          yBelt.position.set(rx + (rx > 0 ? -0.008 : 0.008), mechY - 0.001, 0);
+          grpMechanism.add(baseRail, steelRod, yBelt);
+        });
+
+        // 4 Flanged Corner Idler Pulleys + 2 Rear NEMA 17 Steppers
+        [[-railX, -span * 0.5], [railX, -span * 0.5], [-railX, span * 0.5], [railX, span * 0.5]].forEach(([px, pz], idx) => {
+          const idler = makeBearingAssembly(0.0075, 0.006);
+          idler.position.set(px, mechY, pz);
+          grpMechanism.add(idler);
+          if (idx < 2) {
+            const mBox = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.016, 0.032), gunmetalMat);
+            mBox.position.set(px * 0.74, mechY - 0.010, pz * 0.88);
+            const mPulley = new THREE.Mesh(new THREE.CylinderGeometry(0.0065, 0.0065, 0.006, 18), brassMat);
+            mPulley.position.set(px * 0.74, mechY, pz * 0.88);
+            grpMechanism.add(mBox, mPulley);
+          }
+        });
+
+        // Moving X-Gantry + Live Spanning Belt Halves + MGN9H Carriage + N52 Magnet
+        mechCoreRailX = new THREE.Group();
+        mechCoreRailX.position.y = mechY;
+        const gantryRod = new THREE.Mesh(new THREE.CylinderGeometry(0.003, 0.003, span, 16), magMat);
+        gantryRod.rotation.z = Math.PI * 0.5;
+        const gantryBeam = new THREE.Mesh(new THREE.BoxGeometry(span, 0.004, 0.007), alumMat);
+        gantryBeam.position.y = -0.004;
+        const endLeft = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.010, 0.022), gunmetalMat);
+        endLeft.position.x = -railX;
+        const endRight = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.010, 0.022), gunmetalMat);
+        endRight.position.x = railX;
+
+        mechBeltXLeft = new THREE.Mesh(new THREE.BoxGeometry(1, 0.0035, 0.0018), beltMat);
+        mechBeltXLeft.position.z = 0.007;
+        mechBeltXRight = new THREE.Mesh(new THREE.BoxGeometry(1, 0.0035, 0.0018), beltMat);
+        mechBeltXRight.position.z = 0.007;
+        mechCoreRailX.add(gantryRod, gantryBeam, endLeft, endRight, mechBeltXLeft, mechBeltXRight);
+
+        mechCoreCarriage = new THREE.Group();
+        const block = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.009, 0.022), gunmetalMat);
+        const magCup = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.013, 0.004, 24), brassMat);
+        magCup.position.y = 0.0055;
+        const mag = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.010, 0.005, 24), magMat);
+        mag.position.y = 0.008;
+        mechCoreCarriage.add(block, magCup, mag);
+        mechCoreRailX.add(mechCoreCarriage);
+        grpMechanism.add(mechCoreRailX);
+      }
+
+      // Glowing X-Ray Magnetic Flux Coupling Beam linking N52 Magnet to Chrome Sphere
+      if (isXray) {
+        mechFluxBeam = new THREE.Group();
+        const beamH = (wallH - 0.013) - mechY + ballR * 0.5;
+        const fluxCore = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.0025, 0.0085, beamH, 20, 1, true),
+          new THREE.MeshBasicMaterial({ color: 0x38bdf8, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false })
+        );
+        fluxCore.position.y = beamH * 0.5;
+        const fluxRing = new THREE.Mesh(
+          new THREE.TorusGeometry(0.012, 0.0009, 8, 32),
+          new THREE.MeshBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.78 })
+        );
+        fluxRing.rotation.x = Math.PI * 0.5;
+        fluxRing.position.y = beamH * 0.55;
+        mechFluxBeam.position.y = mechY + 0.004;
+        mechFluxBeam.add(fluxCore, fluxRing);
+        grpMechanism.add(mechFluxBeam);
+      }
+
+      // 8. Bottom Base Plate + Detailed ESP32-S3 / Dual TMC2209 Silent Stepper PCB
+      const baseMat = new THREE.MeshStandardMaterial({ color: 0x111214, roughness: 0.72, metalness: 0.25 });
+      const baseDisc = new THREE.Mesh(new THREE.CylinderGeometry(outerR * 0.94, outerR * 0.94, 0.0035, 64), baseMat);
+      baseDisc.position.y = 0.0018;
+
+      const pcbGroup = new THREE.Group();
+      pcbGroup.position.set(0, 0.005, bedR * 0.42);
+      const pcbBoard = new THREE.Mesh(
+        new THREE.BoxGeometry(0.082, 0.002, 0.048),
+        new THREE.MeshStandardMaterial({ color: 0x0b3b2c, roughness: 0.42, metalness: 0.28 })
+      );
+      const espShield = new THREE.Mesh(new THREE.BoxGeometry(0.020, 0.0035, 0.018), alumMat);
+      espShield.position.set(-0.022, 0.0025, 0);
+      const driverMat = new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.65, roughness: 0.30 });
+      const tmc1 = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.006, 0.016), driverMat);
+      tmc1.position.set(0.006, 0.004, -0.008);
+      const tmc2 = new THREE.Mesh(new THREE.BoxGeometry(0.014, 0.006, 0.016), driverMat);
+      tmc2.position.set(0.025, 0.004, -0.008);
+      const usbPort = new THREE.Mesh(new THREE.BoxGeometry(0.010, 0.004, 0.009), alumMat);
+      usbPort.position.set(0, 0.0025, 0.022);
+      const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.008, 16), gunmetalMat);
+      cap.position.set(0.015, 0.005, 0.012);
+      pcbGroup.add(pcbBoard, espShield, tmc1, tmc2, usbPort, cap);
+
+      grpBasePCB.add(baseDisc, pcbGroup);
+
+      // Deterministic render order so X-Ray translucency never clips or sorts badly
+      grpBasePCB.renderOrder = 1;
+      grpMechanism.renderOrder = 2;
+      grpPlatter.renderOrder = 3;
+      grpSand.renderOrder = 4;
+      grpRim.renderOrder = 5;
+      grpBall.renderOrder = 6;
+      grpCover.renderOrder = 7;
+
+      rebuildChromeEnvMap();
+      syncKineticPositions();
+      applyExplodeOffsets();
+      updateTelemetryUI();
+      dirtyRebuild = false;
+      requestSceneRender();
+    }
+
+    function syncKineticPositions() {
+      const bedR = getBedRadiusM();
+      const bx = sim.ballX;
+      const by = sim.ballY;
+
+      // Update UV for shader ball contact shadow
+      sandUniforms.uBallUV.value.set(
+        (bx / bedR) * 0.5 + 0.5,
+        (by / bedR) * 0.5 + 0.5
+      );
+
+      // Note: CircleGeometry rotated -PI/2 around X maps local (x, y) to world (x, -y) on Z!
+      const wx = bx;
+      const wz = -by;
+
+      if (ballMeshRef) {
+        ballMeshRef.position.x = wx;
+        ballMeshRef.position.z = wz;
+      }
+      if (ballShadowRef) {
+        ballShadowRef.position.x = wx;
+        ballShadowRef.position.z = wz;
+      }
+
+      if (sim.kinematics === 'polar' && mechPolarArm1 && mechPolarArm2) {
+        const L = bedR * 0.52;
+        const r = Math.min(Math.hypot(wx, wz), L * 1.98);
+        const theta = Math.atan2(wz, wx);
+        const cosA2 = Math.max(-1, Math.min(1, (r * r - 2 * L * L) / (2 * L * L)));
+        const a2 = Math.acos(cosA2);
+        const a1 = -theta - a2 * 0.5;
+        mechPolarArm1.rotation.y = a1;
+        mechPolarArm2.rotation.y = a2;
+      } else if (sim.kinematics === 'corexy' && mechCoreRailX && mechCoreCarriage) {
+        mechCoreRailX.position.z = wz;
+        mechCoreCarriage.position.x = wx;
+        const railX = bedR * 0.72;
+        if (mechBeltXLeft && mechBeltXRight) {
+          const leftLen = Math.max(0.01, wx + railX);
+          const rightLen = Math.max(0.01, railX - wx);
+          mechBeltXLeft.scale.x = leftLen;
+          mechBeltXLeft.position.x = -railX + leftLen * 0.5;
+          mechBeltXRight.scale.x = rightLen;
+          mechBeltXRight.position.x = wx + rightLen * 0.5;
+        }
+      }
+      if (mechFluxBeam) {
+        mechFluxBeam.position.x = wx;
+        mechFluxBeam.position.z = wz;
+      }
+    }
+
+    function applyExplodeOffsets() {
+      const e = sim.explodeFrac;
+      grpCover.position.y     =  0.22 * e;
+      grpBall.position.y      =  0.16 * e;
+      grpSand.position.y      =  0.10 * e;
+      grpLed.position.y       =  0.07 * e;
+      grpRim.position.y       =  0.03 * e;
+      grpPlatter.position.y   = -0.02 * e;
+      grpMechanism.position.y = -0.08 * e;
+      grpBasePCB.position.y   = -0.15 * e;
+      requestSceneRender();
+    }
+
+    function setCameraPreset(mode) {
+      const r = (sim.diameterCm / 100) * 0.5;
+      const aspect = container.clientWidth / Math.max(1, container.clientHeight);
+      const fit = aspect < 1.0 ? 1.12 / Math.max(0.48, aspect) : 1.0;
+      const dist = Math.max(0.50, r * 2.65) * fit;
+      controls.target.set(0, 0.025, 0);
+      if (mode === 'xray' || mode === 'exploded') {
+        camera.position.set(dist * 0.52, dist * 0.62, dist * 0.85);
+      } else {
+        camera.position.set(0.0, dist * 0.44, dist * 0.88);
+      }
+      controls.update();
+      requestSceneRender();
+    }
+
+    // 5. LIVE PHYSICS & MANUFACTURING TELEMETRY
+    function updateTelemetryUI() {
+      const pInfo = PATTERN_MAP[sim.pattern];
+      const wInfo = WOODS[sim.wood];
+      const kinStr = sim.kinematics === 'polar' ? 'POLAR' : 'COREXY';
+      document.getElementById('canvas-badge-title').textContent = `${kinStr} • ${pInfo.label.toUpperCase()} • ${sim.diameterCm}cm • ${wInfo.label.toUpperCase()}`;
+
+      // Magnetic Coupling Margin (N52 20x6mm dipole force over platter + sand air gap)
+      const airGapMm = 2.2 + sim.sandDepthMm;
+      const fHoldN = (sim.ballMm / 14) * (sim.ballMm / 14) * Math.pow(6.0 / airGapMm, 2.2) * 2.15;
+      const speedMms = 12 + sim.speedMult * 4.2;
+      const fDragN = 0.28 + (sim.sandDepthMm / 4.0) * 0.25 + (speedMms / 80) * 0.14;
+      const safetyFactor = fHoldN / Math.max(0.1, fDragN);
+
+      const coupEl = document.getElementById('metric-coupling');
+      const coupNote = document.getElementById('metric-coupling-note');
+      coupEl.textContent = `${safetyFactor.toFixed(1)}× Margin`;
+      coupNote.textContent = `Gap ${airGapMm.toFixed(1)} mm • ${safetyFactor >= 1.6 ? 'Zero slip' : 'Thin sand recommended'}`;
+      coupEl.className = safetyFactor >= 1.8
+        ? 'text-sm font-mono font-bold text-emerald-400 mt-0.5'
+        : safetyFactor >= 1.2
+          ? 'text-sm font-mono font-bold text-amber-400 mt-0.5'
+          : 'text-sm font-mono font-bold text-rose-400 mt-0.5';
+
+      // Acoustic Noise
+      const baseDba = sim.silentDriver ? 19.6 : 42.5;
+      const dba = baseDba + sim.speedMult * (sim.silentDriver ? 0.35 : 0.65);
+      document.getElementById('telemetry-pill-val').textContent = `${dba.toFixed(1)} dBA`;
+      const noiseEl = document.getElementById('metric-noise');
+      noiseEl.textContent = `${dba.toFixed(1)} dBA`;
+      noiseEl.className = dba < 25
+        ? 'text-sm font-mono font-bold text-emerald-400 mt-0.5'
+        : 'text-sm font-mono font-bold text-rose-400 mt-0.5';
+      document.getElementById('metric-noise-note').textContent = sim.silentDriver ? 'TMC2209 StealthChop' : 'Standard Stepper (Audible)';
+
+      const dot = document.getElementById('status-dot');
+      dot.className = (safetyFactor >= 1.5 && dba < 25)
+        ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0'
+        : 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+
+      // Speed & cycle time
+      const bedRmm = getBedRadiusM() * 1000;
+      const approxLenMm = bedRmm * 34;
+      const cycleMin = Math.round(approxLenMm / (speedMms * 60));
+      document.getElementById('metric-speed').textContent = `${Math.round(speedMms)} mm/s`;
+      document.getElementById('metric-cycle').textContent = `Progress ${Math.round((sim.tParam % 1) * 100)}% • ~${Math.max(3, cycleMin)}m cycle`;
+
+      // COGS & Mass
+      const baseCogs = sim.kinematics === 'polar' ? 68 : 94;
+      const sizeDelta = (sim.diameterCm - 32) * 0.85;
+      const estCogs = Math.round(baseCogs + sizeDelta + wInfo.cogsAdd + (sim.cover === 'glass' ? 11 : 0));
+      const estMassKg = (1.8 + Math.pow(sim.diameterCm / 42, 2) * 1.4 + (sim.cover === 'glass' ? 0.65 : 0) + (sim.kinematics === 'corexy' ? 0.5 : 0)).toFixed(1);
+      document.getElementById('metric-cogs').textContent = `$${estCogs} / ${estMassKg} kg`;
+      document.getElementById('metric-cogs-note').textContent = sim.kinematics === 'polar' ? 'Simplest bearing build' : 'Precision linear rails';
+
+      // Verdict box
+      const vBox = document.getElementById('sim-verdict-box');
+      if (safetyFactor < 1.35) {
+        vBox.className = 'p-3 bg-rose-500/15 border-t border-rose-500/30 text-[11px] text-rose-100/95 leading-relaxed';
+        vBox.innerHTML = `<strong class="text-rose-400 block mb-0.5">Magnetic Coupling Warning:</strong> ${sim.sandDepthMm.toFixed(1)} mm sand gap reduces N52 coupling to <strong>${safetyFactor.toFixed(1)}&times;</strong>. Reduce sand depth (&le;4 mm) or step up to a 14–16 mm chrome sphere.`;
+      } else if (!sim.silentDriver) {
+        vBox.className = 'p-3 bg-amber-500/15 border-t border-amber-500/30 text-[11px] text-amber-100/90 leading-relaxed';
+        vBox.innerHTML = `<strong class="text-amber-400 block mb-0.5">Acoustic Notice:</strong> Standard stepper drivers emit <strong>${dba.toFixed(1)} dBA</strong> whine. Enable TMC2209 StealthChop for corner-office silence (&lt;22 dBA).`;
+      } else {
+        vBox.className = 'p-3 bg-emerald-500/10 border-t border-emerald-500/25 text-[11px] text-emerald-100/90 leading-relaxed';
+        vBox.innerHTML = `<strong class="text-emerald-400 block mb-0.5">Executive Ready (${kinStr}):</strong> Coupling safety is <strong>${safetyFactor.toFixed(1)}&times;</strong> at <strong>${dba.toFixed(1)} dBA</strong> whisper-silent operation. Est. prototype COGS <strong>$${estCogs}</strong> supports 80%+ retail margin.`;
+      }
+    }
+
+    // 6. POPOVERS, CONTROLS & CINEMA AUTO-FADE
+    const patternPopover = document.getElementById('pattern-popover');
+    const patternToggle  = document.getElementById('btn-pattern-toggle');
+    const tunePopover    = document.getElementById('tune-popover');
+    const tuneToggle     = document.getElementById('btn-tune-toggle');
+    const telePopover    = document.getElementById('telemetry-popover');
+    const teleToggle     = document.getElementById('btn-telemetry-toggle');
+    const simSection     = document.getElementById('simulator');
+
+    function setPopover(pop, open) {
+      if (!pop) return;
+      pop.classList.toggle('is-open', open);
+      pop.classList.toggle('is-closed', !open);
+    }
+
+    function closeAllPopovers(except = null) {
+      if (except !== patternPopover) { setPopover(patternPopover, false); patternToggle.setAttribute('aria-expanded', 'false'); }
+      if (except !== tunePopover) { setPopover(tunePopover, false); tuneToggle.setAttribute('aria-expanded', 'false'); }
+      if (except !== telePopover) { setPopover(telePopover, false); }
+    }
+
+    function isAnyPopoverOpen() {
+      return patternPopover.classList.contains('is-open') || tunePopover.classList.contains('is-open') || telePopover.classList.contains('is-open');
+    }
+
+    patternToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !patternPopover.classList.contains('is-open');
+      closeAllPopovers(willOpen ? patternPopover : null);
+      setPopover(patternPopover, willOpen);
+      patternToggle.setAttribute('aria-expanded', String(willOpen));
+      wakeHud();
+    });
+    document.getElementById('btn-pattern-close').addEventListener('click', () => { setPopover(patternPopover, false); patternToggle.setAttribute('aria-expanded', 'false'); });
+
+    tuneToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !tunePopover.classList.contains('is-open');
+      closeAllPopovers(willOpen ? tunePopover : null);
+      setPopover(tunePopover, willOpen);
+      tuneToggle.setAttribute('aria-expanded', String(willOpen));
+      wakeHud();
+    });
+    document.getElementById('btn-tune-close').addEventListener('click', () => { setPopover(tunePopover, false); tuneToggle.setAttribute('aria-expanded', 'false'); });
+
+    teleToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !telePopover.classList.contains('is-open');
+      closeAllPopovers(willOpen ? telePopover : null);
+      setPopover(telePopover, willOpen);
+      wakeHud();
+    });
+    document.getElementById('btn-telemetry-close').addEventListener('click', () => setPopover(telePopover, false));
+
+    document.addEventListener('click', (e) => {
+      if (!patternPopover.contains(e.target) && !patternToggle.contains(e.target)) { setPopover(patternPopover, false); patternToggle.setAttribute('aria-expanded', 'false'); }
+      if (!tunePopover.contains(e.target) && !tuneToggle.contains(e.target)) { setPopover(tunePopover, false); tuneToggle.setAttribute('aria-expanded', 'false'); }
+      if (!telePopover.contains(e.target) && !teleToggle.contains(e.target)) { setPopover(telePopover, false); }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllPopovers(null); });
+
+    let hudTimer = null;
+    function wakeHud() {
+      simSection.classList.remove('cinema-idle');
+      clearTimeout(hudTimer);
+      hudTimer = setTimeout(() => { if (!isAnyPopoverOpen()) simSection.classList.add('cinema-idle'); }, 4500);
+    }
+    ['pointermove', 'pointerdown', 'touchstart', 'keydown'].forEach(ev => simSection.addEventListener(ev, wakeHud, { passive: true }));
+    wakeHud();
+
+    function syncPatternTrigger() {
+      const info = PATTERN_MAP[sim.pattern] || PATTERNS[0];
+      document.getElementById('pattern-trigger-ico').innerHTML = `<svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8">${info.svg}</svg>`;
+      document.getElementById('pattern-trigger-lbl').textContent = info.label;
+    }
+
+    function renderPatternMenus() {
+      const zenEl = document.getElementById('pattern-grid-zen');
+      const sacEl = document.getElementById('pattern-grid-sacred');
+      const makeBtn = (p) => {
+        const active = p.id === sim.pattern;
+        return `<button type="button" data-pattern="${p.id}" class="pat-btn flex items-center gap-2 px-2.5 py-2 rounded-xl text-[11.5px] font-semibold border transition text-left ${active ? 'border-amber-500 bg-amber-500/20 text-amber-200' : 'border-white/10 bg-white/5 text-gray-300 hover:border-white/30 hover:text-white'}"><svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0 ${active ? 'text-amber-400' : 'text-gray-400'}" fill="none" stroke="currentColor" stroke-width="1.7">${p.svg}</svg><span class="truncate">${p.label}</span></button>`;
+      };
+      zenEl.innerHTML = PATTERNS.filter(p => p.group === 'zen').map(makeBtn).join('');
+      sacEl.innerHTML = PATTERNS.filter(p => p.group === 'sacred').map(makeBtn).join('');
+
+      document.querySelectorAll('#pattern-popover .pat-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim.pattern = btn.getAttribute('data-pattern');
+          syncPatternTrigger();
+          renderPatternMenus();
+          initWipedPattern();
+          syncKineticPositions();
+          updateTelemetryUI();
+          requestSceneRender();
+        });
+      });
+    }
+
+    // Kinematics Switcher
+    function selectKinematics(kin) {
+      sim.kinematics = kin;
+      const idle = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-gray-300 hover:text-white transition';
+      document.getElementById('btn-kin-polar').className = kin === 'polar' ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500 text-black transition' : idle;
+      document.getElementById('btn-kin-corexy').className = kin === 'corexy' ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-400 text-black transition' : idle;
+      rebuildSceneGeometry();
+    }
+    document.getElementById('btn-kin-polar').addEventListener('click', () => selectKinematics('polar'));
+    document.getElementById('btn-kin-corexy').addEventListener('click', () => selectKinematics('corexy'));
+
+    // Inspection Modes
+    function setInspectMode(mode) {
+      sim.inspectMode = mode;
+      if (mode === 'exploded' && sim.explodeFrac < 0.5) {
+        sim.explodeFrac = 0.78;
+        document.getElementById('slider-explode').value = 78;
+        document.getElementById('val-explode').textContent = '78%';
+      } else if (mode !== 'exploded') {
+        sim.explodeFrac = 0;
+        document.getElementById('slider-explode').value = 0;
+        document.getElementById('val-explode').textContent = '0%';
+      }
+      const idle = 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-gray-300 hover:text-white transition';
+      const active = 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-500 text-black transition';
+      document.getElementById('mode-assembled').className = mode === 'assembled' ? active : idle;
+      document.getElementById('mode-xray').className      = mode === 'xray'      ? active : idle;
+      document.getElementById('mode-exploded').className  = mode === 'exploded'  ? active : idle;
+      rebuildSceneGeometry();
+      setCameraPreset(mode);
+    }
+    document.getElementById('mode-assembled').addEventListener('click', () => setInspectMode('assembled'));
+    document.getElementById('mode-xray').addEventListener('click', () => setInspectMode('xray'));
+    document.getElementById('mode-exploded').addEventListener('click', () => setInspectMode('exploded'));
+
+    // Play / Pause & Wipe
+    const playBtn = document.getElementById('btn-play-toggle');
+    playBtn.addEventListener('click', () => {
+      sim.isPlaying = !sim.isPlaying;
+      playBtn.innerHTML = sim.isPlaying ? '&#10074;&#10074;' : '&#9654;';
+      requestSceneRender();
+    });
+    document.getElementById('btn-wipe-sand').addEventListener('click', () => {
+      resetSandHeightfield();
+      sim.tParam = 0.0;
+      const bedR = getBedRadiusM();
+      const [px, py] = evalPatternPoint(sim.pattern, 0.0, bedR);
+      sim.ballX = px; sim.ballY = py; sim.prevBallX = px; sim.prevBallY = py;
+      syncKineticPositions();
+      updateTelemetryUI();
+      requestSceneRender();
+    });
+
+    // Camera zoom buttons
+    document.getElementById('btn-cam-in').addEventListener('click', () => {
+      const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+      dir.setLength(Math.max(0.28, dir.length() * 0.84));
+      camera.position.copy(controls.target).add(dir);
+      controls.update();
+      requestSceneRender();
+    });
+    document.getElementById('btn-cam-out').addEventListener('click', () => {
+      const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+      dir.setLength(Math.min(1.4, dir.length() * 1.18));
+      camera.position.copy(controls.target).add(dir);
+      controls.update();
+      requestSceneRender();
+    });
+    document.getElementById('btn-cam-reset').addEventListener('click', () => setCameraPreset(sim.inspectMode));
+
+    // Tune Popover Tabs
+    document.getElementById('ctrl-tab-craft').addEventListener('click', () => {
+      document.getElementById('panel-craft').classList.remove('hidden');
+      document.getElementById('panel-phys').classList.add('hidden');
+      document.getElementById('ctrl-tab-craft').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+      document.getElementById('ctrl-tab-phys').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-gray-400 hover:text-white transition';
+    });
+    document.getElementById('ctrl-tab-phys').addEventListener('click', () => {
+      document.getElementById('panel-phys').classList.remove('hidden');
+      document.getElementById('panel-craft').classList.add('hidden');
+      document.getElementById('ctrl-tab-phys').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+      document.getElementById('ctrl-tab-craft').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-gray-400 hover:text-white transition';
+    });
+
+    function setActiveGroupBtn(selector, attr, val, activeClass, idleClass) {
+      document.querySelectorAll(selector).forEach(btn => {
+        btn.className = btn.getAttribute(attr) === String(val) ? activeClass : idleClass;
+      });
+    }
+
+    function refreshTuneButtons() {
+      setActiveGroupBtn('.wood-btn', 'data-wood', sim.wood,
+        'wood-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition',
+        'wood-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition');
+      setActiveGroupBtn('.cover-btn', 'data-cover', sim.cover,
+        'cover-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-amber-500 bg-amber-500/20 text-amber-200 transition',
+        'cover-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition');
+      setActiveGroupBtn('.sand-btn', 'data-sand', sim.sand,
+        'sand-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition',
+        'sand-btn py-1.5 px-2 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition');
+      setActiveGroupBtn('.ball-btn', 'data-ball', sim.ballMm,
+        'ball-btn py-1 rounded-lg text-[11px] font-mono border border-amber-500 bg-amber-500/20 text-amber-300 font-semibold transition',
+        'ball-btn py-1 rounded-lg text-[11px] font-mono border border-white/10 bg-white/5 text-gray-300 transition');
+    }
+
+    document.querySelectorAll('.wood-btn').forEach(b => b.addEventListener('click', () => { sim.wood = b.getAttribute('data-wood'); refreshTuneButtons(); rebuildSceneGeometry(); }));
+    document.querySelectorAll('.cover-btn').forEach(b => b.addEventListener('click', () => { sim.cover = b.getAttribute('data-cover'); refreshTuneButtons(); rebuildSceneGeometry(); }));
+    document.querySelectorAll('.sand-btn').forEach(b => b.addEventListener('click', () => { sim.sand = b.getAttribute('data-sand'); refreshTuneButtons(); rebuildSceneGeometry(); }));
+    document.querySelectorAll('.ball-btn').forEach(b => b.addEventListener('click', () => {
+      sim.ballMm = parseInt(b.getAttribute('data-ball'), 10);
+      document.getElementById('val-ball').textContent = `${sim.ballMm} mm`;
+      refreshTuneButtons();
+      precarveInitialPattern(sim.tParam || 0.75);
+      rebuildSceneGeometry();
+    }));
+
+    function applyLedColor(hexStr) {
+      sim.ledColorHex = hexStr.toLowerCase();
+      document.getElementById('led-color-picker').value = sim.ledColorHex;
+      document.querySelectorAll('.led-swatch-btn').forEach(btn => {
+        const match = btn.getAttribute('data-led-hex').toLowerCase() === sim.ledColorHex;
+        btn.classList.toggle('ring-2', match);
+        btn.classList.toggle('ring-white', match);
+        btn.classList.toggle('scale-110', match);
+        btn.classList.toggle('opacity-75', !match);
+      });
+      scheduleRebuild();
+    }
+    document.querySelectorAll('.led-swatch-btn').forEach(btn => btn.addEventListener('click', () => applyLedColor(btn.getAttribute('data-led-hex'))));
+    document.getElementById('led-color-picker').addEventListener('input', (e) => applyLedColor(e.target.value));
+
+    document.getElementById('slider-diameter').addEventListener('input', (e) => {
+      sim.diameterCm = parseFloat(e.target.value);
+      document.getElementById('val-diameter').textContent = `${sim.diameterCm} cm (${(sim.diameterCm / 2.54).toFixed(1)}")`;
+      scheduleRebuild();
+    });
+    document.getElementById('slider-explode').addEventListener('input', (e) => {
+      sim.explodeFrac = parseFloat(e.target.value) / 100;
+      document.getElementById('val-explode').textContent = `${e.target.value}%`;
+      if (sim.explodeFrac > 0.02 && sim.inspectMode === 'assembled') {
+        sim.inspectMode = 'exploded';
+        document.getElementById('mode-exploded').className = 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-500 text-black transition';
+        document.getElementById('mode-assembled').className = 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-gray-300 hover:text-white transition';
+      }
+      applyExplodeOffsets();
+    });
+    document.getElementById('slider-speed').addEventListener('input', (e) => {
+      sim.speedMult = parseInt(e.target.value, 10);
+      document.getElementById('val-speed').textContent = `${sim.speedMult}×`;
+      updateTelemetryUI();
+    });
+    document.getElementById('slider-sanddepth').addEventListener('input', (e) => {
+      sim.sandDepthMm = parseFloat(e.target.value);
+      document.getElementById('val-sanddepth').textContent = `${sim.sandDepthMm.toFixed(1)} mm`;
+      updateTelemetryUI();
+    });
+    document.getElementById('slider-ledpwr').addEventListener('input', (e) => {
+      sim.ledPower = parseFloat(e.target.value) / 100;
+      document.getElementById('val-ledpwr').textContent = `${e.target.value}%`;
+      scheduleRebuild();
+    });
+    document.getElementById('slider-ambient').addEventListener('input', (e) => {
+      sim.ambientLight = parseFloat(e.target.value) / 100;
+      document.getElementById('val-ambient').textContent = `${e.target.value}%`;
+      scheduleRebuild();
+    });
+
+    document.getElementById('toggle-stealth').addEventListener('click', () => {
+      sim.silentDriver = !sim.silentDriver;
+      const btn = document.getElementById('toggle-stealth');
+      const dot = document.getElementById('toggle-stealth-dot');
+      btn.classList.toggle('bg-amber-500', sim.silentDriver);
+      btn.classList.toggle('bg-white/15', !sim.silentDriver);
+      dot.classList.toggle('translate-x-4', sim.silentDriver);
+      updateTelemetryUI();
+    });
+
+    document.getElementById('btn-reset-sim').addEventListener('click', () => {
+      sim.pattern = 'concentric'; sim.kinematics = 'polar'; sim.wood = 'walnut'; sim.cover = 'open'; sim.sand = 'taupe';
+      sim.diameterCm = 42; document.getElementById('slider-diameter').value = 42;
+      document.getElementById('val-diameter').textContent = '42 cm (16.5")';
+      sim.ballMm = 14; document.getElementById('val-ball').textContent = '14 mm';
+      sim.sandDepthMm = 3.5; document.getElementById('slider-sanddepth').value = 3.5;
+      document.getElementById('val-sanddepth').textContent = '3.5 mm';
+      sim.speedMult = 4; document.getElementById('slider-speed').value = 4;
+      document.getElementById('val-speed').textContent = '4×';
+      sim.ledPower = 1.0; document.getElementById('slider-ledpwr').value = 100;
+      document.getElementById('val-ledpwr').textContent = '100%';
+      sim.ambientLight = 0.45; document.getElementById('slider-ambient').value = 45;
+      document.getElementById('val-ambient').textContent = '45%';
+      sim.silentDriver = true; sim.isPlaying = true;
+      playBtn.innerHTML = '&#10074;&#10074;';
+      document.getElementById('toggle-stealth').className = 'w-9 h-5 rounded-full bg-amber-500 p-0.5 transition-colors relative';
+      document.getElementById('toggle-stealth-dot').className = 'block w-4 h-4 rounded-full bg-black transition-transform translate-x-4';
+      applyLedColor('#ffad5c');
+      syncPatternTrigger();
+      renderPatternMenus();
+      refreshTuneButtons();
+      selectKinematics('polar');
+      initWipedPattern();
+      setInspectMode('assembled');
+    });
+
+    // 7. RESIZE, VISIBILITY & SMART ANIMATION LOOP
+    let lastBufW = 0, lastBufH = 0;
+    function syncRendererSize() {
+      const w = container.clientWidth, h = container.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      const dpr = getClampedDpr(w, h);
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (targetW === lastBufW && targetH === lastBufH) return;
+      lastBufW = targetW;
+      lastBufH = targetH;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(w, h, false);
+      requestSceneRender();
+    }
+    window.addEventListener('resize', syncRendererSize);
+    if (window.__sandscapeRo) window.__sandscapeRo.disconnect();
+    window.__sandscapeRo = new ResizeObserver(syncRendererSize);
+    window.__sandscapeRo.observe(container);
+
+    controls.addEventListener('change', requestSceneRender);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        simVisible = entries[0]?.isIntersecting ?? true;
+        if (simVisible) requestSceneRender();
+      }, { threshold: 0.01 }).observe(simSection);
+    }
+
+    const localCamVec = new THREE.Vector3();
+    const prevCamPos = new THREE.Vector3();
+    const prevTarget = new THREE.Vector3();
+    let lastTickMs = performance.now();
+    let telemetryAccumMs = 0;
+
+    function animate(nowMs = performance.now()) {
+      window.__sandscapeRafId = requestAnimationFrame(animate);
+      const dtSec = Math.min(0.05, Math.max(0.001, (nowMs - lastTickMs) / 1000));
+      lastTickMs = nowMs;
+
+      if (!simVisible) return;
+
+      if (dirtyRebuild) {
+        dirtyRebuild = false;
+        rebuildSceneGeometry();
+      }
+
+      if (sim.isPlaying) {
+        const bedR = getBedRadiusM();
+        const ballR = (sim.ballMm / 1000) * 0.5;
+        const stepAdvance = (0.0030 * sim.speedMult) * dtSec;
+        const prevT = sim.tParam;
+        sim.tParam += stepAdvance;
+
+        if (sim.tParam >= 1.0) {
+          sim.tParam = 0.0;
+          resetSandHeightfield();
+        }
+
+        // Continuous capsule-segment carving for razor-smooth Zen grooves
+        const subSteps = Math.max(2, Math.min(10, sim.speedMult * 2));
+        for (let s = 1; s <= subSteps; s++) {
+          const ts = prevT + (sim.tParam - prevT) * (s / subSteps);
+          const [px, py] = evalPatternPoint(sim.pattern, ts % 1.0, bedR);
+          carveSandSegment(sim.ballX / bedR, sim.ballY / bedR, px / bedR, py / bedR, ballR, bedR);
+          sim.ballX = px;
+          sim.ballY = py;
+        }
+        syncKineticPositions();
+        dirtyRender = true;
+
+        telemetryAccumMs += dtSec * 1000;
+        if (telemetryAccumMs > 450) {
+          telemetryAccumMs = 0;
+          document.getElementById('metric-cycle').textContent = `Progress ${Math.round((sim.tParam % 1) * 100)}%`;
+        }
+      }
+
+      controls.update();
+      if (
+        prevCamPos.distanceToSquared(camera.position) > 1e-10 ||
+        prevTarget.distanceToSquared(controls.target) > 1e-10
+      ) {
+        prevCamPos.copy(camera.position);
+        prevTarget.copy(controls.target);
+        dirtyRender = true;
+      }
+
+      if (!dirtyRender) return;
+      dirtyRender = false;
+
+      grpSand.updateMatrixWorld(true);
+      localCamVec.copy(camera.position);
+      grpSand.worldToLocal(localCamVec);
+      sandUniforms.uLocalCamPos.value.copy(localCamVec);
+      renderer.render(scene, camera);
+    }
+
+    function setLoaderProgress(pct, label) {
+      const bar = document.getElementById('ms-loader-bar');
+      const stg = document.getElementById('ms-loader-stage');
+      if (bar) bar.style.width = `${pct}%`;
+      if (stg && label) stg.textContent = label;
+    }
+
+    function hideLoader() {
+      const loader = document.getElementById('ms-loader');
+      if (!loader || loader.classList.contains('is-ready')) return;
+      loader.classList.add('is-ready');
+      setTimeout(() => loader.remove(), 520);
+    }
+
+    function nextPaint() {
+      return new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    }
+
+    async function bootStudio() {
+      const safetyTimer = setTimeout(hideLoader, 5000);
+      try {
+        setLoaderProgress(22, '01 / PREPARING SANCTUARY STUDIO');
+        await nextPaint();
+
+        syncPatternTrigger();
+        renderPatternMenus();
+        refreshTuneButtons();
+        syncRendererSize();
+
+        setLoaderProgress(50, '02 / LEVELING FRESH ZEN SAND');
+        await nextPaint();
+
+        initWipedPattern();
+        rebuildSceneGeometry();
+        setCameraPreset('assembled');
+
+        setLoaderProgress(78, '03 / COMPILING GRAZING OPTICS');
+        await nextPaint();
+
+        if (typeof renderer.compileAsync === 'function') {
+          await renderer.compileAsync(scene, camera);
+        } else {
+          renderer.compile(scene, camera);
+        }
+
+        setLoaderProgress(94, '04 / RENDERING FIRST FRAME');
+        await nextPaint();
+
+        grpSand.updateMatrixWorld(true);
+        localCamVec.copy(camera.position);
+        grpSand.worldToLocal(localCamVec);
+        sandUniforms.uLocalCamPos.value.copy(localCamVec);
+        renderer.render(scene, camera);
+        dirtyRender = false;
+        bootCompleted = true;
+
+        setLoaderProgress(100, 'READY');
+        await nextPaint();
+      } catch (err) {
+        console.error('Sandscape boot error:', err);
+        bootCompleted = true;
+      } finally {
+        clearTimeout(safetyTimer);
+        hideLoader();
+        lastTickMs = performance.now();
+        animate(lastTickMs);
+      }
+    }
+    // 8. PROCEDURAL WEB AUDIO MEDITATIONAL SOUNDSCAPE ENGINE (100% FREE & SELF-CONTAINED)
+    const audioEngine = {
+      ctx: null,
+      masterGain: null,
+      soundGain: null,
+      whisperGain: null,
+      noiseBuf: null,
+      mode: 'bowls',
+      volume: 0.65,
+      sandWhisper: true,
+      enabled: false,
+      activeNodes: [],
+      bowlTimer: null
+    };
+
+    function createPinkNoiseBuffer(ctx, seconds = 4) {
+      const len = Math.floor(ctx.sampleRate * seconds);
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      let b0 = 0, b1 = 0, b2 = 0, b3 = 0, b4 = 0, b5 = 0, b6 = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        b0 = 0.99886 * b0 + white * 0.0555179;
+        b1 = 0.99332 * b1 + white * 0.0750759;
+        b2 = 0.96900 * b2 + white * 0.1538520;
+        b3 = 0.86650 * b3 + white * 0.3104856;
+        b4 = 0.55000 * b4 + white * 0.5329522;
+        b5 = -0.7616 * b5 - white * 0.0168980;
+        data[i] = (b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362) * 0.06;
+        b6 = white * 0.115926;
+      }
+      // Smooth 150ms crossfade at buffer seam for zero-click looping
+      const fade = Math.floor(ctx.sampleRate * 0.15);
+      for (let i = 0; i < fade; i++) {
+        const w = i / fade;
+        data[i] = data[i] * w + data[len - fade + i] * (1 - w);
+      }
+      return buf;
+    }
+
+    function ensureAudioContext() {
+      if (audioEngine.ctx) return audioEngine.ctx;
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      const ctx = new AudioCtx();
+      audioEngine.ctx = ctx;
+      audioEngine.noiseBuf = createPinkNoiseBuffer(ctx, 4);
+
+      const master = ctx.createGain();
+      master.gain.value = 0.0;
+      master.connect(ctx.destination);
+      audioEngine.masterGain = master;
+
+      // Warm lowpass + stereo sanctuary echo bus
+      const warmth = ctx.createBiquadFilter();
+      warmth.type = 'lowpass';
+      warmth.frequency.value = 1450;
+      warmth.Q.value = 0.7;
+
+      const soundBus = ctx.createGain();
+      soundBus.gain.value = audioEngine.volume;
+      soundBus.connect(warmth);
+      warmth.connect(master);
+
+      // Dual stereo delay feedback reverb
+      const delayL = ctx.createDelay(1.0);
+      const delayR = ctx.createDelay(1.0);
+      delayL.delayTime.value = 0.37;
+      delayR.delayTime.value = 0.53;
+      const fbL = ctx.createGain(); fbL.gain.value = 0.32;
+      const fbR = ctx.createGain(); fbR.gain.value = 0.30;
+      const wet = ctx.createGain(); wet.gain.value = 0.38;
+      const merger = ctx.createChannelMerger(2);
+
+      warmth.connect(delayL);
+      warmth.connect(delayR);
+      delayL.connect(fbL); fbL.connect(delayR);
+      delayR.connect(fbR); fbR.connect(delayL);
+      delayL.connect(merger, 0, 0);
+      delayR.connect(merger, 0, 1);
+      merger.connect(wet);
+      wet.connect(master);
+
+      audioEngine.soundGain = soundBus;
+
+      // Persistent ultra-soft sand whisper channel
+      const whisperSrc = ctx.createBufferSource();
+      whisperSrc.buffer = audioEngine.noiseBuf;
+      whisperSrc.loop = true;
+      const whisperBp = ctx.createBiquadFilter();
+      whisperBp.type = 'bandpass';
+      whisperBp.frequency.value = 1800;
+      whisperBp.Q.value = 1.4;
+      const wGain = ctx.createGain();
+      wGain.gain.value = 0.0;
+      whisperSrc.connect(whisperBp);
+      whisperBp.connect(wGain);
+      wGain.connect(master);
+      whisperSrc.start();
+      audioEngine.whisperGain = wGain;
+
+      return ctx;
+    }
+
+    function stopSoundscapeNodes() {
+      if (audioEngine.bowlTimer) { clearInterval(audioEngine.bowlTimer); audioEngine.bowlTimer = null; }
+      audioEngine.activeNodes.forEach(n => {
+        try { if (n.stop) n.stop(); } catch (_) {}
+        try { n.disconnect(); } catch (_) {}
+      });
+      audioEngine.activeNodes = [];
+    }
+
+    function triggerSingingBowl(freq, durSec = 7.5, peak = 0.09) {
+      const ctx = audioEngine.ctx;
+      if (!ctx || !audioEngine.enabled) return;
+      const t0 = ctx.currentTime;
+      const partials = [1.0, 2.756, 5.404];
+      const amps     = [1.0, 0.34, 0.11];
+      partials.forEach((ratio, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq * ratio;
+        g.gain.setValueAtTime(0.0001, t0);
+        g.gain.linearRampToValueAtTime(peak * amps[idx], t0 + 0.32 + idx * 0.05);
+        g.gain.exponentialRampToValueAtTime(0.0001, t0 + durSec / (1 + idx * 0.4));
+        osc.connect(g);
+        g.connect(audioEngine.soundGain);
+        osc.start(t0);
+        osc.stop(t0 + durSec + 0.2);
+      });
+    }
+
+    function buildSoundscape(mode) {
+      const ctx = ensureAudioContext();
+      if (!ctx) return;
+      stopSoundscapeNodes();
+      const t0 = ctx.currentTime;
+
+      if (mode === 'bowls') {
+        // 432Hz / 136.1Hz Earth-Year Om breathing drone + periodic Tibetan bowls
+        const freqs = [136.1, 204.15, 272.2];
+        const gains = [0.14, 0.06, 0.045];
+        const lfo = ctx.createOscillator();
+        lfo.frequency.value = 0.07;
+        const lfoGain = ctx.createGain();
+        lfoGain.gain.value = 0.03;
+        lfo.connect(lfoGain);
+        lfo.start(t0);
+        audioEngine.activeNodes.push(lfo, lfoGain);
+
+        freqs.forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          osc.type = i === 0 ? 'sine' : 'triangle';
+          osc.frequency.value = f;
+          const g = ctx.createGain();
+          g.gain.value = gains[i];
+          lfoGain.connect(g.gain);
+          osc.connect(g);
+          g.connect(audioEngine.soundGain);
+          osc.start(t0);
+          audioEngine.activeNodes.push(osc, g);
+        });
+
+        const bowlScale = [216, 256, 288, 324, 384];
+        let step = 0;
+        setTimeout(() => { if (audioEngine.enabled && audioEngine.mode === 'bowls') triggerSingingBowl(288, 8.0, 0.085); }, 450);
+        audioEngine.bowlTimer = setInterval(() => {
+          if (!audioEngine.enabled) return;
+          const f = bowlScale[(step++ * 2 + Math.floor(Math.random() * 2)) % bowlScale.length];
+          triggerSingingBowl(f, 8.5, 0.08);
+        }, 7200);
+      } else if (mode === 'rain') {
+        // Warm Zen garden rainfall + soft bamboo chimes
+        const nSrc1 = ctx.createBufferSource();
+        nSrc1.buffer = audioEngine.noiseBuf; nSrc1.loop = true;
+        const lp1 = ctx.createBiquadFilter(); lp1.type = 'lowpass'; lp1.frequency.value = 520;
+        const g1 = ctx.createGain(); g1.gain.value = 0.42;
+        nSrc1.connect(lp1); lp1.connect(g1); g1.connect(audioEngine.soundGain);
+
+        const nSrc2 = ctx.createBufferSource();
+        nSrc2.buffer = audioEngine.noiseBuf; nSrc2.loop = true;
+        const bp2 = ctx.createBiquadFilter(); bp2.type = 'bandpass'; bp2.frequency.value = 1100; bp2.Q.value = 0.8;
+        const lfoR = ctx.createOscillator(); lfoR.frequency.value = 0.06;
+        const lfoRG = ctx.createGain(); lfoRG.gain.value = 280;
+        lfoR.connect(lfoRG); lfoRG.connect(bp2.frequency);
+        const g2 = ctx.createGain(); g2.gain.value = 0.22;
+        nSrc2.connect(bp2); bp2.connect(g2); g2.connect(audioEngine.soundGain);
+
+        nSrc1.start(t0); nSrc2.start(t0 + 1.3); lfoR.start(t0);
+        audioEngine.activeNodes.push(nSrc1, lp1, g1, nSrc2, bp2, lfoR, lfoRG, g2);
+
+        const chimeScale = [432, 512, 576, 648, 864];
+        audioEngine.bowlTimer = setInterval(() => {
+          if (!audioEngine.enabled) return;
+          const f = chimeScale[Math.floor(Math.random() * chimeScale.length)];
+          triggerSingingBowl(f, 4.5, 0.035);
+        }, 5400);
+      } else {
+        // 432 Hz Theta Sanctuary (216 Hz Left / 222 Hz Right -> 6 Hz Binaural + 108 Hz sub-pad)
+        const sub = ctx.createOscillator(); sub.type = 'sine'; sub.frequency.value = 108;
+        const subG = ctx.createGain(); subG.gain.value = 0.14;
+        sub.connect(subG); subG.connect(audioEngine.soundGain);
+
+        const oscL = ctx.createOscillator(); oscL.type = 'sine'; oscL.frequency.value = 216;
+        const panL = ctx.createStereoPanner(); panL.pan.value = -0.85;
+        const gL = ctx.createGain(); gL.gain.value = 0.10;
+        oscL.connect(gL); gL.connect(panL); panL.connect(audioEngine.soundGain);
+
+        const oscR = ctx.createOscillator(); oscR.type = 'sine'; oscR.frequency.value = 222;
+        const panR = ctx.createStereoPanner(); panR.pan.value = 0.85;
+        const gR = ctx.createGain(); gR.gain.value = 0.10;
+        oscR.connect(gR); gR.connect(panR); panR.connect(audioEngine.soundGain);
+
+        sub.start(t0); oscL.start(t0); oscR.start(t0);
+        audioEngine.activeNodes.push(sub, subG, oscL, panL, gL, oscR, panR, gR);
+      }
+    }
+
+    function syncSandWhisperGain() {
+      if (!audioEngine.ctx || !audioEngine.whisperGain) return;
+      const target = (audioEngine.enabled && audioEngine.sandWhisper && sim.isPlaying)
+        ? audioEngine.volume * 0.045
+        : 0.0;
+      audioEngine.whisperGain.gain.setTargetAtTime(target, audioEngine.ctx.currentTime, 0.15);
+    }
+
+    function syncAudioUI() {
+      const btn = document.getElementById('btn-audio-toggle');
+      const eq = document.getElementById('audio-eq-bars');
+      const lbl = document.getElementById('audio-btn-lbl');
+      const muteBtn = document.getElementById('btn-audio-mute');
+      if (audioEngine.enabled) {
+        eq.classList.add('is-playing');
+        btn.classList.add('border-amber-500/50', 'text-amber-300', 'bg-amber-500/15');
+        btn.classList.remove('text-gray-200', 'bg-white/10');
+        lbl.textContent = 'Zen On';
+        muteBtn.textContent = 'Playing';
+        muteBtn.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500 text-black transition';
+      } else {
+        eq.classList.remove('is-playing');
+        btn.classList.remove('border-amber-500/50', 'text-amber-300', 'bg-amber-500/15');
+        btn.classList.add('text-gray-200', 'bg-white/10');
+        lbl.textContent = 'Sound';
+        muteBtn.textContent = 'Off';
+        muteBtn.className = 'px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-white/10 text-gray-300 hover:text-white transition';
+      }
+    }
+
+    function setAudioEnabled(on) {
+      audioEngine.enabled = on;
+      const ctx = ensureAudioContext();
+      if (ctx) {
+        if (on) {
+          if (ctx.state === 'suspended') ctx.resume();
+          if (audioEngine.activeNodes.length === 0) buildSoundscape(audioEngine.mode);
+          audioEngine.masterGain.gain.setTargetAtTime(1.0, ctx.currentTime, 0.55);
+        } else {
+          audioEngine.masterGain.gain.setTargetAtTime(0.0, ctx.currentTime, 0.25);
+        }
+        syncSandWhisperGain();
+      }
+      syncAudioUI();
+    }
+
+    const audioPopover = document.getElementById('audio-popover');
+    const audioToggleBtn = document.getElementById('btn-audio-toggle');
+
+    audioToggleBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (!audioEngine.enabled) setAudioEnabled(true);
+      const willOpen = !audioPopover.classList.contains('is-open');
+      setPopover(patternPopover, false); patternToggle.setAttribute('aria-expanded', 'false');
+      setPopover(tunePopover, false); tuneToggle.setAttribute('aria-expanded', 'false');
+      setPopover(telePopover, false);
+      setPopover(audioPopover, willOpen);
+      audioToggleBtn.setAttribute('aria-expanded', String(willOpen));
+      wakeHud();
+    });
+    document.getElementById('btn-audio-close').addEventListener('click', () => {
+      setPopover(audioPopover, false);
+      audioToggleBtn.setAttribute('aria-expanded', 'false');
+    });
+    document.getElementById('btn-audio-mute').addEventListener('click', () => setAudioEnabled(!audioEngine.enabled));
+    document.addEventListener('click', (e) => {
+      if (!audioPopover.contains(e.target) && !audioToggleBtn.contains(e.target)) {
+        setPopover(audioPopover, false);
+        audioToggleBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setPopover(audioPopover, false); });
+
+    document.querySelectorAll('.sound-mode-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        audioEngine.mode = btn.getAttribute('data-sound');
+        document.querySelectorAll('.sound-mode-btn').forEach(b => {
+          const active = b.getAttribute('data-sound') === audioEngine.mode;
+          b.className = active
+            ? 'sound-mode-btn flex items-center justify-between px-3 py-2 rounded-xl text-[11.5px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition'
+            : 'sound-mode-btn flex items-center justify-between px-3 py-2 rounded-xl text-[11.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition';
+        });
+        if (!audioEngine.enabled) setAudioEnabled(true);
+        else buildSoundscape(audioEngine.mode);
+      });
+    });
+
+    document.getElementById('slider-audio-vol').addEventListener('input', (e) => {
+      audioEngine.volume = parseFloat(e.target.value) / 100;
+      document.getElementById('val-audio-vol').textContent = `${e.target.value}%`;
+      if (audioEngine.soundGain && audioEngine.ctx) {
+        audioEngine.soundGain.gain.setTargetAtTime(audioEngine.volume, audioEngine.ctx.currentTime, 0.08);
+      }
+      syncSandWhisperGain();
+    });
+
+    document.getElementById('toggle-sand-audio').addEventListener('click', () => {
+      audioEngine.sandWhisper = !audioEngine.sandWhisper;
+      const btn = document.getElementById('toggle-sand-audio');
+      const dot = document.getElementById('toggle-sand-audio-dot');
+      btn.classList.toggle('bg-amber-500', audioEngine.sandWhisper);
+      btn.classList.toggle('bg-white/15', !audioEngine.sandWhisper);
+      dot.classList.toggle('translate-x-4', audioEngine.sandWhisper);
+      syncSandWhisperGain();
+    });
+
+    playBtn.addEventListener('click', () => setTimeout(syncSandWhisperGain, 0));
+
+    bootStudio();
+  </script>
+</body>
+</html>

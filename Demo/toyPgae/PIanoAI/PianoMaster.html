@@ -1,0 +1,2170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lastochka (Ласточка) — Provisional Soviet Upright Piano Reconstruction</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+  <style>
+    * { box-sizing: border-box; user-select: none; -webkit-user-select: none; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #0e0a08;
+      font-family: 'Inter', sans-serif;
+      color: #f3ede2;
+    }
+    .font-serif-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    #canvas-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    /* Custom Glassmorphism HUD */
+    .glass-panel {
+      background: rgba(16, 12, 10, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      box-shadow: 0 14px 44px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 235, 180, 0.08);
+    }
+    .gold-btn {
+      background: linear-gradient(180deg, rgba(42, 32, 23, 0.88) 0%, rgba(22, 16, 12, 0.94) 100%);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      color: #efe4ce;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gold-btn:hover {
+      border-color: rgba(235, 195, 75, 0.82);
+      background: linear-gradient(180deg, rgba(66, 49, 31, 0.94) 0%, rgba(32, 23, 16, 0.97) 100%);
+      box-shadow: 0 0 14px rgba(212, 175, 55, 0.24);
+      transform: translateY(-1px);
+    }
+    .gold-btn.active {
+      background: linear-gradient(180deg, #c4952c 0%, #865f12 100%);
+      border-color: #f6d57e;
+      color: #120d06;
+      font-weight: 600;
+      box-shadow: 0 0 18px rgba(212, 175, 55, 0.45);
+    }
+    /* Toggle Switch */
+    .toggle-track {
+      width: 36px;
+      height: 19px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      position: relative;
+      flex-shrink: 0;
+      transition: background 0.25s ease;
+    }
+    .toggle-track.on {
+      background: linear-gradient(90deg, #a67c1e, #d4af37);
+      border-color: #f5d87e;
+    }
+    .toggle-thumb {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: #f8f2e6;
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.55);
+    }
+    .toggle-track.on .toggle-thumb {
+      transform: translateX(17px);
+      background: #1a1208;
+    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(212, 175, 55, 0.35); border-radius: 4px; }
+  </style>
+</head>
+<body>
+
+  <!-- 3D Viewport Container -->
+  <div id="canvas-container"></div>
+
+  <!-- Loading Overlay -->
+  <div id="loader" class="fixed inset-0 z-50 flex flex-col items-center justify-center bg-[#0e0a08] transition-opacity duration-700">
+    <div class="text-center px-6">
+      <div class="text-xs uppercase tracking-[0.35em] text-amber-400/80 mb-2">Penza • production year not verified</div>
+      <h1 class="font-serif-title text-5xl md:text-6xl font-bold tracking-wider text-amber-200 mb-3">LASTOCHKA • ЛАСТОЧКА</h1>
+      <p class="text-sm text-stone-400 mb-6">Building a provisional Soviet upright reconstruction • dimensions are not factory-certified...</p>
+      <div class="w-64 h-1.5 bg-stone-800 rounded-full overflow-hidden mx-auto border border-amber-500/25">
+        <div id="loader-bar" class="h-full bg-gradient-to-r from-amber-600 via-amber-400 to-yellow-200 w-1/4 transition-all duration-300"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Top Header: Brand, Language Toggle (EN/RU), Finish Selector -->
+  <header class="fixed top-3 left-3 right-3 z-20 flex flex-wrap items-center justify-between gap-2 pointer-events-none">
+    <!-- Brand Badge -->
+    <div class="glass-panel rounded-2xl px-4 py-2.5 pointer-events-auto flex items-center gap-3.5">
+      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-amber-400/25 to-amber-700/20 border border-amber-400/40 flex items-center justify-center text-amber-300">
+        <!-- Swallow Emblem SVG -->
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M21.5 3.5c-3.8 1.2-7.3 3.4-9.8 6.4-2.1-1.6-4.8-2.5-7.7-2.4 2.4 1.5 4.2 3.6 5.1 6.1-2.6 1.8-4.7 4.3-6.1 7.2 3.1-1.4 6.5-2.1 9.9-1.9 1.6 1.5 3.6 2.6 5.8 3.1-1.3-2.1-2-4.6-1.9-7.1 2.4-2.9 4.1-6.9 4.7-11.4z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 id="ui-brand-title" class="font-serif-title text-xl md:text-2xl font-bold tracking-wide text-amber-200 leading-none">LASTOCHKA (ЛАСТОЧКА)</h1>
+          <span id="ui-brand-badge" class="text-[10px] uppercase tracking-widest px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-300 border border-amber-400/30">Penza • year unverified</span>
+        </div>
+        <p id="ui-brand-subtitle" class="text-[11px] text-stone-400 mt-0.5 hidden sm:block">Soviet-style upright piano • provisional digital reconstruction</p>
+      </div>
+    </div>
+
+    <!-- Language Toggle + Finish Selector -->
+    <div class="glass-panel rounded-2xl p-1.5 pointer-events-auto flex items-center gap-1.5">
+      <!-- EN / RU Language Switcher -->
+      <div class="flex items-center bg-black/40 rounded-xl p-0.5 border border-amber-500/20">
+        <button id="btn-lang-en" class="gold-btn active px-2.5 py-1 rounded-lg text-[11px] font-semibold">EN</button>
+        <button id="btn-lang-ru" class="gold-btn px-2.5 py-1 rounded-lg text-[11px] font-semibold">RU</button>
+      </div>
+
+      <div class="h-5 w-px bg-amber-500/20 mx-0.5"></div>
+
+      <button id="btn-finish-walnut" class="gold-btn active px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#612011] border border-amber-200/70"></span>
+        <span id="ui-finish-walnut">Polyester Walnut</span>
+      </button>
+      <button id="btn-finish-ebony" class="gold-btn px-3 py-1.5 rounded-xl text-xs flex items-center gap-1.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-[#111114] border border-amber-200/70"></span>
+        <span id="ui-finish-ebony">Ebonized Black</span>
+      </button>
+      <div class="h-5 w-px bg-amber-500/20 mx-0.5"></div>
+      <button id="btn-toggle-hud" class="gold-btn px-2.5 py-1.5 rounded-xl text-xs" title="Toggle HUD Panels">
+        UI
+      </button>
+    </div>
+  </header>
+
+  <!-- Left Panel: Cabinet Inspection & Pedals -->
+  <aside id="left-panel" class="fixed top-20 left-3 z-20 w-64 max-w-[calc(100vw-24px)] glass-panel rounded-2xl p-3.5 transition-all duration-300 flex flex-col gap-3 max-h-[calc(100vh-150px)] overflow-y-auto">
+    <div class="flex items-center justify-between border-b border-amber-500/20 pb-2">
+      <span id="ui-cabinet-header" class="text-[11px] font-semibold uppercase tracking-widest text-amber-300">Cabinet &amp; Mechanics</span>
+      <button id="btn-open-all" class="text-[10px] text-amber-200/85 hover:text-amber-200 underline">Inspect All</button>
+    </div>
+
+    <!-- Openable Panels Toggles -->
+    <div class="space-y-1.5 text-xs">
+      <button id="toggle-fallboard" class="w-full flex items-center justify-between gap-2 py-1 px-1.5 rounded-lg hover:bg-white/5 transition text-left">
+        <span id="ui-lbl-fallboard">Key Fallboard</span>
+        <div id="track-fallboard" class="toggle-track on"><div class="toggle-thumb"></div></div>
+      </button>
+
+      <button id="toggle-toplid" class="w-full flex items-center justify-between gap-2 py-1 px-1.5 rounded-lg hover:bg-white/5 transition text-left">
+        <span id="ui-lbl-toplid">Top Lid</span>
+        <div id="track-toplid" class="toggle-track"><div class="toggle-thumb"></div></div>
+      </button>
+
+      <button id="toggle-upperpanel" class="w-full flex items-center justify-between gap-2 py-1 px-1.5 rounded-lg hover:bg-white/5 transition text-left">
+        <span id="ui-lbl-upperpanel">Remove Upper Panel</span>
+        <div id="track-upperpanel" class="toggle-track"><div class="toggle-thumb"></div></div>
+      </button>
+
+      <button id="toggle-lowerpanel" class="w-full flex items-center justify-between gap-2 py-1 px-1.5 rounded-lg hover:bg-white/5 transition text-left">
+        <span id="ui-lbl-lowerpanel">Remove Kneeboard</span>
+        <div id="track-lowerpanel" class="toggle-track"><div class="toggle-thumb"></div></div>
+      </button>
+
+      <button id="toggle-sheetmusic" class="w-full flex items-center justify-between gap-2 py-1 px-1.5 rounded-lg hover:bg-white/5 transition text-left">
+        <span id="ui-lbl-sheetmusic">Sheet Music Stand</span>
+        <div id="track-sheetmusic" class="toggle-track on"><div class="toggle-thumb"></div></div>
+      </button>
+    </div>
+
+    <!-- Illustrative three-pedal assembly -->
+    <div class="border-t border-amber-500/20 pt-2.5">
+      <div class="flex items-center justify-between mb-2">
+        <span id="ui-pedals-header" class="text-[11px] font-semibold uppercase tracking-widest text-amber-300">Three-pedal study configuration</span>
+        <span class="text-[10px] text-stone-400">Space / M</span>
+      </div>
+      <div class="grid grid-cols-3 gap-1.5">
+        <button id="btn-pedal-soft" class="gold-btn py-2 px-1 rounded-xl text-center flex flex-col items-center gap-0.5">
+          <span id="ui-pedal-soft" class="text-[11px] font-medium">Soft</span>
+          <span class="text-[9px] text-stone-400">Una Corda</span>
+        </button>
+        <button id="btn-pedal-muffler" class="gold-btn py-2 px-1 rounded-xl text-center flex flex-col items-center gap-0.5">
+          <span id="ui-pedal-muffler" class="text-[11px] font-medium">Muffler</span>
+          <span id="ui-pedal-muffler-sub" class="text-[9px] text-amber-300/85">Felt Rail</span>
+        </button>
+        <button id="btn-pedal-sustain" class="gold-btn py-2 px-1 rounded-xl text-center flex flex-col items-center gap-0.5">
+          <span id="ui-pedal-sustain" class="text-[11px] font-medium">Sustain</span>
+          <span id="ui-pedal-sustain-sub" class="text-[9px] text-stone-400">Damper</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Keyboard Shortcut Hint -->
+    <div class="border-t border-amber-500/20 pt-2.5 text-[11px] text-stone-300/90 space-y-1">
+      <div class="font-medium text-amber-200/90 flex items-center justify-between">
+        <span id="ui-play-header">Interactive Play</span>
+        <span id="active-note-display" class="font-mono text-xs text-amber-400">—</span>
+      </div>
+      <p id="ui-play-hint" class="text-[10px] text-stone-400 leading-relaxed">
+        Click/drag any of the <strong class="text-stone-200">88 keys</strong> in 3D, or type <span class="text-amber-300 font-mono">A–L</span> (whites) &amp; <span class="text-amber-300 font-mono">W–P</span> (sharps). Press <span class="text-amber-300 font-mono">Z / X</span> to shift octave (<span id="octave-label" class="text-amber-300">C4</span>).
+      </p>
+    </div>
+  </aside>
+
+  <!-- Right Panel: Mechanical Player & Repertoire -->
+  <aside id="right-panel" class="fixed top-20 right-3 z-20 w-64 max-w-[calc(100vw-24px)] glass-panel rounded-2xl p-3.5 transition-all duration-300 flex flex-col gap-2.5">
+    <div class="flex items-center justify-between border-b border-amber-500/20 pb-2">
+      <span id="ui-repertoire-header" class="text-[11px] font-semibold uppercase tracking-widest text-amber-300">Repertoire Auto-Play</span>
+      <span id="player-status" class="text-[10px] text-stone-400">Ready</span>
+    </div>
+
+    <div class="space-y-1.5">
+      <button data-song="tchaikovsky" class="song-btn gold-btn active w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between">
+        <div>
+          <div id="ui-song1-title" class="font-medium">Old French Song</div>
+          <div id="ui-song1-sub" class="text-[10px] text-stone-400">P. I. Tchaikovsky • Op. 39</div>
+        </div>
+        <span class="text-amber-300 text-xs">♪</span>
+      </button>
+
+      <button data-song="sviridov" class="song-btn gold-btn w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between">
+        <div>
+          <div id="ui-song2-title" class="font-medium">Waltz (The Snowstorm)</div>
+          <div id="ui-song2-sub" class="text-[10px] text-stone-400">G. V. Sviridov • 1964</div>
+        </div>
+        <span class="text-amber-300 text-xs">♪</span>
+      </button>
+
+      <button data-song="elise" class="song-btn gold-btn w-full text-left px-3 py-2 rounded-xl text-xs flex items-center justify-between">
+        <div>
+          <div id="ui-song3-title" class="font-medium">Für Elise</div>
+          <div id="ui-song3-sub" class="text-[10px] text-stone-400">L. van Beethoven • WoO 59</div>
+        </div>
+        <span class="text-amber-300 text-xs">♪</span>
+      </button>
+    </div>
+
+    <div class="flex items-center gap-2 pt-1">
+      <button id="btn-play-pause" class="gold-btn flex-1 py-2 rounded-xl text-xs font-semibold flex items-center justify-center gap-1.5">
+        <span id="play-icon">▶</span>
+        <span id="play-text">Play Piece</span>
+      </button>
+      <button id="btn-stop" class="gold-btn px-3 py-2 rounded-xl text-xs" title="Stop & Reset">■</button>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 pt-0.5">
+      <span id="ui-tempo-label" class="text-[10px] text-stone-400">Tempo</span>
+      <input id="tempo-slider" type="range" min="0.6" max="1.4" step="0.05" value="1.0" class="w-32 accent-amber-400 cursor-pointer" />
+      <span id="tempo-val" class="text-[10px] font-mono text-amber-300 w-8 text-right">1.0x</span>
+    </div>
+  </aside>
+
+  <!-- Bottom Camera Presets Bar -->
+  <nav id="bottom-bar" class="fixed bottom-3 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-24px)] glass-panel rounded-2xl p-1.5 flex items-center gap-1 overflow-x-auto">
+    <button data-cam="front" id="ui-cam-front" class="cam-btn gold-btn active px-3 py-1.5 rounded-xl text-xs whitespace-nowrap">Front 3/4</button>
+    <button data-cam="pianist" id="ui-cam-pianist" class="cam-btn gold-btn px-3 py-1.5 rounded-xl text-xs whitespace-nowrap">Keyboard Close-Up</button>
+    <button data-cam="action" id="ui-cam-action" class="cam-btn gold-btn px-3 py-1.5 rounded-xl text-xs whitespace-nowrap">Open Harp &amp; Action</button>
+    <button data-cam="pedals" id="ui-cam-pedals" class="cam-btn gold-btn px-3 py-1.5 rounded-xl text-xs whitespace-nowrap">Pedals &amp; Stool</button>
+    <button data-cam="rear" id="ui-cam-rear" class="cam-btn gold-btn px-3 py-1.5 rounded-xl text-xs whitespace-nowrap">Rear Soundboard</button>
+    <button data-cam="turntable" id="ui-cam-turntable" class="cam-btn gold-btn px-3 py-1.5 rounded-xl text-xs whitespace-nowrap">360° Turntable</button>
+  </nav>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 0. BILINGUAL LOCALIZATION DICTIONARY (ENGLISH DEFAULT + RUSSIAN)
+      // =========================================================================
+      let currentLang = 'en';
+
+      const i18n = {
+        en: {
+          brandTitle: 'LASTOCHKA (ЛАСТОЧКА)',
+          brandBadge: 'Penza • year unverified',
+          brandSubtitle: 'Soviet-style upright piano • provisional digital reconstruction',
+          finishWalnut: 'Polyester Walnut',
+          finishEbony: 'Ebonized Black',
+          cabinetHeader: 'Cabinet & Mechanics',
+          inspectAll: 'Inspect All',
+          closeAll: 'Close Panels',
+          lblFallboard: 'Key Fallboard',
+          lblTopLid: 'Top Lid',
+          lblUpperPanel: 'Remove Upper Panel',
+          lblLowerPanel: 'Remove Kneeboard',
+          lblSheetMusic: 'Sheet Music Stand',
+          pedalsHeader: 'Three-pedal study configuration',
+          pedalSoft: 'Soft',
+          pedalMuffler: 'Muffler',
+          pedalMufflerSub: 'Felt Rail',
+          pedalSustain: 'Sustain',
+          pedalSustainSub: 'Damper',
+          playHeader: 'Interactive Play',
+          playHint: 'Click/drag any of the <strong class="text-stone-200">88 keys</strong> in 3D, or type <span class="text-amber-300 font-mono">A–L</span> (whites) &amp; <span class="text-amber-300 font-mono">W–P</span> (sharps). Press <span class="text-amber-300 font-mono">Z / X</span> to shift octave (<span id="octave-label" class="text-amber-300">C4</span>).',
+          repertoireHeader: 'Repertoire Auto-Play',
+          statusReady: 'Ready',
+          statusPlaying: 'Playing...',
+          statusPaused: 'Paused',
+          song1Title: 'Old French Song',
+          song1Sub: 'P. I. Tchaikovsky • Op. 39',
+          song2Title: 'Waltz (The Snowstorm)',
+          song2Sub: 'G. V. Sviridov • 1964',
+          song3Title: 'Für Elise',
+          song3Sub: 'L. van Beethoven • WoO 59',
+          playPiece: 'Play Piece',
+          pausePiece: 'Pause',
+          tempoLabel: 'Tempo',
+          camFront: 'Front 3/4',
+          camPianist: 'Keyboard Close-Up',
+          camAction: 'Open Harp & Action',
+          camPedals: 'Pedals & Stool',
+          camRear: 'Rear Soundboard',
+          camTurntable: '360° Turntable'
+        },
+        ru: {
+          brandTitle: 'ЛАСТОЧКА',
+          brandBadge: 'Пенза • год не подтверждён',
+          brandSubtitle: 'Советское пианино • реконструкция с предварительными размерами',
+          finishWalnut: 'Полированный орех',
+          finishEbony: 'Черный глянец',
+          cabinetHeader: 'Корпус и механика',
+          inspectAll: 'Открыть всё',
+          closeAll: 'Закрыть щиты',
+          lblFallboard: 'Клавиатурная крышка',
+          lblTopLid: 'Верхняя крышка',
+          lblUpperPanel: 'Снять верхний щит',
+          lblLowerPanel: 'Снять нижний щит',
+          lblSheetMusic: 'Пюпитр и ноты',
+          pedalsHeader: 'Иллюстративная трёхпедальная схема',
+          pedalSoft: 'Левая',
+          pedalMuffler: 'Модератор',
+          pedalMufflerSub: 'Сукно',
+          pedalSustain: 'Правая',
+          pedalSustainSub: 'Демпфер',
+          playHeader: 'Игра на клавишах',
+          playHint: 'Нажимайте <strong class="text-stone-200">88 клавиш</strong> мышью в 3D или клавишами <span class="text-amber-300 font-mono">A–L</span> и <span class="text-amber-300 font-mono">W–P</span>. Октава: <span class="text-amber-300 font-mono">Z / X</span> (<span id="octave-label" class="text-amber-300">C4</span>).',
+          repertoireHeader: 'Авто-воспроизведение',
+          statusReady: 'Готово',
+          statusPlaying: 'Играет...',
+          statusPaused: 'Пауза',
+          song1Title: 'Старинная французская песенка',
+          song1Sub: 'П. И. Чайковский • Соч. 39',
+          song2Title: 'Вальс («Метель»)',
+          song2Sub: 'Г. В. Свиридов • 1964',
+          song3Title: 'К Элизе',
+          song3Sub: 'Л. ван Бетховен • WoO 59',
+          playPiece: 'Играть пьесу',
+          pausePiece: 'Пауза',
+          tempoLabel: 'Темп',
+          camFront: 'Общий вид 3/4',
+          camPianist: 'Клавиатура',
+          camAction: 'Рама и механика',
+          camPedals: 'Педали и банкетка',
+          camRear: 'Футор и дека',
+          camTurntable: 'Обзор 360°'
+        }
+      };
+
+      function applyLanguage(lang) {
+        currentLang = lang;
+        const t = i18n[lang];
+        document.getElementById('btn-lang-en').classList.toggle('active', lang === 'en');
+        document.getElementById('btn-lang-ru').classList.toggle('active', lang === 'ru');
+
+        document.getElementById('ui-brand-title').textContent = t.brandTitle;
+        document.getElementById('ui-brand-badge').textContent = t.brandBadge;
+        document.getElementById('ui-brand-subtitle').textContent = t.brandSubtitle;
+        document.getElementById('ui-finish-walnut').textContent = t.finishWalnut;
+        document.getElementById('ui-finish-ebony').textContent = t.finishEbony;
+        document.getElementById('ui-cabinet-header').textContent = t.cabinetHeader;
+        document.getElementById('ui-lbl-fallboard').textContent = t.lblFallboard;
+        document.getElementById('ui-lbl-toplid').textContent = t.lblTopLid;
+        document.getElementById('ui-lbl-upperpanel').textContent = t.lblUpperPanel;
+        document.getElementById('ui-lbl-lowerpanel').textContent = t.lblLowerPanel;
+        document.getElementById('ui-lbl-sheetmusic').textContent = t.lblSheetMusic;
+        document.getElementById('ui-pedals-header').textContent = t.pedalsHeader;
+        document.getElementById('ui-pedal-soft').textContent = t.pedalSoft;
+        document.getElementById('ui-pedal-muffler').textContent = t.pedalMuffler;
+        document.getElementById('ui-pedal-muffler-sub').textContent = t.pedalMufflerSub;
+        document.getElementById('ui-pedal-sustain').textContent = t.pedalSustain;
+        document.getElementById('ui-pedal-sustain-sub').textContent = t.pedalSustainSub;
+        document.getElementById('ui-play-header').textContent = t.playHeader;
+
+        const savedOct = document.getElementById('octave-label')?.textContent || ('C' + baseOctave);
+        document.getElementById('ui-play-hint').innerHTML = t.playHint;
+        const octEl = document.getElementById('octave-label');
+        if (octEl) octEl.textContent = savedOct;
+
+        document.getElementById('ui-repertoire-header').textContent = t.repertoireHeader;
+        document.getElementById('ui-song1-title').textContent = t.song1Title;
+        document.getElementById('ui-song1-sub').textContent = t.song1Sub;
+        document.getElementById('ui-song2-title').textContent = t.song2Title;
+        document.getElementById('ui-song2-sub').textContent = t.song2Sub;
+        document.getElementById('ui-song3-title').textContent = t.song3Title;
+        document.getElementById('ui-song3-sub').textContent = t.song3Sub;
+        document.getElementById('ui-tempo-label').textContent = t.tempoLabel;
+
+        document.getElementById('ui-cam-front').textContent = t.camFront;
+        document.getElementById('ui-cam-pianist').textContent = t.camPianist;
+        document.getElementById('ui-cam-action').textContent = t.camAction;
+        document.getElementById('ui-cam-pedals').textContent = t.camPedals;
+        document.getElementById('ui-cam-rear').textContent = t.camRear;
+        document.getElementById('ui-cam-turntable').textContent = t.camTurntable;
+
+        // Refresh dynamic buttons
+        const allOpen = cabinetState.topLidOpen && cabinetState.upperPanelRemoved && cabinetState.lowerPanelRemoved;
+        document.getElementById('btn-open-all').textContent = allOpen ? t.closeAll : t.inspectAll;
+        document.getElementById('play-text').textContent = isPlayingSong ? t.pausePiece : t.playPiece;
+        document.getElementById('player-status').textContent = isPlayingSong ? t.statusPlaying : (songElapsedBeats > 0 ? t.statusPaused : t.statusReady);
+      }
+
+      document.getElementById('btn-lang-en').addEventListener('click', () => applyLanguage('en'));
+      document.getElementById('btn-lang-ru').addEventListener('click', () => applyLanguage('ru'));
+
+      // =========================================================================
+      // 1. PROCEDURAL TEXTURES (DEEP WOODGRAIN, SPRUCE SOUNDBOARD, SHEET MUSIC, PARQUET)
+      // =========================================================================
+      function createWoodTextures(variant) {
+        const width = 1024, height = 1024;
+        const colorCanvas = document.createElement('canvas');
+        colorCanvas.width = width; colorCanvas.height = height;
+        const ctx = colorCanvas.getContext('2d');
+
+        const roughCanvas = document.createElement('canvas');
+        roughCanvas.width = width; roughCanvas.height = height;
+        const rCtx = roughCanvas.getContext('2d');
+
+        if (variant === 'walnut') {
+          // Deep, rich Soviet reddish-mahogany walnut polyester lacquer ("Полированный орех")
+          const grad = ctx.createLinearGradient(0, 0, width, 0);
+          grad.addColorStop(0.0, '#361208');
+          grad.addColorStop(0.28, '#4e1a0b');
+          grad.addColorStop(0.55, '#3b1308');
+          grad.addColorStop(0.82, '#541d0d');
+          grad.addColorStop(1.0, '#361208');
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, width, height);
+
+          rCtx.fillStyle = '#989898';
+          rCtx.fillRect(0, 0, width, height);
+
+          // Rich cathedral walnut wood figure & dark streaks
+          for (let i = 0; i < 950; i++) {
+            const x = Math.random() * width;
+            const w = 0.8 + Math.random() * 3.8;
+            const alpha = 0.06 + Math.random() * 0.16;
+            ctx.strokeStyle = Math.random() > 0.38
+              ? `rgba(14, 3, 1, ${alpha})`
+              : `rgba(128, 46, 18, ${alpha * 0.8})`;
+            ctx.lineWidth = w;
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            const waveFreq = 0.0035 + Math.random() * 0.0065;
+            const waveAmp = 5 + Math.random() * 18;
+            const phase = Math.random() * Math.PI * 2;
+            for (let y = 0; y <= height; y += 24) {
+              ctx.lineTo(x + Math.sin(y * waveFreq + phase) * waveAmp, y);
+            }
+            ctx.stroke();
+
+            rCtx.strokeStyle = `rgba(34, 34, 34, ${alpha * 0.65})`;
+            rCtx.lineWidth = w;
+            rCtx.stroke();
+          }
+        } else {
+          // Deep Ebonized Black High-Gloss Lacquer ("Черный глянец")
+          ctx.fillStyle = '#09090b';
+          ctx.fillRect(0, 0, width, height);
+          rCtx.fillStyle = '#a0a0a0';
+          rCtx.fillRect(0, 0, width, height);
+
+          for (let i = 0; i < 360; i++) {
+            const x = Math.random() * width;
+            ctx.strokeStyle = `rgba(255, 240, 220, 0.014)`;
+            ctx.lineWidth = 1 + Math.random() * 1.8;
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x + (Math.random() - 0.5) * 5, height);
+            ctx.stroke();
+          }
+        }
+
+        const map = new THREE.CanvasTexture(colorCanvas);
+        map.wrapS = map.wrapT = THREE.RepeatWrapping;
+        map.encoding = THREE.sRGBEncoding;
+        map.anisotropy = 8;
+
+        const roughnessMap = new THREE.CanvasTexture(roughCanvas);
+        roughnessMap.wrapS = roughnessMap.wrapT = THREE.RepeatWrapping;
+        roughnessMap.anisotropy = 4;
+
+        return { map, roughnessMap };
+      }
+
+      function createSpruceSoundboardTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024; canvas.height = 1024;
+        const ctx = canvas.getContext('2d');
+
+        // Warm aged Caucasian/Sitka spruce tone
+        const grad = ctx.createLinearGradient(0, 0, 1024, 1024);
+        grad.addColorStop(0, '#b58342');
+        grad.addColorStop(0.5, '#c79652');
+        grad.addColorStop(1, '#aa7838');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 1024, 1024);
+
+        // Fine tight vertical acoustic spruce grain
+        for (let x = 0; x < 1024; x += 2) {
+          const alpha = 0.06 + Math.sin(x * 0.14) * 0.035 + Math.random() * 0.045;
+          ctx.fillStyle = `rgba(88, 52, 16, ${alpha})`;
+          ctx.fillRect(x, 0, 1.2, 1024);
+        }
+
+        // No factory stamp is reproduced: no original Lastochka marking was authenticated.
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      function createLastochkaBadgeTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024; canvas.height = 256;
+        const ctx = canvas.getContext('2d');
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // Decorative interpretation only; original badge artwork has not been verified.
+        const grad = ctx.createLinearGradient(0, 28, 0, 224);
+        grad.addColorStop(0, '#fff0b0');
+        grad.addColorStop(0.45, '#c99a3b');
+        grad.addColorStop(1, '#8a5d1c');
+        ctx.fillStyle = 'rgba(24,15,8,.94)';
+        ctx.fillRect(90, 42, 844, 172);
+        ctx.strokeStyle = grad;
+        ctx.lineWidth = 7;
+        ctx.strokeRect(90, 42, 844, 172);
+        ctx.font = '600 105px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillStyle = grad;
+        ctx.fillText('ЛАСТОЧКА', 512, 130);
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 8;
+        return tex;
+      }
+
+      function createSheetMusicTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024; canvas.height = 768;
+        const ctx = canvas.getContext('2d');
+
+        // Vintage warm cream sheet music paper ("Музгиз • Москва")
+        ctx.fillStyle = '#efe5cf';
+        ctx.fillRect(0, 0, 1024, 768);
+
+        // Center spine shadow between left and right open pages
+        const spineGrad = ctx.createLinearGradient(490, 0, 534, 0);
+        spineGrad.addColorStop(0, 'rgba(60,40,20,0)');
+        spineGrad.addColorStop(0.5, 'rgba(40,25,10,0.32)');
+        spineGrad.addColorStop(1, 'rgba(60,40,20,0)');
+        ctx.fillStyle = spineGrad;
+        ctx.fillRect(490, 0, 44, 768);
+
+        ctx.fillStyle = '#241c15';
+        ctx.font = 'bold 22px "Cormorant Garamond", Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('П. И. ЧАЙКОВСКИЙ • ДЕТСКИЙ АЛЬБОМ', 256, 56);
+        ctx.fillText('СТАРИННАЯ ФРАНЦУЗСКАЯ ПЕСЕНКА', 768, 56);
+
+        // Draw 5-line musical staves and notes on both pages
+        [45, 545].forEach((pageX) => {
+          for (let sys = 0; sys < 5; sys++) {
+            const topY = 105 + sys * 124;
+            // Treble & bass 5-line staves
+            [0, 44].forEach((staffOff) => {
+              ctx.strokeStyle = 'rgba(35, 28, 22, 0.65)';
+              ctx.lineWidth = 1.3;
+              for (let l = 0; l < 5; l++) {
+                const y = topY + staffOff + l * 6;
+                ctx.beginPath();
+                ctx.moveTo(pageX, y);
+                ctx.lineTo(pageX + 430, y);
+                ctx.stroke();
+              }
+              // Draw barlines and musical notes
+              for (let b = 0; b <= 4; b++) {
+                const bx = pageX + b * 107;
+                ctx.beginPath();
+                ctx.moveTo(bx, topY + staffOff);
+                ctx.lineTo(bx, topY + staffOff + 24);
+                ctx.stroke();
+
+                if (b < 4) {
+                  for (let n = 0; n < 4; n++) {
+                    const nx = bx + 18 + n * 22;
+                    const ny = topY + staffOff + 4 + ((sys * 3 + n * 5 + b) % 4) * 5;
+                    ctx.fillStyle = '#1f1812';
+                    ctx.beginPath();
+                    ctx.ellipse(nx, ny, 4.2, 3.0, -0.35, 0, Math.PI * 2);
+                    ctx.fill();
+                    // Note stem
+                    ctx.fillRect(nx + 3.2, ny - 18, 1.4, 18);
+                  }
+                }
+              }
+            });
+          }
+        });
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 4;
+        return tex;
+      }
+
+      function createParquetTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 1024; canvas.height = 1024;
+        const ctx = canvas.getContext('2d');
+
+        // Deep warm dark-oak Soviet apartment parquet (never chalky white)
+        ctx.fillStyle = '#1b110b';
+        ctx.fillRect(0, 0, 1024, 1024);
+
+        const cols = 8, rows = 16;
+        const pw = 1024 / cols;
+        const ph = 1024 / rows;
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const x = c * pw;
+            const y = r * ph;
+            const shade = 22 + Math.floor(Math.random() * 16);
+            ctx.fillStyle = `rgb(${shade + 22}, ${shade + 7}, ${Math.max(6, shade - 4)})`;
+            ctx.fillRect(x + 2, y + 2, pw - 4, ph - 4);
+
+            // Subtle warm edge highlight on plank bevel
+            ctx.strokeStyle = 'rgba(95, 58, 32, 0.22)';
+            ctx.lineWidth = 1;
+            ctx.strokeRect(x + 2, y + 2, pw - 4, ph - 4);
+
+            // Wood grain fibers inside each plank
+            ctx.strokeStyle = 'rgba(10, 5, 2, 0.35)';
+            ctx.lineWidth = 1;
+            for (let g = 0; g < 6; g++) {
+              const gy = y + 4 + Math.random() * (ph - 8);
+              ctx.beginPath();
+              ctx.moveTo(x + 3, gy);
+              ctx.lineTo(x + pw - 3, gy);
+              ctx.stroke();
+            }
+          }
+        }
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(7, 7);
+        tex.encoding = THREE.sRGBEncoding;
+        tex.anisotropy = 8;
+        return tex;
+      }
+
+      function createWallTexture() {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512; canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        // Deep warm charcoal-umber Soviet parlor plaster wall
+        ctx.fillStyle = '#1a1411';
+        ctx.fillRect(0, 0, 512, 512);
+
+        for (let i = 0; i < 4000; i++) {
+          const x = Math.random() * 512;
+          const y = Math.random() * 512;
+          ctx.fillStyle = Math.random() > 0.5 ? 'rgba(255,235,210,0.015)' : 'rgba(0,0,0,0.04)';
+          ctx.fillRect(x, y, 2, 2);
+        }
+
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        tex.repeat.set(6, 2);
+        tex.encoding = THREE.sRGBEncoding;
+        return tex;
+      }
+
+      // =========================================================================
+      // 2. THREE.JS SCENE, RENDERER & BALANCED PARLOR LIGHTING (NO OVEREXPOSURE)
+      // =========================================================================
+      const container = document.getElementById('canvas-container');
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0x100c09);
+      scene.fog = new THREE.FogExp2(0x100c09, 0.095);
+
+      const camera = new THREE.PerspectiveCamera(38, window.innerWidth / window.innerHeight, 0.05, 45);
+      camera.position.set(1.36, 1.24, 2.24);
+
+      const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+      renderer.setSize(window.innerWidth, window.innerHeight);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      // Balanced exposure (1.02) prevents any white washout while preserving rich lacquer highlights
+      renderer.toneMappingExposure = 1.02;
+      renderer.outputEncoding = THREE.sRGBEncoding;
+      container.appendChild(renderer.domElement);
+
+      const controls = new THREE.OrbitControls(camera, renderer.domElement);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.06;
+      controls.target.set(0, 0.70, 0.05);
+      controls.minDistance = 0.42;
+      controls.maxDistance = 4.8;
+      controls.maxPolarAngle = Math.PI * 0.492;
+
+      // Procedural Parlor PMREM Environment Map (dark warm room + subtle tungsten chandelier + soft window)
+      function buildParlorEnvironment() {
+        const envScene = new THREE.Scene();
+        envScene.background = new THREE.Color(0x0c0806);
+
+        // Warm chandelier soft glow overhead (moderate intensity so reflections aren't blown out)
+        const chandelier = new THREE.Mesh(
+          new THREE.CircleGeometry(1.6, 32),
+          new THREE.MeshBasicMaterial({ color: 0xffd699, side: THREE.DoubleSide })
+        );
+        chandelier.position.set(0.4, 3.8, 1.4);
+        chandelier.rotation.x = Math.PI / 2;
+        envScene.add(chandelier);
+
+        // Left warm parlor lamp reflection strip
+        const leftLamp = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.8, 3.2),
+          new THREE.MeshBasicMaterial({ color: 0xd99b52, side: THREE.DoubleSide })
+        );
+        leftLamp.position.set(-4.8, 1.8, 2.6);
+        leftLamp.lookAt(0, 0.8, 0);
+        envScene.add(leftLamp);
+
+        // Right cool twilight window reflection strip
+        const rightWindow = new THREE.Mesh(
+          new THREE.PlaneGeometry(1.6, 3.6),
+          new THREE.MeshBasicMaterial({ color: 0x5c7ca8, side: THREE.DoubleSide })
+        );
+        rightWindow.position.set(4.8, 2.0, 1.8);
+        rightWindow.lookAt(0, 0.8, 0);
+        envScene.add(rightWindow);
+
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        pmrem.compileEquirectangularShader();
+        const envRT = pmrem.fromScene(envScene, 0.045);
+        scene.environment = envRT.texture;
+        pmrem.dispose();
+      }
+      buildParlorEnvironment();
+
+      // Carefully calibrated 3-point lighting + warm interior action light
+      const hemiLight = new THREE.HemisphereLight(0xffdfb8, 0x1a100a, 0.34);
+      scene.add(hemiLight);
+
+      const keyLight = new THREE.SpotLight(0xffe7c4, 1.35, 12, Math.PI / 4, 0.48, 1.4);
+      keyLight.position.set(2.3, 3.5, 2.7);
+      keyLight.target.position.set(0, 0.65, 0.1);
+      keyLight.castShadow = true;
+      keyLight.shadow.mapSize.set(2048, 2048);
+      keyLight.shadow.camera.near = 0.8;
+      keyLight.shadow.camera.far = 8.5;
+      keyLight.shadow.bias = -0.00035;
+      scene.add(keyLight);
+      scene.add(keyLight.target);
+
+      const rimLight = new THREE.DirectionalLight(0x7ca2d6, 0.42);
+      rimLight.position.set(-2.5, 2.2, -2.0);
+      scene.add(rimLight);
+
+      // Subtle warm interior light illuminating hammers, tuning pins & cast-iron harp when opened
+      const interiorLight = new THREE.PointLight(0xffc978, 0.65, 1.65);
+      interiorLight.position.set(0, 0.94, 0.12);
+      scene.add(interiorLight);
+
+      // Dark Oak Herringbone Parquet Floor
+      const parquetTex = createParquetTexture();
+      const floorMesh = new THREE.Mesh(
+        new THREE.CircleGeometry(10, 64),
+        new THREE.MeshStandardMaterial({
+          map: parquetTex,
+          roughness: 0.48,
+          metalness: 0.04
+        })
+      );
+      floorMesh.rotation.x = -Math.PI / 2;
+      floorMesh.receiveShadow = true;
+      scene.add(floorMesh);
+
+      // Subtle Parlor Architectural Backdrop Wall & Wooden Wainscoting behind the piano
+      const wallGroup = new THREE.Group();
+      wallGroup.position.set(0, 0, -0.46);
+      const backWall = new THREE.Mesh(
+        new THREE.PlaneGeometry(14, 4.5),
+        new THREE.MeshStandardMaterial({ map: createWallTexture(), roughness: 0.88 })
+      );
+      backWall.position.y = 2.25;
+      backWall.receiveShadow = true;
+      wallGroup.add(backWall);
+
+      // Dark wood baseboard & chair rail molding on wall
+      const baseboard = new THREE.Mesh(
+        new THREE.BoxGeometry(14, 0.14, 0.025),
+        new THREE.MeshStandardMaterial({ color: 0x24130b, roughness: 0.5 })
+      );
+      baseboard.position.set(0, 0.07, 0.012);
+      wallGroup.add(baseboard);
+
+      const chairRail = new THREE.Mesh(
+        new THREE.BoxGeometry(14, 0.045, 0.025),
+        new THREE.MeshStandardMaterial({ color: 0x2a160c, roughness: 0.45 })
+      );
+      chairRail.position.set(0, 0.96, 0.012);
+      wallGroup.add(chairRail);
+      scene.add(wallGroup);
+
+      // =========================================================================
+      // 3–4. PROVISIONAL CABINET MATERIALS & RECONSTRUCTED UPRIGHT PIANO
+      // Historical note: dimensions below are adjustable reconstruction parameters,
+      // not authenticated Penza / Lastochka factory measurements.
+      // =========================================================================
+      const walnutTextures = createWoodTextures('walnut');
+      const ebonyTextures = createWoodTextures('ebony');
+
+      const cabinetMaterial = new THREE.MeshPhysicalMaterial({
+        map: walnutTextures.map,
+        roughnessMap: walnutTextures.roughnessMap,
+        roughness: 0.24,
+        metalness: 0.025,
+        clearcoat: 0.88,
+        clearcoatRoughness: 0.13,
+        ior: 1.50,
+        reflectivity: 0.62
+      });
+
+      const innerWoodMaterial = new THREE.MeshStandardMaterial({
+        color: 0x684329, roughness: 0.62, metalness: 0.0
+      });
+      const mapleMaterial = new THREE.MeshStandardMaterial({
+        color: 0xb17c43, roughness: 0.58, metalness: 0.0
+      });
+      const spruceMaterial = new THREE.MeshStandardMaterial({
+        map: createSpruceSoundboardTexture(),
+        roughness: 0.66, metalness: 0.0
+      });
+      // Cast iron is modeled as dark aged iron with restrained bronze-toned wear,
+      // rather than a uniformly gold "harp".
+      const castIronGoldMaterial = new THREE.MeshStandardMaterial({
+        color: 0x565249, roughness: 0.38, metalness: 0.76
+      });
+      const castIronEdgeMaterial = new THREE.MeshStandardMaterial({
+        color: 0x8b7651, roughness: 0.32, metalness: 0.82
+      });
+      const brassMaterial = new THREE.MeshStandardMaterial({
+        color: 0xc39a4b, roughness: 0.31, metalness: 0.86
+      });
+      const agedBrassMaterial = new THREE.MeshStandardMaterial({
+        color: 0x806337, roughness: 0.44, metalness: 0.72
+      });
+      const redFeltMaterial = new THREE.MeshStandardMaterial({
+        color: 0x6c1720, roughness: 0.96, metalness: 0.0
+      });
+      const greenFeltMaterial = new THREE.MeshStandardMaterial({
+        color: 0x254633, roughness: 0.97, metalness: 0.0
+      });
+      const whiteFeltMaterial = new THREE.MeshStandardMaterial({
+        color: 0xd8d0bd, roughness: 0.96, metalness: 0.0
+      });
+      const whiteKeyMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0xeee5d2, roughness: 0.22, metalness: 0.0,
+        clearcoat: 0.38, clearcoatRoughness: 0.2
+      });
+      const blackKeyMaterial = new THREE.MeshPhysicalMaterial({
+        color: 0x111114, roughness: 0.29, metalness: 0.0,
+        clearcoat: 0.42, clearcoatRoughness: 0.19
+      });
+      const steelStringMaterial = new THREE.MeshStandardMaterial({
+        color: 0xb8c0c8, roughness: 0.26, metalness: 0.92
+      });
+      const copperStringMaterial = new THREE.MeshStandardMaterial({
+        color: 0x9d542d, roughness: 0.32, metalness: 0.83
+      });
+      const bluedSteelMaterial = new THREE.MeshStandardMaterial({
+        color: 0x344c5d, roughness: 0.27, metalness: 0.88
+      });
+
+      const pianoGroup = new THREE.Group();
+      scene.add(pianoGroup);
+
+      // Scale in metres. These values are a plausible upright-piano envelope,
+      // chosen to replace the original thin-body / over-extended keyboard mismatch.
+      // They are not represented as factory dimensions for the named model.
+      const W = 1.46;           // cabinet width
+      const H = 1.22;           // top of cabinet above floor
+      const bodyD = 0.39;       // structural case depth, excluding key projection
+      const keybedY = 0.735;    // keyboard support surface
+      const keybedD = 0.63;     // full depth of keybed including front projection
+      const keyboardSpan = 1.228;
+
+      function addShadow(mesh, receive = true) {
+        mesh.castShadow = true;
+        mesh.receiveShadow = receive;
+        return mesh;
+      }
+
+      function makeBox(w, h, d, mat, x, y, z, parent = pianoGroup) {
+        const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+        mesh.position.set(x, y, z);
+        addShadow(mesh);
+        parent.add(mesh);
+        return mesh;
+      }
+
+      function makeRoundedPanel(w, h, d, mat, x, y, z, parent = pianoGroup, r = 0.012) {
+        const rr = Math.min(r, w * 0.12, h * 0.12);
+        const s = new THREE.Shape();
+        s.moveTo(-w / 2 + rr, -h / 2);
+        s.lineTo(w / 2 - rr, -h / 2);
+        s.absarc(w / 2 - rr, -h / 2 + rr, rr, -Math.PI / 2, 0, false);
+        s.lineTo(w / 2, h / 2 - rr);
+        s.absarc(w / 2 - rr, h / 2 - rr, rr, 0, Math.PI / 2, false);
+        s.lineTo(-w / 2 + rr, h / 2);
+        s.absarc(-w / 2 + rr, h / 2 - rr, rr, Math.PI / 2, Math.PI, false);
+        s.lineTo(-w / 2, -h / 2 + rr);
+        s.absarc(-w / 2 + rr, -h / 2 + rr, rr, Math.PI, Math.PI * 1.5, false);
+        s.closePath();
+        const geo = new THREE.ExtrudeGeometry(s, {
+          depth: d, bevelEnabled: true, bevelSegments: 2,
+          steps: 1, bevelSize: 0.0025, bevelThickness: 0.0025
+        });
+        const mesh = new THREE.Mesh(geo, mat);
+        mesh.position.set(x, y, z - d / 2);
+        addShadow(mesh);
+        parent.add(mesh);
+        return mesh;
+      }
+
+      function rodBetween(a, b, radius, material, parent = pianoGroup, radial = 7) {
+        const start = new THREE.Vector3(a[0], a[1], a[2]);
+        const end = new THREE.Vector3(b[0], b[1], b[2]);
+        const delta = new THREE.Vector3().subVectors(end, start);
+        const length = delta.length();
+        const mesh = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius, radius, length, radial),
+          material
+        );
+        mesh.position.copy(start).add(end).multiplyScalar(0.5);
+        mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), delta.normalize());
+        addShadow(mesh);
+        parent.add(mesh);
+        return mesh;
+      }
+
+      function makeScrew(parent, x, y, z, radius = 0.004, material = agedBrassMaterial) {
+        const screw = new THREE.Mesh(
+          new THREE.CylinderGeometry(radius, radius, 0.0025, 10),
+          material
+        );
+        screw.rotation.x = Math.PI / 2;
+        screw.position.set(x, y, z);
+        parent.add(screw);
+        return screw;
+      }
+
+      // A. Structural case, back posts, soundboard and ribs.
+      const rearZ = -bodyD / 2;
+      const frontZ = bodyD / 2;
+      // Continuous top and bottom rails, plus upright back posts (futor).
+      makeBox(W - 0.08, 0.065, 0.075, innerWoodMaterial, 0, H - 0.055, rearZ + 0.035);
+      makeBox(W - 0.06, 0.085, 0.10, innerWoodMaterial, 0, 0.115, rearZ + 0.045);
+      [-0.65, -0.22, 0.22, 0.65].forEach((x) => {
+        makeRoundedPanel(0.075, H - 0.16, 0.075, innerWoodMaterial,
+          x, H / 2, rearZ + 0.035, pianoGroup, 0.008);
+      });
+
+      // Spruce soundboard: vertical grain, with transverse ribs on its rear face.
+      const soundboard = makeRoundedPanel(W - 0.12, H - 0.20, 0.014,
+        spruceMaterial, 0, H / 2, rearZ + 0.088, pianoGroup, 0.004);
+      soundboard.material.side = THREE.DoubleSide;
+      for (let r = 0; r < 7; r++) {
+        const y = 0.22 + r * 0.145;
+        const rib = makeBox(W - 0.25, 0.022, 0.028, mapleMaterial, 0, y, rearZ + 0.063);
+        rib.position.z = rearZ + 0.063;
+      }
+      // Back rails and diagonal braces carry the plate / string load.
+      rodBetween([-0.66, 0.15, rearZ + 0.035], [0.66, 0.15, rearZ + 0.035], 0.018, innerWoodMaterial);
+      rodBetween([-0.64, 1.10, rearZ + 0.035], [0.64, 1.10, rearZ + 0.035], 0.018, innerWoodMaterial);
+
+      // B. Side cheeks: stepped profile that bridges the tall case and projecting keybed.
+      function buildSideCheek(sideSign) {
+        const xPos = sideSign * (W / 2 - 0.036);
+        const p = new THREE.Shape();
+        const zBackLocal = -rearZ;          // local X maps to reversed world Z after rotation
+        const zFrontLocal = -frontZ;
+        const zKeyLocal = -0.445;
+        p.moveTo(zBackLocal, 0.055);
+        p.lineTo(zFrontLocal, 0.055);
+        p.lineTo(zFrontLocal, keybedY - 0.075);
+        p.lineTo(zKeyLocal, keybedY - 0.055);
+        p.lineTo(zKeyLocal, keybedY + 0.025);
+        p.lineTo(zFrontLocal, keybedY + 0.075);
+        p.lineTo(zFrontLocal, H - 0.028);
+        p.lineTo(zBackLocal, H - 0.028);
+        p.closePath();
+        const geo = new THREE.ExtrudeGeometry(p, {
+          depth: 0.052, bevelEnabled: true, bevelSegments: 3,
+          bevelSize: 0.004, bevelThickness: 0.004
+        });
+        geo.rotateY(Math.PI / 2);
+        const cheek = new THREE.Mesh(geo, cabinetMaterial);
+        cheek.position.set(xPos - sideSign * 0.026, 0, 0);
+        addShadow(cheek);
+        pianoGroup.add(cheek);
+
+        // Turned console leg profile with a collar and ferrule.
+        const leg = new THREE.Group();
+        leg.position.set(sideSign * 0.645, 0.025, 0.292);
+        const points = [
+          new THREE.Vector2(0.014, 0.00),
+          new THREE.Vector2(0.018, 0.035),
+          new THREE.Vector2(0.020, 0.075),
+          new THREE.Vector2(0.017, 0.12),
+          new THREE.Vector2(0.018, 0.22),
+          new THREE.Vector2(0.023, 0.31),
+          new THREE.Vector2(0.019, 0.39),
+          new THREE.Vector2(0.024, 0.55),
+          new THREE.Vector2(0.030, 0.63),
+          new THREE.Vector2(0.035, 0.67)
+        ];
+        const legMesh = new THREE.Mesh(new THREE.LatheGeometry(points, 24), cabinetMaterial);
+        legMesh.position.y = 0;
+        addShadow(legMesh);
+        leg.add(legMesh);
+
+        const collar = new THREE.Mesh(new THREE.TorusGeometry(0.024, 0.003, 8, 24), brassMaterial);
+        collar.rotation.x = Math.PI / 2;
+        collar.position.y = 0.59;
+        leg.add(collar);
+        const ferrule = new THREE.Mesh(new THREE.CylinderGeometry(0.019, 0.016, 0.035, 18), agedBrassMaterial);
+        ferrule.position.y = 0.018;
+        leg.add(ferrule);
+        const bracket = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.075, 0.13), cabinetMaterial);
+        bracket.position.set(0, 0.665, -0.055);
+        addShadow(bracket);
+        leg.add(bracket);
+        pianoGroup.add(leg);
+
+        // Small recessed side hardware, not a claim about original carrying handles.
+        const sidePlate = new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.052, 0.12), agedBrassMaterial);
+        sidePlate.position.set(sideSign * (W / 2 + 0.001), 0.86, -0.015);
+        pianoGroup.add(sidePlate);
+        const slot = new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.012, 0.064), innerWoodMaterial);
+        slot.position.set(sideSign * (W / 2 + 0.004), 0.86, -0.015);
+        pianoGroup.add(slot);
+      }
+      buildSideCheek(-1);
+      buildSideCheek(1);
+
+      // C. Keybed / cheek blocks / front rails.
+      makeRoundedPanel(W - 0.055, 0.043, keybedD, cabinetMaterial,
+        0, keybedY - 0.0215, 0.12, pianoGroup, 0.008);
+      makeRoundedPanel(W - 0.07, 0.032, 0.035, cabinetMaterial,
+        0, keybedY + 0.006, 0.428, pianoGroup, 0.006);
+      const cheekBlockW = (W - 0.075 - keyboardSpan) / 2;
+      makeRoundedPanel(cheekBlockW, 0.056, 0.25, cabinetMaterial,
+        -(keyboardSpan / 2 + cheekBlockW / 2), keybedY + 0.026, 0.28, pianoGroup, 0.008);
+      makeRoundedPanel(cheekBlockW, 0.056, 0.25, cabinetMaterial,
+        (keyboardSpan / 2 + cheekBlockW / 2), keybedY + 0.026, 0.28, pianoGroup, 0.008);
+
+      // Key slip and discreet lock escutcheon.
+      makeBox(keyboardSpan + 0.02, 0.012, 0.018, innerWoodMaterial, 0, keybedY - 0.006, 0.43);
+      makeRoundedPanel(0.045, 0.028, 0.003, brassMaterial,
+        0, keybedY + 0.025, 0.448, pianoGroup, 0.006);
+      makeBox(0.004, 0.012, 0.002, blackKeyMaterial, 0, keybedY + 0.025, 0.451);
+      makeBox(keyboardSpan + 0.012, 0.009, 0.014, redFeltMaterial, 0, keybedY + 0.017, 0.105);
+
+      // D. Lower plinth, pedal box and three-pedal study arrangement.
+      makeRoundedPanel(W - 0.055, 0.075, bodyD + 0.025, cabinetMaterial,
+        0, 0.075, 0.005, pianoGroup, 0.012);
+      makeBox(0.28, 0.035, 0.008, agedBrassMaterial, 0, 0.105, frontZ + 0.012);
+      makeBox(0.23, 0.021, 0.009, redFeltMaterial, 0, 0.105, frontZ + 0.017);
+
+      const pedalObjects = { soft: null, muffler: null, sustain: null };
+      const pedalRodObjects = { soft: null, muffler: null, sustain: null };
+      function createPedal(name, xOffset) {
+        const pivot = new THREE.Group();
+        pivot.position.set(xOffset, 0.087, frontZ + 0.01);
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.012, 0.105), agedBrassMaterial);
+        arm.position.set(0, 0, 0.055);
+        addShadow(arm);
+        pivot.add(arm);
+        const pad = new THREE.Mesh(new THREE.BoxGeometry(0.048, 0.012, 0.044), brassMaterial);
+        pad.position.set(0, 0.002, 0.108);
+        addShadow(pad);
+        pivot.add(pad);
+        const pivotPin = new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, 0.03, 12), agedBrassMaterial);
+        pivotPin.rotation.z = Math.PI / 2;
+        pivot.add(pivotPin);
+        pianoGroup.add(pivot);
+        pedalObjects[name] = pivot;
+
+        const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.0045, 0.0045, 0.48, 8), agedBrassMaterial);
+        rod.position.set(xOffset, 0.37, frontZ - 0.105);
+        addShadow(rod);
+        pianoGroup.add(rod);
+        pedalRodObjects[name] = rod;
+      }
+      createPedal('soft', -0.075);
+      createPedal('muffler', 0);
+      createPedal('sustain', 0.075);
+
+      // E. Cast-iron plate / harp: shaped silhouette with proper windows and ribs.
+      const harpGroup = new THREE.Group();
+      pianoGroup.add(harpGroup);
+      const plateShape = new THREE.Shape();
+      plateShape.moveTo(-0.655, 0.15);
+      plateShape.lineTo(-0.655, 1.035);
+      plateShape.quadraticCurveTo(-0.62, 1.12, -0.52, 1.125);
+      plateShape.lineTo(-0.12, 1.075);
+      plateShape.quadraticCurveTo(0.20, 1.11, 0.53, 1.095);
+      plateShape.quadraticCurveTo(0.64, 1.085, 0.655, 1.01);
+      plateShape.lineTo(0.64, 0.18);
+      plateShape.quadraticCurveTo(0.40, 0.125, 0.18, 0.18);
+      plateShape.quadraticCurveTo(-0.12, 0.115, -0.38, 0.155);
+      plateShape.closePath();
+
+      function addRectHole(shape, x1, y1, x2, y2, radius = 0.025) {
+        const p = new THREE.Path();
+        p.moveTo(x1 + radius, y1);
+        p.lineTo(x2 - radius, y1);
+        p.quadraticCurveTo(x2, y1, x2, y1 + radius);
+        p.lineTo(x2, y2 - radius);
+        p.quadraticCurveTo(x2, y2, x2 - radius, y2);
+        p.lineTo(x1 + radius, y2);
+        p.quadraticCurveTo(x1, y2, x1, y2 - radius);
+        p.lineTo(x1, y1 + radius);
+        p.quadraticCurveTo(x1, y1, x1 + radius, y1);
+        shape.holes.push(p);
+      }
+      addRectHole(plateShape, -0.565, 0.79, -0.195, 0.99);
+      addRectHole(plateShape, -0.105, 0.79, 0.515, 0.985);
+      addRectHole(plateShape, -0.565, 0.48, -0.12, 0.69);
+      addRectHole(plateShape, -0.035, 0.475, 0.545, 0.69);
+      addRectHole(plateShape, -0.31, 0.235, 0.29, 0.395, 0.035);
+
+      const plateGeo = new THREE.ExtrudeGeometry(plateShape, {
+        depth: 0.014, bevelEnabled: true, bevelSegments: 2,
+        bevelThickness: 0.002, bevelSize: 0.002, curveSegments: 10
+      });
+      const harpPlate = new THREE.Mesh(plateGeo, castIronGoldMaterial);
+      harpPlate.position.set(0, 0, -0.076);
+      addShadow(harpPlate);
+      harpGroup.add(harpPlate);
+
+      // Main plate ribs and reinforcing stays (in the same vertical plane).
+      rodBetween([-0.63, 1.04, -0.055], [0.63, 1.04, -0.055], 0.014, castIronEdgeMaterial, harpGroup);
+      rodBetween([-0.63, 0.19, -0.055], [0.63, 0.19, -0.055], 0.013, castIronEdgeMaterial, harpGroup);
+      rodBetween([-0.49, 0.18, -0.054], [-0.37, 1.06, -0.054], 0.013, castIronEdgeMaterial, harpGroup);
+      rodBetween([0.18, 0.17, -0.054], [0.48, 1.05, -0.054], 0.014, castIronEdgeMaterial, harpGroup);
+      rodBetween([-0.20, 0.20, -0.054], [0.03, 1.06, -0.054], 0.011, castIronEdgeMaterial, harpGroup);
+
+      // Tuning pin plank and staggered pin rows.
+      makeBox(1.22, 0.045, 0.052, innerWoodMaterial, 0, 1.095, -0.021, harpGroup);
+      const pinCount = 220;
+      const pinGeo = new THREE.CylinderGeometry(0.0031, 0.0031, 0.036, 8);
+      pinGeo.rotateX(Math.PI / 2);
+      const tuningPins = new THREE.InstancedMesh(pinGeo, bluedSteelMaterial, pinCount);
+      const dummy = new THREE.Object3D();
+      for (let i = 0; i < pinCount; i++) {
+        const t = i / (pinCount - 1);
+        const x = -0.595 + t * 1.19;
+        const y = 1.105 - (i % 2) * 0.012;
+        dummy.position.set(x, y, -0.003);
+        dummy.rotation.z = (i % 2 ? 0.08 : -0.08);
+        dummy.updateMatrix();
+        tuningPins.setMatrixAt(i, dummy.matrix);
+      }
+      tuningPins.instanceMatrix.needsUpdate = true;
+      harpGroup.add(tuningPins);
+
+      // String field: single / double / triple unisons with wound bass.
+      // Layout is schematic because the Lastochka scale/stringing schedule is unknown.
+      const stringField = new THREE.Group();
+      harpGroup.add(stringField);
+      for (let note = 21; note <= 108; note++) {
+        const index = note - 21;
+        const p = index / 87;
+        const voices = note < 29 ? 1 : (note < 45 ? 2 : 3);
+        const isWoundBass = note < 45;
+        for (let v = 0; v < voices; v++) {
+          const spread = (v - (voices - 1) / 2) * 0.0032;
+          let topX = -0.59 + p * 1.18 + spread;
+          let botX = -0.59 + p * 1.18 + spread * 0.7;
+          let topY = 1.075 - p * 0.025;
+          let botY = 0.22 + p * 0.43;
+          // Overstrung bass crosses diagonally over the lower / tenor bridge zone.
+          if (isWoundBass) {
+            const bassT = index / 23;
+            topX = -0.59 + bassT * 0.36 + spread;
+            botX = -0.10 + bassT * 0.40 + spread;
+            botY = 0.20 + bassT * 0.075;
+          }
+          const radius = isWoundBass ? 0.00115 : 0.00072;
+          rodBetween([topX, topY, -0.018], [botX, botY, -0.018],
+            radius, isWoundBass ? copperStringMaterial : steelStringMaterial, stringField, 5);
+        }
+      }
+
+      // Hitch pins at the lower string termination and two maple bridges on the soundboard.
+      for (let i = 0; i < 74; i++) {
+        const t = i / 73;
+        const x = -0.59 + t * 1.18;
+        const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.0027, 0.0027, 0.018, 7), agedBrassMaterial);
+        pin.position.set(x, 0.20 + t * 0.24, -0.006);
+        addShadow(pin);
+        harpGroup.add(pin);
+      }
+      const bassBridge = makeRoundedPanel(0.66, 0.026, 0.025, mapleMaterial,
+        -0.10, 0.29, -0.125, harpGroup, 0.008);
+      bassBridge.rotation.z = -0.24;
+      const trebleBridge = makeRoundedPanel(0.93, 0.026, 0.026, mapleMaterial,
+        0.105, 0.50, -0.125, harpGroup, 0.008);
+      trebleBridge.rotation.z = -0.16;
+
+      // F. 88-key keyboard and upright action: keys, whippens, jacks, shanks, hammers, dampers.
+      const keysData = [];
+      const actionGroup = new THREE.Group();
+      pianoGroup.add(actionGroup);
+
+      // Action rails and felt strips.
+      makeBox(keyboardSpan + 0.06, 0.025, 0.032, innerWoodMaterial, 0, 0.845, 0.045, actionGroup);
+      makeBox(keyboardSpan + 0.04, 0.008, 0.018, redFeltMaterial, 0, 0.858, 0.049, actionGroup);
+      makeBox(keyboardSpan + 0.08, 0.022, 0.030, innerWoodMaterial, 0, 0.906, -0.045, actionGroup);
+      makeBox(keyboardSpan + 0.06, 0.009, 0.018, greenFeltMaterial, 0, 0.918, -0.040, actionGroup);
+
+      const mufflerRailPivot = new THREE.Group();
+      mufflerRailPivot.position.set(0, 1.005, -0.035);
+      const mufflerBar = new THREE.Mesh(
+        new THREE.BoxGeometry(keyboardSpan + 0.03, 0.009, 0.012), agedBrassMaterial
+      );
+      mufflerBar.position.set(0, -0.012, 0);
+      mufflerRailPivot.add(mufflerBar);
+      const mufflerFeltStrip = new THREE.Mesh(
+        new THREE.BoxGeometry(keyboardSpan + 0.03, 0.042, 0.008), redFeltMaterial
+      );
+      mufflerFeltStrip.position.set(0, -0.039, 0.004);
+      mufflerRailPivot.add(mufflerFeltStrip);
+      actionGroup.add(mufflerRailPivot);
+
+      const whitePitch = keyboardSpan / 52;
+      const whiteKeyW = whitePitch - 0.00075;
+      const whiteKeyH = 0.020;
+      const whiteKeyL = 0.220;
+      const blackKeyW = whitePitch * 0.57;
+      const blackKeyH = 0.014;
+      const blackKeyL = 0.105;
+      const isBlackNote = (midi) => [1, 3, 6, 8, 10].includes(midi % 12);
+      let whiteIdx = 0;
+      const keyHitMeshes = [];
+
+      for (let midi = 21; midi <= 108; midi++) {
+        const black = isBlackNote(midi);
+        let xPos;
+        if (!black) {
+          xPos = -keyboardSpan / 2 + (whiteIdx + 0.5) * whitePitch;
+          whiteIdx++;
+        } else {
+          xPos = -keyboardSpan / 2 + whiteIdx * whitePitch;
+        }
+
+        const keyPivot = new THREE.Group();
+        keyPivot.position.set(xPos, keybedY + 0.002, 0.092);
+        let keyMesh;
+        if (!black) {
+          keyMesh = new THREE.Mesh(new THREE.BoxGeometry(whiteKeyW, whiteKeyH, whiteKeyL), whiteKeyMaterial);
+          keyMesh.position.set(0, whiteKeyH / 2 + 0.001, 0.229);
+        } else {
+          keyMesh = new THREE.Mesh(new THREE.BoxGeometry(blackKeyW, blackKeyH, blackKeyL), blackKeyMaterial);
+          keyMesh.position.set(0, whiteKeyH + blackKeyH / 2 + 0.001, 0.172);
+        }
+        addShadow(keyMesh);
+        keyMesh.userData = { midi };
+        keyPivot.add(keyMesh);
+        keyHitMeshes.push(keyMesh);
+        actionGroup.add(keyPivot);
+
+        // Whippen / wippen heel, jack and hammer flange.
+        const whippen = new THREE.Mesh(
+          new THREE.BoxGeometry(0.014, 0.012, 0.072), innerWoodMaterial
+        );
+        whippen.position.set(xPos, 0.826, 0.055);
+        addShadow(whippen);
+        actionGroup.add(whippen);
+
+        const jack = new THREE.Mesh(
+          new THREE.BoxGeometry(0.0045, 0.034, 0.009), mapleMaterial
+        );
+        jack.position.set(xPos, 0.855, 0.012);
+        actionGroup.add(jack);
+
+        const flange = new THREE.Mesh(
+          new THREE.BoxGeometry(0.014, 0.023, 0.012), innerWoodMaterial
+        );
+        flange.position.set(xPos, 0.885, -0.008);
+        actionGroup.add(flange);
+
+        const hammerPivot = new THREE.Group();
+        hammerPivot.position.set(xPos, 0.882, -0.012);
+        const shank = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.0020, 0.0020, 0.125, 6), mapleMaterial
+        );
+        shank.position.set(0, 0.061, 0);
+        hammerPivot.add(shank);
+        const headProgress = (midi - 21) / 87;
+        const headWidth = 0.012 - headProgress * 0.003;
+        const hammerCore = new THREE.Mesh(
+          new THREE.BoxGeometry(headWidth, 0.016, 0.021), innerWoodMaterial
+        );
+        hammerCore.position.set(0, 0.126, 0);
+        hammerPivot.add(hammerCore);
+        const hammerFelt = new THREE.Mesh(
+          new THREE.BoxGeometry(headWidth + 0.002, 0.018, 0.024), whiteFeltMaterial
+        );
+        hammerFelt.position.set(0, 0.137, -0.002);
+        hammerPivot.add(hammerFelt);
+        hammerPivot.rotation.x = 0.20;
+        actionGroup.add(hammerPivot);
+
+        // Upright dampers generally stop before the extreme treble; this is a visual
+        // arrangement only, not a model-specific damper schedule.
+        let damperMesh = null;
+        if (midi <= 88) {
+          const damperStem = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.0022, 0.0022, 0.055, 6), mapleMaterial
+          );
+          damperStem.position.set(xPos, 0.972, -0.043);
+          actionGroup.add(damperStem);
+          damperMesh = new THREE.Mesh(
+            new THREE.BoxGeometry(0.012, 0.028, 0.014), whiteFeltMaterial
+          );
+          damperMesh.position.set(xPos, 0.947, -0.035);
+          addShadow(damperMesh);
+          actionGroup.add(damperMesh);
+        }
+
+        keysData[midi] = {
+          midi, isBlack: black, keyPivot, hammerPivot, damperMesh,
+          isPressed: false, currentKeyAngle: 0, hammerImpulse: 0
+        };
+      }
+
+      // G. Front panels, fallboard, top lid, and music desk with real pivots.
+      // Fallboard pivots at its back edge and folds down over the keytops.
+      const fallboardPivot = new THREE.Group();
+      fallboardPivot.position.set(0, keybedY + 0.055, 0.105);
+      const fbMain = makeRoundedPanel(keyboardSpan + 0.018, 0.020, 0.330,
+        cabinetMaterial, 0, 0, 0.138, fallboardPivot, 0.008);
+      const fbLip = makeRoundedPanel(keyboardSpan + 0.018, 0.045, 0.020,
+        cabinetMaterial, 0, -0.013, 0.324, fallboardPivot, 0.006);
+      // Small decorative lock badge: a visual interpretation, not authenticated artwork.
+      const badgeTex = createLastochkaBadgeTexture();
+      const badgeMat = new THREE.MeshStandardMaterial({
+        map: badgeTex, transparent: true, roughness: 0.42,
+        metalness: 0.62, depthWrite: false, side: THREE.DoubleSide
+      });
+      const badgeMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.235, 0.059), badgeMat);
+      badgeMesh.position.set(0, 0.012, 0.165);
+      badgeMesh.rotation.x = -Math.PI / 2;
+      fallboardPivot.add(badgeMesh);
+      fallboardPivot.rotation.x = -1.38;
+      pianoGroup.add(fallboardPivot);
+
+      // Upper front panel with restrained raised mouldings and brass screws.
+      const upperPanelGroup = new THREE.Group();
+      const upH = H - keybedY - 0.115;
+      const upY = keybedY + 0.075 + upH / 2;
+      makeRoundedPanel(W - 0.085, upH, 0.028, cabinetMaterial,
+        0, upY, frontZ + 0.015, upperPanelGroup, 0.009);
+      // Recessed field and raised perimeter moulding.
+      makeRoundedPanel(W - 0.22, upH - 0.10, 0.009, innerWoodMaterial,
+        0, upY, frontZ + 0.034, upperPanelGroup, 0.008);
+      makeRoundedPanel(W - 0.245, upH - 0.125, 0.008, cabinetMaterial,
+        0, upY, frontZ + 0.041, upperPanelGroup, 0.006);
+      [-0.56, 0.56].forEach(x => {
+        makeScrew(upperPanelGroup, x, upY + upH / 2 - 0.025, frontZ + 0.046, 0.0035);
+        makeScrew(upperPanelGroup, x, upY - upH / 2 + 0.025, frontZ + 0.046, 0.0035);
+      });
+      // Two understated panel retaining latches.
+      [-0.47, 0.47].forEach(x => {
+        const latch = new THREE.Mesh(new THREE.BoxGeometry(0.025, 0.012, 0.008), agedBrassMaterial);
+        latch.position.set(x, upY + upH / 2 - 0.015, frontZ + 0.05);
+        upperPanelGroup.add(latch);
+      });
+
+      const sheetMusicGroup = new THREE.Group();
+      sheetMusicGroup.position.set(0, upY - upH / 2 + 0.055, frontZ + 0.062);
+      // Hinged desk surface and retaining ledge.
+      const desk = makeRoundedPanel(0.60, 0.24, 0.016, cabinetMaterial,
+        0, 0.145, 0.026, sheetMusicGroup, 0.008);
+      desk.rotation.x = -0.16;
+      makeRoundedPanel(0.60, 0.018, 0.027, cabinetMaterial,
+        0, 0.025, 0.145, sheetMusicGroup, 0.006);
+      [-0.24, 0.24].forEach(x => {
+        rodBetween([x, 0.03, 0.00], [x, 0.13, 0.12], 0.003, agedBrassMaterial, sheetMusicGroup);
+      });
+      const scoreTex = createSheetMusicTexture();
+      const scoreMat = new THREE.MeshStandardMaterial({
+        map: scoreTex, roughness: 0.88, side: THREE.DoubleSide
+      });
+      const scoreMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.43, 0.285), scoreMat);
+      scoreMesh.position.set(0, 0.17, 0.045);
+      scoreMesh.rotation.x = -0.12;
+      scoreMesh.castShadow = true;
+      sheetMusicGroup.add(scoreMesh);
+      upperPanelGroup.add(sheetMusicGroup);
+      pianoGroup.add(upperPanelGroup);
+
+      // Lower kneeboard with a shallow recessed field and lower rail.
+      const lowerPanelGroup = new THREE.Group();
+      const lowH = 0.54;
+      const lowY = 0.395;
+      makeRoundedPanel(W - 0.085, lowH, 0.028, cabinetMaterial,
+        0, lowY, frontZ + 0.012, lowerPanelGroup, 0.009);
+      makeRoundedPanel(W - 0.21, lowH - 0.095, 0.009, innerWoodMaterial,
+        0, lowY, frontZ + 0.031, lowerPanelGroup, 0.008);
+      makeRoundedPanel(W - 0.235, lowH - 0.12, 0.008, cabinetMaterial,
+        0, lowY, frontZ + 0.039, lowerPanelGroup, 0.006);
+      pianoGroup.add(lowerPanelGroup);
+
+      // Top lid: rear-edge hinge, overhanging case slightly. Its board thickness is
+      // represented as a provisional 24 mm construction rather than a claimed spec.
+      const topLidPivot = new THREE.Group();
+      topLidPivot.position.set(0, H - 0.012, rearZ);
+      const lidBoard = makeRoundedPanel(W + 0.012, 0.024, bodyD + 0.018,
+        cabinetMaterial, 0, 0, (bodyD + 0.018) / 2, topLidPivot, 0.009);
+      [-0.55, -0.18, 0.18, 0.55].forEach(hx => {
+        const hingeBarrel = new THREE.Mesh(
+          new THREE.CylinderGeometry(0.0045, 0.0045, 0.075, 10), agedBrassMaterial
+        );
+        hingeBarrel.rotation.z = Math.PI / 2;
+        hingeBarrel.position.set(hx, -0.004, 0.005);
+        topLidPivot.add(hingeBarrel);
+        makeScrew(topLidPivot, hx - 0.026, -0.012, 0.008, 0.0025);
+        makeScrew(topLidPivot, hx + 0.026, -0.012, 0.008, 0.0025);
+      });
+      pianoGroup.add(topLidPivot);
+
+      // Lid prop stick, shown only in the open state.
+      const propStick = rodBetween([W / 2 - 0.09, H - 0.12, -0.03],
+        [W / 2 - 0.09, H - 0.27, 0.13], 0.0055, agedBrassMaterial, pianoGroup);
+      propStick.visible = false;
+
+      // H. Optional Soviet-style bench / banquette (accessory, not a Lastochka factory claim).
+      const stoolGroup = new THREE.Group();
+      stoolGroup.position.set(0, 0, 0.69);
+      const leatherMat = new THREE.MeshPhysicalMaterial({
+        color: 0x321317, roughness: 0.48, metalness: 0.0,
+        clearcoat: 0.18, clearcoatRoughness: 0.35
+      });
+      makeRoundedPanel(0.57, 0.055, 0.37, cabinetMaterial, 0, 0.48, 0, stoolGroup, 0.015);
+      makeRoundedPanel(0.55, 0.052, 0.35, leatherMat, 0, 0.535, 0, stoolGroup, 0.018);
+      [[-0.17,-0.11],[0,-0.11],[0.17,-0.11],[-0.17,0.11],[0,0.11],[0.17,0.11]].forEach(([x,z]) => {
+        const tuft = new THREE.Mesh(new THREE.SphereGeometry(0.0065, 10, 8), leatherMat);
+        tuft.scale.y = 0.45;
+        tuft.position.set(x, 0.565, z);
+        stoolGroup.add(tuft);
+      });
+      [[-0.235,-0.145],[0.235,-0.145],[-0.235,0.145],[0.235,0.145]].forEach(([x,z]) => {
+        const leg = new THREE.Mesh(new THREE.LatheGeometry([
+          new THREE.Vector2(0.013,0), new THREE.Vector2(0.018,0.08),
+          new THREE.Vector2(0.015,0.22), new THREE.Vector2(0.022,0.43)
+        ], 16), cabinetMaterial);
+        leg.position.set(x, 0.015, z);
+        addShadow(leg);
+        stoolGroup.add(leg);
+        const foot = new THREE.Mesh(new THREE.CylinderGeometry(0.014,0.013,0.026,14), agedBrassMaterial);
+        foot.position.set(x, 0.018, z);
+        stoolGroup.add(foot);
+      });
+      scene.add(stoolGroup);
+
+      // =========================================================================
+      // 5. WEB AUDIO API — WARM VINTAGE UPRIGHT PIANO SYNTHESIS
+      // =========================================================================
+      let audioCtx = null;
+      const activeVoices = new Map();
+
+      function ensureAudio() {
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AudioContextClass();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+      }
+
+      const pedalState = { soft: false, muffler: false, sustain: false };
+
+      function midiToFreq(midi) {
+        return 440 * Math.pow(2, (midi - 69) / 12);
+      }
+
+      const noteNames = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+      function midiToName(midi) {
+        return noteNames[midi % 12] + (Math.floor(midi / 12) - 1);
+      }
+
+      function triggerPianoSound(midi, velocity = 0.8) {
+        try {
+          ensureAudio();
+          const now = audioCtx.currentTime;
+          const freq = midiToFreq(midi);
+
+          if (activeVoices.has(midi)) {
+            releasePianoSound(midi, true);
+          }
+
+          let gainScale = velocity * 0.22;
+          if (pedalState.soft) gainScale *= 0.65;
+          if (pedalState.muffler) gainScale *= 0.42;
+
+          const regFactor = Math.max(0.15, 1 - (midi - 21) / 96);
+          const decayTime = (pedalState.sustain ? 3.8 : 1.4) * (0.4 + regFactor * 1.3);
+
+          const masterNoteGain = audioCtx.createGain();
+          masterNoteGain.gain.setValueAtTime(0.0001, now);
+          masterNoteGain.gain.linearRampToValueAtTime(gainScale, now + 0.008);
+          masterNoteGain.gain.exponentialRampToValueAtTime(0.0001, now + decayTime);
+
+          const filter = audioCtx.createBiquadFilter();
+          filter.type = 'lowpass';
+          const cutoff = pedalState.muffler
+            ? Math.min(1350, freq * 2.1)
+            : Math.min(6800, freq * (3.5 + velocity * 4.5));
+          filter.frequency.setValueAtTime(cutoff, now);
+          filter.frequency.exponentialRampToValueAtTime(Math.max(220, freq * 1.4), now + decayTime * 0.8);
+
+          const osc1 = audioCtx.createOscillator();
+          osc1.type = 'triangle';
+          osc1.frequency.setValueAtTime(freq, now);
+
+          const osc2 = audioCtx.createOscillator();
+          osc2.type = 'sine';
+          osc2.frequency.setValueAtTime(freq * 2.0012, now);
+          const osc2Gain = audioCtx.createGain();
+          osc2Gain.gain.value = pedalState.muffler ? 0.12 : 0.34;
+
+          const osc3 = audioCtx.createOscillator();
+          osc3.type = 'sine';
+          osc3.frequency.setValueAtTime(freq * 0.9988, now);
+          const osc3Gain = audioCtx.createGain();
+          osc3Gain.gain.value = 0.45;
+
+          osc1.connect(filter);
+          osc2.connect(osc2Gain);
+          osc2Gain.connect(filter);
+          osc3.connect(osc3Gain);
+          osc3Gain.connect(filter);
+
+          if (!pedalState.muffler) {
+            const thumpOsc = audioCtx.createOscillator();
+            thumpOsc.type = 'sine';
+            thumpOsc.frequency.setValueAtTime(110 + (midi - 21) * 1.5, now);
+            thumpOsc.frequency.exponentialRampToValueAtTime(42, now + 0.045);
+            const thumpGain = audioCtx.createGain();
+            thumpGain.gain.setValueAtTime(gainScale * 0.5, now);
+            thumpGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05);
+            thumpOsc.connect(thumpGain);
+            thumpGain.connect(audioCtx.destination);
+            thumpOsc.start(now);
+            thumpOsc.stop(now + 0.055);
+          }
+
+          filter.connect(masterNoteGain);
+          masterNoteGain.connect(audioCtx.destination);
+
+          osc1.start(now);
+          osc2.start(now);
+          osc3.start(now);
+
+          activeVoices.set(midi, {
+            oscs: [osc1, osc2, osc3],
+            gainNode: masterNoteGain,
+            stopTime: now + decayTime
+          });
+        } catch (err) {}
+      }
+
+      function releasePianoSound(midi, immediate = false) {
+        const voice = activeVoices.get(midi);
+        if (!voice || !audioCtx) return;
+        if (pedalState.sustain && !immediate) return;
+
+        const now = audioCtx.currentTime;
+        const releaseDur = immediate ? 0.03 : 0.22;
+        try {
+          voice.gainNode.gain.cancelScheduledValues(now);
+          voice.gainNode.gain.setValueAtTime(Math.max(0.0001, voice.gainNode.gain.value), now);
+          voice.gainNode.gain.exponentialRampToValueAtTime(0.0001, now + releaseDur);
+          voice.oscs.forEach(o => o.stop(now + releaseDur + 0.02));
+        } catch (e) {}
+        activeVoices.delete(midi);
+      }
+
+      function releaseAllSustained() {
+        if (!audioCtx) return;
+        for (const [midi] of activeVoices) {
+          const kd = keysData[midi];
+          if (kd && !kd.isPressed) {
+            releasePianoSound(midi, false);
+          }
+        }
+      }
+
+      // =========================================================================
+      // 6. KEY PRESS & HAMMER STRIKE MECHANICS
+      // =========================================================================
+      const activeNoteDisplay = document.getElementById('active-note-display');
+
+      function pressKey(midi, velocity = 0.85) {
+        const kd = keysData[midi];
+        if (!kd) return;
+        if (!cabinetState.fallboardOpen) {
+          setFallboard(true);
+        }
+        kd.isPressed = true;
+        kd.hammerImpulse = 1.0;
+        activeNoteDisplay.textContent = midiToName(midi);
+        triggerPianoSound(midi, velocity);
+      }
+
+      function releaseKey(midi) {
+        const kd = keysData[midi];
+        if (!kd) return;
+        kd.isPressed = false;
+        releasePianoSound(midi, false);
+      }
+
+      // =========================================================================
+      // 7. MOUSE / TOUCH RAYCASTING ON 3D KEYS
+      // =========================================================================
+      const raycaster = new THREE.Raycaster();
+      const pointer = new THREE.Vector2();
+      let isPointerDownOnKey = false;
+      let draggedMidi = null;
+
+      function updatePointer(clientX, clientY) {
+        pointer.x = (clientX / window.innerWidth) * 2 - 1;
+        pointer.y = -(clientY / window.innerHeight) * 2 + 1;
+      }
+
+      function getIntersectedKey(clientX, clientY) {
+        updatePointer(clientX, clientY);
+        raycaster.setFromCamera(pointer, camera);
+        const hits = raycaster.intersectObjects(keyHitMeshes, false);
+        if (hits.length > 0) {
+          return hits[0].object.userData.midi;
+        }
+        return null;
+      }
+
+      renderer.domElement.addEventListener('pointerdown', (e) => {
+        const midi = getIntersectedKey(e.clientX, e.clientY);
+        if (midi !== null) {
+          isPointerDownOnKey = true;
+          draggedMidi = midi;
+          controls.enabled = false;
+          pressKey(midi, 0.88);
+        }
+      });
+
+      renderer.domElement.addEventListener('pointermove', (e) => {
+        if (!isPointerDownOnKey) return;
+        const midi = getIntersectedKey(e.clientX, e.clientY);
+        if (midi !== draggedMidi) {
+          if (draggedMidi !== null) releaseKey(draggedMidi);
+          if (midi !== null) pressKey(midi, 0.82);
+          draggedMidi = midi;
+        }
+      });
+
+      window.addEventListener('pointerup', () => {
+        if (isPointerDownOnKey) {
+          if (draggedMidi !== null) releaseKey(draggedMidi);
+          isPointerDownOnKey = false;
+          draggedMidi = null;
+          controls.enabled = true;
+        }
+      });
+
+      // =========================================================================
+      // 8. COMPUTER KEYBOARD MAPPING
+      // =========================================================================
+      let baseOctave = 4;
+      const keyMapOffsets = {
+        'KeyA': 0, 'KeyW': 1, 'KeyS': 2, 'KeyE': 3, 'KeyD': 4, 'KeyF': 5,
+        'KeyT': 6, 'KeyG': 7, 'KeyY': 8, 'KeyH': 9, 'KeyU': 10, 'KeyJ': 11,
+        'KeyK': 12, 'KeyO': 13, 'KeyL': 14, 'KeyP': 15, 'Semicolon': 16
+      };
+      const heldComputerKeys = new Map();
+
+      window.addEventListener('keydown', (e) => {
+        if (e.repeat) return;
+        if (e.code === 'Space') {
+          e.preventDefault();
+          setPedal('sustain', true);
+          return;
+        }
+        if (e.code === 'KeyM') {
+          setPedal('muffler', !pedalState.muffler);
+          return;
+        }
+        if (e.code === 'KeyZ') {
+          baseOctave = Math.max(1, baseOctave - 1);
+          const el = document.getElementById('octave-label');
+          if (el) el.textContent = 'C' + baseOctave;
+          return;
+        }
+        if (e.code === 'KeyX') {
+          baseOctave = Math.min(6, baseOctave + 1);
+          const el = document.getElementById('octave-label');
+          if (el) el.textContent = 'C' + baseOctave;
+          return;
+        }
+        if (keyMapOffsets.hasOwnProperty(e.code)) {
+          const midi = (baseOctave + 1) * 12 + keyMapOffsets[e.code];
+          if (midi >= 21 && midi <= 108) {
+            heldComputerKeys.set(e.code, midi);
+            pressKey(midi, 0.85);
+          }
+        }
+      });
+
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space') {
+          setPedal('sustain', false);
+          return;
+        }
+        if (heldComputerKeys.has(e.code)) {
+          const midi = heldComputerKeys.get(e.code);
+          heldComputerKeys.delete(e.code);
+          releaseKey(midi);
+        }
+      });
+
+      // =========================================================================
+      // 9. UI CONTROLS: FINISH, OPENABLE PANELS, PEDALS & CAMERA PRESETS
+      // =========================================================================
+      const btnWalnut = document.getElementById('btn-finish-walnut');
+      const btnEbony = document.getElementById('btn-finish-ebony');
+
+      btnWalnut.addEventListener('click', () => {
+        cabinetMaterial.map = walnutTextures.map;
+        cabinetMaterial.roughnessMap = walnutTextures.roughnessMap;
+        cabinetMaterial.needsUpdate = true;
+        btnWalnut.classList.add('active');
+        btnEbony.classList.remove('active');
+      });
+
+      btnEbony.addEventListener('click', () => {
+        cabinetMaterial.map = ebonyTextures.map;
+        cabinetMaterial.roughnessMap = ebonyTextures.roughnessMap;
+        cabinetMaterial.needsUpdate = true;
+        btnEbony.classList.add('active');
+        btnWalnut.classList.remove('active');
+      });
+
+      let hudVisible = true;
+      document.getElementById('btn-toggle-hud').addEventListener('click', () => {
+        hudVisible = !hudVisible;
+        ['left-panel', 'right-panel', 'bottom-bar'].forEach(id => {
+          document.getElementById(id).style.opacity = hudVisible ? '1' : '0';
+          document.getElementById(id).style.pointerEvents = hudVisible ? 'auto' : 'none';
+        });
+      });
+
+      const cabinetState = {
+        fallboardOpen: true,
+        topLidOpen: false,
+        upperPanelRemoved: false,
+        lowerPanelRemoved: false,
+        sheetMusicOpen: true
+      };
+
+      function updateToggleTrack(trackId, isOn) {
+        const el = document.getElementById(trackId);
+        if (isOn) el.classList.add('on');
+        else el.classList.remove('on');
+      }
+
+      function refreshInspectAllLabel() {
+        const t = i18n[currentLang];
+        const allOpen = cabinetState.topLidOpen && cabinetState.upperPanelRemoved && cabinetState.lowerPanelRemoved;
+        document.getElementById('btn-open-all').textContent = allOpen ? t.closeAll : t.inspectAll;
+      }
+
+      function setFallboard(open) {
+        cabinetState.fallboardOpen = open;
+        updateToggleTrack('track-fallboard', open);
+      }
+
+      function setTopLid(open) {
+        cabinetState.topLidOpen = open;
+        propStick.visible = open;
+        updateToggleTrack('track-toplid', open);
+        refreshInspectAllLabel();
+      }
+
+      function setUpperPanelRemoved(removed) {
+        cabinetState.upperPanelRemoved = removed;
+        updateToggleTrack('track-upperpanel', removed);
+        refreshInspectAllLabel();
+      }
+
+      function setLowerPanelRemoved(removed) {
+        cabinetState.lowerPanelRemoved = removed;
+        updateToggleTrack('track-lowerpanel', removed);
+        refreshInspectAllLabel();
+      }
+
+      function setSheetMusicOpen(open) {
+        cabinetState.sheetMusicOpen = open;
+        sheetMusicGroup.visible = open;
+        updateToggleTrack('track-sheetmusic', open);
+      }
+
+      document.getElementById('toggle-fallboard').addEventListener('click', () => setFallboard(!cabinetState.fallboardOpen));
+      document.getElementById('toggle-toplid').addEventListener('click', () => setTopLid(!cabinetState.topLidOpen));
+      document.getElementById('toggle-upperpanel').addEventListener('click', () => setUpperPanelRemoved(!cabinetState.upperPanelRemoved));
+      document.getElementById('toggle-lowerpanel').addEventListener('click', () => setLowerPanelRemoved(!cabinetState.lowerPanelRemoved));
+      document.getElementById('toggle-sheetmusic').addEventListener('click', () => setSheetMusicOpen(!cabinetState.sheetMusicOpen));
+
+      document.getElementById('btn-open-all').addEventListener('click', () => {
+        const inspectAll = !(cabinetState.topLidOpen && cabinetState.upperPanelRemoved && cabinetState.lowerPanelRemoved);
+        setFallboard(true);
+        setTopLid(inspectAll);
+        setUpperPanelRemoved(inspectAll);
+        setLowerPanelRemoved(inspectAll);
+      });
+
+      const pedalBtns = {
+        soft: document.getElementById('btn-pedal-soft'),
+        muffler: document.getElementById('btn-pedal-muffler'),
+        sustain: document.getElementById('btn-pedal-sustain')
+      };
+
+      function setPedal(name, active) {
+        pedalState[name] = active;
+        if (active) pedalBtns[name].classList.add('active');
+        else pedalBtns[name].classList.remove('active');
+        if (name === 'sustain' && !active) {
+          releaseAllSustained();
+        }
+      }
+
+      ['soft', 'muffler', 'sustain'].forEach(pName => {
+        pedalBtns[pName].addEventListener('click', () => setPedal(pName, !pedalState[pName]));
+      });
+
+      // Camera Presets
+      const cameraPresets = {
+        front: { pos: new THREE.Vector3(1.32, 1.24, 2.24), target: new THREE.Vector3(0, 0.70, 0.05), turntable: false },
+        pianist: { pos: new THREE.Vector3(0.0, 1.20, 0.76), target: new THREE.Vector3(0, 0.75, 0.14), turntable: false },
+        action: { pos: new THREE.Vector3(0.54, 1.04, 0.88), target: new THREE.Vector3(0.04, 0.88, -0.02), turntable: false },
+        pedals: { pos: new THREE.Vector3(-0.78, 0.56, 1.38), target: new THREE.Vector3(0, 0.36, 0.06), turntable: false },
+        rear: { pos: new THREE.Vector3(-1.35, 1.15, -1.85), target: new THREE.Vector3(0, 0.65, -0.12), turntable: false },
+        turntable: { pos: new THREE.Vector3(1.5, 1.28, 2.2), target: new THREE.Vector3(0, 0.70, 0.02), turntable: true }
+      };
+
+      let targetCamPos = null;
+      let targetControlsGoal = null;
+      let isTurntable = false;
+
+      document.querySelectorAll('.cam-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.cam-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const preset = cameraPresets[btn.dataset.cam];
+          isTurntable = preset.turntable;
+          if (!isTurntable) {
+            targetCamPos = preset.pos.clone();
+            targetControlsGoal = preset.target.clone();
+          }
+          if (btn.dataset.cam === 'action' && !cabinetState.upperPanelRemoved) {
+            setUpperPanelRemoved(true);
+            setFallboard(true);
+          }
+          if (btn.dataset.cam === 'pedals' && !cabinetState.lowerPanelRemoved) {
+            setLowerPanelRemoved(true);
+          }
+        });
+      });
+
+      controls.addEventListener('start', () => {
+        targetCamPos = null;
+        targetControlsGoal = null;
+      });
+
+      // =========================================================================
+      // 10. BUILT-IN MECHANICAL AUTO-PLAYER
+      // =========================================================================
+      const repertoire = {
+        tchaikovsky: {
+          bpm: 108,
+          events: [
+            [0, 55, 1.8, 0.65], [0, 62, 1.8, 0.65], [0, 67, 0.9, 0.85], [1, 69, 0.9, 0.8],
+            [2, 55, 1.8, 0.65], [2, 63, 1.8, 0.65], [2, 70, 1.8, 0.88],
+            [4, 55, 1.8, 0.65], [4, 62, 1.8, 0.65], [4, 69, 0.9, 0.82], [5, 67, 0.9, 0.78],
+            [6, 55, 1.8, 0.65], [6, 62, 1.8, 0.65], [6, 69, 1.8, 0.85],
+            [8, 55, 1.8, 0.65], [8, 62, 1.8, 0.65], [8, 67, 0.9, 0.85], [9, 69, 0.9, 0.8],
+            [10, 55, 1.8, 0.65], [10, 63, 1.8, 0.65], [10, 70, 0.9, 0.88], [11, 72, 0.9, 0.85],
+            [12, 50, 1.8, 0.68], [12, 62, 1.8, 0.68], [12, 74, 1.8, 0.92],
+            [14, 55, 1.8, 0.65], [14, 62, 1.8, 0.65], [14, 67, 1.8, 0.82]
+          ]
+        },
+        sviridov: {
+          bpm: 132,
+          events: [
+            [0, 45, 2.6, 0.72], [1, 57, 0.8, 0.6], [1, 60, 0.8, 0.6], [2, 57, 0.8, 0.6], [2, 60, 0.8, 0.6],
+            [0, 69, 2.5, 0.88],
+            [3, 45, 2.6, 0.72], [4, 57, 0.8, 0.6], [4, 60, 0.8, 0.6], [5, 57, 0.8, 0.6], [5, 60, 0.8, 0.6],
+            [3, 71, 0.9, 0.85], [4, 72, 0.9, 0.88], [5, 76, 0.9, 0.92],
+            [6, 50, 2.6, 0.72], [7, 57, 0.8, 0.6], [7, 62, 0.8, 0.6], [8, 57, 0.8, 0.6], [8, 62, 0.8, 0.6],
+            [6, 74, 2.5, 0.9],
+            [9, 52, 2.6, 0.72], [10, 56, 0.8, 0.6], [10, 64, 0.8, 0.6], [11, 56, 0.8, 0.6], [11, 64, 0.8, 0.6],
+            [9, 72, 0.9, 0.85], [10, 71, 0.9, 0.82], [11, 68, 0.9, 0.85],
+            [12, 45, 2.6, 0.75], [13, 57, 0.8, 0.6], [13, 60, 0.8, 0.6], [12, 69, 2.6, 0.9]
+          ]
+        },
+        elise: {
+          bpm: 126,
+          events: [
+            [0, 76, 0.45, 0.82], [0.5, 75, 0.45, 0.78],
+            [1, 76, 0.45, 0.82], [1.5, 75, 0.45, 0.78], [2, 76, 0.45, 0.84], [2.5, 71, 0.45, 0.8],
+            [3, 74, 0.45, 0.82], [3.5, 72, 0.45, 0.8],
+            [4, 45, 1.4, 0.7], [4, 52, 1.4, 0.65], [4, 69, 1.4, 0.88],
+            [5.5, 60, 0.45, 0.75], [6, 64, 0.45, 0.78], [6.5, 69, 0.45, 0.82],
+            [7, 52, 1.4, 0.7], [7, 56, 1.4, 0.65], [7, 71, 1.4, 0.88],
+            [8.5, 64, 0.45, 0.76], [9, 68, 0.45, 0.78], [9.5, 71, 0.45, 0.82],
+            [10, 45, 1.4, 0.7], [10, 52, 1.4, 0.65], [10, 72, 1.4, 0.9],
+            [11.5, 64, 0.45, 0.76], [12, 76, 0.45, 0.82], [12.5, 75, 0.45, 0.78],
+            [13, 76, 0.45, 0.82], [13.5, 75, 0.45, 0.78], [14, 76, 0.45, 0.84], [14.5, 71, 0.45, 0.8],
+            [15, 74, 0.45, 0.82], [15.5, 72, 0.45, 0.8],
+            [16, 45, 1.8, 0.72], [16, 57, 1.8, 0.68], [16, 69, 1.8, 0.9]
+          ]
+        }
+      };
+
+      let selectedSong = 'tchaikovsky';
+      let isPlayingSong = false;
+      let songElapsedBeats = 0;
+      let tempoMultiplier = 1.0;
+      const triggeredEvents = new Set();
+      const scheduledReleases = [];
+
+      const btnPlayPause = document.getElementById('btn-play-pause');
+      const playIcon = document.getElementById('play-icon');
+      const playText = document.getElementById('play-text');
+      const playerStatus = document.getElementById('player-status');
+
+      function stopSong(reset = true) {
+        const t = i18n[currentLang];
+        isPlayingSong = false;
+        playIcon.textContent = '▶';
+        playText.textContent = t.playPiece;
+        playerStatus.textContent = reset ? t.statusReady : t.statusPaused;
+        scheduledReleases.forEach(item => releaseKey(item.midi));
+        scheduledReleases.length = 0;
+        if (reset) {
+          songElapsedBeats = 0;
+          triggeredEvents.clear();
+          setPedal('sustain', false);
+        }
+      }
+
+      document.querySelectorAll('.song-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.song-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          selectedSong = btn.dataset.song;
+          stopSong(true);
+        });
+      });
+
+      btnPlayPause.addEventListener('click', () => {
+        const t = i18n[currentLang];
+        ensureAudio();
+        if (isPlayingSong) {
+          stopSong(false);
+        } else {
+          setFallboard(true);
+          isPlayingSong = true;
+          playIcon.textContent = '❚❚';
+          playText.textContent = t.pausePiece;
+          playerStatus.textContent = t.statusPlaying;
+        }
+      });
+
+      document.getElementById('btn-stop').addEventListener('click', () => stopSong(true));
+
+      const tempoSlider = document.getElementById('tempo-slider');
+      const tempoVal = document.getElementById('tempo-val');
+      tempoSlider.addEventListener('input', () => {
+        tempoMultiplier = parseFloat(tempoSlider.value);
+        tempoVal.textContent = tempoMultiplier.toFixed(1) + 'x';
+      });
+
+      // =========================================================================
+      // 11. ANIMATION & PHYSICS LOOP
+      // =========================================================================
+      const clock = new THREE.Clock();
+
+      function updateAutoPlayer(dt) {
+        if (!isPlayingSong) return;
+        const song = repertoire[selectedSong];
+        const beatsPerSec = (song.bpm * tempoMultiplier) / 60;
+        songElapsedBeats += dt * beatsPerSec;
+
+        const phraseSustain = (songElapsedBeats % 4) < 3.4;
+        if (pedalState.sustain !== phraseSustain) {
+          setPedal('sustain', phraseSustain);
+        }
+
+        song.events.forEach((ev, idx) => {
+          const [startBeat, midi, durBeats, vel] = ev;
+          if (!triggeredEvents.has(idx) && songElapsedBeats >= startBeat) {
+            triggeredEvents.add(idx);
+            pressKey(midi, vel);
+            scheduledReleases.push({ midi, releaseBeat: startBeat + durBeats });
+          }
+        });
+
+        for (let i = scheduledReleases.length - 1; i >= 0; i--) {
+          if (songElapsedBeats >= scheduledReleases[i].releaseBeat) {
+            releaseKey(scheduledReleases[i].midi);
+            scheduledReleases.splice(i, 1);
+          }
+        }
+
+        const maxBeat = song.events[song.events.length - 1][0] + 2.5;
+        if (songElapsedBeats > maxBeat) {
+          songElapsedBeats = 0;
+          triggeredEvents.clear();
+        }
+      }
+
+      function animate() {
+        requestAnimationFrame(animate);
+        const dt = Math.min(clock.getDelta(), 0.05);
+
+        updateAutoPlayer(dt);
+
+        const targetFbRot = cabinetState.fallboardOpen ? -1.38 : 0.0;
+        fallboardPivot.rotation.x += (targetFbRot - fallboardPivot.rotation.x) * Math.min(1, dt * 8);
+
+        const targetLidRot = cabinetState.topLidOpen ? -0.46 : 0.0;
+        topLidPivot.rotation.x += (targetLidRot - topLidPivot.rotation.x) * Math.min(1, dt * 7);
+
+        const targetUpperZ = cabinetState.upperPanelRemoved ? 0.35 : 0.0;
+        upperPanelGroup.position.z += (targetUpperZ - upperPanelGroup.position.z) * Math.min(1, dt * 8);
+        upperPanelGroup.visible = upperPanelGroup.position.z < 0.28;
+
+        const targetLowerZ = cabinetState.lowerPanelRemoved ? 0.35 : 0.0;
+        lowerPanelGroup.position.z += (targetLowerZ - lowerPanelGroup.position.z) * Math.min(1, dt * 8);
+        lowerPanelGroup.visible = lowerPanelGroup.position.z < 0.28;
+
+        const softTarget = pedalState.soft ? 0.18 : 0.0;
+        const mufTarget = pedalState.muffler ? 0.18 : 0.0;
+        const susTarget = pedalState.sustain ? 0.18 : 0.0;
+
+        pedalObjects.soft.rotation.x += (softTarget - pedalObjects.soft.rotation.x) * 0.22;
+        pedalObjects.muffler.rotation.x += (mufTarget - pedalObjects.muffler.rotation.x) * 0.22;
+        pedalObjects.sustain.rotation.x += (susTarget - pedalObjects.sustain.rotation.x) * 0.22;
+
+        pedalRodObjects.soft.position.y = 0.37 - pedalObjects.soft.rotation.x * 0.08;
+        pedalRodObjects.muffler.position.y = 0.37 - pedalObjects.muffler.rotation.x * 0.08;
+        pedalRodObjects.sustain.position.y = 0.37 - pedalObjects.sustain.rotation.x * 0.08;
+
+        const targetMufflerY = pedalState.muffler ? 0.91 : 0.965;
+        mufflerRailPivot.position.y += (targetMufflerY - mufflerRailPivot.position.y) * 0.18;
+
+        for (let midi = 21; midi <= 108; midi++) {
+          const kd = keysData[midi];
+          if (!kd) continue;
+
+          const targetAngle = kd.isPressed ? 0.038 : 0.0;
+          kd.currentKeyAngle += (targetAngle - kd.currentKeyAngle) * Math.min(1, dt * 28);
+          kd.keyPivot.rotation.x = kd.currentKeyAngle;
+
+          if (kd.hammerImpulse > 0.001) {
+            kd.hammerImpulse *= Math.pow(0.015, dt);
+          } else {
+            kd.hammerImpulse = 0;
+          }
+          const restHammerAngle = kd.isPressed ? 0.08 : 0.24;
+          const strikeAngle = -0.18 * kd.hammerImpulse;
+          kd.hammerPivot.rotation.x = restHammerAngle + strikeAngle;
+
+          if (kd.damperMesh) {
+            const lifted = kd.isPressed || pedalState.sustain;
+            const targetDamperZ = lifted ? -0.011 : -0.024;
+            kd.damperMesh.position.z += (targetDamperZ - kd.damperMesh.position.z) * Math.min(1, dt * 24);
+          }
+        }
+
+        if (isTurntable) {
+          const angle = dt * 0.35;
+          const offset = camera.position.clone().sub(controls.target);
+          offset.applyAxisAngle(new THREE.Vector3(0, 1, 0), angle);
+          camera.position.copy(controls.target).add(offset);
+        } else if (targetCamPos && targetControlsGoal) {
+          camera.position.lerp(targetCamPos, Math.min(1, dt * 4.5));
+          controls.target.lerp(targetControlsGoal, Math.min(1, dt * 4.5));
+          if (camera.position.distanceTo(targetCamPos) < 0.005) {
+            targetCamPos = null;
+            targetControlsGoal = null;
+          }
+        }
+
+        controls.update();
+        renderer.render(scene, camera);
+      }
+
+      window.addEventListener('resize', () => {
+        camera.aspect = window.innerWidth / window.innerHeight;
+        camera.updateProjectionMatrix();
+        renderer.setSize(window.innerWidth, window.innerHeight);
+      });
+
+      window.addEventListener('load', () => {
+        applyLanguage('en');
+        const loaderBar = document.getElementById('loader-bar');
+        const loader = document.getElementById('loader');
+        loaderBar.style.width = '100%';
+        setTimeout(() => {
+          loader.style.opacity = '0';
+          setTimeout(() => loader.remove(), 700);
+        }, 350);
+        animate();
+      });
+    })();
+  </script>
+</body>
+</html>

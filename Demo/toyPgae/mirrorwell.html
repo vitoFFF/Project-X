@@ -1,0 +1,3823 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>The Mirror Well — 3D Optical &amp; Mechanical Studio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050608',
+            surface: '#0d1016',
+            card: '#13161d',
+            ember: '#f59e0b',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background-color: #050608;
+      color: #f3f4f6;
+      overflow-x: hidden;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050608; }
+    ::-webkit-scrollbar-thumb { background: #262b36; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #f59e0b; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(255, 255, 255, 0.12);
+      height: 4px;
+      border-radius: 999px;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f59e0b;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
+      border: 2px solid #fff;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover { transform: scale(1.16); }
+
+    .glass-panel {
+      background: rgba(16, 19, 26, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.10);
+    }
+    .hud-dock {
+      background: rgba(11, 13, 19, 0.78);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 22px 54px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+    .hud-fade {
+      transition: opacity 0.55s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cinema-idle .hud-fade {
+      opacity: 0.24;
+    }
+    .cinema-idle .hud-fade:hover {
+      opacity: 1 !important;
+    }
+    .popover-panel {
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.22s;
+    }
+    .popover-panel.is-closed {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.98);
+    }
+    .popover-panel.is-open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+    /* MIRRORWELL_OPT_PATCH_V2 */
+    #mw-loader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 50% 45%, rgba(245, 158, 11, 0.08) 0%, #050608 58%);
+      transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.45s;
+    }
+    #mw-loader.is-ready {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .mw-loader-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+      width: min(320px, 86vw);
+    }
+    .mw-rings {
+      position: relative;
+      width: 84px;
+      height: 84px;
+      margin-bottom: 20px;
+      display: grid;
+      place-items: center;
+    }
+    .mw-ring {
+      position: absolute;
+      border-radius: 9999px;
+      border: 1.5px solid rgba(245, 158, 11, 0.55);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.22), inset 0 0 12px rgba(245, 158, 11, 0.14);
+      animation: mwPulse 2.1s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+    }
+    .mw-ring-1 { width: 84px; height: 84px; opacity: 0.32; animation-delay: 0s; }
+    .mw-ring-2 { width: 58px; height: 58px; opacity: 0.58; animation-delay: 0.28s; }
+    .mw-ring-3 { width: 34px; height: 34px; opacity: 0.88; animation-delay: 0.56s; }
+    .mw-ring-core {
+      width: 10px;
+      height: 10px;
+      border-radius: 9999px;
+      background: #fbbf24;
+      box-shadow: 0 0 16px #f59e0b, 0 0 32px rgba(245, 158, 11, 0.65);
+    }
+    @keyframes mwPulse {
+      0%, 100% { transform: scale(0.95); opacity: 0.35; }
+      50% { transform: scale(1.06); opacity: 0.95; }
+    }
+    .mw-loader-title {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: #f9fafb;
+      margin-bottom: 8px;
+    }
+    .mw-loader-stage {
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: rgba(251, 191, 36, 0.88);
+      margin-bottom: 14px;
+      min-height: 16px;
+    }
+    .mw-bar-track {
+      width: 180px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.10);
+      overflow: hidden;
+    }
+    .mw-bar-fill {
+      width: 12%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #d97706, #fbbf24);
+      box-shadow: 0 0 10px rgba(245, 158, 11, 0.75);
+      transition: width 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    #mw-compile-pill {
+      position: fixed;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(11, 13, 19, 0.85);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+    }
+    #mw-compile-pill.is-visible { opacity: 1; }
+  </style>
+</head>
+<body class="antialiased selection:bg-amber-500/30 selection:text-amber-200">
+  <div id="mw-loader" aria-live="polite" aria-label="Loading 3D Optical Studio">
+    <div class="mw-loader-card">
+      <div class="mw-rings" aria-hidden="true">
+        <span class="mw-ring mw-ring-1"></span>
+        <span class="mw-ring mw-ring-2"></span>
+        <span class="mw-ring mw-ring-3"></span>
+        <span class="mw-ring-core"></span>
+      </div>
+      <div class="mw-loader-title">THE MIRROR WELL</div>
+      <div id="mw-loader-stage" class="mw-loader-stage">01 / INITIALIZING OPTICAL STUDIO</div>
+      <div class="mw-bar-track">
+        <div id="mw-loader-bar" class="mw-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+  <div id="mw-compile-pill">Optimizing optics...</div>
+
+  <!-- ULTRA-MINIMAL FLOATING TOP BAR -->
+  <header id="top-hud" class="fixed top-0 left-0 right-0 z-50 transition-colors duration-300 bg-gradient-to-b from-[#050608]/90 via-[#050608]/55 to-transparent">
+    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <a href="#simulator" class="flex items-center gap-2.5 shrink-0 group">
+        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-600 to-amber-400 p-[1.5px] shadow-md shadow-amber-500/20 group-hover:scale-105 transition">
+          <div class="w-full h-full rounded-full bg-[#050608] flex items-center justify-center">
+            <div class="w-3.5 h-3.5 rounded-full border-[1.75px] border-amber-400 shadow-[0_0_8px_#f59e0b]"></div>
+          </div>
+        </div>
+        <span class="text-xs sm:text-sm font-bold tracking-[0.14em] text-white uppercase">The Mirror Well</span>
+      </a>
+
+      <!-- Right Controls: Telemetry Micro-Pill + Minimal Links -->
+      <div class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+        <!-- Live Telemetry Micro-Pill -->
+        <button id="btn-telemetry-toggle" type="button" title="Click for Live Physics Telemetry"
+          class="flex items-center gap-2 px-2.5 sm:px-3 py-1.5 rounded-full bg-black/55 hover:bg-black/80 backdrop-blur-md border border-white/12 hover:border-amber-500/45 transition min-w-0">
+          <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+          <span id="canvas-badge-title" class="hidden md:inline text-[11px] font-mono text-gray-200 truncate">PMMA 70/30 &bull; HEXAGON &bull; 60cm &bull; 4mm</span>
+          <span id="warp-badge" class="text-[11px] font-mono text-amber-300 whitespace-nowrap">+0.00 mm</span>
+          <svg class="w-3 h-3 text-gray-400 shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+
+        <nav class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+          <a href="#decision" class="hidden sm:inline-flex px-2.5 py-1.5 rounded-full text-xs font-medium text-gray-300 hover:text-white hover:bg-white/10 transition">Guide</a>
+          <a href="#bom-section" class="px-2.5 py-1.5 rounded-full text-xs font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30 hover:bg-amber-500/25 transition">BOM</a>
+          <a id="back-to-toy-store" href="../../index.html#/toy" class="px-2.5 py-1.5 rounded-full text-xs font-semibold bg-white/10 text-white border border-white/15 hover:border-amber-500/40 hover:text-amber-300 transition whitespace-nowrap">&larr; Toy<span class="hidden sm:inline"> Store</span></a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- EXPANDABLE TELEMETRY & VERDICT POPOVER -->
+    <div id="telemetry-popover" class="popover-panel is-closed fixed top-16 right-4 z-50 w-[min(350px,calc(100vw-24px))] hud-dock rounded-2xl overflow-hidden">
+      <div class="px-3.5 py-2.5 border-b border-white/10 flex items-center justify-between">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Live SI Physics Telemetry</span>
+        <button id="btn-telemetry-close" type="button" class="text-xs text-gray-400 hover:text-white px-1.5 py-0.5 rounded">&times;</button>
+      </div>
+      <div class="grid grid-cols-2 divide-x divide-y divide-white/10">
+        <div class="p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400">Front / Total Mass</div>
+          <div id="metric-weight" class="text-sm font-mono font-bold text-white mt-0.5">1.34 / 3.2 kg</div>
+          <div id="metric-weight-note" class="text-[10px] text-emerald-400">Lightweight &amp; manageable</div>
+        </div>
+        <div class="p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400">Center Bow w&#8320;</div>
+          <div id="metric-deflection" class="text-sm font-mono font-bold text-amber-400 mt-0.5">+2.13 mm</div>
+          <div id="metric-focal" class="text-[10px] text-gray-400 font-mono">Cavity f = +10.6 m</div>
+        </div>
+        <div class="p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400">Thermal Buckling</div>
+          <div id="metric-buckling" class="text-sm font-mono font-bold text-emerald-400 mt-0.5">Free Gap</div>
+          <div id="metric-buckling-note" class="text-[10px] text-gray-400 font-mono">&Delta;T_cr = 2.3&deg;C if clamped</div>
+        </div>
+        <div class="p-2.5 text-center">
+          <div class="text-[10px] uppercase tracking-wider text-gray-400">Optical Depth</div>
+          <div id="metric-bounces" class="text-sm font-mono font-bold text-white mt-0.5">22 Bounces</div>
+          <div id="metric-depth-eq" class="text-[10px] text-gray-400 font-mono">~1.10 m virtual tunnel</div>
+        </div>
+      </div>
+      <div id="sim-verdict-box" class="p-3 bg-amber-500/10 border-t border-white/10 text-[11px] text-amber-100/90 leading-relaxed">
+        Loading physics engine...
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: FULL-SCREEN 100dvh 3D STUDIO + FLOATING MINIMALIST HUD -->
+  <section id="simulator" class="relative w-full h-[100dvh] min-h-[560px] bg-[#040507] overflow-hidden select-none">
+
+    <!-- Full-Screen Three.js Viewport -->
+    <div id="three-container" class="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing"></div>
+
+    <!-- Subtle Bottom-Right Camera Zoom & Scroll-to-BOM Micro-Actions -->
+    <div id="corner-actions" class="hud-fade absolute bottom-4 right-4 z-20 hidden lg:flex items-center gap-1.5">
+      <div class="hud-dock rounded-full p-1 flex items-center gap-0.5">
+        <button id="btn-cam-out" type="button" title="Zoom Out" class="w-7 h-7 rounded-full text-xs font-mono text-gray-300 hover:text-white hover:bg-white/10 transition">&minus;</button>
+        <button id="btn-cam-in" type="button" title="Zoom In" class="w-7 h-7 rounded-full text-xs font-mono text-gray-300 hover:text-white hover:bg-white/10 transition">+</button>
+        <button id="btn-cam-reset" type="button" title="Reset Camera Angle" class="w-7 h-7 rounded-full text-xs font-mono text-gray-300 hover:text-amber-300 hover:bg-white/10 transition">&#x27F2;</button>
+      </div>
+      <a href="#decision" title="Scroll to Guide &amp; BOM"
+        class="hud-dock rounded-full px-3 h-9 inline-flex items-center gap-1.5 text-[11px] font-mono text-gray-300 hover:text-amber-300 transition">
+        <span>Guide &amp; BOM</span>
+        <span>&darr;</span>
+      </a>
+    </div>
+
+    <!-- SHAPE DROPDOWN POPOVER (Same sleek floating pattern as Tune) -->
+    <div id="shape-popover" class="popover-panel is-closed absolute bottom-20 left-1/2 -translate-x-1/2 z-30 w-[min(352px,calc(100vw-24px))] max-h-[60dvh] overflow-y-auto hud-dock rounded-2xl p-3.5 space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2">
+        <span class="text-[10px] font-mono uppercase tracking-widest text-amber-400">Select Portal Geometry</span>
+        <button id="btn-shape-close" type="button" class="text-sm text-gray-400 hover:text-white px-1.5 rounded">&times;</button>
+      </div>
+
+      <div>
+        <span class="block text-[10px] font-mono uppercase tracking-wider text-gray-400 mb-1.5">Architectural Portals</span>
+        <div class="grid grid-cols-2 gap-1.5" id="shape-grid-classic"></div>
+      </div>
+
+      <div>
+        <span class="block text-[10px] font-mono uppercase tracking-wider text-amber-300/80 mb-1.5">Mind-Bending Optics</span>
+        <div class="grid grid-cols-2 gap-1.5" id="shape-grid-mind"></div>
+      </div>
+    </div>
+
+    <!-- ON-DEMAND PRECISION TUNE POPOVER -->
+    <div id="tune-popover" class="popover-panel is-closed absolute bottom-20 left-1/2 -translate-x-1/2 z-30 w-[min(360px,calc(100vw-24px))] max-h-[60dvh] overflow-y-auto hud-dock rounded-2xl p-4 space-y-3">
+      <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
+        <div class="inline-flex p-0.5 rounded-lg bg-black/50 border border-white/10 gap-1">
+          <button id="ctrl-tab-mech" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">Structure</button>
+          <button id="ctrl-tab-opt" type="button" class="px-2.5 py-1 rounded-md text-[11px] font-semibold text-gray-400 hover:text-white transition">Optics &amp; Physics</button>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btn-reset-sim" type="button" class="text-[11px] font-mono text-amber-400 hover:underline">Reset</button>
+          <button id="btn-tune-close" type="button" class="text-sm text-gray-400 hover:text-white px-1.5 rounded">&times;</button>
+        </div>
+      </div>
+
+      <!-- PANEL 1: STRUCTURE & MOUNTING -->
+      <div id="panel-mech" class="space-y-3">
+        <!-- Mounting Orientation -->
+        <div>
+          <span class="block text-[11px] text-gray-400 font-medium mb-1.5">Mount (Gravity Vector)</span>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button data-orient="wall" class="orient-btn py-1.5 rounded-lg text-[11px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition">Wall 90&deg;</button>
+            <button data-orient="ceiling" class="orient-btn py-1.5 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Ceiling 0&deg;</button>
+            <button data-orient="table" class="orient-btn py-1.5 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Table 180&deg;</button>
+          </div>
+        </div>
+
+        <!-- Edge Boundary Condition -->
+        <div>
+          <span class="block text-[11px] text-gray-400 font-medium mb-1.5">Edge Constraint</span>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button data-edge="gasket" class="edge-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-amber-500 bg-amber-500/20 text-amber-200 transition">Floating EPDM</button>
+            <button data-edge="clamped" class="edge-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Rigidly Clamped</button>
+          </div>
+        </div>
+
+        <!-- Diameter -->
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <label for="slider-diameter" class="text-gray-300">Span / Diameter</label>
+            <span id="val-diameter" class="font-mono font-semibold text-amber-400">60 cm (23.6")</span>
+          </div>
+          <input id="slider-diameter" type="range" min="30" max="100" step="2" value="60" class="w-full">
+        </div>
+
+        <!-- Depth -->
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <label for="slider-depth" class="text-gray-300">Cavity Depth</label>
+            <span id="val-depth" class="font-mono font-semibold text-amber-400">10.0 cm</span>
+          </div>
+          <input id="slider-depth" type="range" min="5" max="20" step="0.5" value="10" class="w-full">
+        </div>
+
+        <!-- Sheet Thickness -->
+        <div>
+          <div class="flex justify-between text-[11px] mb-1.5">
+            <span class="text-gray-300">Sheet Thickness</span>
+            <span id="val-thickness" class="font-mono font-semibold text-amber-400">4 mm</span>
+          </div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <button data-thick="3" class="thick-btn py-1 rounded-lg text-[11px] font-mono border border-white/10 bg-white/5 text-gray-300 transition">3 mm</button>
+            <button data-thick="4" class="thick-btn py-1 rounded-lg text-[11px] font-mono border border-amber-500 bg-amber-500/20 text-amber-300 font-semibold transition">4 mm</button>
+            <button data-thick="5" class="thick-btn py-1 rounded-lg text-[11px] font-mono border border-white/10 bg-white/5 text-gray-300 transition">5 mm</button>
+            <button data-thick="6" class="thick-btn py-1 rounded-lg text-[11px] font-mono border border-white/10 bg-white/5 text-gray-300 transition">6 mm</button>
+          </div>
+        </div>
+
+        <!-- Exploded Separation -->
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <label for="slider-explode" class="text-gray-300">Exploded Stack</label>
+            <span id="val-explode" class="font-mono font-semibold text-amber-400">0%</span>
+          </div>
+          <input id="slider-explode" type="range" min="0" max="100" step="1" value="0" class="w-full">
+        </div>
+      </div>
+
+      <!-- PANEL 2: OPTICS, TEXTURES & IMPERFECTIONS -->
+      <div id="panel-opt" class="space-y-3 hidden">
+        <div class="flex items-center justify-between text-[11px]">
+          <span class="text-gray-400">COB Spectrum</span>
+          <div class="flex items-center gap-2">
+            <span id="led-color-readout" class="font-mono text-amber-400">Ember 2700K (#FF9F2E)</span>
+            <input id="led-color-picker-opt" type="color" value="#ff9f2e" class="w-5 h-5 rounded cursor-pointer bg-transparent border-0 p-0">
+          </div>
+        </div>
+
+        <!-- Creative Interior Mirror Cavity Texture Picker -->
+        <div>
+          <span class="block text-[11px] text-gray-400 font-medium mb-1.5">Interior Mirror Texture</span>
+          <div class="grid grid-cols-3 gap-1.5" id="cavity-tex-grid">
+            <button type="button" data-tex="brick" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition">Brick</button>
+            <button type="button" data-tex="marble" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Gold Marble</button>
+            <button type="button" data-tex="circuit" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Cyber PCB</button>
+            <button type="button" data-tex="fluted" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Fluted Rib</button>
+            <button type="button" data-tex="honeycomb" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Hex Carbon</button>
+            <button type="button" data-tex="roman" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Travertine</button>
+            <button type="button" data-tex="prism" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Art-Deco</button>
+            <button type="button" data-tex="celestial" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Celestial</button>
+            <button type="button" data-tex="scales" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Lotus Silk</button>
+            <button type="button" data-tex="spiral" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Vortex Rib</button>
+            <button type="button" data-tex="penrose" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Escher Cube</button>
+            <button type="button" data-tex="moire" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Op-Art</button>
+            <button type="button" data-tex="mobius" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Caf&eacute; Wall</button>
+            <button type="button" data-tex="void" class="tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition">Pure Void</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-[11px] mb-1">
+            <label for="slider-ledz" class="text-gray-300">LED Axial Position</label>
+            <span id="val-ledz" class="font-mono font-semibold text-amber-400">12% (Near Front)</span>
+          </div>
+          <input id="slider-ledz" type="range" min="5" max="95" step="1" value="12" class="w-full">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label for="slider-ledpwr" class="text-gray-300">LED Dimmer</label>
+              <span id="val-ledpwr" class="font-mono font-semibold text-amber-400">100%</span>
+            </div>
+            <input id="slider-ledpwr" type="range" min="0" max="100" step="2" value="100" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label for="slider-ambient" class="text-gray-300">Room Light</label>
+              <span id="val-ambient" class="font-mono font-semibold text-amber-400">15%</span>
+            </div>
+            <input id="slider-ambient" type="range" min="0" max="100" step="2" value="15" class="w-full">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label for="slider-heat" class="text-gray-300">Heat &Delta;T</label>
+              <span id="val-heat" class="font-mono font-semibold text-amber-400">6.0 &deg;C</span>
+            </div>
+            <input id="slider-heat" type="range" min="0" max="15" step="0.5" value="6" class="w-full">
+          </div>
+          <div>
+            <div class="flex justify-between text-[11px] mb-1">
+              <label for="slider-tilt" class="text-gray-300">Mirror Tilt</label>
+              <span id="val-tilt" class="font-mono font-semibold text-amber-400">0.00&deg;</span>
+            </div>
+            <input id="slider-tilt" type="range" min="0" max="1.2" step="0.05" value="0" class="w-full">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+          <div class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/10">
+            <span class="text-[11px] text-gray-300">Wall Pattern</span>
+            <button id="toggle-brick" type="button" class="w-9 h-5 rounded-full bg-amber-500 p-0.5 transition-colors relative">
+              <span id="toggle-brick-dot" class="block w-4 h-4 rounded-full bg-black transition-transform translate-x-4"></span>
+            </button>
+          </div>
+          <div class="flex items-center justify-between p-2 rounded-lg bg-white/5 border border-white/10">
+            <span class="text-[11px] text-gray-300">Ghosting</span>
+            <button id="toggle-ghost" type="button" class="w-9 h-5 rounded-full bg-amber-500 p-0.5 transition-colors relative">
+              <span id="toggle-ghost-dot" class="block w-4 h-4 rounded-full bg-black transition-transform translate-x-4"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM CENTER FLOATING DYNAMIC DOCK -->
+    <div id="studio-dock" class="hud-fade absolute bottom-4 left-1/2 -translate-x-1/2 z-20 max-w-[calc(100vw-20px)]">
+      <div class="hud-dock rounded-2xl px-2.5 py-2 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2">
+
+        <!-- 1. Shape Dropdown Trigger (Matches Tune button) -->
+        <button id="btn-shape-toggle" type="button" aria-expanded="false"
+          class="px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold bg-white/10 hover:bg-amber-500/20 text-white hover:text-amber-300 border border-white/15 hover:border-amber-500/40 inline-flex items-center gap-1.5 transition">
+          <span id="shape-trigger-ico" class="w-3.5 h-3.5 inline-flex items-center justify-center text-amber-400">
+            <svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2"><polygon points="10,2.8 16.2,6.4 16.2,13.6 10,17.2 3.8,13.6 3.8,6.4"/></svg>
+          </span>
+          <span id="shape-trigger-lbl">Hexagon</span>
+          <svg class="w-3 h-3 opacity-70" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd"/></svg>
+        </button>
+
+        <span class="hidden sm:block w-px h-5 bg-white/10"></span>
+
+        <!-- 2. Optical Material Switcher -->
+        <div class="inline-flex items-center gap-0.5 bg-white/[0.04] p-0.5 rounded-xl border border-white/10">
+          <button id="btn-mat-acrylic" type="button" title="Cast Acrylic PMMA 70/30"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500 text-black transition">PMMA</button>
+          <button id="btn-mat-glass30" type="button" title="Clear Tempered Glass 70/30"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-gray-300 hover:text-white transition">Glass</button>
+          <button id="btn-mat-glass11" type="button" title="Dark Stealth Glass 70/11"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-gray-300 hover:text-white transition">70/11</button>
+        </div>
+
+        <span class="hidden sm:block w-px h-5 bg-white/10"></span>
+
+        <!-- 3. Inspection View Mode -->
+        <div class="inline-flex items-center gap-0.5 bg-white/[0.04] p-0.5 rounded-xl border border-white/10">
+          <button id="mode-assembled" type="button"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-500 text-black transition">3D</button>
+          <button id="mode-exploded" type="button"
+            class="px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-gray-300 hover:text-white transition">Explode</button>
+        </div>
+
+        <span class="hidden sm:block w-px h-5 bg-white/10"></span>
+
+        <!-- 4. LED Swatches + Custom Color + 1-Click Day/Night Stealth Reveal -->
+        <div class="inline-flex items-center gap-1.5 px-2 py-1 rounded-xl bg-white/[0.04] border border-white/10">
+          <button type="button" data-led-hex="#ff9f2e" data-led-name="Ember 2700K" title="Ember 2700K"
+            class="led-swatch-btn w-3.5 h-3.5 rounded-full ring-2 ring-white scale-110 transition" style="background:#ff9f2e"></button>
+          <button type="button" data-led-hex="#22d3ee" data-led-name="Abyss Cyan" title="Abyss Cyan"
+            class="led-swatch-btn w-3.5 h-3.5 rounded-full opacity-75 hover:opacity-100 transition" style="background:#22d3ee"></button>
+          <button type="button" data-led-hex="#ff2e4c" data-led-name="Crimson" title="Crimson Red"
+            class="led-swatch-btn w-3.5 h-3.5 rounded-full opacity-75 hover:opacity-100 transition" style="background:#ff2e4c"></button>
+          <button type="button" data-led-hex="#b44cff" data-led-name="Neon Violet" title="Neon Violet"
+            class="led-swatch-btn w-3.5 h-3.5 rounded-full opacity-75 hover:opacity-100 transition" style="background:#b44cff"></button>
+          <button type="button" data-led-hex="#22ff88" data-led-name="Emerald" title="Emerald"
+            class="led-swatch-btn w-3.5 h-3.5 rounded-full opacity-75 hover:opacity-100 transition" style="background:#22ff88"></button>
+          <input id="led-color-picker" type="color" value="#ff9f2e" title="Custom LED Color"
+            class="w-4 h-4 rounded-full cursor-pointer bg-transparent border-0 p-0 ml-0.5">
+          <span class="w-px h-3.5 bg-white/15 mx-0.5"></span>
+          <button id="btn-stealth-toggle" type="button" title="Toggle Daylight Stealth Mirror vs Night Abyss"
+            class="w-6 h-6 rounded-lg grid place-items-center text-xs text-amber-300 hover:bg-white/10 transition">&#9790;</button>
+        </div>
+
+        <!-- 5. Precision Tune Popover Trigger -->
+        <button id="btn-tune-toggle" type="button" aria-expanded="false"
+          class="px-2.5 py-1.5 rounded-xl text-[11px] font-mono font-semibold bg-white/10 hover:bg-amber-500/20 text-white hover:text-amber-300 border border-white/15 hover:border-amber-500/40 inline-flex items-center gap-1.5 transition">
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="1" y1="14" x2="7" y2="14"/><line x1="9" y1="8" x2="15" y2="8"/><line x1="17" y1="16" x2="23" y2="16"/></svg>
+          <span>Tune</span>
+        </button>
+
+      </div>
+    </div>
+
+  </section>
+
+  <main class="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+
+    <!-- SECTION 2: WHICH VERSION SHOULD YOU CHOOSE? (DECISION WIZARD & COMPARISON) -->
+    <section id="decision" class="space-y-6 scroll-mt-20">
+      <div>
+        <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Engineering Decision Guide</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Which Version Should You Choose?</h2>
+        <p class="text-sm text-gray-400 mt-1">Answer 3 quick questions about your project to see whether Acrylic or Glass is the right sheet mirror for you.</p>
+      </div>
+
+      <!-- Interactive 3-Question Recommender -->
+      <div class="glass-panel rounded-2xl p-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-gray-400">1. Well Shape</label>
+              <select id="wiz-shape" onchange="runWizard()" class="w-full bg-[#0b0d12] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="circle">Circle / Oval / Hexagon</option>
+                <option value="square">Square / Rectangle</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-gray-400">2. Mounting Location</label>
+              <select id="wiz-mount" onchange="runWizard()" class="w-full bg-[#0b0d12] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="ceiling">Ceiling / Overhead</option>
+                <option value="wall">Wall Mounted</option>
+                <option value="table">Tabletop / Floor</option>
+              </select>
+            </div>
+            <div class="space-y-2">
+              <label class="text-xs font-mono uppercase text-gray-400">3. Cutting Method</label>
+              <select id="wiz-cut" onchange="runWizard()" class="w-full bg-[#0b0d12] border border-white/15 rounded-xl px-3 py-2.5 text-sm text-white focus:border-amber-500 outline-none">
+                <option value="diy">Cut shape myself at home</option>
+                <option value="precut">Order pre-cut exact size</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div id="wizard-result" class="lg:col-span-5 p-5 rounded-xl bg-gradient-to-br from-amber-500/20 via-[#13161d] to-[#0b0d12] border border-amber-500/40">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-mono uppercase tracking-wider text-amber-400">Recommended Build</span>
+            <span id="wiz-badge" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-black">OPTION A: ACRYLIC</span>
+          </div>
+          <h3 id="wiz-title" class="text-lg font-bold text-white mt-2">Two-Way Acrylic Sheet (5 mm, 70/30)</h3>
+          <p id="wiz-desc" class="text-xs text-gray-300 mt-1.5 leading-relaxed">
+            Overhead ceiling mounts and circular cuts are dramatically safer and easier with 5 mm cast acrylic. It weighs 55% less than glass and won't shatter.
+          </p>
+        </div>
+      </div>
+
+      <!-- Side-by-Side Comparison Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="glass-panel rounded-2xl p-6 border-t-4 border-t-amber-500 space-y-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-mono text-amber-400">OPTION A &bull; BEST FOR DIY SHAPES &amp; CEILINGS</span>
+              <h3 class="text-xl font-bold text-white mt-1">Two-Way Acrylic Mirror (PMMA)</h3>
+            </div>
+            <span class="text-xs font-mono bg-white/5 px-2.5 py-1 rounded-md text-gray-300">70% Refl / 30% Trans</span>
+          </div>
+          <p class="text-sm text-gray-400">
+            Cast polymethyl methacrylate (E = 3.0 GPa, &alpha; = 7.0&times;10&#8315;&#8309; K&#8315;&sup1;) coated with a semi-transparent reflective aluminum layer. Lightweight and shatterproof for ceiling and custom circular cuts.
+          </p>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start gap-2 text-gray-200"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong>53% Lighter than Glass:</strong> Safe overhead on ceilings without heavy steel trusses.</span></li>
+            <li class="flex items-start gap-2 text-gray-200"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong>Easy Home Cutting:</strong> Cut circles or hexagons with a router, jigsaw, or laser cutter.</span></li>
+            <li class="flex items-start gap-2 text-gray-400"><span class="text-amber-400 font-bold">!</span><span><strong>Thermal &amp; Gravity Bowing:</strong> Always mount with an expansion gap (EPDM gasket) and choose <strong>5–6 mm</strong> on &ge;60 cm spans to avoid curved-mirror focal distortion.</span></li>
+          </ul>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-6 border-t-4 border-t-cyan-400 space-y-4">
+          <div class="flex items-start justify-between">
+            <div>
+              <span class="text-xs font-mono text-cyan-400">OPTION B &bull; BEST FOR RAZOR-SHARP OPTICS</span>
+              <h3 class="text-xl font-bold text-white mt-1">Two-Way Glass Mirror (Clear or 70/11 Tinted)</h3>
+            </div>
+            <span class="text-xs font-mono bg-white/5 px-2.5 py-1 rounded-md text-gray-300">70% Refl / 11–30% Trans</span>
+          </div>
+          <p class="text-sm text-gray-400">
+            Architectural float or tempered glass (E = 70 GPa, 23&times; stiffer than PMMA) with a hard sputtered metallic/dielectric coating. Delivers museum-grade flatness with zero compounded warping.
+          </p>
+          <ul class="space-y-2 text-sm">
+            <li class="flex items-start gap-2 text-gray-200"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong>Zero Optical Warping:</strong> Negligible gravity sag and 8&times; lower thermal expansion keep the 30th reflection laser-straight.</span></li>
+            <li class="flex items-start gap-2 text-gray-200"><span class="text-emerald-400 font-bold">&#10003;</span><span><strong>70/11 Daylight Stealth:</strong> Dark tinted glass attenuates ambient light squared (&tau;&sup2;), hiding internal textures completely when LEDs are off.</span></li>
+            <li class="flex items-start gap-2 text-gray-400"><span class="text-amber-400 font-bold">!</span><span><strong>Watch Out:</strong> Tempered glass cannot be cut at home and weighs 2.5 kg/m&sup2; per mm—requires French cleat wall anchors.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INTERACTIVE DUAL BOM & EXPORT STUDIO -->
+    <section id="bom-section" class="space-y-6 scroll-mt-20">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-mono uppercase tracking-widest text-amber-400">Complete Bill of Materials &amp; Sourcing</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">Dual-Option Bill of Materials (BOM)</h2>
+          <p class="text-sm text-gray-400 mt-1">
+            Switch between the Acrylic and Glass build lists, check off parts as you buy them, use direct AliExpress/Temu search links, or download .md / .csv BOM files.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="downloadMarkdownBOM('acrylic')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-amber-500 text-black hover:bg-amber-400 transition flex items-center gap-1.5 shadow-lg shadow-amber-500/20">
+            Acrylic BOM (.md)
+          </button>
+          <button onclick="downloadMarkdownBOM('glass')" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-cyan-500 text-black hover:bg-cyan-400 transition flex items-center gap-1.5 shadow-lg shadow-cyan-500/20">
+            Glass BOM (.md)
+          </button>
+          <button onclick="downloadCSVBOM()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-white/10 text-white border border-white/15 hover:bg-white/15 transition flex items-center gap-1.5">
+            Both BOMs (.csv)
+          </button>
+        </div>
+      </div>
+
+      <div class="glass-panel rounded-2xl overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-white/10 bg-[#0b0d12] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div class="inline-flex p-1 rounded-xl bg-[#13161d] border border-white/10 self-start">
+            <button id="tab-bom-acrylic" onclick="switchBomTab('acrylic')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-black transition">
+              Option A: Acrylic Build BOM
+            </button>
+            <button id="tab-bom-glass" onclick="switchBomTab('glass')" class="px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition">
+              Option B: Glass Build BOM
+            </button>
+          </div>
+
+          <div class="flex items-center gap-6">
+            <div>
+              <span class="text-[11px] uppercase text-gray-400 block">Checked Items</span>
+              <span id="bom-progress-text" class="text-sm font-mono font-bold text-white">0 / 8 Purchased</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[11px] uppercase text-gray-400 block">Est. Total Cost (60cm Build)</span>
+              <span id="bom-total-cost" class="text-lg font-mono font-bold text-amber-400">$118.00</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-white/10 text-[11px] font-mono uppercase tracking-wider text-gray-400 bg-white/[0.02]">
+                <th class="py-3.5 px-4 w-10">Done</th>
+                <th class="py-3.5 px-4">Component</th>
+                <th class="py-3.5 px-4">Exact Specification (60cm Well)</th>
+                <th class="py-3.5 px-4">Qty</th>
+                <th class="py-3.5 px-4">Est. Price</th>
+                <th class="py-3.5 px-4 text-right">Direct Search Links</th>
+              </tr>
+            </thead>
+            <tbody id="bom-table-body" class="divide-y divide-white/5 text-sm"></tbody>
+          </table>
+        </div>
+
+        <div class="p-4 bg-amber-500/5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-gray-300">
+          <div class="flex items-center gap-2">
+            <span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-mono font-bold">PRO TIP</span>
+            <span>Mount the coated side of the two-way mirror <strong>facing INWARD</strong> toward the LEDs, and leave a 1.5–2 mm EPDM expansion gap around acrylic sheets to prevent &Delta;T thermal buckling.</span>
+          </div>
+          <button onclick="copyBomToClipboard()" class="text-amber-400 hover:text-amber-300 font-mono underline shrink-0 text-left sm:text-right">
+            Copy BOM Markdown
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 bg-[#13161d] border border-amber-500/50 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs sm:text-sm">
+      <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+      <span id="toast-msg">BOM File Downloaded!</span>
+    </div>
+
+  </main>
+
+  <footer class="border-t border-white/10 py-8 text-center text-xs text-gray-500">
+    <p>The Mirror Well DIY Engineering Studio &bull; True 3D Ray-Traced Optics &amp; Plate Mechanics</p>
+  </footer>
+
+  <script>
+    const BOM_DATA = {
+      acrylic: [
+        { id: 'acr-1', category: 'Optics (Front)', name: 'Two-Way Acrylic Mirror Sheet (70/30)', spec: '600x600mm, 4mm or 5mm Cast PMMA, 70% Reflection / 30% Transmission', qty: '1 sheet', price: 34.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-two-way-mirror-acrylic-sheet-70-30.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=two%20way%20mirror%20acrylic%20sheet' },
+        { id: 'acr-2', category: 'Optics (Back)', name: '100% Full Reflective Back Mirror', spec: '600x600mm, 3mm Silver Acrylic Mirror or Standard Glass Mirror', qty: '1 sheet', price: 18.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-silver-acrylic-mirror-sheet-3mm.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=acrylic%20mirror%20sheet%203mm' },
+        { id: 'acr-3', category: 'Lighting', name: 'High-Density COB LED Strip (Dotless)', spec: '12V/24V, 480 LEDs/m, Warm White 2700K or RGBIC COB', qty: '2 meters', price: 12.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-cob-led-strip-2700k-high-density.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=cob%20led%20strip%20warm%20white' },
+        { id: 'acr-4', category: 'Power', name: 'Slim LED Power Supply + Dimmer', spec: '12V 3A (36W) or 24V 2A Power Adapter + Inline PWM Dimmer', qty: '1 set', price: 11.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-12v-3a-led-power-supply-dimmer.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=12v%20led%20power%20supply%20dimmer' },
+        { id: 'acr-5', category: 'Chamber Depth', name: 'Flexible Drum / Cylinder Rim (8–12cm Deep)', spec: '60cm diameter plywood/PVC ring or aluminum channel rim', qty: '1 ring', price: 16.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-flexible-aluminum-led-channel-profile.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=flexible%20led%20aluminum%20channel' },
+        { id: 'acr-6', category: 'Well Texture', name: '3D Faux Brick / Stone Peel-and-Stick Liner', spec: 'Textured dark brick/stone wallpaper or EVA foam sheet lining interior', qty: '1 roll', price: 9.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-3d-brick-wallpaper-peel-and-stick-dark.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=3d%20brick%20wall%20panel%20peel%20and%20stick' },
+        { id: 'acr-7', category: 'Adhesive & Gasket', name: 'EPDM Expansion Gasket + Neutral Cure Silicone', spec: 'Allows thermal expansion (&alpha;=7e-5/K) without buckling + non-acidic adhesive', qty: '1 pack', price: 8.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-neutral-silicone-mirror-adhesive-tape.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=heavy%20duty%20double%20sided%20foam%20tape' },
+        { id: 'acr-8', category: 'Care & Finish', name: 'Plastic-Safe Anti-Static Cleaner & Microfiber', spec: 'Ammonia-free acrylic polish & ultra-soft cloths', qty: '1 kit', price: 8.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-microfiber-cloth-lens-cleaner.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=microfiber%20cleaning%20cloth' }
+      ],
+      glass: [
+        { id: 'gls-1', category: 'Optics (Front)', name: 'Two-Way Tempered Glass Mirror (70/11 or 70/30)', spec: '600mm pre-cut circle/square, 4mm or 5mm Two-Way Dielectric/Tinted Glass', qty: '1 piece', price: 68.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-two-way-glass-mirror-custom-cut.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=two%20way%20mirror%20glass' },
+        { id: 'gls-2', category: 'Optics (Back)', name: '100% Silvered Float Glass Back Mirror', spec: '600mm matching size, 4mm copper-free silver glass mirror', qty: '1 piece', price: 26.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-round-wall-mirror-glass-60cm-frameless.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=frameless%20round%20mirror%2060cm' },
+        { id: 'gls-3', category: 'Lighting', name: 'High-Output 24V COB LED Strip (600 LEDs/m)', spec: '24V high-lumen COB strip (punches cleanly through 70/11 dark glass)', qty: '2 meters', price: 15.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-24v-cob-led-strip-high-brightness-2700k.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=24v%20cob%20led%20strip' },
+        { id: 'gls-4', category: 'Power', name: '24V 3A (72W) LED Driver + Dimmer', spec: 'Regulated 24V power supply + inline brightness controller', qty: '1 set', price: 13.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-24v-3a-led-power-supply-dimmer.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=24v%20led%20power%20supply' },
+        { id: 'gls-5', category: 'Structural Frame', name: 'Heavy-Duty Steel / Hardwood Deep Bezel', spec: '10cm deep rigid frame with rubber glazing gasket for ~9.5 kg total weight', qty: '1 frame', price: 28.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-rubber-u-channel-edge-trim-glass-5mm.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=rubber%20edge%20trim%20u%20channel' },
+        { id: 'gls-6', category: 'Well Texture', name: '3D Faux Brick / Stone Interior Liner', spec: 'Textured dark brick/stone wallpaper or painted PVC slats inside cavity', qty: '1 roll', price: 9.50, aliUrl: 'https://www.aliexpress.com/w/wholesale-3d-brick-wallpaper-peel-and-stick-dark.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=3d%20brick%20wall%20panel%20peel%20and%20stick' },
+        { id: 'gls-7', category: 'Mounting Hardware', name: 'Heavy-Duty French Cleat / Z-Bar Hanger', spec: 'Aluminum interlocking wall bracket rated for 25kg+ load', qty: '1 pair', price: 9.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-heavy-duty-french-cleat-mirror-hanger.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=french%20cleat%20hanger%20heavy%20duty' },
+        { id: 'gls-8', category: 'Adhesive & Cushion', name: 'EPDM Glazing Gasket + Neutral Silicone', spec: 'Prevents glass-to-metal contact stress and seals out dust', qty: '1 pack', price: 9.00, aliUrl: 'https://www.aliexpress.com/w/wholesale-neutral-silicone-mirror-adhesive-tape.html', temuUrl: 'https://www.temu.com/search_result.html?search_key=silicone%20sealant%20clear' }
+      ]
+    };
+
+    let activeBomTab = 'acrylic';
+    const checkedItems = {};
+
+    function runWizard() {
+      const shape = document.getElementById('wiz-shape').value;
+      const mount = document.getElementById('wiz-mount').value;
+      const cut = document.getElementById('wiz-cut').value;
+      const badge = document.getElementById('wiz-badge');
+      const title = document.getElementById('wiz-title');
+      const desc = document.getElementById('wiz-desc');
+
+      if (mount === 'ceiling' || cut === 'diy' || shape === 'circle') {
+        badge.textContent = 'OPTION A: ACRYLIC';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-500 text-black';
+        title.textContent = 'Two-Way Acrylic Sheet (5 mm, 70/30)';
+        desc.textContent = mount === 'ceiling'
+          ? 'For overhead ceiling wells, safety and weight are #1. 5 mm Acrylic is shatterproof, 53% lighter than glass, and easy to cut into a circle.'
+          : 'Cutting circles/hexagons at home is effortless with Acrylic using a jigsaw or router. Choose 5 mm thickness with an EPDM gasket gap so reflections stay flat.';
+        switchBomTab('acrylic');
+      } else {
+        badge.textContent = 'OPTION B: GLASS';
+        badge.className = 'px-2.5 py-0.5 rounded-full text-xs font-bold bg-cyan-400 text-black';
+        title.textContent = 'Two-Way Tempered Glass (4–5 mm, 70/11)';
+        desc.textContent = 'Since you are ordering a pre-cut square/rectangular panel for a wall or tabletop, Glass gives unbeatable scratch resistance, 70/11 stealth, and zero bow.';
+        switchBomTab('glass');
+      }
+    }
+
+    function switchBomTab(tab) {
+      activeBomTab = tab;
+      const btnA = document.getElementById('tab-bom-acrylic');
+      const btnG = document.getElementById('tab-bom-glass');
+      if (tab === 'acrylic') {
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-amber-500 text-black transition';
+        btnG.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition';
+      } else {
+        btnG.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-cyan-400 text-black transition';
+        btnA.className = 'px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold text-gray-400 hover:text-white transition';
+      }
+      renderBomTable();
+    }
+
+    function toggleCheckItem(id) {
+      checkedItems[id] = !checkedItems[id];
+      renderBomTable();
+    }
+
+    function renderBomTable() {
+      const items = BOM_DATA[activeBomTab];
+      const tbody = document.getElementById('bom-table-body');
+      tbody.innerHTML = '';
+      let total = 0;
+      let checkedCount = 0;
+
+      items.forEach(item => {
+        total += item.price;
+        const isDone = !!checkedItems[item.id];
+        if (isDone) checkedCount++;
+        const tr = document.createElement('tr');
+        tr.className = `transition-colors ${isDone ? 'bg-emerald-500/5 text-gray-500' : 'hover:bg-white/[0.02] text-gray-200'}`;
+        tr.innerHTML = `
+          <td class="py-3.5 px-4">
+            <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleCheckItem('${item.id}')"
+              class="w-4 h-4 rounded border-white/20 bg-black text-amber-500 focus:ring-amber-500 cursor-pointer">
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="text-[10px] font-mono uppercase tracking-wider text-amber-400/90 block">${item.category}</span>
+            <span class="font-semibold ${isDone ? 'line-through text-gray-500' : 'text-white'}">${item.name}</span>
+          </td>
+          <td class="py-3.5 px-4 text-xs text-gray-400 max-w-xs">${item.spec}</td>
+          <td class="py-3.5 px-4 font-mono text-xs whitespace-nowrap">${item.qty}</td>
+          <td class="py-3.5 px-4 font-mono text-xs font-semibold text-gray-200 whitespace-nowrap">$${item.price.toFixed(2)}</td>
+          <td class="py-3.5 px-4 text-right whitespace-nowrap">
+            <div class="inline-flex items-center gap-1.5">
+              <a href="${item.aliUrl}" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#ff4747]/15 text-[#ff6b6b] border border-[#ff4747]/30 hover:bg-[#ff4747]/25 transition">AliExpress &nearr;</a>
+              <a href="${item.temuUrl}" target="_blank" rel="noopener noreferrer"
+                class="px-2.5 py-1 rounded-md text-xs font-medium bg-[#fb7701]/15 text-[#ff9436] border border-[#fb7701]/30 hover:bg-[#fb7701]/25 transition">Temu &nearr;</a>
+            </div>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById('bom-progress-text').textContent = `${checkedCount} / ${items.length} Purchased`;
+      document.getElementById('bom-total-cost').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('bom-total-cost').className = activeBomTab === 'acrylic'
+        ? 'text-lg font-mono font-bold text-amber-400'
+        : 'text-lg font-mono font-bold text-cyan-400';
+    }
+
+    function generateMarkdownContent(optionKey) {
+      const isAcr = optionKey === 'acrylic';
+      const title = isAcr
+        ? '# The Mirror Well — Option A: Acrylic Two-Way Mirror BOM (60cm Build)'
+        : '# The Mirror Well — Option B: Tempered Glass Two-Way Mirror BOM (60cm Build)';
+      const items = BOM_DATA[optionKey];
+      let total = 0;
+      let rows = items.map(i => {
+        total += i.price;
+        return `| ${i.category} | **${i.name}** | ${i.spec} | ${i.qty} | $${i.price.toFixed(2)} | [AliExpress](${i.aliUrl}) • [Temu](${i.temuUrl}) |`;
+      }).join('\n');
+      return `${title}\n\n| Category | Component | Specification | Qty | Est. Price | Direct Sourcing Links |\n| :--- | :--- | :--- | :--- | :--- | :--- |\n${rows}\n\n**Estimated Total Build Cost:** $${total.toFixed(2)} USD`;
+    }
+
+    function triggerDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Downloaded ${filename}`);
+    }
+
+    function downloadMarkdownBOM(optionKey) {
+      triggerDownload(optionKey === 'acrylic' ? 'mirror_well_BOM_acrylic.md' : 'mirror_well_BOM_glass.md', generateMarkdownContent(optionKey), 'text/markdown;charset=utf-8');
+    }
+
+    function downloadCSVBOM() {
+      let csv = 'Build Option,Category,Component,Specification,Quantity,Est Price (USD),AliExpress Search URL,Temu Search URL\n';
+      ['acrylic', 'glass'].forEach(opt => {
+        const label = opt === 'acrylic' ? 'Option A: Acrylic (70/30)' : 'Option B: Glass (70/11)';
+        BOM_DATA[opt].forEach(item => {
+          csv += `"${label}","${item.category}","${item.name}","${item.spec}","${item.qty}",${item.price.toFixed(2)},"${item.aliUrl}","${item.temuUrl}"\n`;
+        });
+      });
+      triggerDownload('mirror_well_dual_BOM_comparison.csv', csv, 'text/csv;charset=utf-8');
+    }
+
+    function copyBomToClipboard() {
+      const md = generateMarkdownContent(activeBomTab);
+      navigator.clipboard?.writeText(md).then(() => showToast('Copied Markdown BOM to clipboard!')).catch(() => {
+        const textarea = document.createElement('textarea');
+        textarea.value = md;
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('Copied Markdown BOM to clipboard!');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 3000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      runWizard();
+      renderBomTable();
+    });
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+    // 1. CATALOG DEFINITIONS: 10 SHAPES + 6 CAVITY TEXTURES + MATERIALS
+    const SHAPES = [
+      { id: 'circle',   uId: 0, label: 'Circle',    group: 'classic', svg: '<circle cx="10" cy="10" r="6.5"/>' },
+      { id: 'square',   uId: 1, label: 'Square',    group: 'classic', svg: '<rect x="4" y="4" width="12" height="12" rx="1.2"/>' },
+      { id: 'hexagon',  uId: 2, label: 'Hexagon',   group: 'classic', svg: '<polygon points="10,2.8 16.2,6.4 16.2,13.6 10,17.2 3.8,13.6 3.8,6.4"/>' },
+      { id: 'octagon',  uId: 3, label: 'Octagon',   group: 'classic', svg: '<polygon points="7.3,3.5 12.7,3.5 16.5,7.3 16.5,12.7 12.7,16.5 7.3,16.5 3.5,12.7 3.5,7.3"/>' },
+      { id: 'arch',     uId: 5, label: 'Arch',      group: 'classic', svg: '<path d="M4.5,16.8 V9.5 A5.5,5.5 0 0,1 15.5,9.5 V16.8 Z"/>' },
+      { id: 'squircle', uId: 4, label: 'Squircle',  group: 'mind',    svg: '<path d="M10,3.2 C15.2,3.2 16.8,4.8 16.8,10 C16.8,15.2 15.2,16.8 10,16.8 C4.8,16.8 3.2,15.2 3.2,10 C3.2,4.8 4.8,3.2 10,3.2 Z"/>' },
+      { id: 'star8',    uId: 6, label: 'Octagram',  group: 'mind',    svg: '<polygon points="10,2.2 12.1,6.5 16.8,4.6 14.3,8.9 18.2,10 14.3,11.1 16.8,15.4 12.1,13.5 10,17.8 7.9,13.5 3.2,15.4 5.7,11.1 1.8,10 5.7,8.9 3.2,4.6 7.9,6.5"/>' },
+      { id: 'star5',    uId: 7, label: 'Pentastar', group: 'mind',    svg: '<polygon points="10,2.2 12.2,6.9 17.4,7.6 13.6,11.2 14.6,16.4 10,13.9 5.4,16.4 6.4,11.2 2.6,7.6 7.8,6.9"/>' },
+      { id: 'lotus',    uId: 8, label: 'Lotus',     group: 'mind',    svg: '<path d="M10,2.6 C12,5 15,4.2 15.8,6.6 C17.5,8.5 17.5,11.5 15.8,13.4 C15,15.8 12,15 10,17.4 C8,15 5,15.8 4.2,13.4 C2.5,11.5 2.5,8.5 4.2,6.6 C5,4.2 8,5 10,2.6 Z"/>' },
+      { id: 'vortex',   uId: 9,  label: 'Vortex',    group: 'mind',    svg: '<circle cx="10" cy="10" r="5.8" stroke-dasharray="2.3 1.5"/><circle cx="10" cy="10" r="2.6"/>' },
+      { id: 'penrose',  uId: 10, label: 'Penrose',   group: 'mind',    svg: '<polygon points="17.8,10 10.7,14.8 6.1,16.8 5.5,8.2 6.1,3.2 13.8,7"/>' },
+      { id: 'moire',    uId: 11, label: 'Moir\u00e9', group: 'mind',   svg: '<path d="M14.3,5.7 A4.46,4.46 0 0,1 14.3,14.3 A4.46,4.46 0 0,1 5.7,14.3 A4.46,4.46 0 0,1 5.7,5.7 A4.46,4.46 0 0,1 14.3,5.7 Z"/>' },
+      { id: 'mobius',   uId: 12, label: 'M\u00f6bius \u221e', group: 'mind', svg: '<path d="M10,5.8 C13.2,5.8 14.8,3.6 17.0,5.2 C18.4,6.4 18.4,13.6 17.0,14.8 C14.8,16.4 13.2,14.2 10,14.2 C6.8,14.2 5.2,16.4 3.0,14.8 C1.6,13.6 1.6,6.4 3.0,5.2 C5.2,3.6 6.8,5.8 10,5.8 Z"/>' }
+    ];
+    const SHAPE_MAP = Object.fromEntries(SHAPES.map(s => [s.id, s]));
+
+    /* MIRRORWELL_SHAPE_STYLES_NO_RAYS_V3 */
+    const CAVITY_TEXTURES = [
+      { id: 'brick',     uId: 0,  label: 'Brick' },
+      { id: 'marble',    uId: 1,  label: 'Gold Marble' },
+      { id: 'circuit',   uId: 2,  label: 'Cyber PCB' },
+      { id: 'fluted',    uId: 3,  label: 'Fluted Rib' },
+      { id: 'honeycomb', uId: 4,  label: 'Hex Carbon' },
+      { id: 'void',      uId: 5,  label: 'Pure Void' },
+      { id: 'roman',     uId: 6,  label: 'Travertine' },
+      { id: 'prism',     uId: 7,  label: 'Art-Deco' },
+      { id: 'celestial', uId: 8,  label: 'Celestial' },
+      { id: 'scales',    uId: 9,  label: 'Lotus Silk' },
+      { id: 'spiral',    uId: 10, label: 'Vortex Rib' },
+      { id: 'penrose',   uId: 11, label: 'Escher Cube' },
+      { id: 'moire',     uId: 12, label: 'Op-Art' },
+      { id: 'mobius',    uId: 13, label: 'Caf\u00e9 Wall' }
+    ];
+    /* MIRRORWELL_ILLUSIONS_V4 */
+    const SHAPE_DEFAULT_TEX = {
+      circle:   'brick',
+      square:   'marble',
+      hexagon:  'honeycomb',
+      octagon:  'fluted',
+      arch:     'roman',
+      squircle: 'circuit',
+      star8:    'prism',
+      star5:    'celestial',
+      lotus:    'scales',
+      vortex:   'spiral',
+      penrose:  'penrose',
+      moire:    'moire',
+      mobius:   'mobius'
+    };
+    const TEX_MAP = Object.fromEntries(CAVITY_TEXTURES.map(t => [t.id, t]));
+
+    const MATERIALS = {
+      acrylic: {
+        label: 'PMMA 70/30', name: 'Acrylic (PMMA)',
+        rho: 1185, E: 3.0e9, nu: 0.37, alpha: 7.0e-5, n: 1.49,
+        Rf: 0.70, Tcoat: 0.27, tauSub: 0.96, Rb: 0.88,
+        tintRGB: [0.97, 0.98, 1.0], edgeTint: 0x9bd7ff
+      },
+      glass30: {
+        label: 'GLASS 70/30', name: 'Clear Tempered Glass',
+        rho: 2500, E: 70.0e9, nu: 0.22, alpha: 8.5e-6, n: 1.52,
+        Rf: 0.70, Tcoat: 0.25, tauSub: 0.94, Rb: 0.94,
+        tintRGB: [0.92, 0.99, 0.95], edgeTint: 0x6ee7b7
+      },
+      glass11: {
+        label: 'GLASS 70/11', name: 'Dark Tinted Glass',
+        rho: 2500, E: 70.0e9, nu: 0.22, alpha: 8.5e-6, n: 1.52,
+        Rf: 0.74, Tcoat: 0.28, tauSub: 0.39, Rb: 0.94,
+        tintRGB: [0.36, 0.39, 0.43], edgeTint: 0x374151
+      }
+    };
+
+    function computeLedPalette(hexStr) {
+      const mid = new THREE.Color(hexStr);
+      const core = mid.clone().lerp(new THREE.Color(1.0, 0.99, 0.96), 0.72);
+      const hsl = {};
+      mid.getHSL(hsl);
+      const outer = new THREE.Color().setHSL(hsl.h, Math.min(1.0, hsl.s * 1.15), Math.max(0.05, hsl.l * 0.52));
+      return { core, mid, outer, hex: mid.getHex() };
+    }
+    const initLed = computeLedPalette('#ff9f2e');
+
+    /* MIRRORWELL_MATH_AUDIT_V6 */
+    const sim = {
+      material: 'acrylic',
+      shape: 'hexagon',
+      orient: 'wall',
+      edgeMode: 'gasket',
+      diameterCm: 60,
+      depthCm: 10,
+      thicknessMm: 4,
+      ledZFrac: 0.12,
+      ledColorHex: '#ff9f2e', ledLabel: 'Ember 2700K', ledCoreColor: initLed.core, ledMidColor: initLed.mid, ledOuterColor: initLed.outer, ledHexInt: initLed.hex,
+      ledPower: 1.0,
+      ambientLight: 0.15,
+      deltaT: 6.0,
+      tiltErrDeg: 0.0,
+      cavityTexture: 'honeycomb',
+      lastPatternTexture: 'honeycomb',
+      showBrick: true,
+      showGhost: true,
+      inspectMode: 'assembled',
+      explodeFrac: 0.0,
+      stealthDay: false,
+      w0Meters: 0, wGravMeters: 0, wThermMeters: 0, wBuckleMeters: 0,
+      isBuckled: false, deltaTCrit: 0, focalMeters: Infinity,
+      frontMassKg: 0, totalMassKg: 0
+    };
+
+    // 2. POLAR SHAPE SILHOUETTE MATH (EXACT SYNC WITH GLSL)
+    function shapeRadiusAtAngle(theta, a, shape) {
+      if (shape === 'circle') return a;
+      if (shape === 'square') {
+        return a / Math.max(Math.abs(Math.cos(theta)), Math.abs(Math.sin(theta)), 1e-6);
+      }
+      if (shape === 'hexagon') {
+        const hHex = Math.sqrt(3) * 0.5 * a;
+        const angles = [Math.PI / 6, Math.PI / 2, 5 * Math.PI / 6, 7 * Math.PI / 6, 3 * Math.PI / 2, 11 * Math.PI / 6];
+        let best = a;
+        for (const phi of angles) {
+          const dotVal = Math.cos(theta) * Math.cos(phi) + Math.sin(theta) * Math.sin(phi);
+          if (dotVal > 1e-5) best = Math.min(best, hHex / dotVal);
+        }
+        return best;
+      }
+      if (shape === 'octagon') {
+        const hOct = a * Math.cos(Math.PI / 8);
+        let best = a;
+        for (let k = 0; k < 8; k++) {
+          const phi = k * (Math.PI / 4) + (Math.PI / 8);
+          const dotVal = Math.cos(theta) * Math.cos(phi) + Math.sin(theta) * Math.sin(phi);
+          if (dotVal > 1e-5) best = Math.min(best, hOct / dotVal);
+        }
+        return best;
+      }
+      if (shape === 'squircle') {
+        const c4 = Math.pow(Math.abs(Math.cos(theta)), 4);
+        const s4 = Math.pow(Math.abs(Math.sin(theta)), 4);
+        return a / Math.pow(Math.max(c4 + s4, 1e-12), 0.25);
+      }
+      if (shape === 'arch') {
+        if (Math.sin(theta) >= 0) return a;
+        return a / Math.max(Math.abs(Math.cos(theta)), Math.abs(Math.sin(theta)), 1e-6);
+      }
+      if (shape === 'star8' || shape === 'star5') {
+        const N = shape === 'star8' ? 8 : 5;
+        const sector = (Math.PI * 2) / N;
+        const halfSec = sector * 0.5;
+        const rOut = a * (shape === 'star8' ? 1.04 : 1.06);
+        const rIn = a * (shape === 'star8' ? 0.54 : 0.48);
+        const thNorm = ((theta % sector) + sector) % sector;
+        const rel = Math.abs(thNorm - halfSec);
+        const p1x = rIn * Math.cos(halfSec);
+        const p1y = rIn * Math.sin(halfSec);
+        const nx = p1y;
+        const ny = rOut - p1x;
+        const denom = Math.cos(rel) * nx + Math.sin(rel) * ny;
+        return (rOut * nx) / Math.max(denom, 1e-6);
+      }
+      if (shape === 'lotus') {
+        return a * (0.82 + 0.19 * Math.cos(6 * theta));
+      }
+      if (shape === 'vortex') {
+        return a * (0.89 + 0.095 * Math.tanh(2.2 * Math.cos(12 * theta)));
+      }
+      if (shape === 'penrose') {
+        const sector = (Math.PI * 2) / 3;
+        const phi = sector * 0.68;
+        const rOut = a * 1.06;
+        const rIn = a * 0.66;
+        const thNorm = ((theta % sector) + sector) % sector;
+        let x1, y1, x2, y2;
+        if (thNorm < phi) {
+          x1 = rOut; y1 = 0;
+          x2 = rIn * Math.cos(phi); y2 = rIn * Math.sin(phi);
+        } else {
+          x1 = rIn * Math.cos(phi); y1 = rIn * Math.sin(phi);
+          x2 = rOut * Math.cos(sector); y2 = rOut * Math.sin(sector);
+        }
+        const nx = y2 - y1;
+        const ny = -(x2 - x1);
+        const denom = Math.cos(thNorm) * nx + Math.sin(thNorm) * ny;
+        return (x1 * nx + y1 * ny) / Math.max(denom, 1e-6);
+      }
+      if (shape === 'moire') {
+        const d = 0.42 * a;
+        const rc = 0.62 * a;
+        const sector = Math.PI * 0.5;
+        let phi = ((theta % sector) + sector) % sector;
+        if (phi > sector * 0.5) phi = sector - phi;
+        const s = d * Math.sin(phi);
+        return d * Math.cos(phi) + Math.sqrt(Math.max(rc * rc - s * s, 0));
+      }
+      if (shape === 'mobius') {
+        return a * (0.78 + 0.24 * Math.cos(2 * theta) + 0.05 * Math.cos(4 * theta));
+      }
+      return a;
+    }
+
+    // 3. MECHANICS ENGINE (KIRCHHOFF-LOVE + VON KARMAN + THERMOELASTIC BUCKLING)
+    function solveVonKarmanCubic(wLin, h, Cm) {
+      if (Math.abs(wLin) < 1e-9) return 0;
+      const sign = Math.sign(wLin);
+      const yLin = Math.abs(wLin) / h;
+      let y = Math.min(yLin, Math.cbrt(yLin / Math.max(Cm, 1e-5)));
+      for (let i = 0; i < 8; i++) {
+        const f = y + Cm * y * y * y - yLin;
+        const df = 1 + 3 * Cm * y * y;
+        y -= f / df;
+      }
+      return sign * y * h;
+    }
+
+    function computePlateMechanics() {
+      const m = MATERIALS[sim.material];
+      const a = (sim.diameterCm / 100) * 0.5;
+      const h = sim.thicknessMm / 1000;
+      const Dcav = sim.depthCm / 100;
+      const g = 9.80665;
+
+      // Accurate perimeter & area integration across all 10 shapes
+      let area = 0, perim = 0;
+      const N_INT = 240;
+      const dTh = (Math.PI * 2) / N_INT;
+      let prevR = shapeRadiusAtAngle(0, a, sim.shape);
+      let prevX = prevR, prevY = 0;
+      for (let i = 1; i <= N_INT; i++) {
+        const th = i * dTh;
+        const r = shapeRadiusAtAngle(th, a, sim.shape);
+        const x = r * Math.cos(th), y = r * Math.sin(th);
+        area += 0.5 * prevR * r * Math.sin(dTh);
+        perim += Math.hypot(x - prevX, y - prevY);
+        prevR = r; prevX = x; prevY = y;
+      }
+
+      sim.frontMassKg = area * h * m.rho;
+      const rearMass = area * (sim.material === 'acrylic' ? 0.003 * 1185 : 0.004 * 2500);
+      sim.totalMassKg = sim.frontMassKg + rearMass + perim * Dcav * 2.2 + area * 1.4;
+
+      const Dflex = (m.E * h * h * h) / (12 * (1 - m.nu * m.nu));
+      const orientSign = sim.orient === 'ceiling' ? 1 : sim.orient === 'table' ? -1 : 0;
+      const q = m.rho * g * h * orientSign;
+
+      let wLinGrav = 0;
+      const isClamped = sim.edgeMode === 'clamped';
+      const L = 2 * a;
+
+      if (sim.shape === 'square' || sim.shape === 'squircle') {
+        wLinGrav = ((isClamped ? 0.00126 : 0.00406) * q * Math.pow(L, 4)) / Dflex;
+      } else {
+        const aEq = sim.shape === 'circle' ? a : Math.sqrt(area / Math.PI);
+        wLinGrav = isClamped
+          ? (q * Math.pow(aEq, 4)) / (64 * Dflex)
+          : ((5 + m.nu) * q * Math.pow(aEq, 4)) / (64 * (1 + m.nu) * Dflex);
+      }
+
+      const Cm = isClamped ? 0.488 : 0.22;
+      sim.wGravMeters = solveVonKarmanCubic(wLinGrav, h, Cm);
+
+      const effectiveGrad = sim.deltaT * 0.45 * (0.25 + 0.75 * sim.ledPower);
+      const aEff = sim.shape === 'square' ? a * 1.12 : Math.sqrt(area / Math.PI);
+      sim.wThermMeters = (m.alpha * effectiveGrad * aEff * aEff) / (2 * h);
+      if (isClamped) sim.wThermMeters *= 0.65;
+
+      const kBuckle = sim.shape === 'square' ? 14.2 : 14.68;
+      sim.deltaTCrit = (kBuckle * h * h) / (12 * (1 + m.nu) * m.alpha * aEff * aEff);
+      const dTMean = sim.deltaT * (0.25 + 0.75 * sim.ledPower);
+      if (isClamped && dTMean > sim.deltaTCrit) {
+        sim.isBuckled = true;
+        sim.wBuckleMeters = h * Math.sqrt(((dTMean - sim.deltaTCrit) / sim.deltaTCrit) * 1.35) * 0.55;
+      } else {
+        sim.isBuckled = false;
+        sim.wBuckleMeters = 0;
+      }
+
+      sim.w0Meters = sim.wGravMeters + sim.wThermMeters + sim.wBuckleMeters;
+      sim.focalMeters = Math.abs(sim.w0Meters) < 1e-6 ? Infinity : (a * a) / (4 * sim.w0Meters);
+    }
+
+    function evalPlateDeflection(x, y) {
+      const a = (sim.diameterCm / 100) * 0.5;
+      const w0 = sim.w0Meters;
+      if (Math.abs(w0) < 1e-8) return 0;
+
+      if (sim.shape === 'square') {
+        const nx = Math.min(Math.abs(x) / a, 1);
+        const ny = Math.min(Math.abs(y) / a, 1);
+        if (sim.edgeMode === 'clamped') {
+          const sx = 1 - nx * nx, sy = 1 - ny * ny;
+          return w0 * sx * sx * sy * sy;
+        }
+        return w0 * Math.cos(nx * Math.PI * 0.5) * Math.cos(ny * Math.PI * 0.5);
+      }
+      const r2 = Math.min((x * x + y * y) / (a * a), 1);
+      if (sim.edgeMode === 'clamped') {
+        const s = 1 - r2;
+        return w0 * s * s;
+      }
+      return w0 * (1 - r2);
+    }
+
+    function evalPlateGradient(x, y) {
+      const eps = 1e-4;
+      return [
+        (evalPlateDeflection(x + eps, y) - evalPlateDeflection(x - eps, y)) / (2 * eps),
+        (evalPlateDeflection(x, y + eps) - evalPlateDeflection(x, y - eps)) / (2 * eps)
+      ];
+    }
+
+    // 4. THREE.JS FULL-SCREEN SCENE & LUXURY ARCHITECTURAL ROOM
+    const container = document.getElementById('three-container');
+    const MAX_CANVAS_PIXELS = 2100000;
+    function getClampedDpr(w, h) {
+      let dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      const rawPixels = Math.max(1, w * h) * dpr * dpr;
+      if (rawPixels > MAX_CANVAS_PIXELS) {
+        dpr = Math.max(0.5, dpr * Math.sqrt(MAX_CANVAS_PIXELS / rawPixels));
+      }
+      return dpr;
+    }
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+    renderer.setPixelRatio(getClampedDpr(container.clientWidth || 1, container.clientHeight || 1));
+    renderer.setSize(container.clientWidth, container.clientHeight, false);
+    renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;';
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.06;
+    if (window.__mirrorWellRafId) cancelAnimationFrame(window.__mirrorWellRafId);
+    if (window.__mirrorWellRenderer) { window.__mirrorWellRenderer.dispose(); }
+    container.querySelectorAll('canvas').forEach(c => c.remove());
+    window.__mirrorWellRenderer = renderer;
+    container.appendChild(renderer.domElement);
+
+    let dirtyRender = true;
+    let dirtyRebuild = false;
+    let simVisible = true;
+    let bootCompleted = false;
+    let isCompilingPortal = false;
+    let compileGen = 0;
+    const compiledVariants = new Set();
+
+    function requestSceneRender() { dirtyRender = true; }
+    function scheduleRebuild() { dirtyRebuild = true; dirtyRender = true; }
+
+    async function compilePortalVariantAsync(shapeId, texId) {
+      const key = `${shapeId}_${texId}`;
+      if (compiledVariants.has(key)) return;
+      const myGen = ++compileGen;
+      isCompilingPortal = true;
+      const pill = document.getElementById('mw-compile-pill');
+      const pillTimer = setTimeout(() => pill && pill.classList.add('is-visible'), 70);
+      try {
+        if (typeof renderer.compileAsync === 'function') {
+          await renderer.compileAsync(scene, camera);
+        } else {
+          renderer.compile(scene, camera);
+        }
+        compiledVariants.add(key);
+      } finally {
+        clearTimeout(pillTimer);
+        if (myGen === compileGen) {
+          isCompilingPortal = false;
+          if (pill) pill.classList.remove('is-visible');
+          requestSceneRender();
+        }
+      }
+    }
+
+    renderer.domElement.addEventListener('webglcontextlost', (e) => {
+      e.preventDefault();
+      if (window.__mirrorWellRafId) cancelAnimationFrame(window.__mirrorWellRafId);
+    });
+    renderer.domElement.addEventListener('webglcontextrestored', () => {
+      compiledVariants.clear();
+      isCompilingPortal = false;
+      rebuildWellGeometry();
+      compilePortalVariantAsync(portalMaterial.defines.SPEC_SHAPE, portalMaterial.defines.SPEC_TEX);
+      animate();
+    });
+
+    const scene = new THREE.Scene();
+    scene.background = new THREE.Color(0x040508);
+    scene.fog = new THREE.FogExp2(0x040508, 0.24);
+
+    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / Math.max(1, container.clientHeight), 0.02, 28);
+    camera.position.set(0.32, 0.16, 1.08);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.07;
+    controls.enableZoom = false;
+    controls.minDistance = 0.35;
+    controls.maxDistance = 3.4;
+
+    container.addEventListener('wheel', (e) => {
+      if (e.ctrlKey || e.altKey || e.metaKey) {
+        e.preventDefault();
+        const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+        const factor = e.deltaY > 0 ? 1.09 : 0.91;
+        const nextLen = Math.max(0.45, Math.min(2.8, dir.length() * factor));
+        dir.setLength(nextLen);
+        camera.position.copy(controls.target).add(dir);
+        controls.update();
+      }
+    }, { passive: false });
+
+    container.addEventListener('touchstart', (e) => {
+      controls.enableZoom = e.touches && e.touches.length >= 2;
+    }, { passive: true });
+    container.addEventListener('touchend', (e) => {
+      if (!e.touches || e.touches.length < 2) controls.enableZoom = false;
+    }, { passive: true });
+
+    const ambLight = new THREE.AmbientLight(0xffffff, 0.35);
+    scene.add(ambLight);
+    const keyLight = new THREE.DirectionalLight(0xfff4e6, 1.75);
+    keyLight.position.set(1.6, 2.4, 2.5);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x60a5fa, 0.65);
+    rimLight.position.set(-2.2, 1.0, -1.5);
+    scene.add(rimLight);
+    const gallerySpot = new THREE.SpotLight(0xffe8c2, 1.4, 6.0, Math.PI * 0.32, 0.72, 1.5);
+    gallerySpot.position.set(0.2, 2.0, 1.1);
+    scene.add(gallerySpot);
+    const cavityPointLight = new THREE.PointLight(0xff8a18, 1.8, 2.4, 1.6);
+    scene.add(cavityPointLight);
+
+    const contextGroup = new THREE.Group();
+    scene.add(contextGroup);
+
+    const wellGroup = new THREE.Group();
+    scene.add(wellGroup);
+
+    const grpMount  = new THREE.Group();
+    const grpBack   = new THREE.Group();
+    const grpCavity = new THREE.Group();
+    const grpBezel  = new THREE.Group();
+    const grpFront  = new THREE.Group();
+    wellGroup.add(grpMount, grpBack, grpCavity, grpBezel, grpFront);
+
+    // Procedural Luxury Gallery Wall, Honed Marble Floor & Wall Halo Textures
+    function createLuxuryWallTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#0c0e13';
+      g.fillRect(0, 0, 512, 512);
+      // Subtle Venetian plaster grain
+      for (let i = 0; i < 4200; i++) {
+        const x = (i * 73) % 512;
+        const y = (i * 139 + Math.floor(i / 8)) % 512;
+        const a = 0.015 + ((i % 7) * 0.004);
+        g.fillStyle = (i % 2 === 0) ? `rgba(255,255,255,${a})` : `rgba(0,0,0,${a * 1.4})`;
+        g.fillRect(x, y, 2 + (i % 3), 2);
+      }
+      // Ultra-subtle architectural vertical reveal seams
+      g.strokeStyle = 'rgba(0,0,0,0.42)';
+      g.lineWidth = 2;
+      [128, 256, 384].forEach(sx => {
+        g.beginPath(); g.moveTo(sx, 0); g.lineTo(sx, 512); g.stroke();
+      });
+      g.strokeStyle = 'rgba(255,255,255,0.025)';
+      g.lineWidth = 1;
+      [130, 258, 386].forEach(sx => {
+        g.beginPath(); g.moveTo(sx, 0); g.lineTo(sx, 512); g.stroke();
+      });
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(3, 2);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createLuxuryFloorTexture() {
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 512;
+      const g = c.getContext('2d');
+      g.fillStyle = '#08090d';
+      g.fillRect(0, 0, 512, 512);
+      // Honed dark marble diagonal veins
+      for (let v = 0; v < 18; v++) {
+        g.beginPath();
+        let px = (v * 89) % 512;
+        let py = (v * 53) % 512;
+        g.moveTo(px, py);
+        for (let s = 0; s < 8; s++) {
+          px += 42 + ((s * 19 + v * 11) % 30);
+          py += 26 + Math.sin(s + v) * 28;
+          g.lineTo(px, py);
+        }
+        g.strokeStyle = v % 3 === 0 ? 'rgba(235, 196, 118, 0.065)' : 'rgba(226, 232, 240, 0.04)';
+        g.lineWidth = v % 3 === 0 ? 1.3 : 2.2;
+        g.stroke();
+      }
+      // Subtle floor slab seams
+      g.strokeStyle = 'rgba(0,0,0,0.45)';
+      g.lineWidth = 1.5;
+      g.strokeRect(0, 0, 256, 256);
+      g.strokeRect(256, 256, 256, 256);
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+      tex.repeat.set(4, 4);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    function createWallHaloTexture() {
+      const c = document.createElement('canvas');
+      c.width = 256; c.height = 256;
+      const g = c.getContext('2d');
+      const grd = g.createRadialGradient(128, 128, 34, 128, 128, 126);
+      grd.addColorStop(0.0, 'rgba(255, 255, 255, 0.0)');
+      grd.addColorStop(0.45, 'rgba(255, 255, 255, 0.55)');
+      grd.addColorStop(0.75, 'rgba(255, 255, 255, 0.16)');
+      grd.addColorStop(1.0, 'rgba(255, 255, 255, 0.0)');
+      g.fillStyle = grd;
+      g.fillRect(0, 0, 256, 256);
+      const tex = new THREE.CanvasTexture(c);
+      tex.colorSpace = THREE.SRGBColorSpace;
+      return tex;
+    }
+
+    let wallPlasterTex = null, floorMarbleTex = null, wallHaloTex = null;
+    let cachedWallMat = null, cachedFloorMat = null, cachedBrassMat = null;
+    function ensureRoomAssets() {
+      if (wallPlasterTex) return;
+      wallPlasterTex = createLuxuryWallTexture();
+      floorMarbleTex = createLuxuryFloorTexture();
+      wallHaloTex = createWallHaloTexture();
+      cachedWallMat = new THREE.MeshStandardMaterial({
+        map: wallPlasterTex, color: 0xffffff, roughness: 0.86, metalness: 0.06, side: THREE.FrontSide
+      });
+      cachedFloorMat = new THREE.MeshStandardMaterial({
+        map: floorMarbleTex, color: 0xffffff, roughness: 0.24, metalness: 0.22, side: THREE.FrontSide
+      });
+      cachedBrassMat = new THREE.MeshStandardMaterial({
+        color: 0xc69534, metalness: 0.88, roughness: 0.28
+      });
+      PROTECTED_MATERIALS.add(cachedWallMat);
+      PROTECTED_MATERIALS.add(cachedFloorMat);
+      PROTECTED_MATERIALS.add(cachedBrassMat);
+    }
+
+    // 5. BACKWARD RAY-TRACING GLSL SHADER (10 SHAPES + 6 INTERIOR TEXTURES)
+    const opticalVertexShader = /* glsl */`
+      varying vec3 vLocalPos;
+      varying vec3 vLocalNormal;
+      void main() {
+        vLocalPos = position;
+        vLocalNormal = normalize(normal);
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `;
+
+    /* MIRRORWELL_OPT_PATCH_V2 */
+    const opticalFragmentShader = /* glsl */`
+      precision highp float;
+
+      varying vec3 vLocalPos;
+      varying vec3 vLocalNormal;
+
+      uniform vec3 uLocalCamPos;
+      uniform int uShape;
+      uniform int uEdgeMode;
+      uniform int uCavityTex;
+      uniform float uRadius;
+      uniform float uDepth;
+      uniform float uThickness;
+      uniform float uW0;
+      uniform float uIor;
+      uniform float uRf;
+      uniform float uTcoat;
+      uniform float uTauSub;
+      uniform float uRb;
+      uniform vec3 uTintRGB;
+      uniform vec3 uLedCore;
+      uniform vec3 uLedMid;
+      uniform vec3 uLedOuter;
+      uniform float uLedZ;
+      uniform float uLedPower;
+      uniform float uAmbient;
+      uniform vec2 uBackTilt;
+      uniform float uShowBrick;
+      uniform float uShowGhost;
+      uniform float uExploded;
+
+      const float PI = 3.14159265359;
+      const float TAU = 6.28318530718;
+      const float SQRT3_2 = 0.86602540378;
+
+      float safeAtan(vec2 q) {
+        return (dot(q, q) < 1e-12) ? 0.0 : atan(q.y, q.x);
+      }
+
+      float fastTanh(float x) {
+        float cx = clamp(x, -8.0, 8.0);
+        float e2x = exp(2.0 * cx);
+        return (e2x - 1.0) / (e2x + 1.0);
+      }
+
+      float evalW(vec2 xy) {
+        if (abs(uW0) < 1e-7) return 0.0;
+      #if SPEC_SHAPE == 1
+        float nx = clamp(abs(xy.x) / uRadius, 0.0, 1.0);
+        float ny = clamp(abs(xy.y) / uRadius, 0.0, 1.0);
+        if (uEdgeMode == 1) {
+          float sx = 1.0 - nx * nx;
+          float sy = 1.0 - ny * ny;
+          return uW0 * sx * sx * sy * sy;
+        }
+        return uW0 * cos(nx * 1.5707963) * cos(ny * 1.5707963);
+      #else
+        float r2 = clamp(dot(xy, xy) / (uRadius * uRadius), 0.0, 1.0);
+        if (uEdgeMode == 1) {
+          float s = 1.0 - r2;
+          return uW0 * s * s;
+        }
+        return uW0 * (1.0 - r2);
+      #endif
+      }
+
+      vec2 evalGradW(vec2 xy) {
+        float eps = 0.0005;
+        float gx = (evalW(xy + vec2(eps, 0.0)) - evalW(xy - vec2(eps, 0.0))) / (2.0 * eps);
+        float gy = (evalW(xy + vec2(0.0, eps)) - evalW(xy - vec2(0.0, eps))) / (2.0 * eps);
+        return vec2(gx, gy);
+      }
+
+      float hash21(vec2 p) {
+        p = fract(p * vec2(123.34, 456.21));
+        p += dot(p, p + 45.32);
+        return fract(p.x * p.y);
+      }
+
+      #if SPEC_TEX == 1
+      float valueNoiseP(vec2 p, float periodX) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        float ix0 = mod(i.x, periodX);
+        float ix1 = mod(i.x + 1.0, periodX);
+        float a = hash21(vec2(ix0, i.y));
+        float b = hash21(vec2(ix1, i.y));
+        float c = hash21(vec2(ix0, i.y + 1.0));
+        float d = hash21(vec2(ix1, i.y + 1.0));
+        return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+      }
+
+      float fbm4P(vec2 p, float periodX) {
+        float v = 0.0;
+        float amp = 0.5;
+        float per = periodX;
+        for (int i = 0; i < 4; i++) {
+          v += amp * valueNoiseP(p, per);
+          p = p * 2.0 + vec2(0.0, 7.7);
+          per *= 2.0;
+          amp *= 0.5;
+        }
+        return v;
+      }
+      #endif
+
+      #if SPEC_SHAPE >= 4
+      #if SPEC_SHAPE == 6 || SPEC_SHAPE == 7
+      float sdStar(vec2 q, float N, float rOutFrac, float rInFrac) {
+        float sector = TAU / N;
+        float halfSec = 0.5 * sector;
+        float ang = mod(safeAtan(q) + TAU, TAU);
+        float rel = abs(mod(ang, sector) - halfSec);
+        vec2 qp = length(q) * vec2(cos(rel), sin(rel));
+        vec2 p0 = vec2(uRadius * rOutFrac, 0.0);
+        vec2 p1 = vec2(uRadius * rInFrac * cos(halfSec), uRadius * rInFrac * sin(halfSec));
+        vec2 e = p1 - p0;
+        vec2 wv = qp - p0;
+        vec2 pq = wv - e * clamp(dot(wv, e) / max(dot(e, e), 1e-12), 0.0, 1.0);
+        float side = wv.x * e.y - wv.y * e.x;
+        return length(pq) * (side < 0.0 ? -1.0 : 1.0);
+      }
+      #endif
+
+      float sdShape2D(vec2 q) {
+      #if SPEC_SHAPE == 4
+        vec2 aq = abs(q);
+        vec2 aq2 = aq * aq;
+        float q4 = dot(aq2, aq2);
+        float r4 = pow(max(q4, 1e-12), 0.25);
+        return (r4 - uRadius) * 0.80;
+      #elif SPEC_SHAPE == 5
+        float topCircle = length(vec2(q.x, max(q.y, 0.0))) - uRadius;
+        float botFloor = -uRadius - q.y;
+        return max(topCircle, botFloor);
+      #elif SPEC_SHAPE == 6
+        return sdStar(q, 8.0, 1.04, 0.54);
+      #elif SPEC_SHAPE == 7
+        return sdStar(q, 5.0, 1.06, 0.48);
+      #elif SPEC_SHAPE == 8
+        float ang = safeAtan(q);
+        float rTarget = uRadius * (0.82 + 0.19 * cos(6.0 * ang));
+        return (length(q) - rTarget) * 0.42;
+      #elif SPEC_SHAPE == 9
+        float ang = safeAtan(q);
+        float rTarget = uRadius * (0.89 + 0.095 * fastTanh(2.2 * cos(12.0 * ang)));
+        return (length(q) - rTarget) * 0.25;
+      #elif SPEC_SHAPE == 10
+        float sector = TAU / 3.0;
+        float phi = sector * 0.68;
+        float rOut = uRadius * 1.06;
+        float rIn = uRadius * 0.66;
+        vec2 v[6];
+        v[0] = vec2(rOut, 0.0);
+        v[1] = rIn  * vec2(cos(phi), sin(phi));
+        v[2] = rOut * vec2(cos(sector), sin(sector));
+        v[3] = rIn  * vec2(cos(sector + phi), sin(sector + phi));
+        v[4] = rOut * vec2(cos(2.0 * sector), sin(2.0 * sector));
+        v[5] = rIn  * vec2(cos(2.0 * sector + phi), sin(2.0 * sector + phi));
+        float d2 = dot(q - v[0], q - v[0]);
+        float sgn = 1.0;
+        for (int i = 0, j = 5; i < 6; j = i, i++) {
+          vec2 e = v[j] - v[i];
+          vec2 w = q - v[i];
+          vec2 b = w - e * clamp(dot(w, e) / max(dot(e, e), 1e-12), 0.0, 1.0);
+          d2 = min(d2, dot(b, b));
+          bvec3 cond = bvec3(q.y >= v[i].y, q.y < v[j].y, e.x * w.y > e.y * w.x);
+          if (all(cond) || all(not(cond))) sgn *= -1.0;
+        }
+        return sgn * sqrt(d2);
+      #elif SPEC_SHAPE == 11
+        // Exact Euclidean SDF for symmetric 4-arch Venetian Quatrefoil
+        float dOff = 0.42 * uRadius;
+        float rc = 0.62 * uRadius;
+        vec2 aq = abs(q);
+        if (aq.y > aq.x) aq = aq.yx;
+        return length(aq - vec2(dOff, 0.0)) - rc;
+      #else
+        float ang = safeAtan(q);
+        float rTarget = uRadius * (0.78 + 0.24 * cos(2.0 * ang) + 0.05 * cos(4.0 * ang));
+        return (length(q) - rTarget) * 0.45;
+      #endif
+      }
+
+      float computeShapePerim(vec2 hp) {
+        float ang = mod(safeAtan(hp) + TAU, TAU);
+      #if SPEC_SHAPE == 6 || SPEC_SHAPE == 7
+        float N = float(SPEC_SHAPE == 6 ? 8 : 5);
+        float sector = TAU / N;
+        float halfSec = 0.5 * sector;
+        float rOut = uRadius * (SPEC_SHAPE == 6 ? 1.04 : 1.06);
+        float rIn = uRadius * (SPEC_SHAPE == 6 ? 0.54 : 0.48);
+        vec2 p0 = vec2(rOut, 0.0);
+        vec2 p1 = vec2(rIn * cos(halfSec), rIn * sin(halfSec));
+        vec2 e = p1 - p0;
+        float edgeLen = length(e);
+        float localMod = mod(ang, sector);
+        float rel = abs(localMod - halfSec);
+        vec2 qp = length(hp) * vec2(cos(rel), sin(rel));
+        float edgeT = clamp(dot(qp - p0, e) / max(dot(e, e), 1e-12), 0.0, 1.0);
+        float wedgeIdx = floor(ang / sector);
+        float halfPos = (localMod < halfSec) ? (1.0 - edgeT) : (1.0 + edgeT);
+        return (wedgeIdx * 2.0 + halfPos) * edgeLen;
+      #elif SPEC_SHAPE == 5
+        // Exact continuous counter-clockwise arc length around Arch: [0, (PI + 4) * R]
+        if (hp.y >= 0.0) {
+          return ang * uRadius;
+        }
+        if (abs(hp.x) > -hp.y) {
+          if (hp.x < 0.0) return PI * uRadius + (-hp.y);
+          return (PI + 3.0) * uRadius + (uRadius + hp.y);
+        }
+        return (PI + 1.0) * uRadius + (hp.x + uRadius);
+      #elif SPEC_SHAPE == 10
+        float sector = TAU / 3.0;
+        float phi = sector * 0.68;
+        float rOut = uRadius * 1.06;
+        float rIn = uRadius * 0.66;
+        vec2 p0 = vec2(rOut, 0.0);
+        vec2 p1 = rIn * vec2(cos(phi), sin(phi));
+        vec2 p2 = rOut * vec2(cos(sector), sin(sector));
+        vec2 e1 = p1 - p0;
+        vec2 e2 = p2 - p1;
+        float l1 = length(e1);
+        float l2 = length(e2);
+        float localAng = mod(ang, sector);
+        float wedgeIdx = floor(ang / sector);
+        vec2 qp = length(hp) * vec2(cos(localAng), sin(localAng));
+        if (localAng < phi) {
+          float t = clamp(dot(qp - p0, e1) / max(dot(e1, e1), 1e-12), 0.0, 1.0);
+          return wedgeIdx * (l1 + l2) + t * l1;
+        } else {
+          float t = clamp(dot(qp - p1, e2) / max(dot(e2, e2), 1e-12), 0.0, 1.0);
+          return wedgeIdx * (l1 + l2) + l1 + t * l2;
+        }
+      #else
+        return ang * uRadius * (SPEC_SHAPE >= 8 ? 1.28 : 1.0);
+      #endif
+      }
+      #endif
+
+      void intersectSideWall(vec3 p, vec3 d, float tLimit, out float tHit, out vec3 nHit, out float uPerim) {
+        tHit = 1e6;
+        nHit = vec3(0.0, 0.0, 1.0);
+        uPerim = 0.0;
+
+      #if SPEC_SHAPE == 0
+        float A = dot(d.xy, d.xy);
+        if (A > 1e-10) {
+          float B = dot(p.xy, d.xy);
+          float C = dot(p.xy, p.xy) - uRadius * uRadius;
+          float disc = max(B * B - A * C, 0.0);
+          tHit = max((-B + sqrt(disc)) / A, 0.0);
+          if (tHit < tLimit) {
+            vec2 hp = p.xy + tHit * d.xy;
+            float lenHp = max(length(hp), 1e-6);
+            nHit = vec3(-hp / lenHp, 0.0);
+            float ang = safeAtan(hp);
+            if (ang < 0.0) ang += TAU;
+            uPerim = ang * uRadius;
+          }
+        }
+      #elif SPEC_SHAPE == 1
+        float tx = 1e6;
+        float ty = 1e6;
+        if (abs(d.x) > 1e-7) {
+          float sx = d.x > 0.0 ? uRadius : -uRadius;
+          tx = max((sx - p.x) / d.x, 0.0);
+        }
+        if (abs(d.y) > 1e-7) {
+          float sy = d.y > 0.0 ? uRadius : -uRadius;
+          ty = max((sy - p.y) / d.y, 0.0);
+        }
+        tHit = min(tx, ty);
+        if (tHit < tLimit) {
+          vec2 hp = p.xy + tHit * d.xy;
+          if (tx < ty) {
+            float s = d.x > 0.0 ? 1.0 : -1.0;
+            nHit = vec3(-s, 0.0, 0.0);
+            uPerim = s > 0.0 ? (hp.y + uRadius) : (4.0 * uRadius + (uRadius - hp.y));
+          } else {
+            float s = d.y > 0.0 ? 1.0 : -1.0;
+            nHit = vec3(0.0, -s, 0.0);
+            uPerim = s > 0.0 ? (2.0 * uRadius + (uRadius - hp.x)) : (6.0 * uRadius + (hp.x + uRadius));
+          }
+        }
+      #elif SPEC_SHAPE == 2
+        float hHex = SQRT3_2 * uRadius;
+        vec2 normals[6];
+        normals[0] = vec2( SQRT3_2,  0.5);
+        normals[1] = vec2( 0.0,      1.0);
+        normals[2] = vec2(-SQRT3_2,  0.5);
+        normals[3] = vec2(-SQRT3_2, -0.5);
+        normals[4] = vec2( 0.0,     -1.0);
+        normals[5] = vec2( SQRT3_2, -0.5);
+
+        int bestK = 0;
+        for (int k = 0; k < 6; k++) {
+          float denom = dot(d.xy, normals[k]);
+          if (denom > 1e-7) {
+            float tk = max(hHex - dot(p.xy, normals[k]), 0.0) / denom;
+            if (tk < tHit) {
+              tHit = tk;
+              bestK = k;
+            }
+          }
+        }
+        if (tHit < tLimit) {
+          vec2 m = normals[bestK];
+          vec2 tang = vec2(-m.y, m.x);
+          nHit = vec3(-m, 0.0);
+          vec2 hp = p.xy + tHit * d.xy;
+          uPerim = float(bestK) * uRadius + (dot(hp, tang) + 0.5 * uRadius);
+        }
+      #elif SPEC_SHAPE == 3
+        float hOct = uRadius * 0.92387953;
+        float edgeLen = 2.0 * uRadius * 0.38268343;
+        vec2 bestN = vec2(1.0, 0.0);
+        int bestK = 0;
+        for (int k = 0; k < 8; k++) {
+          float ang = float(k) * 0.78539816 + 0.39269908;
+          vec2 nk = vec2(cos(ang), sin(ang));
+          float denom = dot(d.xy, nk);
+          if (denom > 1e-7) {
+            float tk = max(hOct - dot(p.xy, nk), 0.0) / denom;
+            if (tk < tHit) {
+              tHit = tk;
+              bestK = k;
+              bestN = nk;
+            }
+          }
+        }
+        if (tHit < tLimit) {
+          vec2 tang = vec2(-bestN.y, bestN.x);
+          nHit = vec3(-bestN, 0.0);
+          vec2 hp = p.xy + tHit * d.xy;
+          uPerim = float(bestK) * edgeLen + (dot(hp, tang) + 0.5 * edgeLen);
+        }
+      #else
+        float lenXY = length(d.xy);
+        if (lenXY > 1e-6) {
+          float sMax = min(tLimit * lenXY, 2.85 * uRadius);
+          vec2 d2 = d.xy / lenXY;
+          float s = 0.0;
+          float lastStep = 0.0;
+          bool hit = false;
+          for (int i = 0; i < 36; i++) {
+            float dist = sdShape2D(p.xy + s * d2);
+            if (abs(dist) < 0.00018) { hit = true; break; }
+            if (dist > 0.0) {
+              float sLo = max(0.0, s - lastStep);
+              float sHi = s;
+              for (int b = 0; b < 3; b++) {
+                float sm = 0.5 * (sLo + sHi);
+                if (sdShape2D(p.xy + sm * d2) > 0.0) sHi = sm; else sLo = sm;
+              }
+              s = 0.5 * (sLo + sHi);
+              hit = true;
+              break;
+            }
+            lastStep = max(-dist, 0.00035);
+            s += lastStep;
+            if (s >= sMax) break;
+          }
+          if (hit && (s / lenXY) < tLimit) {
+            tHit = s / lenXY;
+            vec2 hp = p.xy + tHit * d.xy;
+            float eN = 0.0004;
+            vec2 g2 = vec2(
+              sdShape2D(hp + vec2(eN, 0.0)) - sdShape2D(hp - vec2(eN, 0.0)),
+              sdShape2D(hp + vec2(0.0, eN)) - sdShape2D(hp - vec2(0.0, eN))
+            );
+            float gLen = length(g2);
+            nHit = gLen > 1e-7 ? vec3(-g2 / gLen, 0.0) : vec3(-normalize(hp + vec2(1e-6)), 0.0);
+            uPerim = computeShapePerim(hp);
+          }
+        }
+      #endif
+      }
+
+      float intersectFrontCurved(vec3 p, vec3 d) {
+        float t = max((evalW(p.xy) - p.z) / max(d.z, 1e-6), 0.0);
+        if (abs(uW0) < 1e-6) return t;
+        for (int iter = 0; iter < 4; iter++) {
+          vec3 q = p + t * d;
+          float f = q.z - evalW(q.xy);
+          vec2 g = evalGradW(q.xy);
+          float df = d.z - dot(g, d.xy);
+          if (abs(df) > 1e-6) t = max(t - f / df, 0.0);
+        }
+        return t;
+      }
+
+      vec3 shadeCavityWall(vec3 pHit, vec3 nWall, vec3 viewDir, float uPerim, float rayDist, float pxAngle) {
+        float zDepth = clamp(-pHit.z, 0.0, uDepth);
+        float cosWall = max(abs(dot(viewDir, nWall)), 0.08);
+        float footprint = clamp((rayDist * pxAngle) / cosWall, 0.0, 0.035);
+
+        float ledHalfW = 0.0044;
+        float sigmaCore = sqrt(ledHalfW * ledHalfW + footprint * footprint * 0.42);
+        float sigmaHalo = sqrt((ledHalfW * 2.8) * (ledHalfW * 2.8) + footprint * footprint * 0.75);
+        float distToLed = abs(zDepth - uLedZ);
+
+        float dCoreN = distToLed / sigmaCore;
+        float dHaloN = distToLed / sigmaHalo;
+        float coreAA = (ledHalfW / sigmaCore) * exp(-(dCoreN * dCoreN));
+        float haloAA = ((ledHalfW * 2.8) / sigmaHalo) * exp(-(dHaloN * dHaloN));
+
+        vec3 cobColor = mix(uLedMid, uLedCore, clamp(coreAA * 1.15, 0.0, 1.0));
+        float cosEmit = max(dot(-viewDir, nWall), 0.20);
+        vec3 cobEmission = cobColor * (coreAA * 8.2 + haloAA * 2.1) * (0.50 + 0.50 * cosEmit) * uLedPower;
+
+        float dDirect = sqrt((zDepth - uLedZ) * (zDepth - uLedZ) + 0.0006);
+        float dMB = zDepth - (2.0 * uDepth - uLedZ);
+        float dMF = zDepth + uLedZ;
+        float dMirrorBack = sqrt(dMB * dMB + 0.0009);
+        float dMirrorFront = sqrt(dMF * dMF + 0.0009);
+        float irrad = (0.015 / pow(dDirect, 1.12)
+                     + 0.012 * uRb / pow(dMirrorBack, 1.12)
+                     + 0.009 * uRf / pow(dMirrorFront, 1.12)) * uLedPower;
+        irrad += 0.35 * uAmbient * uTcoat * uTauSub;
+
+        vec3 wallColor = vec3(0.0);
+        vec3 tangU = normalize(vec3(-nWall.y, nWall.x, 0.0));
+
+      #if SPEC_SHAPE == 0 || SPEC_SHAPE == 4
+        float perimTotal = TAU * uRadius;
+      #elif SPEC_SHAPE == 1
+        float perimTotal = 8.0 * uRadius;
+      #elif SPEC_SHAPE == 2
+        float perimTotal = 6.0 * uRadius;
+      #elif SPEC_SHAPE == 3
+        float perimTotal = 16.0 * uRadius * 0.38268343;
+      #elif SPEC_SHAPE == 5
+        float perimTotal = (PI + 4.0) * uRadius;
+      #elif SPEC_SHAPE == 6 || SPEC_SHAPE == 7
+        float N_st = float(SPEC_SHAPE == 6 ? 8 : 5);
+        float hSec_st = PI / N_st;
+        float rOut_st = uRadius * (SPEC_SHAPE == 6 ? 1.04 : 1.06);
+        float rIn_st = uRadius * (SPEC_SHAPE == 6 ? 0.54 : 0.48);
+        float edge_st = length(vec2(rIn_st * cos(hSec_st) - rOut_st, rIn_st * sin(hSec_st)));
+        float perimTotal = 2.0 * N_st * edge_st;
+      #elif SPEC_SHAPE == 10
+        float sec_p = TAU / 3.0;
+        float phi_p = sec_p * 0.68;
+        vec2 p0_p = vec2(uRadius * 1.06, 0.0);
+        vec2 p1_p = uRadius * 0.66 * vec2(cos(phi_p), sin(phi_p));
+        vec2 p2_p = uRadius * 1.06 * vec2(cos(sec_p), sin(sec_p));
+        float perimTotal = 3.0 * (length(p1_p - p0_p) + length(p2_p - p1_p));
+      #else
+        float perimTotal = TAU * uRadius * 1.28;
+      #endif
+        float uWrap = mod(uPerim, perimTotal) / max(perimTotal, 1e-5);
+
+      #if SPEC_TEX == 0
+        // Glazed Basalt-Terracotta Brick with Burnished Brass-Gold Inlay Mortar (Seamless)
+        float brickCount = max(10.0, floor(perimTotal / 0.096 + 0.5));
+        float brickH = 0.036;
+        float row = floor(zDepth / brickH);
+        float stagger = mod(row, 2.0) * 0.5;
+        float uNorm = uWrap * brickCount + stagger;
+        float col = mod(floor(uNorm), brickCount);
+
+        float fu = fract(uNorm);
+        float fz = fract(zDepth / brickH);
+
+        float aaU = clamp(0.055 + footprint * 3.0, 0.055, 0.40);
+        float aaZ = clamp(0.105 + footprint * 6.0, 0.105, 0.42);
+        float mortarU = smoothstep(0.0, aaU, fu) * smoothstep(1.0, 1.0 - aaU, fu);
+        float mortarZ = smoothstep(0.0, aaZ, fz) * smoothstep(1.0, 1.0 - aaZ, fz);
+        float brickMask = mortarU * mortarZ;
+
+        float hVal = hash21(vec2(col * 1.7, row * 2.3));
+        float hSub = hash21(vec2(col + 13.0, row + 7.0));
+        float fade = exp(-footprint * 95.0);
+        float grain = hash21(floor(vec2(mod(uNorm * 20.0, brickCount * 20.0), zDepth * 220.0))) * 0.07 * fade;
+
+        vec3 smokedBasalt = vec3(0.055, 0.045, 0.048);
+        vec3 burntCopper  = vec3(0.32, 0.13, 0.08);
+        vec3 warmClay     = vec3(0.46, 0.21, 0.11);
+        vec3 brickBase = mix(smokedBasalt, mix(burntCopper, warmClay, hSub), 0.35 + 0.65 * hVal) - grain;
+
+        float glazeCenter = sin(fu * PI) * sin(fz * PI);
+        brickBase += vec3(0.06, 0.03, 0.02) * glazeCenter * fade;
+
+        float edgeDist = min(min(fu, 1.0 - fu) * 2.2, min(fz, 1.0 - fz));
+        float goldInlay = smoothstep(0.045, 0.010, edgeDist) * (1.0 - brickMask) * fade;
+        vec3 mortarBase = mix(vec3(0.032, 0.028, 0.026), vec3(0.72, 0.52, 0.20), goldInlay);
+        vec3 albedo = mix(mortarBase, brickBase, brickMask);
+
+        float dMaskDu = (fu < 0.09 ? 1.0 : (fu > 0.91 ? -1.0 : 0.0)) * (1.0 - brickMask) * fade;
+        float dMaskDz = (fz < 0.13 ? 1.0 : (fz > 0.87 ? -1.0 : 0.0)) * (1.0 - brickMask) * fade;
+
+        vec3 nBrick = normalize(nWall + tangU * dMaskDu * 0.60 + vec3(0.0, 0.0, -dMaskDz * 0.68));
+        vec3 lightDir = normalize(nWall * 0.75 + vec3(0.0, 0.0, (zDepth - uLedZ >= 0.0 ? 0.65 : -0.65)));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float diff = max(dot(nBrick, lightDir), 0.20);
+        float spec = pow(max(dot(nBrick, halfV), 1e-4), 34.0) * (0.14 * brickMask + 0.55 * goldInlay);
+
+        wallColor = (albedo * diff + vec3(spec)) * (uLedMid * 0.90 * uLedPower + vec3(0.28)) * irrad * (0.62 + 0.38 * brickMask) + cobEmission;
+      #elif SPEC_TEX == 1
+        float xTiles = max(4.0, floor(perimTotal * 7.5 + 0.5));
+        vec2 mp = vec2(uWrap * xTiles, zDepth * 9.5);
+        float warp = fbm4P(mp, xTiles);
+        float uPhase = uWrap * (TAU * 3.0);
+        float ridge1 = abs(sin(uPhase + mp.y * 2.1 + 4.2 * warp));
+        float ridge2 = abs(sin(uPhase * 2.0 - mp.y * 1.7 + 3.0 * warp));
+        float fade = exp(-footprint * 55.0);
+        float veinGold = smoothstep(0.11 + footprint * 3.2, 0.008, ridge1) * fade;
+        float veinWhite = smoothstep(0.06 + footprint * 2.6, 0.005, ridge2) * 0.55 * fade;
+
+        vec3 marbleBase = mix(vec3(0.022, 0.024, 0.030), vec3(0.055, 0.060, 0.070), warp);
+        vec3 albedo = marbleBase + vec3(0.76, 0.54, 0.20) * veinGold + vec3(0.65, 0.68, 0.72) * veinWhite;
+
+        vec3 lightDir = normalize(nWall * 0.75 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.6 : -0.6));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float spec = pow(max(dot(nWall, halfV), 1e-4), 42.0) * (0.35 + 0.4 * veinGold);
+        float diff = max(dot(nWall, lightDir), 0.22);
+        wallColor = (albedo * diff + vec3(spec)) * irrad * (uLedMid * 0.85 * uLedPower + vec3(0.32)) + cobEmission;
+      #elif SPEC_TEX == 2
+        float pcbCols = max(16.0, floor(perimTotal * 26.0 + 0.5));
+        vec2 tp = vec2(uWrap * pcbCols, zDepth * 26.0);
+        vec2 cell = floor(tp);
+        vec2 f = fract(tp) - 0.5;
+        float hC = hash21(vec2(mod(cell.x, pcbCols), cell.y));
+        float lineDist = hC < 0.35 ? abs(f.x) : (hC < 0.70 ? abs(f.y) : abs(f.x - f.y * (hC > 0.85 ? 1.0 : -1.0)) * 0.707);
+        float padDist = abs(length(f) - 0.16);
+        float traceAA = clamp(0.065 + footprint * 4.5, 0.065, 0.35);
+        float traceMask = smoothstep(traceAA, traceAA * 0.3, min(lineDist, hC > 0.60 ? padDist : 1.0)) * exp(-footprint * 65.0);
+
+        vec3 pcbMask = vec3(0.022, 0.065, 0.058);
+        vec3 copperCol = mix(vec3(0.72, 0.55, 0.24), uLedMid, 0.45);
+        vec3 albedo = mix(pcbMask, copperCol, traceMask);
+        vec3 lightDir = normalize(nWall * 0.8 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.5 : -0.5));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float spec = pow(max(dot(nWall, halfV), 1e-4), 34.0) * (0.14 + 0.55 * traceMask);
+        wallColor = (albedo * max(dot(nWall, lightDir), 0.25) + vec3(spec)) * irrad * (uLedMid * 0.85 * uLedPower + vec3(0.30)) + cobEmission;
+      #elif SPEC_TEX == 3
+        // Architectural Satin Obsidian & Champagne-Brass Fluted Columns + Collar Rings (Seamless)
+        float symF = float(SPEC_SHAPE == 3 ? 8 : (SPEC_SHAPE == 2 ? 6 : 4));
+        float fluteCount = max(symF, floor((perimTotal / 0.022) / symF + 0.5) * symF);
+        float phase = uWrap * (TAU * fluteCount);
+        float rib = 0.5 + 0.5 * cos(phase);
+        float fade = exp(-footprint * 72.0);
+        float dRib = -sin(phase) * 0.72 * fade;
+
+        float ringF = fract(zDepth / 0.042);
+        float ringAA = clamp(0.055 + footprint * 4.5, 0.055, 0.35);
+        float collar = smoothstep(0.5 - 0.08 - ringAA, 0.5 - 0.04, ringF)
+                     * smoothstep(0.5 + 0.08 + ringAA, 0.5 + 0.04, ringF) * fade;
+        float dCollar = (ringF < 0.5 ? -1.0 : 1.0) * collar * 0.45;
+        vec3 nFlute = normalize(nWall + tangU * (dRib * (1.0 - collar * 0.7)) + vec3(0.0, 0.0, dCollar));
+
+        float crestFillet = smoothstep(0.80, 0.98, rib) * fade;
+        vec3 obsidianFlute = vec3(0.028, 0.032, 0.042);
+        vec3 warmEbony     = vec3(0.11, 0.075, 0.050);
+        vec3 champagneGold = vec3(0.76, 0.58, 0.28);
+
+        vec3 albedo = mix(obsidianFlute, warmEbony, pow(max(rib, 1e-4), 1.35) * fade + (1.0 - fade) * 0.30);
+        albedo = mix(albedo, champagneGold, max(crestFillet * 0.85, collar * 0.92));
+
+        vec3 lightDir = normalize(nWall * 0.72 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.65 : -0.65));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float diff = max(dot(nFlute, lightDir), 0.20);
+        float spec = pow(max(dot(nFlute, halfV), 1e-4), 46.0) * (0.28 + 0.62 * max(crestFillet, collar));
+        wallColor = (albedo * diff + vec3(spec)) * irrad * (uLedMid * 0.90 * uLedPower + vec3(0.32)) + cobEmission;
+      #elif SPEC_TEX == 4
+        /* MIRRORWELL_HEX_SEAMLESS_V5 */
+      #if SPEC_SHAPE == 2
+        float hexCellsSide = max(4.0, floor(uRadius * 32.0 + 0.5));
+        float hexScale = hexCellsSide / max(uRadius, 1e-4);
+      #elif SPEC_SHAPE == 0
+        float hexCellsTotal = max(12.0, floor(TAU * uRadius * 32.0 + 0.5));
+        float hexScale = hexCellsTotal / max(TAU * uRadius, 1e-4);
+      #elif SPEC_SHAPE == 1
+        float hexCellsSide = max(4.0, floor(2.0 * uRadius * 32.0 + 0.5));
+        float hexScale = hexCellsSide / max(2.0 * uRadius, 1e-4);
+      #elif SPEC_SHAPE == 3
+        float octSide = 2.0 * uRadius * 0.38268343;
+        float hexCellsSide = max(3.0, floor(octSide * 32.0 + 0.5));
+        float hexScale = hexCellsSide / max(octSide, 1e-4);
+      #else
+        float hexScale = 32.0;
+      #endif
+        vec2 hs = vec2(uPerim, zDepth) * hexScale;
+        vec2 r = vec2(1.0, 1.7320508);
+        vec2 h = r * 0.5;
+        vec2 a = mod(hs, r) - h;
+        vec2 b = mod(hs - h, r) - h;
+        vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+        float hexDist = max(abs(gv.x), dot(abs(gv), normalize(r)));
+        float fade = exp(-footprint * 65.0);
+        float edgeW = clamp(0.42 - footprint * 2.2, 0.25, 0.43);
+        float wallMask = smoothstep(edgeW, 0.49, hexDist) * fade;
+
+        vec3 carbonCore = vec3(0.025, 0.028, 0.036);
+        vec3 hexRib = vec3(0.18, 0.20, 0.24);
+        vec3 albedo = mix(carbonCore, hexRib, wallMask);
+
+        vec3 lightDir = normalize(nWall * 0.78 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.55 : -0.55));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float spec = pow(max(dot(nWall, halfV), 1e-4), 26.0) * (0.12 + 0.35 * wallMask);
+        wallColor = (albedo * max(dot(nWall, lightDir), 0.22) + vec3(spec)) * irrad * (uLedMid * 0.85 * uLedPower + vec3(0.30)) + cobEmission;
+      #elif SPEC_TEX == 5
+        vec3 matteAlbedo = vec3(0.020, 0.022, 0.028);
+        vec3 lightDir = normalize(nWall * 0.8 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.5 : -0.5));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float spec = pow(max(dot(nWall, halfV), 1e-4), 22.0) * 0.16;
+        wallColor = (matteAlbedo * irrad + vec3(spec) * irrad) * (uLedMid * 0.75 * uLedPower + vec3(0.28)) + cobEmission;
+      #elif SPEC_TEX == 6
+        // Illuminated Carrara Limestone Vaulting & Antique Gold-Leaf Cathedral Seams (Seamless)
+        float stoneCount = max(6.0, floor(perimTotal / 0.132 + 0.5));
+        float stH = 0.052;
+        float row = floor(zDepth / stH);
+        float stagger = mod(row, 2.0) * 0.5;
+        float uNorm = uWrap * stoneCount + stagger;
+        float col = mod(floor(uNorm), stoneCount);
+        float fu = fract(uNorm);
+        float fz = fract(zDepth / stH);
+
+        float aaU = clamp(0.040 + footprint * 2.6, 0.040, 0.38);
+        float aaZ = clamp(0.075 + footprint * 4.8, 0.075, 0.40);
+        float stoneMask = smoothstep(0.0, aaU, fu) * smoothstep(1.0, 1.0 - aaU, fu)
+                        * smoothstep(0.0, aaZ, fz) * smoothstep(1.0, 1.0 - aaZ, fz);
+
+        float fade = exp(-footprint * 80.0);
+        float hVal = hash21(vec2(col * 1.7, row * 2.9));
+        float veinPhase = uWrap * (TAU * 6.0) + sin(zDepth * 38.0 + hVal * 6.0) * 1.4 + row * 1.7;
+        float marbleVein = smoothstep(0.18, 0.02, abs(sin(veinPhase))) * 0.22 * fade;
+
+        vec3 carraraCream = vec3(0.66, 0.61, 0.53);
+        vec3 travIvory    = vec3(0.48, 0.42, 0.34);
+        vec3 stoneBase = mix(travIvory, carraraCream, 0.35 + 0.65 * hVal) - vec3(0.18, 0.16, 0.14) * marbleVein;
+
+        float edgeDist = min(min(fu, 1.0 - fu) * 2.5, min(fz, 1.0 - fz));
+        float goldLeaf = smoothstep(0.055, 0.012, edgeDist) * (1.0 - stoneMask * 0.85) * fade;
+        vec3 mortarCol = mix(vec3(0.065, 0.055, 0.048), vec3(0.84, 0.64, 0.24), goldLeaf);
+        vec3 albedo = mix(mortarCol, stoneBase, stoneMask);
+
+        float dMaskDu = (fu < 0.07 ? 1.0 : (fu > 0.93 ? -1.0 : 0.0)) * (1.0 - stoneMask) * fade;
+        float dMaskDz = (fz < 0.10 ? 1.0 : (fz > 0.90 ? -1.0 : 0.0)) * (1.0 - stoneMask) * fade;
+
+        vec3 nStone = normalize(nWall + tangU * dMaskDu * 0.58 + vec3(0.0, 0.0, -dMaskDz * 0.65));
+        vec3 lightDir = normalize(nWall * 0.75 + vec3(0.0, 0.0, (zDepth - uLedZ >= 0.0 ? 0.65 : -0.65)));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float diff = max(dot(nStone, lightDir), 0.24);
+        float spec = pow(max(dot(nStone, halfV), 1e-4), 32.0) * (0.16 * stoneMask + 0.55 * goldLeaf);
+        wallColor = (albedo * diff + vec3(spec)) * (uLedMid * 0.88 * uLedPower + vec3(0.34)) * irrad * (0.64 + 0.36 * stoneMask) + cobEmission;
+      #elif SPEC_TEX == 7
+        // Art-Deco Faceted Chevron Prism (Seamless)
+        float sym7 = float(SPEC_SHAPE == 6 ? 8 : (SPEC_SHAPE == 7 ? 5 : 4));
+        float chevCount = max(sym7 * 2.0, floor((perimTotal / 0.044) / (2.0 * sym7) + 0.5) * (2.0 * sym7));
+        vec2 cv = vec2(uWrap * chevCount, zDepth / 0.044);
+        float fu = fract(cv.x);
+        float zig = abs(fu - 0.5) * 2.0;
+        float fz = fract(cv.y + zig * 0.5);
+        float fade = exp(-footprint * 70.0);
+
+        float edgeU = smoothstep(0.0, clamp(0.08 + footprint * 4.5, 0.08, 0.42), min(fu, 1.0 - fu));
+        float edgeZ = smoothstep(0.0, clamp(0.08 + footprint * 4.5, 0.08, 0.42), min(fz, 1.0 - fz));
+        float facetMask = edgeU * edgeZ;
+
+        float slopeSign = fu < 0.5 ? -1.0 : 1.0;
+        float zSign = fz < 0.5 ? -1.0 : 1.0;
+        vec3 nFacet = normalize(nWall + tangU * (slopeSign * 0.48 * fade) + vec3(0.0, 0.0, zSign * 0.42 * fade));
+
+        float cellAlt = mod(mod(floor(cv.x), chevCount) + floor(cv.y + zig * 0.5), 2.0);
+        vec3 obsidianFacet = vec3(0.04, 0.045, 0.065);
+        vec3 goldFacet = vec3(0.42, 0.30, 0.13);
+        vec3 baseFacet = mix(obsidianFacet, goldFacet, 0.35 + 0.45 * cellAlt);
+        vec3 albedo = mix(vec3(0.75, 0.56, 0.24), baseFacet, mix(1.0, facetMask, fade));
+
+        vec3 lightDir = normalize(nWall * 0.72 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.65 : -0.65));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float diff = max(dot(nFacet, lightDir), 0.22);
+        float spec = pow(max(dot(nFacet, halfV), 1e-4), 44.0) * 0.55;
+        wallColor = (albedo * diff + vec3(spec)) * irrad * (uLedMid * 0.88 * uLedPower + vec3(0.32)) + cobEmission;
+      #elif SPEC_TEX == 8
+        // Celestial Lapis & Gold Filigree (Seamless)
+        float sym8 = float(SPEC_SHAPE == 7 ? 5 : 4);
+        float starCols = max(sym8 * 4.0, floor((perimTotal * 28.0) / sym8 + 0.5) * sym8);
+        float ringCols = max(sym8, floor((perimTotal * 9.0) / sym8 + 0.5) * sym8);
+        vec2 sp = vec2(uWrap * starCols, zDepth * 28.0);
+        vec2 cell = floor(sp);
+        vec2 wrapCell = vec2(mod(cell.x, starCols), cell.y);
+        vec2 f = fract(sp) - 0.5;
+        float fade = exp(-footprint * 65.0);
+
+        float rnd = hash21(wrapCell);
+        vec2 jitter = vec2(hash21(wrapCell + vec2(7.3, 3.1)), hash21(wrapCell + vec2(19.1, 11.7))) - 0.5;
+        float starDist = length(f - jitter * 0.55);
+        float starSize = 0.045 + 0.045 * rnd;
+        float starAA = clamp(0.04 + footprint * 3.8, 0.04, 0.25);
+        float starMask = (rnd > 0.62 ? smoothstep(starSize + starAA, starSize * 0.3, starDist) : 0.0) * fade;
+
+        float ringCoord = length(fract(vec2(uWrap * ringCols, zDepth * 9.0)) - 0.5);
+        float ringAA = clamp(0.035 + footprint * 2.5, 0.035, 0.18);
+        float arcMask = smoothstep(ringAA, ringAA * 0.25, abs(ringCoord - 0.38)) * 0.75 * fade;
+
+        vec3 lapisBase = mix(vec3(0.016, 0.022, 0.055), vec3(0.032, 0.044, 0.095), hash21(wrapCell * 0.5));
+        vec3 goldFiligree = vec3(0.86, 0.66, 0.26);
+        float goldMask = clamp(starMask + arcMask, 0.0, 1.0);
+        vec3 albedo = mix(lapisBase, goldFiligree, goldMask);
+
+        vec3 lightDir = normalize(nWall * 0.78 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.55 : -0.55));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float spec = pow(max(dot(nWall, halfV), 1e-4), 36.0) * (0.14 + 0.55 * goldMask);
+        vec3 starGlow = goldFiligree * starMask * 0.45 * uLedPower;
+        wallColor = (albedo * max(dot(nWall, lightDir), 0.24) + vec3(spec)) * irrad * (uLedMid * 0.85 * uLedPower + vec3(0.32)) + starGlow + cobEmission;
+      #elif SPEC_TEX == 9
+        // Seigaiha Silk Petal Scales (Seamless)
+        float sym9 = float(SPEC_SHAPE == 8 ? 6 : 4);
+        float scaleCols = max(sym9 * 2.0, floor((perimTotal / 0.046) / sym9 + 0.5) * sym9);
+        vec2 sc = vec2(uWrap * scaleCols, zDepth / 0.024);
+        float row = floor(sc.y);
+        float fz = fract(sc.y);
+        float fu = fract(sc.x + mod(row, 2.0) * 0.5);
+        float dCenter = length(vec2(fu - 0.5, (fz - 0.15) * 0.65));
+        float dLeft   = length(vec2(fu,       (fz + 0.35) * 0.65));
+        float dRight  = length(vec2(fu - 1.0, (fz + 0.35) * 0.65));
+        float dWave = min(dCenter, min(dLeft, dRight));
+
+        float fade = exp(-footprint * 70.0);
+        float waveArc = 0.5 + 0.5 * cos(dWave * 28.0);
+        float rimLine = smoothstep(0.46, 0.52, dWave) * smoothstep(0.60, 0.52, dWave);
+
+        vec3 lotusDeep = vec3(0.065, 0.028, 0.055);
+        vec3 lotusSilk = vec3(0.34, 0.16, 0.24);
+        vec3 pearlEdge = vec3(0.68, 0.52, 0.42);
+        vec3 albedo = mix(lotusDeep, lotusSilk, mix(0.45, waveArc, fade));
+        albedo = mix(albedo, pearlEdge, rimLine * 0.72 * fade);
+
+        float dArc = -sin(dWave * 28.0) * 0.45 * fade;
+        vec3 nScale = normalize(nWall + tangU * ((fu - 0.5) * dArc) + vec3(0.0, 0.0, -dArc * 0.5));
+        vec3 lightDir = normalize(nWall * 0.74 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.60 : -0.60));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float diff = max(dot(nScale, lightDir), 0.22);
+        float spec = pow(max(dot(nScale, halfV), 1e-4), 30.0) * (0.18 + 0.32 * rimLine);
+        wallColor = (albedo * diff + vec3(spec)) * irrad * (uLedMid * 0.88 * uLedPower + vec3(0.30)) + cobEmission;
+      #elif SPEC_TEX == 10
+        // Kinetic Helical Turbine Louvers (Seamless)
+        float sym10 = float(SPEC_SHAPE == 9 ? 12 : 6);
+        float vaneCount = max(sym10 * 2.0, floor((perimTotal / 0.032) / sym10 + 0.5) * sym10);
+        float phase = uWrap * (TAU * vaneCount) + zDepth * (TAU / 0.022);
+        float blade = 0.5 + 0.5 * cos(phase);
+        float fade = exp(-footprint * 75.0);
+        float dBlade = -sin(phase) * fade;
+        vec3 nBlade = normalize(nWall + tangU * (dBlade * 0.62) + vec3(0.0, 0.0, dBlade * 0.45));
+
+        vec3 gunmetal = vec3(0.028, 0.034, 0.048);
+        vec3 copperVane = vec3(0.34, 0.21, 0.12);
+        vec3 albedo = mix(gunmetal, copperVane, pow(max(blade, 1e-4), 1.6) * fade + (1.0 - fade) * 0.35);
+
+        vec3 lightDir = normalize(nWall * 0.72 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.65 : -0.65));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float diff = max(dot(nBlade, lightDir), 0.20);
+        float spec = pow(max(dot(nBlade, halfV), 1e-4), 36.0) * 0.44;
+        wallColor = (albedo * diff + vec3(spec)) * irrad * (uLedMid * 0.90 * uLedPower + vec3(0.30)) + cobEmission;
+      #elif SPEC_TEX == 11
+        // Escher 3D Isometric Tumbling Cubes Paradox (Seamless)
+        float sym11 = float(SPEC_SHAPE == 10 ? 3 : 6);
+        float cubeCols = max(sym11 * 4.0, floor((perimTotal * 18.5) / sym11 + 0.5) * sym11);
+        float cubeScale = cubeCols / max(perimTotal, 1e-4);
+        vec2 hs = vec2(uWrap * cubeCols, zDepth * cubeScale);
+        vec2 r = vec2(1.0, 1.7320508);
+        vec2 h = r * 0.5;
+        vec2 a = mod(hs, r) - h;
+        vec2 b = mod(hs - h, r) - h;
+        vec2 gv = dot(a, a) < dot(b, b) ? a : b;
+        float fade = exp(-footprint * 65.0);
+
+        float dHex = 0.5 - max(abs(gv.x), dot(abs(gv), normalize(r)));
+        float dTopSeam = gv.y > 0.0 ? abs(gv.x) : 1.0;
+        float dRightSeam = gv.x > 0.0 ? abs(gv.y * 0.8660254 + gv.x * 0.5) : 1.0;
+        float dLeftSeam  = gv.x < 0.0 ? abs(gv.y * 0.8660254 - gv.x * 0.5) : 1.0;
+        float minSeam = min(dHex, min(dTopSeam, min(dRightSeam, dLeftSeam)));
+        float seamAA = clamp(0.024 + footprint * 1.8, 0.024, 0.14);
+        float edgeMask = (1.0 - smoothstep(seamAA * 0.4, seamAA, minSeam)) * fade;
+
+        vec3 faceCol;
+        vec3 nCube = nWall;
+        if (gv.y <= -abs(gv.x) * 0.57735027) {
+          faceCol = vec3(0.045, 0.055, 0.088);
+          nCube = normalize(nWall + vec3(0.0, 0.0, -0.45 * fade));
+        } else if (gv.x > 0.0) {
+          faceCol = vec3(0.38, 0.24, 0.11);
+          nCube = normalize(nWall + tangU * (0.42 * fade) + vec3(0.0, 0.0, 0.24 * fade));
+        } else {
+          faceCol = vec3(0.68, 0.62, 0.50);
+          nCube = normalize(nWall - tangU * (0.42 * fade) + vec3(0.0, 0.0, 0.28 * fade));
+        }
+        vec3 albedo = mix(faceCol, vec3(0.84, 0.66, 0.28), edgeMask * 0.85);
+
+        vec3 lightDir = normalize(nWall * 0.74 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.62 : -0.62));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float diff = max(dot(nCube, lightDir), 0.22);
+        float spec = pow(max(dot(nCube, halfV), 1e-4), 38.0) * (0.18 + 0.48 * edgeMask);
+        wallColor = (albedo * diff + vec3(spec)) * irrad * (uLedMid * 0.85 * uLedPower + vec3(0.36)) + cobEmission;
+      #elif SPEC_TEX == 12
+        // Bridget Riley Op-Art Kinetic Interference (Seamless)
+        float opPairs = max(8.0, floor((perimTotal * 12.5) / 4.0 + 0.5) * 4.0);
+        float uS = uWrap * (2.0 * opPairs);
+        float zS = zDepth * 33.0;
+        float warp1 = 1.60 * sin(zS * 0.42 + sin(uWrap * (TAU * 4.0)) * 1.35);
+        float warp2 = 0.85 * cos(uWrap * (TAU * 4.0) - zS * 0.28);
+        float waveA = sin((uS + warp1) * PI);
+        float waveB = sin((zS + warp2) * PI);
+        float checker = waveA * waveB;
+
+        float fade = exp(-footprint * 60.0);
+        float aa = clamp(0.14 + footprint * 14.0, 0.14, 0.95);
+        float tileMask = mix(0.5, smoothstep(-aa, aa, checker), fade);
+        float moire = 0.5 + 0.5 * cos(uWrap * (TAU * opPairs * 2.0) - zDepth * 44.0 * PI);
+
+        vec3 opDark  = vec3(0.016, 0.020, 0.032);
+        vec3 opLight = vec3(0.76, 0.78, 0.82);
+        vec3 albedo = mix(opDark, opLight, tileMask) + vec3(0.16, 0.44, 0.58) * moire * 0.24 * fade;
+
+        vec3 nOp = normalize(nWall + tangU * (cos((uS + warp1) * PI) * 0.35 * fade));
+        vec3 lightDir = normalize(nWall * 0.76 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.58 : -0.58));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float spec = pow(max(dot(nOp, halfV), 1e-4), 32.0) * (0.16 + 0.28 * tileMask);
+        wallColor = (albedo * max(dot(nOp, lightDir), 0.24) + vec3(spec)) * irrad * (uLedMid * 0.82 * uLedPower + vec3(0.38)) + cobEmission;
+      #else
+        // Twisted Café-Wall Ribbon Paradox (Seamless)
+        float cafePairs = max(8.0, floor(perimTotal / (2.0 * 0.056) + 0.5));
+        float tileH = 0.024;
+        float row = floor(zDepth / tileH);
+        float twist = 0.52 * sin(row * 0.74) + row * 0.26;
+        float uShift = uWrap * (2.0 * cafePairs) + twist;
+        float col = mod(floor(uShift), 2.0 * cafePairs);
+        float fu = fract(uShift);
+        float fz = fract(zDepth / tileH);
+
+        float fade = exp(-footprint * 70.0);
+        float aaZ = clamp(0.10 + footprint * 6.0, 0.10, 0.42);
+        float aaU = clamp(0.05 + footprint * 3.2, 0.05, 0.35);
+        float rowMask = smoothstep(0.0, aaZ, fz) * smoothstep(1.0, 1.0 - aaZ, fz);
+        float colEdge = smoothstep(0.0, aaU, fu) * smoothstep(1.0, 1.0 - aaU, fu);
+        float isLight = mod(col, 2.0);
+
+        vec3 obsidianTile = vec3(0.020, 0.022, 0.030);
+        vec3 platinumTile = vec3(0.76, 0.74, 0.70);
+        vec3 cafeMortar   = vec3(0.56, 0.42, 0.20);
+        vec3 tileCol = mix(obsidianTile, platinumTile, mix(0.45, isLight, fade));
+        vec3 albedo = mix(cafeMortar, tileCol, rowMask * (0.85 + 0.15 * colEdge));
+
+        vec3 nCafe = normalize(nWall + vec3(0.0, 0.0, (fz < 0.12 ? 1.0 : (fz > 0.88 ? -1.0 : 0.0)) * (1.0 - rowMask) * 0.65 * fade));
+        vec3 lightDir = normalize(nWall * 0.76 + vec3(0.0, 0.0, zDepth > uLedZ ? 0.60 : -0.60));
+        vec3 halfV = normalize(lightDir - viewDir);
+        float spec = pow(max(dot(nCafe, halfV), 1e-4), 38.0) * (0.20 + 0.36 * (1.0 - rowMask));
+        wallColor = (albedo * max(dot(nCafe, lightDir), 0.24) + vec3(spec)) * irrad * (uLedMid * 0.84 * uLedPower + vec3(0.36)) + cobEmission;
+      #endif
+        return wallColor;
+      }
+
+      vec3 sampleRoomEnv(vec3 R) {
+        float sky = smoothstep(-0.2, 0.75, R.y);
+        vec3 baseEnv = mix(vec3(0.004, 0.005, 0.008), vec3(0.08, 0.10, 0.15), sky);
+        vec3 boxDir = normalize(vec3(0.55, 0.65, 0.52));
+        float softbox = pow(max(dot(R, boxDir), 1e-4), 22.0) * 0.75;
+        float rimStrip = smoothstep(0.93, 0.99, abs(R.x)) * 0.12;
+        return (baseEnv + vec3(softbox) + vec3(rimStrip)) * (uAmbient * uAmbient * 1.4 + 0.03 * uAmbient);
+      }
+
+      vec3 traceCavity(vec3 pStart, vec3 dStart, float initDist, float initWeight, float pxAngle) {
+        vec3 p = pStart;
+        vec3 d = normalize(dStart);
+        float weight = initWeight;
+        float rayDist = initDist;
+
+        vec3 nBack = normalize(vec3(uBackTilt.x, uBackTilt.y, sqrt(max(1.0 - dot(uBackTilt, uBackTilt), 0.01))));
+        vec3 cBack = vec3(0.0, 0.0, -uDepth);
+
+        bool hitWall = false;
+        vec3 hitPos = vec3(0.0);
+        vec3 hitN = vec3(0.0, 0.0, 1.0);
+        vec3 hitDir = d;
+        float hitU = 0.0;
+        float hitDist = 0.0;
+
+        for (int bounce = 0; bounce < 40; bounce++) {
+          if (weight < 0.0012) break;
+
+          float tMirror;
+          if (d.z < 0.0) {
+            float denom = dot(d, nBack);
+            tMirror = denom < -1e-6 ? max(dot(cBack - p, nBack) / denom, 0.0) : 1e6;
+          } else {
+            tMirror = intersectFrontCurved(p, d);
+          }
+
+          float tWall;
+          vec3 nWall;
+          float uPerim;
+          intersectSideWall(p, d, tMirror, tWall, nWall, uPerim);
+
+          if (tWall < tMirror) {
+            hitWall = true;
+            hitPos = p + tWall * d;
+            hitN = nWall;
+            hitDir = d;
+            hitU = uPerim;
+            hitDist = rayDist + tWall;
+            break;
+          }
+
+          if (d.z < 0.0) {
+            p = p + tMirror * d + nBack * 1e-5;
+            d = reflect(d, nBack);
+            rayDist += tMirror;
+            weight *= uRb;
+          } else {
+            p = p + tMirror * d;
+            vec2 grad = evalGradW(p.xy);
+            vec3 nFrontIn = normalize(vec3(grad.x, grad.y, -1.0));
+            p += nFrontIn * 1e-5;
+            d = reflect(d, nFrontIn);
+            rayDist += tMirror;
+            weight *= uRf;
+          }
+        }
+
+        if (hitWall) {
+          return weight * shadeCavityWall(hitPos, hitN, hitDir, hitU, hitDist, pxAngle);
+        }
+        return vec3(0.0);
+      }
+
+      vec3 acesFilmic(vec3 x) {
+        return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+      }
+
+      vec3 evalSample(vec3 samplePos, vec3 nOuter, float pxAngle) {
+        vec3 camVec = samplePos - uLocalCamPos;
+        float camDist = max(length(camVec), 0.05);
+        vec3 dAir = camVec / camDist;
+
+        float F0 = pow((uIor - 1.0) / (uIor + 1.0), 2.0);
+        float cosTheta = clamp(dot(-dAir, nOuter), 0.0, 1.0);
+        float omc = 1.0 - cosTheta;
+        float omc2 = omc * omc;
+        float F_air = F0 + (1.0 - F0) * (omc2 * omc2 * omc);
+
+        vec3 envDir = reflect(dAir, nOuter);
+        vec3 envSample = sampleRoomEnv(envDir);
+        float roomReflectance = F_air + (1.0 - F_air) * uRf * (uTauSub * uTauSub) * (1.0 - F_air);
+        vec3 roomGloss = envSample * roomReflectance;
+
+        vec3 dSub = refract(dAir, nOuter, 1.0 / uIor);
+        if (dot(dSub, dSub) < 1e-5) dSub = dAir;
+        float stepSub = uThickness / max(abs(dSub.z), 0.15);
+        vec3 pCoat = samplePos + dSub * stepSub;
+        pCoat.z = evalW(pCoat.xy) - 1e-4;
+
+        vec2 gradCoat = evalGradW(pCoat.xy);
+        vec3 nInner = normalize(vec3(-gradCoat.x, -gradCoat.y, 1.0));
+        vec3 dCav = refract(dSub, nInner, uIor);
+        if (dot(dCav, dCav) < 1e-5) dCav = dAir;
+
+        vec3 cavLight = vec3(0.0);
+        bool doGhost = (uShowGhost > 0.5 && uExploded < 0.05);
+        for (int pass = 0; pass < 2; pass++) {
+          if (pass == 1 && !doGhost) break;
+          vec3 pRun = pCoat;
+          float dRun = camDist + stepSub;
+          float wRun = 1.0;
+          if (pass == 1) {
+            pRun = pCoat + vec3(dSub.xy * (2.0 * stepSub), 0.0);
+            pRun.z = evalW(pRun.xy) - 1e-4;
+            dRun = camDist + 3.0 * stepSub;
+            wRun = F_air * uRf * (uTauSub * uTauSub);
+            if (length(pRun.xy) >= uRadius * 0.995 || wRun < 0.002) break;
+          }
+          cavLight += traceCavity(pRun, dCav, dRun, wRun, pxAngle);
+        }
+
+        return roomGloss + cavLight * uTcoat * uTauSub * uTintRGB * (1.0 - F_air);
+      }
+
+      void main() {
+        vec3 nOuter = normalize(vLocalNormal);
+        vec3 dCenter = normalize(vLocalPos - uLocalCamPos);
+        if (dot(dCenter, nOuter) > 0.0) nOuter = -nOuter;
+
+        vec3 dxPos = dFdx(vLocalPos);
+        vec3 dyPos = dFdy(vLocalPos);
+        float pxWorld = max(length(dxPos), length(dyPos));
+        float camDist = max(length(vLocalPos - uLocalCamPos), 0.05);
+        float pxAngle = clamp(pxWorld / camDist, 0.0005, 0.005);
+
+        float F0 = pow((uIor - 1.0) / (uIor + 1.0), 2.0);
+        float cosTheta = clamp(dot(-dCenter, nOuter), 0.0, 1.0);
+        float omc = 1.0 - cosTheta;
+        float omc2 = omc * omc;
+        float F_air = F0 + (1.0 - F0) * (omc2 * omc2 * omc);
+
+        vec3 finalLinear = evalSample(vLocalPos, nOuter, pxAngle);
+        vec3 mapped = acesFilmic(finalLinear);
+        mapped = pow(max(mapped, vec3(1e-6)), vec3(1.0 / 2.2));
+
+        float alpha = mix(1.0, 0.36 + 0.45 * F_air, smoothstep(0.0, 0.18, uExploded));
+        gl_FragColor = vec4(mapped, alpha);
+      }
+    `;
+
+    // 6. PROCEDURAL 3D GEOMETRY BUILDERS & CACHED CAVITY TEXTURES
+    const portalUniforms = {
+      uLocalCamPos: { value: new THREE.Vector3(0, 0, 1) },
+      uShape:       { value: 2 },
+      uEdgeMode:    { value: 0 },
+      uCavityTex:   { value: 4 },
+      uRadius:      { value: 0.30 },
+      uDepth:       { value: 0.10 },
+      uThickness:   { value: 0.004 },
+      uW0:          { value: 0.0 },
+      uIor:         { value: 1.49 },
+      uRf:          { value: 0.70 },
+      uTcoat:       { value: 0.27 },
+      uTauSub:      { value: 0.96 },
+      uRb:          { value: 0.88 },
+      uTintRGB:     { value: new THREE.Vector3(0.97, 0.98, 1.0) },
+      uLedCore:     { value: initLed.core.clone() },
+      uLedMid:      { value: initLed.mid.clone() },
+      uLedOuter:    { value: initLed.outer.clone() },
+      uLedZ:        { value: 0.012 },
+      uLedPower:    { value: 1.0 },
+      uAmbient:     { value: 0.15 },
+      uBackTilt:    { value: new THREE.Vector2(0, 0) },
+      uShowBrick:   { value: 1.0 },
+      uShowGhost:   { value: 1.0 },
+      uExploded:    { value: 0.0 }
+    };
+
+    const portalMaterial = new THREE.ShaderMaterial({
+      vertexShader: opticalVertexShader,
+      fragmentShader: opticalFragmentShader,
+      defines: { SPEC_SHAPE: 2, SPEC_TEX: 4 },
+      uniforms: portalUniforms,
+      transparent: true,
+      side: THREE.DoubleSide,
+      toneMapped: false
+    });
+    const PROTECTED_MATERIALS = new Set([portalMaterial]);
+
+    function clearGroup(grp) {
+      while (grp.children.length > 0) {
+        const obj = grp.children.pop();
+        if (obj.geometry) obj.geometry.dispose();
+        if (obj.material) {
+          if (Array.isArray(obj.material)) {
+            obj.material.forEach(mt => { if (!PROTECTED_MATERIALS.has(mt)) mt.dispose(); });
+          } else if (!PROTECTED_MATERIALS.has(obj.material)) {
+            obj.material.dispose();
+          }
+        }
+      }
+    }
+
+    const CAVITY_TEX_CACHE = {};
+    function getCavityMeshTexture(texId) {
+      if (texId === 'void') return null;
+      if (CAVITY_TEX_CACHE[texId]) return CAVITY_TEX_CACHE[texId];
+
+      const c = document.createElement('canvas');
+      c.width = 512; c.height = 256;
+      const g = c.getContext('2d');
+
+      if (texId === 'brick') {
+        g.fillStyle = '#120e0b'; g.fillRect(0, 0, 512, 256);
+        const rows = 6, cols = 5, bw = 512 / cols, bh = 256 / rows;
+        for (let r = 0; r < rows; r++) {
+          const off = (r % 2) * (bw * 0.5);
+          for (let col = -1; col <= cols; col++) {
+            const h = ((r * 17 + col * 31) & 31);
+            g.strokeStyle = 'rgba(206, 152, 62, 0.55)'; g.lineWidth = 1.5;
+            g.fillStyle = `rgb(${48 + h * 2}, ${24 + h}, ${20 + Math.floor(h * 0.6)})`;
+            g.fillRect(col * bw + off + 3, r * bh + 3, bw - 6, bh - 6);
+            g.strokeRect(col * bw + off + 2.5, r * bh + 2.5, bw - 5, bh - 5);
+          }
+        }
+      } else if (texId === 'marble') {
+        g.fillStyle = '#090a0e'; g.fillRect(0, 0, 512, 256);
+        for (let i = 0; i < 16; i++) {
+          g.beginPath();
+          let x = (i * 47) % 512, y = (i * 31) % 256;
+          g.moveTo(x, y);
+          for (let k = 0; k < 6; k++) {
+            x += 55; y += Math.sin(k + i) * 38;
+            g.lineTo(x, y);
+          }
+          g.strokeStyle = i % 3 === 0 ? 'rgba(235, 190, 95, 0.55)' : 'rgba(220, 228, 240, 0.28)';
+          g.lineWidth = i % 3 === 0 ? 1.8 : 1.0;
+          g.stroke();
+        }
+      } else if (texId === 'circuit') {
+        g.fillStyle = '#061816'; g.fillRect(0, 0, 512, 256);
+        g.strokeStyle = 'rgba(224, 178, 82, 0.55)'; g.lineWidth = 2;
+        for (let y = 16; y < 256; y += 32) {
+          for (let x = 16; x < 512; x += 32) {
+            g.beginPath();
+            if (((x + y) / 32) % 2 === 0) { g.moveTo(x, y); g.lineTo(x + 32, y); }
+            else { g.moveTo(x, y); g.lineTo(x + 32, y + 32); }
+            g.stroke();
+            g.beginPath(); g.arc(x, y, 3.2, 0, Math.PI * 2); g.stroke();
+          }
+        }
+      } else if (texId === 'fluted') {
+        g.fillStyle = '#090b10'; g.fillRect(0, 0, 512, 256);
+        for (let x = 0; x < 512; x += 16) {
+          const gr = g.createLinearGradient(x, 0, x + 16, 0);
+          gr.addColorStop(0, '#07080c');
+          gr.addColorStop(0.45, '#2b1e14');
+          gr.addColorStop(0.52, '#c89b4a');
+          gr.addColorStop(0.59, '#2b1e14');
+          gr.addColorStop(1, '#07080c');
+          g.fillStyle = gr;
+          g.fillRect(x, 0, 16, 256);
+        }
+        g.fillStyle = 'rgba(205, 160, 78, 0.72)';
+        for (let y = 64; y < 256; y += 96) g.fillRect(0, y, 512, 5);
+      } else if (texId === 'honeycomb') {
+        g.fillStyle = '#0b0d12'; g.fillRect(0, 0, 512, 256);
+        g.strokeStyle = 'rgba(148, 163, 184, 0.45)'; g.lineWidth = 1.6;
+        const pairCols = 8, rows = 7;
+        const dx = 512 / (pairCols * 2), dy = 256 / rows;
+        const rx = dx / 1.5, ry = dy / Math.sqrt(3);
+        for (let col = -1; col <= pairCols * 2 + 1; col++) {
+          for (let row = -1; row <= rows + 1; row++) {
+            const cx = col * dx;
+            const cy = row * dy + (col & 1 ? dy * 0.5 : 0);
+            g.beginPath();
+            for (let k = 0; k < 6; k++) {
+              const ang = (k * Math.PI) / 3;
+              const px = cx + rx * Math.cos(ang), py = cy + ry * Math.sin(ang);
+              if (k === 0) g.moveTo(px, py); else g.lineTo(px, py);
+            }
+            g.closePath(); g.stroke();
+          }
+        }
+      } else if (texId === 'roman') {
+        g.fillStyle = '#14110e'; g.fillRect(0, 0, 512, 256);
+        const rows = 5, cols = 4, bw = 512 / cols, bh = 256 / rows;
+        for (let r = 0; r < rows; r++) {
+          const off = (r % 2) * (bw * 0.5);
+          for (let col = -1; col <= cols; col++) {
+            const v = 138 + ((r * 23 + col * 37) & 31);
+            g.fillStyle = `rgb(${v + 22}, ${v + 12}, ${v - 6})`;
+            g.strokeStyle = 'rgba(218, 170, 74, 0.72)'; g.lineWidth = 1.6;
+            g.fillRect(col * bw + off + 3, r * bh + 3, bw - 6, bh - 6);
+            g.strokeRect(col * bw + off + 2.5, r * bh + 2.5, bw - 5, bh - 5);
+          }
+        }
+      } else if (texId === 'prism') {
+        g.fillStyle = '#0c0e14'; g.fillRect(0, 0, 512, 256);
+        g.strokeStyle = 'rgba(218, 168, 72, 0.72)'; g.lineWidth = 2;
+        for (let y = -64; y < 320; y += 32) {
+          g.beginPath();
+          for (let x = 0; x <= 512; x += 32) {
+            const py = y + ((x / 32) % 2 === 0 ? 0 : 18);
+            if (x === 0) g.moveTo(x, py); else g.lineTo(x, py);
+          }
+          g.stroke();
+        }
+      } else if (texId === 'celestial') {
+        g.fillStyle = '#070b1c'; g.fillRect(0, 0, 512, 256);
+        g.strokeStyle = 'rgba(225, 178, 72, 0.45)'; g.lineWidth = 1.4;
+        for (let x = 32; x < 512; x += 64) {
+          for (let y = 32; y < 256; y += 64) {
+            g.beginPath(); g.arc(x, y, 22, 0, Math.PI * 2); g.stroke();
+            g.fillStyle = 'rgba(251, 211, 109, 0.85)';
+            g.beginPath(); g.arc(x + 12, y - 10, 2.2, 0, Math.PI * 2); g.fill();
+          }
+        }
+      } else if (texId === 'scales') {
+        g.fillStyle = '#140912'; g.fillRect(0, 0, 512, 256);
+        g.strokeStyle = 'rgba(212, 160, 134, 0.58)'; g.lineWidth = 1.8;
+        const r = 24;
+        for (let row = 0; row < 12; row++) {
+          const y = row * 22;
+          const off = (row % 2) * 24;
+          for (let x = -24; x < 540; x += 48) {
+            g.beginPath(); g.arc(x + off, y, r, 0, Math.PI); g.stroke();
+          }
+        }
+      } else if (texId === 'spiral') {
+        g.fillStyle = '#090b10'; g.fillRect(0, 0, 512, 256);
+        g.strokeStyle = 'rgba(196, 128, 76, 0.68)'; g.lineWidth = 5;
+        for (let x = -256; x < 768; x += 28) {
+          g.beginPath(); g.moveTo(x, 0); g.lineTo(x + 256, 256); g.stroke();
+        }
+      } else if (texId === 'penrose') {
+        g.fillStyle = '#12151e'; g.fillRect(0, 0, 512, 256);
+        const s = 32;
+        for (let y = 0; y < 256; y += s) {
+          for (let x = 0; x < 512; x += s) {
+            const ox = x + (((y / s) % 2) * (s * 0.5));
+            g.fillStyle = '#b9ab90';
+            g.beginPath(); g.moveTo(ox, y); g.lineTo(ox + s * 0.5, y + s * 0.35); g.lineTo(ox, y + s * 0.7); g.lineTo(ox - s * 0.5, y + s * 0.35); g.closePath(); g.fill();
+            g.fillStyle = '#6f4824';
+            g.beginPath(); g.moveTo(ox, y + s * 0.7); g.lineTo(ox + s * 0.5, y + s * 0.35); g.lineTo(ox + s * 0.5, y + s); g.lineTo(ox, y + s * 1.35); g.closePath(); g.fill();
+          }
+        }
+      } else if (texId === 'moire') {
+        g.fillStyle = '#07090f'; g.fillRect(0, 0, 512, 256);
+        const cols = 16, rows = 8, cw = 512 / cols, ch = 256 / rows;
+        for (let r = 0; r < rows; r++) {
+          for (let col = 0; col < cols; col++) {
+            if ((r + col) % 2 === 0) {
+              g.fillStyle = '#d1d5db';
+              g.fillRect(col * cw + Math.sin(r * 0.8) * 6, r * ch, cw, ch);
+            }
+          }
+        }
+      } else if (texId === 'mobius') {
+        g.fillStyle = '#8e6b34'; g.fillRect(0, 0, 512, 256);
+        const rows = 8, cols = 10, bw = 512 / cols, bh = 256 / rows;
+        for (let r = 0; r < rows; r++) {
+          const shift = Math.sin(r * 0.74) * (bw * 0.5) + r * (bw * 0.25);
+          for (let col = -2; col <= cols + 2; col++) {
+            g.fillStyle = ((col % 2) + 2) % 2 === 0 ? '#0b0c10' : '#d8d4cc';
+            g.fillRect(col * bw + shift, r * bh + 2, bw, bh - 4);
+          }
+        }
+      }
+
+      const tex = new THREE.CanvasTexture(c);
+      tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.RepeatWrapping;
+      tex.colorSpace = THREE.SRGBColorSpace;
+      CAVITY_TEX_CACHE[texId] = tex;
+      return tex;
+    }
+
+    function buildFrontSheetGeometries(a, h) {
+      const rings = 36;
+      const segs = 240;
+      const thetaStart = 0;
+      const thetaSpan = Math.PI * 2;
+
+      const positions = [], normals = [], indices = [];
+      const wCenter = evalPlateDeflection(0, 0);
+      const gCenter = evalPlateGradient(0, 0);
+      const nCenter = new THREE.Vector3(-gCenter[0], -gCenter[1], 1).normalize();
+      positions.push(0, 0, wCenter + h);
+      normals.push(nCenter.x, nCenter.y, nCenter.z);
+
+      for (let r = 1; r <= rings; r++) {
+        const frac = r / rings;
+        for (let s = 0; s <= segs; s++) {
+          const theta = thetaStart + (s / segs) * thetaSpan;
+          const rad = shapeRadiusAtAngle(theta, a, sim.shape) * frac;
+          const x = rad * Math.cos(theta);
+          const y = rad * Math.sin(theta);
+          const wz = evalPlateDeflection(x, y);
+          const [gx, gy] = evalPlateGradient(x, y);
+          const n = new THREE.Vector3(-gx, -gy, 1).normalize();
+          positions.push(x, y, wz + h);
+          normals.push(n.x, n.y, n.z);
+        }
+      }
+
+      const stride = segs + 1;
+      for (let s = 0; s < segs; s++) indices.push(0, 1 + s, 1 + s + 1);
+      for (let r = 1; r < rings; r++) {
+        const row0 = 1 + (r - 1) * stride;
+        const row1 = 1 + r * stride;
+        for (let s = 0; s < segs; s++) {
+          const a0 = row0 + s, a1 = row0 + s + 1, b0 = row1 + s, b1 = row1 + s + 1;
+          indices.push(a0, b0, a1, a1, b0, b1);
+        }
+      }
+
+      const frontGeo = new THREE.BufferGeometry();
+      frontGeo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+      frontGeo.setAttribute('normal', new THREE.Float32BufferAttribute(normals, 3));
+      frontGeo.setIndex(indices);
+
+      const edgePos = [], edgeIdx = [];
+      for (let s = 0; s <= segs; s++) {
+        const theta = thetaStart + (s / segs) * thetaSpan;
+        const rMax = shapeRadiusAtAngle(theta, a, sim.shape);
+        const x = rMax * Math.cos(theta), y = rMax * Math.sin(theta);
+        const wz = evalPlateDeflection(x, y);
+        edgePos.push(x, y, wz, x, y, wz + h);
+      }
+      for (let s = 0; s < segs; s++) {
+        const i0 = s * 2;
+        edgeIdx.push(i0, i0 + 2, i0 + 1, i0 + 1, i0 + 2, i0 + 3);
+      }
+      const edgeGeo = new THREE.BufferGeometry();
+      edgeGeo.setAttribute('position', new THREE.Float32BufferAttribute(edgePos, 3));
+      edgeGeo.setIndex(edgeIdx);
+      edgeGeo.computeVertexNormals();
+
+      return { frontGeo, edgeGeo };
+    }
+
+    function buildPerimeterShell(rIn, rOut, zStart, zEnd, color, metalness, roughness, opacity = 1.0, customTex = null) {
+      const segs = 240;
+      const thetaStart = 0;
+      const thetaSpan = Math.PI * 2;
+      const pos = [], uvs = [], idx = [];
+      let vCursor = 0;
+
+      const uvRepeatU = sim.shape === 'hexagon' ? 6.0 : (sim.shape === 'octagon' ? 8.0 : (sim.shape === 'square' ? 4.0 : 6.0));
+      function addRingBand(radA, zA, radB, zB, flip = false) {
+        const base = vCursor;
+        for (let s = 0; s <= segs; s++) {
+          const th = thetaStart + (s / segs) * thetaSpan;
+          const r1 = shapeRadiusAtAngle(th, radA, sim.shape);
+          const r2 = shapeRadiusAtAngle(th, radB, sim.shape);
+          pos.push(r1 * Math.cos(th), r1 * Math.sin(th), zA);
+          uvs.push((s / segs) * uvRepeatU, 0);
+          pos.push(r2 * Math.cos(th), r2 * Math.sin(th), zB);
+          uvs.push((s / segs) * uvRepeatU, 1.0);
+          vCursor += 2;
+        }
+        for (let s = 0; s < segs; s++) {
+          const i0 = base + s * 2;
+          if (!flip) idx.push(i0, i0 + 1, i0 + 2, i0 + 2, i0 + 1, i0 + 3);
+          else idx.push(i0, i0 + 2, i0 + 1, i0 + 1, i0 + 2, i0 + 3);
+        }
+      }
+
+      addRingBand(rOut, zStart, rOut, zEnd, false);
+      addRingBand(rIn, zStart, rIn, zEnd, true);
+      addRingBand(rIn, zStart, rOut, zStart, false);
+      addRingBand(rIn, zEnd, rOut, zEnd, true);
+
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+      geo.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+      geo.setIndex(idx);
+      geo.computeVertexNormals();
+
+      const matParams = { color, metalness, roughness, side: THREE.DoubleSide };
+      if (opacity < 1) { matParams.transparent = true; matParams.opacity = opacity; }
+      if (customTex) matParams.map = customTex;
+      return new THREE.Mesh(geo, new THREE.MeshStandardMaterial(matParams));
+    }
+
+    function buildPlateMesh(a, zPos, thickness, mat, tiltX = 0, tiltY = 0) {
+      const segs = 240;
+      const shape2d = new THREE.Shape();
+
+      for (let s = 0; s < segs; s++) {
+        const th = (s / segs) * Math.PI * 2;
+        const r = shapeRadiusAtAngle(th, a, sim.shape);
+        const x = r * Math.cos(th), y = r * Math.sin(th);
+        if (s === 0) shape2d.moveTo(x, y);
+        else shape2d.lineTo(x, y);
+      }
+      shape2d.closePath();
+
+      const geo = new THREE.ExtrudeGeometry(shape2d, { depth: thickness, bevelEnabled: false });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.z = zPos - thickness;
+      mesh.rotation.y = tiltX;
+      mesh.rotation.x = -tiltY;
+      return mesh;
+    }
+
+    // 8. FULL 3D ASSEMBLY & MINIMALISTIC LUXURY ARCHITECTURAL ROOM
+    function rebuildWellGeometry() {
+      ensureRoomAssets();
+      computePlateMechanics();
+      const a = (sim.diameterCm / 100) * 0.5;
+      const Dcav = sim.depthCm / 100;
+      const h = sim.thicknessMm / 1000;
+      const m = MATERIALS[sim.material];
+      const theme = { core: sim.ledCoreColor, mid: sim.ledMidColor, outer: sim.ledOuterColor, hex: sim.ledHexInt };
+      const shapeInfo = SHAPE_MAP[sim.shape] || SHAPES[0];
+      const texInfo = TEX_MAP[sim.cavityTexture] || CAVITY_TEXTURES[0];
+
+      const targetShape = shapeInfo.uId;
+      const targetTex = sim.showBrick ? texInfo.uId : 5;
+      if (portalMaterial.defines.SPEC_SHAPE !== targetShape || portalMaterial.defines.SPEC_TEX !== targetTex) {
+        portalMaterial.defines.SPEC_SHAPE = targetShape;
+        portalMaterial.defines.SPEC_TEX = targetTex;
+        portalMaterial.needsUpdate = true;
+        if (bootCompleted) {
+          compilePortalVariantAsync(targetShape, targetTex);
+        }
+      }
+
+      clearGroup(grpMount);
+      clearGroup(grpBack);
+      clearGroup(grpCavity);
+      clearGroup(grpBezel);
+      clearGroup(grpFront);
+      clearGroup(contextGroup);
+
+      portalUniforms.uShape.value = shapeInfo.uId;
+      portalUniforms.uEdgeMode.value = sim.edgeMode === 'clamped' ? 1 : 0;
+      portalUniforms.uCavityTex.value = texInfo.uId;
+      portalUniforms.uRadius.value = a;
+      portalUniforms.uDepth.value = Dcav;
+      portalUniforms.uThickness.value = h;
+      portalUniforms.uW0.value = sim.w0Meters;
+      portalUniforms.uIor.value = m.n;
+      portalUniforms.uRf.value = m.Rf;
+      portalUniforms.uTcoat.value = m.Tcoat;
+      portalUniforms.uTauSub.value = m.tauSub;
+      portalUniforms.uRb.value = m.Rb;
+      portalUniforms.uTintRGB.value.set(m.tintRGB[0], m.tintRGB[1], m.tintRGB[2]);
+      portalUniforms.uLedCore.value.copy(theme.core);
+      portalUniforms.uLedMid.value.copy(theme.mid);
+      portalUniforms.uLedOuter.value.copy(theme.outer);
+      portalUniforms.uLedZ.value = sim.ledZFrac * Dcav;
+      portalUniforms.uLedPower.value = sim.ledPower;
+      portalUniforms.uAmbient.value = sim.ambientLight;
+      const tiltRad = (sim.tiltErrDeg * Math.PI) / 180;
+      portalUniforms.uBackTilt.value.set(Math.sin(tiltRad), 0.0);
+      portalUniforms.uShowBrick.value = sim.showBrick ? 1.0 : 0.0;
+      portalUniforms.uShowGhost.value = sim.showGhost ? 1.0 : 0.0;
+      portalUniforms.uExploded.value = sim.explodeFrac;
+
+      cavityPointLight.color.setHex(theme.hex);
+      cavityPointLight.intensity = 2.4 * sim.ledPower;
+      ambLight.intensity = 0.22 + 0.90 * sim.ambientLight;
+      gallerySpot.intensity = 0.75 + 1.65 * sim.ambientLight;
+
+      // Layer 1: Front Two-Way Mirror
+      const { frontGeo, edgeGeo } = buildFrontSheetGeometries(a, h);
+      const frontPortalMesh = new THREE.Mesh(frontGeo, portalMaterial);
+      const edgeMat = new THREE.MeshStandardMaterial({
+        color: m.edgeTint, roughness: 0.16, metalness: 0.15,
+        transparent: true, opacity: 0.72, side: THREE.DoubleSide
+      });
+      grpFront.add(frontPortalMesh, new THREE.Mesh(edgeGeo, edgeMat));
+
+      // Layer 2: Front Retaining Bezel & EPDM Expansion Gasket
+      const bezelColor = sim.edgeMode === 'clamped' ? 0x262b36 : 0x161920;
+      const outerBezel = buildPerimeterShell(a * 0.99, a + 0.024, h + 0.005, -0.012, bezelColor, 0.74, 0.30);
+      const gasketColor = sim.edgeMode === 'gasket' ? 0x111111 : 0x4b5563;
+      const epdmGasket = buildPerimeterShell(a * 0.985, a + 0.005, h + 0.001, -0.001, gasketColor, 0.05, 0.92);
+      grpBezel.add(outerBezel, epdmGasket);
+
+      // Layer 3: Chamber Housing + Selected Creative Liner + Physical COB LED Strip
+      const chamberOuter = buildPerimeterShell(a + 0.002, a + 0.022, 0.0, -Dcav, 0x1a1e26, 0.68, 0.42);
+      const meshTex = sim.showBrick ? getCavityMeshTexture(sim.cavityTexture) : null;
+      const linerBaseHex = !sim.showBrick || sim.cavityTexture === 'void'
+        ? 0x12151c
+        : (sim.cavityTexture === 'brick' ? 0x9b5a42 : 0x9ca3af);
+      const innerLiner = buildPerimeterShell(
+        a * 0.996, a + 0.002, -0.001, -Dcav + 0.001,
+        linerBaseHex, 0.12, 0.78, 1.0, meshTex
+      );
+      const ledZPos = -sim.ledZFrac * Dcav;
+      const segs = 240;
+      const cobPos = [], cobIdx = [];
+      for (let s = 0; s <= segs; s++) {
+        const th = (s / segs) * Math.PI * 2;
+        const r = shapeRadiusAtAngle(th, a * 0.992, sim.shape);
+        cobPos.push(r * Math.cos(th), r * Math.sin(th), ledZPos + 0.0045);
+        cobPos.push(r * Math.cos(th), r * Math.sin(th), ledZPos - 0.0045);
+      }
+      for (let s = 0; s < segs; s++) {
+        const i0 = s * 2;
+        cobIdx.push(i0, i0 + 2, i0 + 1, i0 + 1, i0 + 2, i0 + 3);
+      }
+      const cobGeo = new THREE.BufferGeometry();
+      cobGeo.setAttribute('position', new THREE.Float32BufferAttribute(cobPos, 3));
+      cobGeo.setIndex(cobIdx);
+      const cobMesh = new THREE.Mesh(cobGeo, new THREE.MeshBasicMaterial({
+        color: sim.ledPower > 0.05 ? theme.hex : 0x333333, side: THREE.DoubleSide
+      }));
+      grpCavity.add(chamberOuter, innerLiner, cobMesh);
+
+      // Layer 4: Rear 100% Silvered Mirror
+      const rearMirrorMat = new THREE.MeshStandardMaterial({ color: 0xdbeafe, metalness: 0.96, roughness: 0.06, side: THREE.DoubleSide });
+      grpBack.add(buildPlateMesh(a + 0.006, -Dcav, 0.004, rearMirrorMat, tiltRad, 0));
+
+      // Layer 5: Backer + Mounting Hardware
+      const backerMat = new THREE.MeshStandardMaterial({ color: 0x111318, metalness: 0.3, roughness: 0.75 });
+      grpMount.add(buildPlateMesh(a + 0.020, -Dcav - 0.005, 0.010, backerMat, tiltRad, 0));
+
+      const hwMat = new THREE.MeshStandardMaterial({ color: 0x9ca3af, metalness: 0.85, roughness: 0.25 });
+      if (sim.orient === 'wall') {
+        const cleat = new THREE.Mesh(new THREE.BoxGeometry(a * 0.9, 0.045, 0.014), hwMat);
+        cleat.position.set(0, a * 0.32, -Dcav - 0.022);
+        grpMount.add(cleat);
+      } else if (sim.orient === 'ceiling') {
+        const bracketGeo = new THREE.CylinderGeometry(0.014, 0.014, 0.04, 12);
+        const angles = [Math.PI * 0.25, Math.PI * 0.75, Math.PI * 1.25, Math.PI * 1.75];
+        angles.forEach(ang => {
+          const br = new THREE.Mesh(bracketGeo, hwMat);
+          br.rotation.x = Math.PI * 0.5;
+          br.position.set(Math.cos(ang) * a * 0.72, Math.sin(ang) * a * 0.72, -Dcav - 0.032);
+          grpMount.add(br);
+        });
+      } else {
+        const footGeo = new THREE.CylinderGeometry(0.018, 0.022, 0.016, 16);
+        const footMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.9 });
+        const angles = [Math.PI * 0.25, Math.PI * 0.75, Math.PI * 1.25, Math.PI * 1.75];
+        angles.forEach(ang => {
+          const ft = new THREE.Mesh(footGeo, footMat);
+          ft.rotation.x = Math.PI * 0.5;
+          ft.position.set(Math.cos(ang) * a * 0.75, Math.sin(ang) * a * 0.75, -Dcav - 0.022);
+          grpMount.add(ft);
+        });
+      }
+
+      // LUXURY MINIMALISTIC GALLERY ROOM, PLASTER WALL, HONED MARBLE FLOOR & PLINTH
+      const wallMat = cachedWallMat;
+      const floorMat = cachedFloorMat;
+      const brassMat = cachedBrassMat;
+      const haloMat = new THREE.MeshBasicMaterial({
+        map: wallHaloTex, color: theme.hex, transparent: true,
+        opacity: 0.24 * sim.ledPower, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.FrontSide
+      });
+
+      if (sim.orient === 'wall') {
+        wellGroup.rotation.set(0, 0, 0);
+        const wallZ = -Dcav - 0.032;
+        const floorY = -Math.max(0.60, a * 1.68);
+
+        // Textured Architectural Feature Wall (FrontSide so rear exploded inspection stays clear!)
+        const wallMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.0, 5.2), wallMat);
+        wallMesh.position.set(0, floorY + 2.6, wallZ);
+        contextGroup.add(wallMesh);
+
+        // Soft Ambient LED Wall-Graze Halo behind the Mirror Well
+        if (sim.ledPower > 0.03) {
+          const haloSize = a * 3.9;
+          const haloMesh = new THREE.Mesh(new THREE.PlaneGeometry(haloSize, haloSize), haloMat);
+          haloMesh.position.set(0, 0, wallZ + 0.002);
+          contextGroup.add(haloMesh);
+        }
+
+        // Minimalist Brushed-Gold Shadow-Gap Skirting Trim
+        const trimMesh = new THREE.Mesh(new THREE.BoxGeometry(8.0, 0.012, 0.012), brassMat);
+        trimMesh.position.set(0, floorY + 0.006, wallZ + 0.006);
+        contextGroup.add(trimMesh);
+
+        // Honed Dark Marble Gallery Floor
+        const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 9.0), floorMat);
+        floorMesh.rotation.x = -Math.PI * 0.5;
+        floorMesh.position.set(0, floorY, wallZ + 4.5);
+        contextGroup.add(floorMesh);
+
+        gallerySpot.position.set(0.25, 1.9, 1.1);
+        cavityPointLight.position.set(0, 0, 0.28);
+      } else if (sim.orient === 'ceiling') {
+        wellGroup.rotation.set(Math.PI * 0.5, 0, 0);
+        const ceilY = Dcav + 0.045;
+        const floorY = -0.92;
+
+        // Coffered Architectural Ceiling facing downward (-Y)
+        const ceilMesh = new THREE.Mesh(new THREE.PlaneGeometry(8.5, 8.5), wallMat);
+        ceilMesh.rotation.x = Math.PI * 0.5;
+        ceilMesh.position.set(0, ceilY, 0);
+        contextGroup.add(ceilMesh);
+
+        if (sim.ledPower > 0.03) {
+          const haloSize = a * 3.9;
+          const haloMesh = new THREE.Mesh(new THREE.PlaneGeometry(haloSize, haloSize), haloMat);
+          haloMesh.rotation.x = Math.PI * 0.5;
+          haloMesh.position.set(0, ceilY - 0.002, 0);
+          contextGroup.add(haloMesh);
+        }
+
+        // Gallery Floor far below (FrontSide facing +Y so looking up never gets blocked)
+        const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 9.0), floorMat);
+        floorMesh.rotation.x = -Math.PI * 0.5;
+        floorMesh.position.set(0, floorY, 0);
+        contextGroup.add(floorMesh);
+
+        gallerySpot.position.set(0.3, -0.4, 1.1);
+        cavityPointLight.position.set(0, -0.25, 0);
+      } else {
+        wellGroup.rotation.set(-Math.PI * 0.5, 0, 0);
+        const topY = -Dcav - 0.032;
+        const floorY = topY - 0.56;
+        const plinthR = Math.max(0.36, a * 1.18);
+
+        // Monolithic Obsidian Gallery Pedestal + Brushed Brass Trim
+        const plinthMat = new THREE.MeshPhysicalMaterial({
+          color: 0x0b0d12, roughness: 0.42, metalness: 0.25, clearcoat: 0.25
+        });
+        const plinth = new THREE.Mesh(
+          new THREE.CylinderGeometry(plinthR, plinthR * 1.03, 0.56, 64),
+          plinthMat
+        );
+        plinth.position.set(0, topY - 0.28, 0);
+        contextGroup.add(plinth);
+
+        const trimRing = new THREE.Mesh(
+          new THREE.TorusGeometry(plinthR * 1.005, 0.006, 12, 64),
+          brassMat
+        );
+        trimRing.rotation.x = Math.PI * 0.5;
+        trimRing.position.set(0, topY - 0.004, 0);
+        contextGroup.add(trimRing);
+
+        if (sim.ledPower > 0.03) {
+          const haloSize = a * 3.8;
+          const haloMesh = new THREE.Mesh(new THREE.PlaneGeometry(haloSize, haloSize), haloMat);
+          haloMesh.rotation.x = -Math.PI * 0.5;
+          haloMesh.position.set(0, topY + 0.002, 0);
+          contextGroup.add(haloMesh);
+        }
+
+        // Honed Marble Gallery Floor beneath plinth
+        const floorMesh = new THREE.Mesh(new THREE.PlaneGeometry(9.0, 9.0), floorMat);
+        floorMesh.rotation.x = -Math.PI * 0.5;
+        floorMesh.position.set(0, floorY, 0);
+        contextGroup.add(floorMesh);
+
+        gallerySpot.position.set(0.35, 1.8, 1.1);
+        cavityPointLight.position.set(0, 0.25, 0);
+      }
+
+      applyExplodeOffsets();
+      updateTelemetryUI();
+      dirtyRebuild = false;
+      requestSceneRender();
+    }
+
+    function applyExplodeOffsets() {
+      const spread = 0.16 * sim.explodeFrac;
+      grpFront.position.z  =  spread * 2.2;
+      grpBezel.position.z  =  spread * 1.1;
+      grpCavity.position.z =  0.0;
+      grpBack.position.z   = -spread * 1.1;
+      grpMount.position.z  = -spread * 2.2;
+      portalUniforms.uExploded.value = sim.explodeFrac;
+      requestSceneRender();
+    }
+
+    function setCameraPreset(preset) {
+      const a = (sim.diameterCm / 100) * 0.5;
+      const aspect = container.clientWidth / Math.max(1, container.clientHeight);
+      const fitScale = aspect < 1.0 ? (1.06 / Math.max(0.46, aspect)) : 1.0;
+      const dist = Math.max(1.04, a * 3.95) * fitScale;
+
+      if (sim.orient === 'wall') {
+        controls.target.set(0, 0, -0.04);
+        if (preset === 'front') camera.position.set(0, 0, dist);
+        else if (preset === 'side') camera.position.set(dist * 0.98, 0.06, 0.14);
+        else camera.position.set(dist * 0.42, dist * 0.22, dist * 0.90);
+      } else if (sim.orient === 'ceiling') {
+        controls.target.set(0, 0, 0);
+        if (preset === 'front') camera.position.set(0, -dist, 0.02);
+        else if (preset === 'side') camera.position.set(dist * 0.95, -0.15, 0.18);
+        else camera.position.set(dist * 0.45, -dist * 0.85, dist * 0.42);
+      } else {
+        controls.target.set(0, 0, 0);
+        if (preset === 'front') camera.position.set(0, dist, 0.02);
+        else if (preset === 'side') camera.position.set(dist * 0.95, 0.15, 0.18);
+        else camera.position.set(dist * 0.45, dist * 0.85, dist * 0.42);
+      }
+      controls.update();
+      requestSceneRender();
+    }
+
+    // 9. LIVE TELEMETRY & VERDICT ENGINE
+    function updateTelemetryUI() {
+      const m = MATERIALS[sim.material];
+      const shapeInfo = SHAPE_MAP[sim.shape] || SHAPES[0];
+      const wMm = sim.w0Meters * 1000;
+      const signStr = wMm >= 0 ? '+' : '';
+
+      document.getElementById('canvas-badge-title').textContent = `${m.label} • ${shapeInfo.label.toUpperCase()} • ${sim.diameterCm}cm • ${sim.thicknessMm}mm`;
+
+      const wEl = document.getElementById('metric-deflection');
+      wEl.textContent = `${signStr}${wMm.toFixed(2)} mm`;
+      const absW = Math.abs(wMm);
+      const warpBadge = document.getElementById('warp-badge');
+      const dot = document.getElementById('status-dot');
+      warpBadge.textContent = `w₀ ${signStr}${wMm.toFixed(2)} mm`;
+
+      if (absW < 0.6 && !sim.isBuckled) {
+        wEl.className = 'text-sm font-mono font-bold text-emerald-400 mt-0.5';
+        warpBadge.className = 'text-[11px] font-mono text-emerald-300 whitespace-nowrap';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0';
+      } else if (absW < 2.2 && !sim.isBuckled) {
+        wEl.className = 'text-sm font-mono font-bold text-amber-400 mt-0.5';
+        warpBadge.className = 'text-[11px] font-mono text-amber-300 whitespace-nowrap';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse shrink-0';
+      } else {
+        wEl.className = 'text-sm font-mono font-bold text-rose-400 mt-0.5';
+        warpBadge.className = 'text-[11px] font-mono text-rose-300 whitespace-nowrap';
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500 animate-ping shrink-0';
+      }
+
+      document.getElementById('metric-focal').textContent = Math.abs(sim.focalMeters) > 250
+        ? 'Cavity f = ∞ (Flat)'
+        : `Cavity f = ${sim.focalMeters > 0 ? '+' : ''}${sim.focalMeters.toFixed(1)} m`;
+
+      document.getElementById('metric-weight').textContent = `${sim.frontMassKg.toFixed(2)} / ${sim.totalMassKg.toFixed(1)} kg`;
+      const wNote = document.getElementById('metric-weight-note');
+      if (sim.orient === 'ceiling' && sim.material !== 'acrylic') {
+        wNote.textContent = 'Heavy glass overhead!';
+        wNote.className = 'text-[10px] text-rose-400 font-semibold';
+      } else if (sim.totalMassKg > 8.0) {
+        wNote.textContent = 'Wall stud / cleat required';
+        wNote.className = 'text-[10px] text-amber-400';
+      } else {
+        wNote.textContent = 'Lightweight & manageable';
+        wNote.className = 'text-[10px] text-emerald-400';
+      }
+
+      const buckEl = document.getElementById('metric-buckling');
+      const buckNote = document.getElementById('metric-buckling-note');
+      if (sim.edgeMode === 'gasket') {
+        buckEl.textContent = 'Free Gap';
+        buckEl.className = 'text-sm font-mono font-bold text-emerald-400 mt-0.5';
+        buckNote.textContent = `ΔT_cr = ${sim.deltaTCrit.toFixed(1)}°C if clamped`;
+      } else if (sim.isBuckled) {
+        buckEl.textContent = 'BUCKLED!';
+        buckEl.className = 'text-sm font-mono font-bold text-rose-400 mt-0.5';
+        buckNote.textContent = `Exceeds ΔT_cr (${sim.deltaTCrit.toFixed(1)}°C)`;
+      } else {
+        buckEl.textContent = 'Unbuckled';
+        buckEl.className = 'text-sm font-mono font-bold text-amber-400 mt-0.5';
+        buckNote.textContent = `Crit rise ΔT_cr = ${sim.deltaTCrit.toFixed(1)}°C`;
+      }
+
+      const loopGain = m.Rf * m.Rb;
+      const bounces1Pct = Math.floor(Math.log(0.003) / Math.log(loopGain)) * 2;
+      document.getElementById('metric-bounces').textContent = `${bounces1Pct} Bounces`;
+      document.getElementById('metric-depth-eq').textContent = `~${((bounces1Pct * 0.5) * (sim.depthCm / 100)).toFixed(2)} m virtual tunnel`;
+
+      const vBox = document.getElementById('sim-verdict-box');
+      const doubletNote = Math.abs(sim.ledZFrac - 0.5) < 0.06
+        ? 'Center LED placement produces uniform reflection spacing.'
+        : 'Off-center LED placement creates paired doublet ring spacing.';
+
+      if (sim.isBuckled) {
+        vBox.className = 'p-3 bg-rose-500/15 border-t border-rose-500/30 text-[11px] text-rose-100/95 leading-relaxed';
+        vBox.innerHTML = `<strong class="text-rose-400 block mb-0.5">Thermal Buckling Warning:</strong> Rigidly clamping ${sim.thicknessMm} mm ${m.name} at ${sim.diameterCm} cm buckles after <strong>${sim.deltaTCrit.toFixed(1)}°C</strong> rise, adding +${(sim.wBuckleMeters * 1000).toFixed(2)} mm dome distortion. Switch to Floating EPDM.`;
+      } else if (sim.orient === 'ceiling' && sim.material !== 'acrylic') {
+        vBox.className = 'p-3 bg-rose-500/15 border-t border-rose-500/30 text-[11px] text-rose-100/95 leading-relaxed';
+        vBox.innerHTML = `<strong class="text-rose-400 block mb-0.5">Overhead Safety Notice:</strong> Glass stays flat (w₀ = ${signStr}${wMm.toFixed(2)} mm) but weighs <strong>${sim.totalMassKg.toFixed(1)} kg</strong> overhead. Acrylic cuts weight >50% for ceilings.`;
+      } else if (absW >= 2.0) {
+        vBox.className = 'p-3 bg-amber-500/10 border-t border-amber-500/25 text-[11px] text-amber-100/90 leading-relaxed';
+        vBox.innerHTML = `<strong class="text-amber-400 block mb-0.5">Curved-Mirror Optical Distortion:</strong> Bowing of <strong>${signStr}${wMm.toFixed(2)} mm</strong> gives focal length <strong>${sim.focalMeters.toFixed(1)} m</strong>. Step up thickness or choose Glass. ${doubletNote}`;
+      } else {
+        vBox.className = 'p-3 bg-emerald-500/10 border-t border-emerald-500/25 text-[11px] text-emerald-100/90 leading-relaxed';
+        vBox.innerHTML = `<strong class="text-emerald-400 block mb-0.5">Optimal Optical &amp; Mechanical Balance:</strong> Deflection is only <strong>${signStr}${wMm.toFixed(2)} mm</strong> (${sim.orient} mount), keeping deep reflections sharp. ${doubletNote}`;
+      }
+    }
+
+    // 10. SHAPE DROPDOWN, TUNE, TELEMETRY, TEXTURES, STEALTH & CINEMA AUTO-FADE
+    const shapePopover = document.getElementById('shape-popover');
+    const shapeToggle  = document.getElementById('btn-shape-toggle');
+    const tunePopover  = document.getElementById('tune-popover');
+    const tuneToggle   = document.getElementById('btn-tune-toggle');
+    const telePopover  = document.getElementById('telemetry-popover');
+    const teleToggle   = document.getElementById('btn-telemetry-toggle');
+    const simSection   = document.getElementById('simulator');
+
+    function setPopover(pop, open) {
+      if (!pop) return;
+      pop.classList.toggle('is-open', open);
+      pop.classList.toggle('is-closed', !open);
+    }
+
+    function closeAllPopovers(except = null) {
+      if (except !== shapePopover) {
+        setPopover(shapePopover, false);
+        shapeToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (except !== tunePopover) {
+        setPopover(tunePopover, false);
+        tuneToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (except !== telePopover) {
+        setPopover(telePopover, false);
+      }
+    }
+
+    function isAnyPopoverOpen() {
+      return (
+        shapePopover.classList.contains('is-open') ||
+        tunePopover.classList.contains('is-open') ||
+        telePopover.classList.contains('is-open')
+      );
+    }
+
+    shapeToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !shapePopover.classList.contains('is-open');
+      closeAllPopovers(willOpen ? shapePopover : null);
+      setPopover(shapePopover, willOpen);
+      shapeToggle.setAttribute('aria-expanded', String(willOpen));
+      wakeHud();
+    });
+    document.getElementById('btn-shape-close').addEventListener('click', () => {
+      setPopover(shapePopover, false);
+      shapeToggle.setAttribute('aria-expanded', 'false');
+    });
+
+    tuneToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !tunePopover.classList.contains('is-open');
+      closeAllPopovers(willOpen ? tunePopover : null);
+      setPopover(tunePopover, willOpen);
+      tuneToggle.setAttribute('aria-expanded', String(willOpen));
+      wakeHud();
+    });
+    document.getElementById('btn-tune-close').addEventListener('click', () => {
+      setPopover(tunePopover, false);
+      tuneToggle.setAttribute('aria-expanded', 'false');
+    });
+
+    teleToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = !telePopover.classList.contains('is-open');
+      closeAllPopovers(willOpen ? telePopover : null);
+      setPopover(telePopover, willOpen);
+      wakeHud();
+    });
+    document.getElementById('btn-telemetry-close').addEventListener('click', () => setPopover(telePopover, false));
+
+    document.addEventListener('click', (e) => {
+      if (!shapePopover.contains(e.target) && !shapeToggle.contains(e.target)) {
+        setPopover(shapePopover, false);
+        shapeToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (!tunePopover.contains(e.target) && !tuneToggle.contains(e.target)) {
+        setPopover(tunePopover, false);
+        tuneToggle.setAttribute('aria-expanded', 'false');
+      }
+      if (!telePopover.contains(e.target) && !teleToggle.contains(e.target)) {
+        setPopover(telePopover, false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeAllPopovers(null);
+    });
+
+    // Cinema Auto-Fade after 4.5s idle viewing
+    let hudTimer = null;
+    function wakeHud() {
+      simSection.classList.remove('cinema-idle');
+      clearTimeout(hudTimer);
+      hudTimer = setTimeout(() => {
+        if (!isAnyPopoverOpen()) {
+          simSection.classList.add('cinema-idle');
+        }
+      }, 4500);
+    }
+    ['pointermove', 'pointerdown', 'touchstart', 'keydown'].forEach(ev => {
+      simSection.addEventListener(ev, wakeHud, { passive: true });
+    });
+    wakeHud();
+
+    // Shape Dropdown Rendering & Selection
+    function syncShapeTrigger() {
+      const info = SHAPE_MAP[sim.shape] || SHAPES[0];
+      const ico = document.getElementById('shape-trigger-ico');
+      const lbl = document.getElementById('shape-trigger-lbl');
+      if (ico) ico.innerHTML = `<svg viewBox="0 0 20 20" class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2">${info.svg}</svg>`;
+      if (lbl) lbl.textContent = info.label;
+    }
+
+    function renderShapeMenus() {
+      const classicEl = document.getElementById('shape-grid-classic');
+      const mindEl = document.getElementById('shape-grid-mind');
+      const makeBtn = (s) => {
+        const active = s.id === sim.shape;
+        return `<button type="button" data-shape="${s.id}" class="shape-btn flex items-center gap-2 px-2.5 py-2 rounded-xl text-[11.5px] font-semibold border transition text-left ${active ? 'border-amber-500 bg-amber-500/20 text-amber-200' : 'border-white/10 bg-white/5 text-gray-300 hover:border-white/30 hover:text-white'}"><svg viewBox="0 0 20 20" class="w-4 h-4 shrink-0 ${active ? 'text-amber-400' : 'text-gray-400'}" fill="none" stroke="currentColor" stroke-width="1.8">${s.svg}</svg><span class="truncate">${s.label}</span></button>`;
+      };
+      if (classicEl) classicEl.innerHTML = SHAPES.filter(s => s.group === 'classic').map(makeBtn).join('');
+      if (mindEl) mindEl.innerHTML = SHAPES.filter(s => s.group === 'mind').map(makeBtn).join('');
+
+      document.querySelectorAll('#shape-popover .shape-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          sim.shape = btn.getAttribute('data-shape');
+          const shapeStyle = SHAPE_DEFAULT_TEX[sim.shape];
+          if (shapeStyle) {
+            sim.cavityTexture = shapeStyle;
+            sim.lastPatternTexture = shapeStyle;
+            sim.showBrick = true;
+            syncToggleUI('toggle-brick', 'toggle-brick-dot', true);
+            refreshTextureButtons();
+          }
+          syncShapeTrigger();
+          renderShapeMenus();
+          rebuildWellGeometry();
+        });
+      });
+    }
+
+    // 1-Click Day/Night Stealth Reveal Toggle
+    const stealthBtn = document.getElementById('btn-stealth-toggle');
+    function syncStealthBtn() {
+      stealthBtn.innerHTML = sim.stealthDay ? '&#9728;' : '&#9790;';
+      stealthBtn.classList.toggle('bg-amber-500', sim.stealthDay);
+      stealthBtn.classList.toggle('text-black', sim.stealthDay);
+      stealthBtn.classList.toggle('text-amber-300', !sim.stealthDay);
+    }
+    stealthBtn.addEventListener('click', () => {
+      sim.stealthDay = !sim.stealthDay;
+      if (sim.stealthDay) {
+        sim.ledPower = 0.0;
+        sim.ambientLight = 0.88;
+      } else {
+        sim.ledPower = 1.0;
+        sim.ambientLight = 0.14;
+      }
+      document.getElementById('slider-ledpwr').value = Math.round(sim.ledPower * 100);
+      document.getElementById('val-ledpwr').textContent = `${Math.round(sim.ledPower * 100)}%`;
+      document.getElementById('slider-ambient').value = Math.round(sim.ambientLight * 100);
+      document.getElementById('val-ambient').textContent = `${Math.round(sim.ambientLight * 100)}%`;
+      syncStealthBtn();
+      rebuildWellGeometry();
+    });
+
+    // Zoom & Camera Corner Controls
+    document.getElementById('btn-cam-in').addEventListener('click', () => {
+      const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+      dir.setLength(Math.max(0.45, dir.length() * 0.84));
+      camera.position.copy(controls.target).add(dir);
+      controls.update();
+    });
+    document.getElementById('btn-cam-out').addEventListener('click', () => {
+      const dir = new THREE.Vector3().subVectors(camera.position, controls.target);
+      dir.setLength(Math.min(2.8, dir.length() * 1.18));
+      camera.position.copy(controls.target).add(dir);
+      controls.update();
+    });
+    document.getElementById('btn-cam-reset').addEventListener('click', () => setCameraPreset('angle'));
+
+    // UI Group Helpers
+    function setActiveGroupBtn(selector, attr, val, activeClass, idleClass) {
+      document.querySelectorAll(selector).forEach(btn => {
+        btn.className = btn.getAttribute(attr) === String(val) ? activeClass : idleClass;
+      });
+    }
+
+    function selectMaterial(mat) {
+      sim.material = mat;
+      const idle = 'px-2.5 py-1 rounded-lg text-[11px] font-semibold text-gray-300 hover:text-white transition';
+      document.getElementById('btn-mat-acrylic').className = mat === 'acrylic' ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500 text-black transition' : idle;
+      document.getElementById('btn-mat-glass30').className = mat === 'glass30' ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-emerald-400 text-black transition' : idle;
+      document.getElementById('btn-mat-glass11').className = mat === 'glass11' ? 'px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-cyan-400 text-black transition' : idle;
+      rebuildWellGeometry();
+    }
+    document.getElementById('btn-mat-acrylic').addEventListener('click', () => selectMaterial('acrylic'));
+    document.getElementById('btn-mat-glass30').addEventListener('click', () => selectMaterial('glass30'));
+    document.getElementById('btn-mat-glass11').addEventListener('click', () => selectMaterial('glass11'));
+
+    function setInspectMode(mode) {
+      if (mode !== 'exploded') mode = 'assembled';
+      sim.inspectMode = mode;
+      if (mode === 'exploded' && sim.explodeFrac < 0.5) {
+        sim.explodeFrac = 0.75;
+        document.getElementById('slider-explode').value = 75;
+        document.getElementById('val-explode').textContent = '75%';
+      } else if (mode !== 'exploded') {
+        sim.explodeFrac = 0;
+        document.getElementById('slider-explode').value = 0;
+        document.getElementById('val-explode').textContent = '0%';
+      }
+      const idle = 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-gray-300 hover:text-white transition';
+      const active = 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-500 text-black transition';
+      document.getElementById('mode-assembled').className = mode === 'assembled' ? active : idle;
+      document.getElementById('mode-exploded').className  = mode === 'exploded'  ? active : idle;
+
+      rebuildWellGeometry();
+      if (mode === 'exploded') setCameraPreset('angle');
+    }
+    document.getElementById('mode-assembled').addEventListener('click', () => setInspectMode('assembled'));
+    document.getElementById('mode-exploded').addEventListener('click', () => setInspectMode('exploded'));
+
+    document.getElementById('ctrl-tab-mech').addEventListener('click', () => {
+      document.getElementById('panel-mech').classList.remove('hidden');
+      document.getElementById('panel-opt').classList.add('hidden');
+      document.getElementById('ctrl-tab-mech').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+      document.getElementById('ctrl-tab-opt').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-gray-400 hover:text-white transition';
+    });
+    document.getElementById('ctrl-tab-opt').addEventListener('click', () => {
+      document.getElementById('panel-opt').classList.remove('hidden');
+      document.getElementById('panel-mech').classList.add('hidden');
+      document.getElementById('ctrl-tab-opt').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold bg-amber-500/20 text-amber-300 border border-amber-500/40 transition';
+      document.getElementById('ctrl-tab-mech').className = 'px-2.5 py-1 rounded-md text-[11px] font-semibold text-gray-400 hover:text-white transition';
+    });
+
+    function refreshGroupButtons() {
+      setActiveGroupBtn('.orient-btn', 'data-orient', sim.orient,
+        'orient-btn py-1.5 rounded-lg text-[11px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition',
+        'orient-btn py-1.5 rounded-lg text-[11px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition');
+      setActiveGroupBtn('.edge-btn', 'data-edge', sim.edgeMode,
+        'edge-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-amber-500 bg-amber-500/20 text-amber-200 transition',
+        'edge-btn py-1.5 px-2 rounded-lg text-[11px] font-medium border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition');
+      setActiveGroupBtn('.thick-btn', 'data-thick', sim.thicknessMm,
+        'thick-btn py-1 rounded-lg text-[11px] font-mono border border-amber-500 bg-amber-500/20 text-amber-300 font-semibold transition',
+        'thick-btn py-1 rounded-lg text-[11px] font-mono border border-white/10 bg-white/5 text-gray-300 transition');
+    }
+
+    function refreshTextureButtons() {
+      const activeTex = sim.showBrick ? sim.cavityTexture : 'void';
+      setActiveGroupBtn('.tex-btn', 'data-tex', activeTex,
+        'tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-amber-500 bg-amber-500/20 text-amber-200 transition',
+        'tex-btn py-1.5 px-1.5 rounded-lg text-[10.5px] font-semibold border border-white/10 bg-white/5 text-gray-300 hover:border-white/30 transition');
+    }
+
+    function selectCavityTexture(texId) {
+      if (!TEX_MAP[texId]) return;
+      sim.cavityTexture = texId;
+      if (texId !== 'void') {
+        sim.lastPatternTexture = texId;
+        sim.showBrick = true;
+      } else {
+        sim.showBrick = false;
+      }
+      syncToggleUI('toggle-brick', 'toggle-brick-dot', sim.showBrick);
+      refreshTextureButtons();
+      rebuildWellGeometry();
+    }
+
+    document.querySelectorAll('.tex-btn').forEach(btn => btn.addEventListener('click', () => {
+      selectCavityTexture(btn.getAttribute('data-tex'));
+    }));
+
+    document.querySelectorAll('.orient-btn').forEach(btn => btn.addEventListener('click', () => {
+      sim.orient = btn.getAttribute('data-orient');
+      refreshGroupButtons();
+      rebuildWellGeometry();
+      setCameraPreset('angle');
+    }));
+
+    document.querySelectorAll('.edge-btn').forEach(btn => btn.addEventListener('click', () => {
+      sim.edgeMode = btn.getAttribute('data-edge');
+      refreshGroupButtons();
+      rebuildWellGeometry();
+    }));
+
+    document.querySelectorAll('.thick-btn').forEach(btn => btn.addEventListener('click', () => {
+      sim.thicknessMm = parseInt(btn.getAttribute('data-thick'), 10);
+      document.getElementById('val-thickness').textContent = `${sim.thicknessMm} mm`;
+      refreshGroupButtons();
+      rebuildWellGeometry();
+    }));
+
+    function applyLedColor(hexStr, label = 'Custom') {
+      const pal = computeLedPalette(hexStr);
+      sim.ledColorHex = hexStr.toLowerCase();
+      sim.ledLabel = label;
+      sim.ledCoreColor = pal.core;
+      sim.ledMidColor = pal.mid;
+      sim.ledOuterColor = pal.outer;
+      sim.ledHexInt = pal.hex;
+
+      const p1 = document.getElementById('led-color-picker');
+      const p2 = document.getElementById('led-color-picker-opt');
+      const ro = document.getElementById('led-color-readout');
+      if (p1 && p1.value.toLowerCase() !== sim.ledColorHex) p1.value = sim.ledColorHex;
+      if (p2 && p2.value.toLowerCase() !== sim.ledColorHex) p2.value = sim.ledColorHex;
+      if (ro) ro.textContent = `${label} (${sim.ledColorHex.toUpperCase()})`;
+
+      document.querySelectorAll('.led-swatch-btn').forEach(btn => {
+        const match = btn.getAttribute('data-led-hex').toLowerCase() === sim.ledColorHex;
+        btn.classList.toggle('ring-2', match);
+        btn.classList.toggle('ring-white', match);
+        btn.classList.toggle('scale-110', match);
+        btn.classList.toggle('opacity-75', !match);
+      });
+      scheduleRebuild();
+    }
+
+    document.querySelectorAll('.led-swatch-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        applyLedColor(btn.getAttribute('data-led-hex'), btn.getAttribute('data-led-name') || 'Preset');
+      });
+    });
+    ['led-color-picker', 'led-color-picker-opt'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', (e) => applyLedColor(e.target.value, 'Custom'));
+    });
+
+    document.getElementById('slider-diameter').addEventListener('input', (e) => {
+      sim.diameterCm = parseFloat(e.target.value);
+      document.getElementById('val-diameter').textContent = `${sim.diameterCm} cm (${(sim.diameterCm / 2.54).toFixed(1)}")`;
+      scheduleRebuild();
+    });
+
+    document.getElementById('slider-depth').addEventListener('input', (e) => {
+      sim.depthCm = parseFloat(e.target.value);
+      document.getElementById('val-depth').textContent = `${sim.depthCm.toFixed(1)} cm`;
+      scheduleRebuild();
+    });
+
+    document.getElementById('slider-explode').addEventListener('input', (e) => {
+      sim.explodeFrac = parseFloat(e.target.value) / 100;
+      document.getElementById('val-explode').textContent = `${e.target.value}%`;
+      if (sim.explodeFrac > 0.02 && sim.inspectMode === 'assembled') {
+        sim.inspectMode = 'exploded';
+        document.getElementById('mode-exploded').className = 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-amber-500 text-black transition';
+        document.getElementById('mode-assembled').className = 'px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold text-gray-300 hover:text-white transition';
+      }
+      applyExplodeOffsets();
+    });
+
+    document.getElementById('slider-ledz').addEventListener('input', (e) => {
+      const pct = parseInt(e.target.value, 10);
+      sim.ledZFrac = pct / 100;
+      const tag = pct < 25 ? '(Near Front)' : pct > 75 ? '(Near Back)' : pct > 42 && pct < 58 ? '(Uniform)' : '(Asymmetric)';
+      document.getElementById('val-ledz').textContent = `${pct}% ${tag}`;
+      scheduleRebuild();
+    });
+
+    document.getElementById('slider-ledpwr').addEventListener('input', (e) => {
+      sim.ledPower = parseFloat(e.target.value) / 100;
+      sim.stealthDay = sim.ledPower < 0.08 && sim.ambientLight > 0.65;
+      syncStealthBtn();
+      document.getElementById('val-ledpwr').textContent = `${e.target.value}%`;
+      scheduleRebuild();
+    });
+
+    document.getElementById('slider-ambient').addEventListener('input', (e) => {
+      sim.ambientLight = parseFloat(e.target.value) / 100;
+      sim.stealthDay = sim.ledPower < 0.08 && sim.ambientLight > 0.65;
+      syncStealthBtn();
+      document.getElementById('val-ambient').textContent = `${e.target.value}%`;
+      scheduleRebuild();
+    });
+
+    document.getElementById('slider-heat').addEventListener('input', (e) => {
+      sim.deltaT = parseFloat(e.target.value);
+      document.getElementById('val-heat').textContent = `${sim.deltaT.toFixed(1)} °C`;
+      scheduleRebuild();
+    });
+
+    document.getElementById('slider-tilt').addEventListener('input', (e) => {
+      sim.tiltErrDeg = parseFloat(e.target.value);
+      document.getElementById('val-tilt').textContent = `${sim.tiltErrDeg.toFixed(2)}°`;
+      scheduleRebuild();
+    });
+
+    function syncToggleUI(btnId, dotId, active) {
+      const btn = document.getElementById(btnId);
+      const dot = document.getElementById(dotId);
+      if (active) {
+        btn.classList.remove('bg-white/15');
+        btn.classList.add('bg-amber-500');
+        dot.classList.add('translate-x-4');
+      } else {
+        btn.classList.remove('bg-amber-500');
+        btn.classList.add('bg-white/15');
+        dot.classList.remove('translate-x-4');
+      }
+    }
+
+    document.getElementById('toggle-brick').addEventListener('click', () => {
+      sim.showBrick = !sim.showBrick;
+      if (sim.showBrick) {
+        if (sim.cavityTexture === 'void') sim.cavityTexture = sim.lastPatternTexture || 'brick';
+      } else {
+        if (sim.cavityTexture !== 'void') sim.lastPatternTexture = sim.cavityTexture;
+      }
+      syncToggleUI('toggle-brick', 'toggle-brick-dot', sim.showBrick);
+      refreshTextureButtons();
+      rebuildWellGeometry();
+    });
+
+    document.getElementById('toggle-ghost').addEventListener('click', () => {
+      sim.showGhost = !sim.showGhost;
+      syncToggleUI('toggle-ghost', 'toggle-ghost-dot', sim.showGhost);
+      rebuildWellGeometry();
+    });
+
+    document.getElementById('btn-reset-sim').addEventListener('click', () => {
+      sim.diameterCm = 60; document.getElementById('slider-diameter').value = 60;
+      document.getElementById('val-diameter').textContent = '60 cm (23.6")';
+      sim.depthCm = 10; document.getElementById('slider-depth').value = 10;
+      document.getElementById('val-depth').textContent = '10.0 cm';
+      sim.thicknessMm = 4; document.getElementById('val-thickness').textContent = '4 mm';
+      sim.ledZFrac = 0.12; document.getElementById('slider-ledz').value = 12;
+      document.getElementById('val-ledz').textContent = '12% (Near Front)';
+      sim.ledPower = 1.0; document.getElementById('slider-ledpwr').value = 100;
+      document.getElementById('val-ledpwr').textContent = '100%';
+      sim.ambientLight = 0.15; document.getElementById('slider-ambient').value = 15;
+      document.getElementById('val-ambient').textContent = '15%';
+      sim.deltaT = 6.0; document.getElementById('slider-heat').value = 6;
+      document.getElementById('val-heat').textContent = '6.0 °C';
+      sim.tiltErrDeg = 0; document.getElementById('slider-tilt').value = 0;
+      document.getElementById('val-tilt').textContent = '0.00°';
+      sim.shape = 'hexagon'; sim.orient = 'wall'; sim.edgeMode = 'gasket';
+      sim.cavityTexture = 'honeycomb'; sim.lastPatternTexture = 'honeycomb';
+      sim.showBrick = true; sim.showGhost = true; sim.stealthDay = false;
+      syncStealthBtn();
+      syncShapeTrigger();
+      renderShapeMenus();
+      refreshTextureButtons();
+      applyLedColor('#ff9f2e', 'Ember 2700K');
+      syncToggleUI('toggle-brick', 'toggle-brick-dot', true);
+      syncToggleUI('toggle-ghost', 'toggle-ghost-dot', true);
+      refreshGroupButtons();
+      selectMaterial('acrylic');
+      setInspectMode('assembled');
+      setCameraPreset('angle');
+    });
+
+    let lastBufW = 0, lastBufH = 0;
+    function syncRendererSize() {
+      const w = container.clientWidth, h = container.clientHeight;
+      if (w <= 0 || h <= 0) return;
+      const dpr = getClampedDpr(w, h);
+      const targetW = Math.round(w * dpr);
+      const targetH = Math.round(h * dpr);
+      if (targetW === lastBufW && targetH === lastBufH) return;
+      lastBufW = targetW;
+      lastBufH = targetH;
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
+      renderer.setPixelRatio(dpr);
+      renderer.setSize(w, h, false);
+      requestSceneRender();
+    }
+    window.addEventListener('resize', syncRendererSize);
+    if (window.__mirrorWellRo) window.__mirrorWellRo.disconnect();
+    window.__mirrorWellRo = new ResizeObserver(syncRendererSize);
+    window.__mirrorWellRo.observe(container);
+
+    controls.addEventListener('change', requestSceneRender);
+    const simViewportEl = document.getElementById('simulator');
+    if (simViewportEl && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        simVisible = entries[0]?.isIntersecting ?? true;
+        if (simVisible) requestSceneRender();
+      }, { threshold: 0.01 }).observe(simViewportEl);
+    }
+
+    const localCamVec = new THREE.Vector3();
+    const prevCamPos = new THREE.Vector3();
+    const prevTarget = new THREE.Vector3();
+
+    function animate() {
+      window.__mirrorWellRafId = requestAnimationFrame(animate);
+      if (!simVisible || isCompilingPortal) return;
+
+      if (dirtyRebuild) {
+        dirtyRebuild = false;
+        rebuildWellGeometry();
+      }
+
+      controls.update();
+      if (
+        prevCamPos.distanceToSquared(camera.position) > 1e-10 ||
+        prevTarget.distanceToSquared(controls.target) > 1e-10
+      ) {
+        prevCamPos.copy(camera.position);
+        prevTarget.copy(controls.target);
+        dirtyRender = true;
+      }
+
+      if (!dirtyRender || isCompilingPortal) return;
+      dirtyRender = false;
+
+      wellGroup.updateMatrixWorld(true);
+      localCamVec.copy(camera.position);
+      wellGroup.worldToLocal(localCamVec);
+      portalUniforms.uLocalCamPos.value.copy(localCamVec);
+      renderer.render(scene, camera);
+    }
+
+    function setLoaderProgress(pct, label) {
+      const bar = document.getElementById('mw-loader-bar');
+      const stg = document.getElementById('mw-loader-stage');
+      if (bar) bar.style.width = `${pct}%`;
+      if (stg && label) stg.textContent = label;
+    }
+
+    function hideLoader() {
+      const loader = document.getElementById('mw-loader');
+      if (!loader || loader.classList.contains('is-ready')) return;
+      loader.classList.add('is-ready');
+      setTimeout(() => loader.remove(), 520);
+    }
+
+    function nextPaint() {
+      return new Promise((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+    }
+
+    async function bootStudio() {
+      const safetyTimer = setTimeout(hideLoader, 5000);
+      try {
+        setLoaderProgress(20, '01 / PREPARING STUDIO UI');
+        await nextPaint();
+
+        syncShapeTrigger();
+        renderShapeMenus();
+        refreshTextureButtons();
+        syncRendererSize();
+
+        setLoaderProgress(46, '02 / BUILDING MIRROR CAVITY');
+        await nextPaint();
+
+        rebuildWellGeometry();
+        setCameraPreset('angle');
+
+        setLoaderProgress(74, '03 / COMPILING OPTICAL SHADERS');
+        await nextPaint();
+
+        const initKey = `${portalMaterial.defines.SPEC_SHAPE}_${portalMaterial.defines.SPEC_TEX}`;
+        if (typeof renderer.compileAsync === 'function') {
+          await renderer.compileAsync(scene, camera);
+        } else {
+          renderer.compile(scene, camera);
+        }
+        compiledVariants.add(initKey);
+
+        setLoaderProgress(94, '04 / RENDERING FIRST FRAME');
+        await nextPaint();
+
+        wellGroup.updateMatrixWorld(true);
+        localCamVec.copy(camera.position);
+        wellGroup.worldToLocal(localCamVec);
+        portalUniforms.uLocalCamPos.value.copy(localCamVec);
+        renderer.render(scene, camera);
+        dirtyRender = false;
+        bootCompleted = true;
+
+        setLoaderProgress(100, 'READY');
+        await nextPaint();
+      } catch (err) {
+        console.error('MirrorWell boot error:', err);
+        bootCompleted = true;
+      } finally {
+        clearTimeout(safetyTimer);
+        hideLoader();
+        animate();
+      }
+    }
+    bootStudio();
+  </script>
+</body>
+</html>
