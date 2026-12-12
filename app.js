@@ -6375,7 +6375,7 @@ const PROJECT_MEDIA_MAP = {
     "cap": "WHATSAPP API · 24/7 CONCIERGE"
   },
   "06": {
-    "img": "https://images.unsplash.com/photo-1760140014362-8f522354ae54?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "img": "Demo/AgTech/VineGarden/4bb87f41-722c-44a0-b234-dfc3db8670bc.webp",
     "cap": "4D TWIN · GURIA MICROCLIMATE"
   },
   "07": {
