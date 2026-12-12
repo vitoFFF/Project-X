@@ -33,6 +33,25 @@ window.__onDomReady = function (fn) {
     return loadScriptOnce('three', 'https://cdnjs.cloudflare.com/ajax/libs/three.js/0.158.0/three.min.js');
   };
 
+  window.ensureThreeReadyAndSync = function (cb) {
+    if (typeof THREE !== 'undefined') {
+      if (!chaosController && typeof initChaosEngine === 'function') initChaosEngine();
+      if (piWalkController && typeof piWalkController.redraw === 'function') piWalkController.redraw();
+      if (cb) cb();
+      return Promise.resolve(true);
+    }
+    if (typeof window.__ensureThree === 'function') {
+      return window.__ensureThree().then(() => {
+        if (!chaosController && typeof initChaosEngine === 'function') initChaosEngine();
+        if (piWalkController && typeof piWalkController.redraw === 'function') piWalkController.redraw();
+        if (cb) cb();
+        if (typeof syncHeroVisualizer === 'function') syncHeroVisualizer();
+        return true;
+      }).catch(() => false);
+    }
+    return Promise.resolve(false);
+  };
+
   window.__ensureMatter = function () {
     if (typeof window.Matter !== 'undefined') return Promise.resolve(true);
     return loadScriptOnce('matter', 'https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.19.0/matter.min.js');
@@ -42,7 +61,7 @@ window.__onDomReady = function (fn) {
     if (name === 'toy' && window.__toyChunkLoaded) return Promise.resolve(true);
     if (name === 'future' && window.__futureChunkLoaded) return Promise.resolve(true);
     if (name === 'fxlab' && window.__fxLabChunkLoaded) return Promise.resolve(true);
-    return loadScriptOnce('chunk:' + name, 'chunks/' + name + '.js?v=20');
+    return loadScriptOnce('chunk:' + name, 'chunks/' + name + '.js?v=21');
   };
 })();
 /* === BATCH3_LAZY_LOADERS_END === */
@@ -6483,7 +6502,7 @@ const PROJECT_MEDIA_MAP = {
     "cap": "AIR-GAPPED · LOCAL LLM HOME"
   },
   "41": {
-    "img": "https://images.unsplash.com/photo-1759509295194-e85b92b24e15?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "img": "Demo/AgTech/Images/41.webp",
     "cap": "4-METHOD · STRAWBERRY LIVING LAB"
   },
   "42": {
@@ -6495,7 +6514,7 @@ const PROJECT_MEDIA_MAP = {
     "cap": "LEAF WETNESS · DISEASE RADAR"
   },
   "44": {
-    "img": "https://images.unsplash.com/photo-1781371002846-cf105a5c678b?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "img": "Demo/AgTech/Images/44.webp",
     "cap": "GREENHOUSE AISLE · NAV2 SCOUT"
   },
   "45": {
@@ -6631,7 +6650,7 @@ const PROJECT_MEDIA_MAP = {
     "cap": "CTAP 2.3 · ZERO-TRUST AGENT FIREWALL"
   },
   "79": {
-    "img": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?fm=jpg&q=80&w=1400&auto=format&fit=crop",
+    "img": "Demo/AgTech/Images/79.webp",
     "cap": "CAUCASUS GEO-SHIELD · LORA + 3D DSM"
   },
   "80": {
@@ -9539,6 +9558,7 @@ function initChaosEngine() {
 
   chaosController = {
     setActiveView,
+    isPaused: () => userPaused,
     redraw: () => {
       applySceneTheme();
       renderScene(0);
@@ -11007,8 +11027,8 @@ function initPiWalkEngine() {
   let glowTex3d = null;
 
   const chamferedBuf = [];
-  const TMP_V1 = new (typeof THREE !== 'undefined' ? THREE.Vector3 : Object)();
-  const TMP_Z = typeof THREE !== 'undefined' ? new THREE.Vector3(0, 0, 1) : null;
+  let TMP_V1 = typeof THREE !== 'undefined' ? new THREE.Vector3() : null;
+  let TMP_Z = typeof THREE !== 'undefined' ? new THREE.Vector3(0, 0, 1) : null;
 
   const TESS_VERTS_4D = [];
   const TESS_EDGES_4D = [];
@@ -11469,11 +11489,19 @@ function initPiWalkEngine() {
     const secMat = new THREE.LineBasicMaterial({ color: pal.cageSecHex, transparent: true, opacity: secOp });
     const accentMat = new THREE.LineBasicMaterial({ color: pal.activeHex, transparent: true, opacity: accentOp });
     const nodeMat = new THREE.MeshBasicMaterial({ color: pal.activeHex, transparent: true, opacity: 0.90 });
+    const glassMat = new THREE.MeshBasicMaterial({
+      color: pal.cageSecHex,
+      transparent: true,
+      opacity: pal.isDark ? 0.045 : 0.035,
+      depthWrite: false,
+      side: THREE.DoubleSide
+    });
 
-    function addEdges(geo, mat) {
+    function addEdges(geo, mat, withGlass = true) {
+      if (withGlass) cageGroup.add(new THREE.Mesh(geo, glassMat));
       const eg = new THREE.EdgesGeometry(geo);
       cageGroup.add(new THREE.LineSegments(eg, mat));
-      geo.dispose();
+      if (!withGlass) geo.dispose();
     }
 
     function addMicroNodes(coords, r = 0.015) {
@@ -11491,7 +11519,7 @@ function initPiWalkEngine() {
 
     if (shapeId === 'cube') {
       const H = 0.78;
-      addEdges(new THREE.BoxGeometry(H * 2, H * 2, H * 2), edgeMat);
+      addEdges(new THREE.BoxGeometry(H * 2, H * 2, H * 2), edgeMat, true);
 
       const brPts = [];
       const bLen = 0.15;
@@ -11548,7 +11576,7 @@ function initPiWalkEngine() {
 
     } else if (shapeId === 'octahedron') {
       const R = 1.03;
-      addEdges(new THREE.OctahedronGeometry(R, 0), edgeMat);
+      addEdges(new THREE.OctahedronGeometry(R, 0), edgeMat, true);
       const eq = new THREE.LineLoop(makeCircleLoopGeo(R * 0.52, 64, 'xz'), secMat);
       cageGroup.add(eq);
       addMicroNodes([[R,0,0],[-R,0,0],[0,R,0],[0,-R,0],[0,0,R],[0,0,-R]], 0.018);
@@ -11562,7 +11590,7 @@ function initPiWalkEngine() {
         const vx = pos.getX(i), vy = pos.getY(i), vz = pos.getZ(i);
         if (!uniq.some(u => Math.hypot(u[0]-vx, u[1]-vy, u[2]-vz) < 0.01)) uniq.push([vx, vy, vz]);
       }
-      addEdges(dodGeo, edgeMat);
+      addEdges(dodGeo, edgeMat, true);
       addMicroNodes(uniq, 0.013);
 
     } else if (shapeId === 'torus') {
@@ -11681,8 +11709,11 @@ function initPiWalkEngine() {
   }
 
   function ensure3DInitialized() {
-    if (!glInitDone && typeof THREE !== 'undefined' && canvas3d) webglAvailable = true;
-    if (glInitDone || !webglAvailable || !canvas3d) return glInitDone;
+    if (glInitDone) return true;
+    if (typeof THREE === 'undefined' || !canvas3d) return false;
+    webglAvailable = true;
+    if (!TMP_V1) TMP_V1 = new THREE.Vector3();
+    if (!TMP_Z) TMP_Z = new THREE.Vector3(0, 0, 1);
     try {
       renderer3d = new THREE.WebGLRenderer({
         canvas: canvas3d,
@@ -11886,7 +11917,7 @@ function initPiWalkEngine() {
   }
 
   function spawnRipple(hit) {
-    if (!glInitDone || !hit || !ripplePool.length) return;
+    if (!glInitDone || !hit || !ripplePool.length || !TMP_V1 || !TMP_Z) return;
     const item = ripplePool[rippleCursor % ripplePool.length];
     rippleCursor++;
     item.active = true;
@@ -12565,6 +12596,13 @@ function initPiWalkEngine() {
     setBoundary: shape => {
       const valid = WALK_SHAPES.some(s => s.id === shape);
       boundary = valid ? shape : 'circle';
+      if (isShape3D() && typeof window.ensureThreeReadyAndSync === 'function') {
+        window.ensureThreeReadyAndSync(() => {
+          if (typeof syncHeroVisualizer === 'function') syncHeroVisualizer();
+          reset();
+        });
+        return;
+      }
       if (typeof syncHeroVisualizer === 'function') syncHeroVisualizer();
       reset();
     },
@@ -12697,8 +12735,12 @@ function syncHeroVisualizer() {
     pendulum2dController?.syncLoop();
     piWalkController?.setActive(false);
     piWalkController?.syncLoop();
+    if (!chaosController && typeof initChaosEngine === 'function') initChaosEngine();
     chaosController?.setActiveView(currentView === 'home');
     chaosController?.updateHud();
+    const p = chaosController?.isPaused ? chaosController.isPaused() : false;
+    if (toggleIcon) toggleIcon.className = p ? 'fa-solid fa-play' : 'fa-solid fa-pause';
+    if (toggleBtn) toggleBtn.setAttribute('aria-pressed', String(p));
   } else {
     if (camBtn) {
       camBtn.hidden = false;
@@ -12742,7 +12784,11 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('pendulum3dBtn')?.addEventListener('click', () => {
     window.__showcaseMode = 'pendulum';
     window.__pendulumDim = '3d';
-    syncHeroVisualizer();
+    if (window.ensureThreeReadyAndSync) {
+      window.ensureThreeReadyAndSync(() => syncHeroVisualizer());
+    } else {
+      syncHeroVisualizer();
+    }
   });
 
   const shapeDd = document.getElementById('piShapeDropdown');
@@ -12813,16 +12859,20 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('simToggleBtn')?.addEventListener('click', () => {
     if (window.__showcaseMode === 'piwalk') piWalkController?.togglePause();
     else if (window.__pendulumDim === '2d') pendulum2dController?.togglePause();
+    else if (window.__pendulumDim === '3d') chaosController?.togglePause();
   });
   document.getElementById('simResetBtn')?.addEventListener('click', () => {
     if (window.__showcaseMode === 'piwalk') piWalkController?.reset();
     else if (window.__pendulumDim === '2d') pendulum2dController?.reset();
+    else if (window.__pendulumDim === '3d') chaosController?.reset();
   });
   document.getElementById('simCamBtn')?.addEventListener('click', () => {
     if (window.__showcaseMode === 'piwalk') {
       if (piWalkController?.is3D()) piWalkController.recenterCamera();
     } else if (window.__pendulumDim === '2d') {
       pendulum2dController?.toggleTilt();
+    } else if (window.__pendulumDim === '3d') {
+      chaosController?.recenterCamera();
     }
   });
 });

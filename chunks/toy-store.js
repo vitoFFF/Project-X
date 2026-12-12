@@ -160,6 +160,12 @@ const TOY_PRODUCTS = [
     "highlight": "Recurring revenue + simplest manufacturing",
     "details": "Unique in market with no direct competitors. Best for making BIG money through subscription model.",
     "imageUrl": "Demo/toyPgae/images/product_111.webp",
+    "demoUrl": "Demo/toyPgae/meditation-sandscape.html",
+    "demoLabel": {
+      "ge": "ლაივ დემო",
+      "en": "Sandscape Demo"
+    },
+    "demoIcon": "fa-solid fa-spa",
     "uid": 0
   },
   {
