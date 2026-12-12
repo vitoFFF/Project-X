@@ -1,6 +1,6 @@
 {
   "meta": {
-    "generated_at": "2026-12-09T10:21:03.146462+00:00",
+    "generated_at": "2026-12-12T22:36:20.595490+00:00",
     "source_file": "app.js",
     "project_root": "C:/Users/vito/Desktop/Personal Website",
     "count": 66,
@@ -11,15 +11,13 @@
     "missing_demos": 19
   },
   "category_order": [
-    "2027",
     "agtech",
-    "astro",
+    "2027",
     "ai",
     "vision",
     "robotics",
     "science",
-    "apps",
-    "neuro"
+    "apps"
   ],
   "categories": {
     "2027": {
@@ -55,7 +53,7 @@
     "science": {
       "icon": "🔬",
       "ge": "Science",
-      "en": "Science & Math"
+      "en": "Science"
     },
     "apps": {
       "icon": "📱",
@@ -216,7 +214,7 @@
       "category_meta": {
         "icon": "🔬",
         "ge": "Science",
-        "en": "Science & Math"
+        "en": "Science"
       },
       "accent_hex": "#a78bfa",
       "status": "rnd",
@@ -488,7 +486,7 @@
       "demo_folder": "Demo/AgTech",
       "demo_filename": "06-vine-mind-chkhaveri-vineyard.html",
       "demo_exists": true,
-      "demo_size_bytes": 208726,
+      "demo_size_bytes": 638942,
       "prompt_path": "prompts/06-vine-mind-chkhaveri-vineyard.prompt.md",
       "prompt_filename": "06-vine-mind-chkhaveri-vineyard.prompt.md"
     },
@@ -1015,7 +1013,7 @@
       "category_meta": {
         "icon": "🔬",
         "ge": "Science",
-        "en": "Science & Math"
+        "en": "Science"
       },
       "accent_hex": "#a78bfa",
       "status": "rnd",
@@ -1219,7 +1217,7 @@
       "category_meta": {
         "icon": "🔬",
         "ge": "Science",
-        "en": "Science & Math"
+        "en": "Science"
       },
       "accent_hex": "#a78bfa",
       "status": "concept",
@@ -1321,7 +1319,7 @@
       "category_meta": {
         "icon": "🔬",
         "ge": "Science",
-        "en": "Science & Math"
+        "en": "Science"
       },
       "accent_hex": "#a78bfa",
       "status": "prototype",
@@ -1623,13 +1621,13 @@
     {
       "id": "30",
       "slug": "30-eeg-brain-computer-interface-bci",
-      "cat": "neuro",
+      "cat": "science",
       "category_meta": {
-        "icon": "🧠",
-        "ge": "NeuroTech",
-        "en": "NeuroTech"
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science"
       },
-      "accent_hex": "#2dd4bf",
+      "accent_hex": "#a78bfa",
       "status": "rnd",
       "flagship": false,
       "echelon": "physical",
@@ -1725,13 +1723,13 @@
     {
       "id": "31",
       "slug": "31-neuro-ai-cognitive-systems-architecture",
-      "cat": "neuro",
+      "cat": "science",
       "category_meta": {
-        "icon": "🧠",
-        "ge": "NeuroTech",
-        "en": "NeuroTech"
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science"
       },
-      "accent_hex": "#2dd4bf",
+      "accent_hex": "#a78bfa",
       "status": "rnd",
       "flagship": false,
       "echelon": "frontier",
@@ -1831,7 +1829,7 @@
       "category_meta": {
         "icon": "🔬",
         "ge": "Science",
-        "en": "Science & Math"
+        "en": "Science"
       },
       "accent_hex": "#a78bfa",
       "status": "rnd",
@@ -3520,7 +3518,7 @@
       "category_meta": {
         "icon": "🔬",
         "ge": "Science",
-        "en": "Science & Math"
+        "en": "Science"
       },
       "accent_hex": "#a78bfa",
       "status": "rnd",
@@ -3834,13 +3832,13 @@
     {
       "id": "73",
       "slug": "73-radiator-os-orbital-ai",
-      "cat": "astro",
+      "cat": "science",
       "category_meta": {
-        "icon": "🪐",
-        "ge": "ასტროფიზიკა",
-        "en": "Astrophysics"
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science"
       },
-      "accent_hex": "#818cf8",
+      "accent_hex": "#a78bfa",
       "status": "rnd",
       "flagship": true,
       "echelon": "frontier",
@@ -3940,13 +3938,13 @@
     {
       "id": "74",
       "slug": "74-neo-broker-asteroid-terminal",
-      "cat": "astro",
+      "cat": "science",
       "category_meta": {
-        "icon": "🪐",
-        "ge": "ასტროფიზიკა",
-        "en": "Astrophysics"
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science"
       },
-      "accent_hex": "#818cf8",
+      "accent_hex": "#a78bfa",
       "status": "concept",
       "flagship": true,
       "echelon": "frontier",
@@ -4042,13 +4040,13 @@
     {
       "id": "75",
       "slug": "75-dark-sky-shield-cv",
-      "cat": "astro",
+      "cat": "science",
       "category_meta": {
-        "icon": "🪐",
-        "ge": "ასტროფიზიკა",
-        "en": "Astrophysics"
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science"
       },
-      "accent_hex": "#818cf8",
+      "accent_hex": "#a78bfa",
       "status": "prototype",
       "flagship": false,
       "echelon": "frontier",
@@ -4144,13 +4142,13 @@
     {
       "id": "76",
       "slug": "76-biosignature-lie-detector",
-      "cat": "astro",
+      "cat": "science",
       "category_meta": {
-        "icon": "🪐",
-        "ge": "ასტროფიზიკა",
-        "en": "Astrophysics"
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science"
       },
-      "accent_hex": "#818cf8",
+      "accent_hex": "#a78bfa",
       "status": "rnd",
       "flagship": false,
       "echelon": "frontier",
@@ -4246,13 +4244,13 @@
     {
       "id": "77",
       "slug": "77-swarm-lagrange-telescopes",
-      "cat": "astro",
+      "cat": "science",
       "category_meta": {
-        "icon": "🪐",
-        "ge": "ასტროფიზიკა",
-        "en": "Astrophysics"
+        "icon": "🔬",
+        "ge": "Science",
+        "en": "Science"
       },
-      "accent_hex": "#818cf8",
+      "accent_hex": "#a78bfa",
       "status": "concept",
       "flagship": false,
       "echelon": "frontier",
@@ -4659,7 +4657,7 @@
       "category_meta": {
         "icon": "🔬",
         "ge": "Science",
-        "en": "Science & Math"
+        "en": "Science"
       },
       "accent_hex": "#a78bfa",
       "status": "rnd",
@@ -5132,8 +5130,8 @@
         "en": "2027 Physical AI • Data Moat"
       },
       "title": {
-        "ge": "HANDPRINT ",
-        "en": "HANDPRINT "
+        "ge": "HANDPRINT",
+        "en": "HANDPRINT"
       },
       "summary": {
         "ge": "$100-იანი ESP32-S3 + IMU + თითების მოხრისა და ძალის სენსორებიანი ხელთათმანი მაჯის კამერით, რომელიც სინქრონულად იწერს პროფესიონალის რეალურ მანიპულაციებს LeRobot/RLDS ფორმატში.",
@@ -5336,8 +5334,8 @@
         "en": "2027 HealthTech • Field Kit"
       },
       "title": {
-        "ge": "MED-ARK ",
-        "en": "MED-ARK "
+        "ge": "MED-ARK",
+        "en": "MED-ARK"
       },
       "summary": {
         "ge": "ოფლაინ მობილური/პლანშეტის ტრიაჟის სადგური MedGemma 2-ის ბაზაზე, აღჭურვილი ESP32 აკუსტიკური სტეთოსკოპითა და კლინიკური პროტოკოლების ადგილობრივი ციტირებით.",
@@ -5362,7 +5360,7 @@
       "demo_folder": "Demo/2027",
       "demo_filename": "87-med-ark-offline-clinic.html",
       "demo_exists": true,
-      "demo_size_bytes": 789351,
+      "demo_size_bytes": 176663,
       "prompt_path": "prompts/87-med-ark-offline-clinic.prompt.md",
       "prompt_filename": "87-med-ark-offline-clinic.prompt.md"
     },
